@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta name="vk-public" content="yes">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; connect-src https://api.open-meteo.com">
+<meta name="referrer" content="no-referrer">
+<title>Fiset e Vithkuqit · Pemët familjare · Vithkuqi___</title>
+<link rel="icon" href="assets/img/vithkuq.svg">
+<link rel="stylesheet" href="assets/css/fiset.css">
+<link rel="stylesheet" href="assets/css/fluid.css">
+<script defer src="data/emertimet.js"></script>
+<script defer src="assets/js/emertimet.js"></script>
+<script defer src="data/redaksia/lagjet.js"></script>
+<script defer src="assets/js/fiset.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="stylesheet" href="assets/css/rete.css">
+<link rel="stylesheet" href="assets/css/lundrimi.css">
+<link rel="stylesheet" href="assets/css/levizja.css">
+<script defer src="assets/js/levizja.js"></script>
+</head>
+<body>
+<header><a href="index.html#biblioteka">← Vithkuqi___</a><span>Arkiv privat · Në këtë pajisje</span></header>
+<main>
+<div class="row">
+<div><small>VITHKUQ &nbsp; / &nbsp; GJENEALOGJI</small><h1>Pemët familjare</h1></div>
+<button class="primary" id="add" disabled>＋ Shto person</button>
+</div>
+<p id="intro">Ndiq lidhjet mes fiseve, shtëpive dhe brezave të Vithkuqit.</p>
+<section class="filters" aria-label="Kërkimi në regjistër">
+<label>Kërko në regjistër<input id="search" type="search" placeholder="Emër ose mbiemër…"></label>
+<label>Fisi ose grupi<select id="clan"></select></label>
+<label>Lagjja<select id="quarter"></select></label>
+<label>Periudha<select id="period"></select></label>
+<label>Brezi<select id="generation"></select></label>
+<button id="clear">Pastro filtrat</button>
+</section>
+<nav class="row" id="links" aria-label="Koleksionet e lagjes"></nav>
+<div class="row">
+<div class="mode"><button id="chart" aria-pressed="true">Pema</button><button id="history" aria-pressed="false">Kronika e brezave</button></div>
+<span id="count" role="status"></span>
+</div>
+<div id="viewport" tabindex="0" aria-label="Pema familjare"><div id="tree"></div></div>
+<div id="connections"></div>
+<p role="status" id="notice"></p>
+<section id="privacy">
+<div><small>KONTROLLI I PRIVATËSISË</small><h2>Çfarë mund të ndaj?</h2>
+<p>Për shpërndarje përfshihen vetëm të ndjerët që ke miratuar. Fotografitë, dokumentet, shënimet dhe burimet mbeten private.</p></div>
+<div class="row"><button id="preview" aria-pressed="false">Shiko para ndarjes</button>
+<button id="share" class="primary" hidden>↓ Shkarko për ndarje</button></div>
+</section>
+<details id="backup"><summary>Kopja private dhe rikthimi</summary>
+<p>Regjistri ruhet vetëm në këtë shfletues. Kopja private përmban të gjithë personat dhe skedarët, pa enkriptim. Mbaje në një vend të sigurt.</p>
+<div class="row">
+<button id="save" disabled>↓ Shkarko kopjen private</button>
+<button id="restore" disabled>↑ Ngarko kopjen JSON</button>
+<button id="undo" hidden>Rikthe gjendjen para importit</button>
+<input type="file" id="file" accept=".json,application/json" hidden>
+</div></details>
+</main>
+<dialog id="editor" aria-labelledby="title">
+<form autocomplete="off">
+<div class="row wide"><h2 id="title">Shto person</h2><button type="button" aria-label="Mbyll" id="close">×</button></div>
+<label class="wide">Emri dhe mbiemri<input name="full" maxlength="130" required></label>
+<label>Fisi ose grupi<input name="group" maxlength="100" list="families" required></label>
+<datalist id="families"></datalist>
+<label>Mbiemri i lindjes<input name="surname" maxlength="90" list="surnames"></label>
+<datalist id="surnames"></datalist>
+<label>Lagjja<select name="lagjja"></select></label>
+<label>Periudha historike<input name="era" maxlength="100" list="eras" placeholder="p.sh. Rilindja Kombëtare"></label>
+<datalist id="eras"></datalist>
+<label>Viti i lindjes<input name="born" type="number" min="1" max="9999"></label>
+<label>Viti i vdekjes<input name="died" type="number" min="1" max="9999"></label>
+<label>Prindi i parë<select name="parent1"></select></label>
+<label>Prindi i dytë<select name="parent2"></select></label>
+<label class="wide">Bashkëshorti ose bashkëshortja<select name="partner"></select></label>
+<div class="wide" id="children"></div>
+<label class="wide">Historiku dhe kujtimet e brezit<textarea name="notes" rows="3" maxlength="3000"></textarea></label>
+<label>Libri ose dokumenti<input name="book" maxlength="250"></label>
+<label>Faqja ose faqet<input name="page" maxlength="60"></label>
+<label>Fotografi të shtëpisë<input id="house" type="file" multiple accept="image/jpeg,image/png,image/webp"></label>
+<label>Dokumente të familjes<input id="docs" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf"></label>
+<div id="files" class="wide"></div>
+<label>Gjendja<select name="life"><option value="unknown">E panjohur</option><option value="living">Gjallë</option><option value="deceased">I ndjerë / E ndjerë</option></select></label>
+<label class="consent"><input name="public" type="checkbox" disabled>Lejoje në kopjen për ndarje</label>
+<div id="error" role="alert" class="wide"></div>
+<div class="row wide"><button type="button" id="del">Hiqe</button><button type="submit" class="primary">Ruaj personin</button></div>
+</form>
+</dialog>
+<script src="assets/js/instalo.js"></script>
+<div id="familyWeather" aria-hidden="true"></div>
+<script src="assets/js/rete.js"></script>
+<script src="assets/js/shenja.js"></script>
+</body>
+</html>

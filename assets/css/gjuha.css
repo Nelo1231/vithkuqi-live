@@ -1,0 +1,16 @@
+[data-language]{background:var(--bg2,#11231f);color:inherit;border:1px solid var(--line,#687e77);border-radius:10px;cursor:pointer;padding:8px;font:inherit;font-size:14px}
+[data-language] option{background:#10201e;color:#fff}
+.vk-code{height:38px;width:48px;min-width:44px;appearance:none;text-align:center;padding:0;font-size:12px;font-weight:750;border-radius:24px;background:rgba(90,120,112,.15)}
+.read-language{display:flex;align-items:center;gap:10px}
+.read__bar,.pdfv__tabs,.read__lang,.meta{flex-wrap:wrap}
+#translationState{position:fixed;z-index:999999;bottom:84px;right:14px;background:#142e27;color:#fff;border:1px solid #768a83;border-radius:16px;max-width:80vw;padding:9px 14px;cursor:pointer;font:500 13px system-ui}
+#translationState:disabled{pointer-events:none;bottom:10px;opacity:.85}
+#translationState[hidden]{display:none}
+html:not([lang=sq]) .chip,html:not([lang=sq]) .btn{height:auto;white-space:normal;min-height:38px}
+html:not([lang=sq]) .destination{overflow-wrap:normal}
+@media(max-width:680px){.vk-code{height:34px;width:36px;min-width:36px;font-size:11px}#top .top__actions{gap:5px}#top .top__actions :is(.iconbtn,.burger){width:32px}#top #weatherButton{padding-inline:6px}#translationState:disabled{bottom:78px}.hero__cta{flex-wrap:wrap}}
+@media(max-width:400px){#top .weather #weatherButton svg:last-child{display:none}#top .top__actions{gap:4px}#top .brand__name{font-size:20px}}
+@media(max-width:355px){#top #weatherButton svg{display:none}#top .brand__name{font-size:17px}}
+
+.read__bar .seg button.on,.pdfv__tabs.seg button.on,.mat__tags .tag--hot{color:#132019}
+#translationState:disabled{visibility:hidden}

@@ -1,0 +1,60 @@
+/* Komandat që qëndrojnë mbi pamje. Paneli i përbashkët është i tejdukshëm. */
+:root{
+ --vk-sheen:linear-gradient(142deg,#ffffff25,transparent 48%,#c8eeff12),#09191452;
+ --vk-shine:inset 0 1px 1px #ffffff55,inset 0 -1px 1px #d4f3fe18,0 5px 18px #04111720;
+ --vk-lens:blur(14px) saturate(155%) brightness(.76);
+}
+body #top #pillnav,body:has(#map) header #levels,#stage :is(#layers,#navigation3D,.tools),
+#vkTour .tour-pane:not(.tour-load),#rbookTabs,
+body :is(.viewer__bar,.cinema__bar,.rbook__bar,.rbook__zoombar,.story-controls){
+ background:transparent!important;box-shadow:none!important;border:0!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+#top #navBlob{display:none}
+body #top #pillnav,#stage #layers,#stage #navigation3D,body:has(#map) header #levels,#rbookTabs{
+ padding:0;gap:6px
+}
+body #top :is(.brand,#pillnav a,#weatherButton,.vk-code,#burger),
+body #floatTools :is(button,#searchBtn),body .story-foot :is(button,.scene-label),
+body:has(#map) header :is(.home,.vk-code,#levels button),
+#stage :is(#layers button,#navigation3D button,#height3D,#pitchBox,.tools button,#listToggle,#toolsToggle,#exploreTime,#enter),
+body #vkTour :is(.turn,[data-do=inspect],.tour-room b),body:has(#tree)>header>a,
+body :is(.viewer__bar,.cinema__bar,.rbook__bar,.rbook__zoombar) :is(button,a),
+body :is(#rbookPrev,#rbookNext,#cinemaPrev,#cinemaNext,.viewer__nav,#rbookTabs button){
+ background:var(--vk-sheen);box-shadow:var(--vk-shine);border-radius:99px;
+ border:1px solid #ffffff52;color:white;
+ -webkit-backdrop-filter:var(--vk-lens);backdrop-filter:var(--vk-lens);
+ text-shadow:0 1px 4px #0008
+}
+body #top #pillnav a.on,#stage #layers button[aria-pressed=true],#stage #navigation3D button[aria-pressed=true],
+body:has(#map) header #levels button[aria-pressed=true],body #rbookTabs button.on,#stage #enter{
+ color:#e2ff9b;border-color:#d3ff8aba;box-shadow:var(--vk-shine),inset 0 0 15px #caff7822;
+ background:linear-gradient(140deg,#799a4244,transparent),#12200d68
+}
+#stage #height3D{padding:6px 9px}
+#stage #height3D:empty{display:none}
+#vkTour .tour-pane:not(.tour-load){gap:7px}
+#vkTour .tour-room b{padding:7px 16px}
+#vkTour [data-do=inspect]{padding:8px 14px}
+body:has(#tree)>header{border:0;background:none}
+body:has(#tree)>header>a{padding:9px 16px}
+body :is(.cinema__meta,.viewer__bar b,.rbook__bar b){text-shadow:0 1px 4px #000}
+@media(max-width:520px){
+ body:has(#map) header #levels,#stage #layers,#stage #navigation3D,#rbookTabs{gap:4px}
+ #vkTour .tour-pane:not(.tour-load){gap:4px}
+ #vkTour .tour-room b{padding:6px 8px}
+ #stage #layers button{padding:9px 7px}
+}
+@media(max-width:355px){
+ #stage #layers button{font-size:10px;padding:8px 5px}
+ body:has(#map) header #levels button{padding:6px 3px;font-size:10.5px}
+ #vkTour .tour-plate .turn{width:39px;height:39px}
+}
+@media(hover:hover){
+ body #top #pillnav a:hover,#stage .switch button:hover,
+ #vkTour .turn:hover,body #floatTools button:hover{border-color:#f7ffe9b8;box-shadow:var(--vk-shine),inset 0 0 12px #eeffd22e}
+}
+.vk-float{transition:opacity .19s ease}
+.vk-float.vk-faded:not(:has(:focus-visible),:focus-visible){opacity:0!important;transition-duration:.42s;pointer-events:none!important}
+.vk-float.vk-faded:not(:has(:focus-visible),:focus-visible) *{pointer-events:none!important}
+@media(prefers-reduced-motion:reduce){.vk-float{transition:none!important}}

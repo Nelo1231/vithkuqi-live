@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="sq" data-theme="dark">
+<head>
+<meta name="vk-public" content="yes">
+<meta charset="utf-8">
+<link rel="icon" href="assets/img/vithkuq.svg">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; frame-src 'self' blob: https://www.youtube-nocookie.com https://translate.google.com https://translate.googleapis.com; worker-src 'self' blob:; connect-src 'self' blob: data: https://api.open-meteo.com https://translate.googleapis.com https://translate.google.com https://cdnjs.cloudflare.com https://api.github.com">
+<link rel="preload" as="image" href="media/foto/DLdlKyvo762_slide_1.webp">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vithkuqi___</title>
+<meta name="description" content="Vithkuqi___ — lajme, artikuj, foto, video, libra, forum, debate, investime dhe promovim për Vithkuqin.">
+<meta property="og:title" content="Vithkuqi___">
+<meta property="og:description" content="Lajme, artikuj, foto dhe video nga Vithkuqi.">
+<meta property="og:image" content="assets/img/share.jpg">
+<meta property="og:type" content="website">
+<link rel="apple-touch-icon" href="assets/img/logo.webp">
+<meta name="theme-color" content="#0d0e0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300..800&family=Noto+Sans+Vithkuqi:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=24">
+<link rel="stylesheet" href="assets/css/moti.css">
+<style>
+  /* Stile të dedikuara për kronikat, artikujt dhe kontrollet e Adminit */
+  .vk-kronike-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+  }
+  [data-theme="light"] .vk-kronike-card {
+    border-color: rgba(13, 14, 11, 0.12);
+    background: rgba(13, 14, 11, 0.025);
+  }
+  .vk-kronike-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--ember, #ff6b3a);
+  }
+  .vk-kronike-media {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    display: block;
+    background: #000;
+  }
+  .vk-kronike-body {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .vk-kronike-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ember, #ff6b3a);
+    font-weight: 700;
+  }
+  .vk-kronike-title {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 8px 0 10px;
+  }
+  .vk-kronike-text {
+    font-size: 14px;
+    line-height: 1.65;
+    opacity: 0.88;
+    white-space: pre-line;
+    margin: 0;
+  }
+  .vk-kronike-foot {
+    border-top: 1px solid rgba(128, 128, 128, 0.18);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    opacity: 0.72;
+    gap: 8px;
+  }
+  .vk-lexo-btn {
+    color: var(--ember, #ff6b3a);
+    font-weight: 700;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* Kontrollet e Adminit mbi postimet */
+  .vk-admin-tools {
+    display: none;
+    gap: 6px;
+    padding: 8px 12px;
+    background: rgba(13, 14, 11, 0.9);
+    border-bottom: 1px solid rgba(255, 107, 58, 0.4);
+    justify-content: flex-end;
+    align-items: center;
+    z-index: 5;
+  }
+  body.is-admin .vk-admin-tools {
+    display: flex;
+  }
+  .vk-adm-btn {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    cursor: pointer;
+  }
+  .vk-adm-btn--edit:hover {
+    background: #ff6b3a;
+    border-color: #ff6b3a;
+  }
+  .vk-adm-btn--del:hover {
+    background: #d93838;
+    border-color: #d93838;
+  }
+
+  /* Shiriti lundrues i Redaksisë (Admin Bar) */
+  .vk-admin-bar {
+    position: fixed;
+    bottom: 74px;
+    right: 18px;
+    z-index: 9999;
+    background: #141611;
+    color: #fff;
+    border: 1px solid #ff6b3a;
+    border-radius: 16px;
+    padding: 12px 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 320px;
+    font-size: 12.5px;
+  }
+  body.vk-edit-mode .vk-admin-bar {
+    display: flex;
+  }
+
+  /* v8 — postimet nga Instagram/YouTube */
+  body:not(.is-admin) .vk-admin-tools{display:none!important}
+  .vk-kronike-card .vk-admin-tools{position:absolute;top:0;left:0;right:0}
+  .vk-kronike-card:focus-visible{outline:2px solid var(--ember,#ff6b3a);outline-offset:3px}
+  .vkig-mwrap{position:relative;display:block}
+  .vkig-play{position:absolute;inset:auto auto 14px 14px;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 14px;border-radius:999px;background:rgba(13,14,11,.72);color:#fff;font-weight:700;font-size:14px;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);pointer-events:none}
+  .vkig-play--link{pointer-events:auto;text-decoration:none;inset:auto auto 50% 50%;transform:translate(-50%,50%)}
+  .vkig-emb{position:relative;margin:0 auto 20px;border-radius:14px;overflow:hidden;background:#000;width:100%}
+  .vkig-emb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vkig-emb--yt{aspect-ratio:16/9}
+  .vkig-emb--ig{max-width:480px;height:min(82vh,760px);background:#fff}
+  .vkig-emb--tt{max-width:340px;height:min(80vh,740px)}
+  .vkig-mwrap>img{display:block}
+  .vkig-full{max-width:760px;margin:0 auto}
+  .vkig-full h2{font-family:"Fraunces",serif;font-size:clamp(24px,4vw,32px);line-height:1.2;margin:6px 0 18px}
+  .vkig-full__media{width:100%;max-height:70vh;object-fit:contain;border-radius:14px;background:#000;margin-bottom:20px;display:block}
+  .vkig-full__text{font-size:16px;line-height:1.75;white-space:pre-line;opacity:.92}
+  .vkig-full__foot{margin-top:24px;padding-top:14px;border-top:1px solid rgba(128,128,128,.25);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;opacity:.8}
+  .vkig-full__foot a{color:var(--ember,#ff6b3a);font-weight:700;text-decoration:none}
+  .vkig-edit{max-width:640px;margin:0 auto;display:grid;gap:14px}
+  .vkig-edit h3{font-family:"Fraunces",serif;font-size:24px;margin:0}
+  .vkig-edit label{display:grid;gap:6px;font-size:12px;opacity:.85}
+  .vkig-edit input,.vkig-edit textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(128,128,128,.35);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:14px;line-height:1.6}
+  .vkig-edit__btns{display:flex;gap:10px;justify-content:flex-end}
+  .vkig-tk{cursor:pointer;margin-right:38px}.vkig-tk small{opacity:.65}
+  .vkig-note{grid-column:1/-1;display:flex;gap:10px;align-items:center;justify-content:center;font-size:13px;opacity:.8;padding:10px}
+  .vkig-click{cursor:pointer}
+  .vkig-slide{flex:0 0 auto;width:min(78vw,320px);margin:0;border-radius:14px;overflow:hidden;border:1px solid rgba(128,128,128,.2);background:rgba(255,255,255,.03);display:flex;flex-direction:column;cursor:pointer;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .vkig-slide:hover{transform:translateY(-6px) rotate(-.6deg)}
+  .vkig-slide__img{width:100%;height:clamp(200px,32vh,260px);object-fit:cover;display:block}
+  .vkig-slide figcaption{padding:12px 14px;font-size:13px;display:grid;gap:4px}
+  .vkig-slide figcaption span{font-size:11px;opacity:.65}
+  @media (max-width:760px){.vk-kronike-media{height:220px}}
+  /* radha e verifikimit (vetëm admini) */
+  .vkig-queue{grid-column:1/-1;border:1.5px dashed var(--ember,#ff6b3a);border-radius:18px;padding:16px;background:rgba(255,107,58,.06)}
+  .vkig-queue h4{margin:0 0 12px;font-size:15px}.vkig-queue h4 b{color:var(--ember,#ff6b3a)}.vkig-queue h4 small{opacity:.6;font-weight:400}
+  .vkig-queue__list{display:grid;gap:10px;max-height:520px;overflow:auto}
+  .vkig-queue__item{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start;padding:10px;border-radius:12px;background:rgba(128,128,128,.08)}
+  .vkig-queue__item:not(:has(img)){grid-template-columns:1fr}
+  .vkig-queue__item img{width:96px;height:96px;object-fit:cover;border-radius:8px}
+  .vkig-queue__item small{opacity:.65;font-size:11px;display:block}.vkig-queue__item strong{display:block;margin:2px 0 4px}
+  .vkig-queue__item p{margin:0 0 8px;font-size:13px;opacity:.85}
+  .vkig-queue__btns{display:flex;gap:6px;flex-wrap:wrap}
+  .vkig-queue .vk-adm-btn{color:inherit;border-color:rgba(128,128,128,.35)}
+  .vkig-player{position:relative;width:100%;aspect-ratio:16/9;margin:0 0 20px;border-radius:14px;overflow:hidden;background:#0b0d10;cursor:pointer}
+.vkig-player--ig,.vkig-player--tt{aspect-ratio:auto;height:min(78vh,720px);max-width:440px;margin-left:auto;margin-right:auto}
+.vkig-player__cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s}
+.vkig-player:hover .vkig-player__cover{transform:scale(1.03);filter:brightness(.85)}
+.vkig-player__btn{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;border:0;background:var(--ember,#ff6b3a);color:#fff;font-size:26px;padding-left:5px;box-shadow:0 14px 40px -10px rgba(0,0,0,.7);transition:transform .35s}
+.vkig-player:hover .vkig-player__btn{transform:scale(1.08)}
+.vkig-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vkig-player--ig.is-on iframe{top:-56px;height:calc(100% + 56px)}
+.vkig-slide-v{flex:0 0 100%;width:100%;scroll-snap-align:center}
+.vkig-slide-v video{width:100%;max-height:78vh;background:#0b0d10;border-radius:14px;display:block}
+.vkig-gal .vkig-player{flex:0 0 100%;margin:0;scroll-snap-align:center}
+.vkig-gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;overscroll-behavior-x:contain}
+.vkig-gal img{flex:0 0 100%;width:100%;max-height:78vh;object-fit:contain;scroll-snap-align:center;background:#0b0d10;border-radius:14px}
+.vkig-gal__n{font:600 .75rem/1 system-ui;letter-spacing:.08em;opacity:.65;margin:.5rem 0 0;text-align:right}
+.vkig-txtmedia{display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem;aspect-ratio:4/3;padding:1.1rem;background:linear-gradient(150deg,#1d2a3a,#0f1720);color:#f3efe6}
+.vkig-txtmedia span{font:600 .7rem/1 system-ui;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.vkig-txtmedia b{font:500 1.05rem/1.35 Georgia,serif}
+.vkig-txtmedia--fb{background:linear-gradient(150deg,#1b3157,#0e1a2f)}
+.vkig-emb--fb{max-width:500px;margin:auto}.vkig-emb--fb iframe{width:100%;height:min(80vh,720px);border:0;background:#fff;border-radius:12px}
+.vk-adm-btn--ok{background:#2e7d4f!important;border-color:#2e7d4f!important;color:#fff!important}
+  @media (max-width:560px){.vkig-queue__item{grid-template-columns:64px 1fr}.vkig-queue__item img{width:64px;height:64px}}
+</style>
+<link rel="stylesheet" href="assets/css/vithkuq.css?v=46">
+<link rel="stylesheet" href="assets/css/gjuha.css">
+<link rel="stylesheet" href="assets/css/libra.css">
+<link rel="stylesheet" href="assets/css/fluid.css">
+<link rel="stylesheet" href="assets/css/kujdes-admin.css">
+<link rel="stylesheet" href="assets/css/qelq.css?v=3">
+<link rel="stylesheet" href="assets/css/turi.css">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="stylesheet" href="assets/css/lundrimi.css">
+<link rel="stylesheet" href="assets/css/levizja.css?v=2">
+<link rel="stylesheet" href="assets/css/ballina.css?v=2">
+<link rel="stylesheet" href="assets/css/shpernda.css">
+<link rel="stylesheet" href="assets/css/shpernda-postime.css">
+<script defer src="assets/js/levizja.js"></script>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="loader notranslate" id="loader" aria-hidden="true" translate="no">
+  <div class="loader__glyphs" id="loaderGlyphs"></div>
+  <div class="loader__word">VITHKUQI</div>
+  <div class="loader__bar"><span></span></div>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Header -->
+<header class="top" id="top">
+  <a href="#kreu" class="brand" data-magnetic>
+    <svg class="ridge-logo" viewBox="0 0 50 38" fill="none" aria-hidden="true"><path d="M2 32 20 4l10 16 6-9 13 21H38L20 4M11 32l9-14 9 14" stroke="currentColor" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round"/><circle cx="33" cy="4" r="2.9" fill="currentColor"/></svg>
+    <span class="brand__mark" id="brandMark">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 31 15 12l6 9 5-6 11 16Z" fill="currentColor"/><circle cx="29" cy="9" r="3" fill="var(--ember)"/></svg>
+    </span>
+    <span class="brand__name notranslate" translate="no">Vithkuqi___</span>
+  </a>
+  <nav class="pillnav" id="pillnav" aria-label="Navigimi kryesor">
+    <span class="pillnav__blob" id="navBlob"></span>
+    <a href="#kreu" class="on">Kreu</a>
+    <a href="harta.html">Harta</a>
+    <a href="#lajme">Arkivi</a>
+    <a href="#artikuj">Artikuj dhe libra</a>
+    <a href="#materiale">Trashëgimia</a>
+  </nav>
+  <div class="top__actions">
+    <div class="weather">
+      <button id="weatherButton" aria-expanded="false" aria-controls="weatherDetails" aria-label="Moti në Vithkuq">
+        <svg viewBox="0 0 24 24"><path d="M7 20h11a4 4 0 1 0-.6-8A6 6 0 0 0 6 13a3.5 3.5 0 0 0 1 7Z"/><path d="M4 9a5 5 0 0 1 9-3M7 1v1m-5 2 1 1m11-3-1 1"/></svg>
+        <span id="degrees">Moti</span><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>
+      </button>
+      <div class="moti" id="weatherDetails" hidden>
+        <span id="motiSot" role="status">Moti në Vithkuq…</span>
+        <button type="button" id="motiEfekt" hidden>Fik efektet</button>
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo ↗</a>
+      </div>
+    </div>
+    <select aria-label="Gjuha" translate="no" data-language class="vk-code"></select>
+    
+    <button class="burger" id="burger" aria-label="Menyja" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- Full screen menu -->
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__inner">
+    <nav class="menu__links" id="menuLinks">
+      <a href="harta.html"><small>⌖</small>Harta interaktive</a>
+      <a href="#muzeu"><small>◇</small>Muzeu digjital</a>
+      <a href="#fjalori"><small>Aa</small>Fjalori</a>
+      <a href="#diaspora"><small>◎</small>Diaspora</a>
+      <a href="#lajme"><small>01</small>Arkivi</a>
+
+      <a href="index.html?faqja=foto"><small>◫</small>Foto</a>
+      <a href="index.html?faqja=video"><small>▷</small>Video dhe Reels</a>
+      <a href="#artikuj"><small>02</small>Artikuj dhe libra</a>
+      <a href="#kishat"><small>03</small>Kishat 3D</a>
+      <a href="#materiale"><small>04</small>Postera &amp; broshura</a>
+      <a href="fiset.html"><small>⌘</small>Pemët familjare</a>
+      <a href="#alfabeti"><small>05</small>Alfabeti i Vithkuqit</a>
+      <a href="#figurat"><small>06</small>Figurat e shquara</a>
+      <a href="#forumi"><small>07</small>Forum · Pyetje · Debate</a>
+      <a href="#investime"><small>08</small>Investime</a>
+      <a href="#promovim"><small>09</small>Promovim</a>
+    </nav>
+    <div class="menu__side">
+      <section class="settings" aria-label="Cilësimet">
+        <h4 class="settings__title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Cilësimet</h4>
+        <div class="settings__row"><span class="settings__lbl">Pamja</span>
+          <div class="seg themeseg" id="themeSeg" role="radiogroup" aria-label="Pamja">
+            <button type="button" data-theme-set="light" role="radio">☀ E çelët</button>
+            <button type="button" data-theme-set="dark" role="radio">☾ E errët</button>
+            <button type="button" data-theme-set="auto" role="radio">◐ Auto</button>
+          </div></div>
+        <div class="settings__row"><span class="settings__lbl" id="effectLabel">Efektet e motit</span><button type="button" role="switch" id="weatherSwitch" aria-labelledby="effectLabel" aria-checked="true"><span>Aktiv</span></button></div>
+        <div class="sound-settings"><button id="soundToggle" type="button" aria-pressed="false">Tingujt e natyrës</button><button id="installSite" hidden>Instalo aplikacionin</button></div>
+        <div class="settings__row"><span class="settings__lbl">Gjuha</span>
+          <div class="langrow" id="langRow" translate="no"></div></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<main id="kreu">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__sky"></div>
+    <div class="hero__img" id="heroImg"></div>
+    <div class="hero__glyphs" id="heroGlyphs" aria-hidden="true"></div>
+    <svg class="hero__mtn hero__mtn--3" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 260 160 150l120 80 170-160 150 120 130-90 190 150 150-110 160 100 60-40v200H0Z"/></svg>
+    <svg class="hero__mtn hero__mtn--2" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300 200 200l140 70 200-150 180 160 160-90 220 120 180-140 160 120v210H0Z"/></svg>
+    <svg class="hero__mtn hero__mtn--1" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 340 240 260l200 50 220-110 240 140 200-70 340 90v100H0Z"/></svg>
+
+    <canvas id="reshje" aria-hidden="true"></canvas>
+    <div class="hero__content">
+      <div class="cover-copy">
+      <div class="cover-name"><span id="coverMark" role="img" hidden></span><h1 class="notranslate" id="heroTitle" translate="no">Vithkuqi<span class="ink-tail">___</span></h1></div>
+      <p id="heroSub"></p>
+      </div>
+      <div class="hero__cta">
+        <a href="harta.html" class="atlas-launch"><svg viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15"/></svg>Hap hartën</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="discover" id="zbulo" aria-label="Kategoritë e hartës">
+    <div class="discover-head"><h2>Zbulo Vithkuqin</h2><a href="harta.html?niveli=fshat">Shiko në hartë <span>↗</span></a></div>
+    <div class="destinations">
+      <a class="destination" href="harta.html?kategoria=Lagje"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><path d="M5 100 65 63 95 73 182 30 270 90M12 118Q145 74 246 110M152 98q-47 12-3 20t-3 50M209 116l26 6m-32-1 14 4"/><path d="M88 79l18-16h19l17 16H88l18-16 17 16v21H92v-21m46 0v21H123m-20 0V88h8v12m18-15h4v6h-4z"/><path d="M143 58l18-16h19l17 16H143l18-16 17 16v21H147v-21m46 0v21H178m-20 0V67h8v12m18-15h4v6h-4z"/><path d="M182 84l18-16h19l17 16H182l18-16 17 16v21H186v-21m46 0v21H217m-20 0V93h8v12m18-15h4v6h-4z"/><path d="M120 92l18-16h19l17 16H120l18-16 17 16v21H124v-21m46 0v21H155m-20 0V101h8v12m18-15h4v6h-4z"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11l6-6 6 6v9H3v-9m11-3 3-3 5 5v10h-5M7 20v-6h3v6"/></svg><span>Lagjet</span></a>
+      <a class="destination" href="harta.html?kategoria=Kisha"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><path d="M112 111V77l46-21 58 20v35zm10-38V40l13-12 13 12v20M135 30V15m-6 6h12m-22 20h32m-23 17V49a7 7 0 0 1 14 0v8m-16 3h16m-39 21 55-25 66 23m-66-22v53m-47-30 47-19 58 19m-92 30V92a9 9 0 0 1 18 0v18m32-14V85a4 4 0 0 1 8 0v11zm21 0V85a4 4 0 0 1 8 0v11zm-110 15h152m-133 5h119"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v6M9 4h6M3 21h18M5 21V11l7-4 7 4v10m-9 0v-5a2 2 0 0 1 4 0v5"/></svg><span>Kishat</span></a>
+      <a class="destination" href="harta.html?kategoria=Manastire"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><path d="M77 114V74l30-14 30 14V50q22-34 44 0v24l30-14 30 14v40ZM73 75l34-17 26 14 26-10 26 10 26-14 34 17M159 35V18m-6 7h12m-31 25h50m-42 0v18m11-18v14m12-14v14m11-14v18M75 78h168M94 78v36m130-36v36m-81 0V96a16 16 0 1 1 32 0v18m-26 0V96a10 10 0 0 1 20 0v18M74 114h171m-139-5V94q0-13 10-13t10 13v15m66 0V94q0-13 10-13t10 13v15"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20V10h5v10m8 0V10h5v10M8 20V8l4-4 4 4v12M2 20h20m-11 0v-6h2v6M12 1v4"/></svg><span>Manastiret</span></a>
+      <a class="destination" href="harta.html?kategoria=Kroje"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><path d="M100 102V59a51 43 0 0 1 102 0v45m-95-12V59a44 37 0 0 1 88 0v34M96 50h110M112 37h77M101 71h32m38 0h31M128 37v13m47-13v13m-24-13V23m-32 27v21m67-21v21M148 73h31v8h-31zM179 77q24 0 24 29m-24-25q20 1 19 25M93 95h72m-76 5h79M55 113Q87 103 135 118t119 0m-163 3q71 22 147 8"/><circle cx="148" cy="76" r="12"/><ellipse cx="200" cy="108" rx="24" ry="5"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13ZM9 15q0 2 2 3"/></svg><span>Krojet</span></a>
+      <a class="destination" href="harta.html?kategoria=Ura"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><path d="M10 103Q88 91 132 57q20-14 39-4 31 20 94 30m-255 25Q91 96 134 61q17-12 35-4 31 20 96 30M98 109a54 44 0 0 1 108 0m-101 0a47 37 0 0 1 94 0M116 77l5 5m10-13 3 6m17-9v6m18-5-2 7m18 1-5 5m17 6-6 4m-83-5 5 4M68 111q2-29 24-11v10m121-1V94q13-15 22 1v14M19 116q35-9 113-1t124-3m-143 9q61 10 129-1m-106-17q17-4 49 2"/><circle cx="164" cy="25" r="14"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M3 8v9m18-9v9M5 17a7 7 0 0 1 14 0M2 20q2-2 5 0t5 0 5 0 5 0"/></svg><span>Urat</span></a>
+      <a class="destination" href="harta.html?kategoria=Toponime"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><path d="m43 113 76-60 28 23 34-52 73 89M117 115l30-39m34-52-9 34 10 13-12 17 21 28m-34-55 13-4 11 8 10-10 20 13m-112 2 16 1 6 7 10-13m69 39 15-17 25 22M70 119l122-1m-39 7h79"/><path stroke-dasharray="2 5" d="M241 127q-88 1-70-25t-55-2q-18 5-21-25"/><circle cx="95" cy="70" r="5"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 19 8-14 8 14Zm12-8 3-4 6 12h-5M7 11l3 2 3-2"/></svg><span>Toponimet</span></a>
+    </div>
+  </section>
+  <div hidden><b id="statFollowers"></b><b id="statPosts"></b></div>
+
+  <section id="collections" aria-label="Koleksionet e Vithkuqit">
+    <a href="index.html?faqja=muzeu" class="room room-art"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><path d="m86 58 78-39 78 39zm18-5 60-29 60 29ZM90 63h148M91 109h147m-151 6h155m-160 6h164"/><circle cx="164" cy="42" r="8"/><path d="M97 67h14m-12 0v37m10-37v37m-12 0h14m-7-33v29"/><path d="M127 67h14m-12 0v37m10-37v37m-12 0h14m-7-33v29"/><path d="M157 67h14m-12 0v37m10-37v37m-12 0h14m-7-33v29"/><path d="M187 67h14m-12 0v37m10-37v37m-12 0h14m-7-33v29"/><path d="M217 67h14m-12 0v37m10-37v37m-12 0h14m-7-33v29"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8 12 3l10 5H2ZM5 11v7m5-7v7m4-7v7m5-7v7M3 18h18M2 21h20"/></svg><strong>Muzeu digjital</strong></a>
+    <a href="index.html?faqja=fjalori" class="room room-word"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><path d="M79 44q39-10 81 13 34-20 79-14v65q-41-5-79 14-46-22-81-12zM160 57v65M86 40v61q35-4 67 14m79-75v61q-31-4-66 14M72 51v67q43-5 88 9 43-14 87-11V49m-69 19q22-11 43-11m-43 20q22-11 43-11m-43 20q22-11 43-11m-43 20q18-10 33-10M119 87q-24-6-14-26 9-11 15 1 9 23 18 16 10-12-10-15M160 44V19m-13 20-9-12m34 12 9-12"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M5 14l2-5 2 5m-3.4-1.5h2.8M15 9h4m-4 3h3m-3 3h2"/></svg><strong>Fjalori</strong></a>
+    <a href="index.html?faqja=diaspora" class="room room-world"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><circle cx="165" cy="79" r="60"/><g transform="rotate(-24 165 79)"><ellipse cx="165" cy="79" rx="32" ry="60"/><ellipse cx="165" cy="79" rx="60" ry="21"/><path d="M165 19v120m-50-94q49 23 100 0m-100 68q49-23 100 0"/></g><path d="M122 105Q153 4 207 54Q263 5 233 73T96 118 122 50" stroke-dasharray="3 4"/><circle cx="207" cy="54" r="4"/><circle cx="122" cy="105" r="3"/><circle cx="122" cy="50" r="3"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M5 6q7 3 14 0M5 18q7-3 14 0"/></svg><strong>Diaspora</strong></a>
+  </section>
+  <section id="muzeu" class="sec room-page"><h2>Muzeu digjital</h2><div id="museumRoom"></div></section>
+  <section id="fjalori" class="sec room-page"><h2>Fjalori i Vithkuqit</h2><div id="wordRoom"></div></section>
+  <section id="diaspora" class="sec room-page"><h2>Vithkuqarët në botë</h2><div id="worldRoom"></div></section>
+  <!-- NEWS -->
+  <section class="sec" id="lajme">
+    <div class="sec__head">
+      <p class="eyebrow" data-reveal>01 — Kronika, foto dhe video</p>
+      <h2 class="sec__title" data-split>Arkivi i <em>Vithkuqit</em></h2>
+      <div class="video-action"><button class="watch" type="button" id="watchVillage"><span><svg viewBox="0 0 24 24"><path d="M7 4.2 20 12 7 19.8Z" fill="currentColor" stroke="none"/></svg></span>Shiko videon</button></div>
+      <div class="archive-find"><input id="archiveSearch" type="search" aria-label="Kërko në arkiv" placeholder="Kërko në arkiv…" autocomplete="off">
+      <select id="archiveTopic" aria-label="Tema"><option value="">Të gjitha temat</option></select></div>
+      <div class="chips" id="newsChips"  data-reveal></div>
+    </div>
+    <div id="media" aria-hidden="true"></div><div class="news" id="newsGrid"></div>
+    <div style="margin-top: 28px; text-align: center;" id="vkLoadMoreWrap" hidden>
+      <span id="archiveCount" role="status"></span><button id="archiveLess" class="btn btn--ghost" hidden>Shfaq më pak ↑</button>
+      <button class="btn btn--ghost" id="vkLoadMoreBtn" type="button"><span>Shiko më shumë</span><i>↓</i></button>
+    </div>
+  </section>
+
+  
+  <!-- ARTICLES -->
+  <section class="sec" id="artikuj">
+    <div class="sec__head">
+      <p class="eyebrow" data-reveal>02 — Histori dhe kulturë</p>
+      <h2 class="sec__title" id="biblioteka" data-split>Artikuj dhe <em>libra</em></h2>
+    </div>
+    <div id="readingGrid">
+      <div id="articlesGrid"></div>
+      <div id="shelf"></div>
+      <div class="ref-grid">
+        <article class="ref-card" id="kurtiqi-100-krojet" data-kind="book" data-year="2008"><small>Gjikë Kurtiqi · 2008</small><h4>Vithkuqi i 100 krojeve dhe 24 kishave</h4><p>Vëllimi i parë për fshatin, botuar në Tiranë nga shoqata «Naum Veqilharxhi». Teksti i plotë mungon në arkiv.</p><a href="https://botimetshqip1.wordpress.com/2009/11/26/nje-rrefim-per-vendin-e-te-pareve/" target="_blank" rel="noopener noreferrer">Intervistë me autorin ↗</a></article>
+        <article class="ref-card" id="kurtiqi-larg-dhe-afer" data-kind="book"><small>Gjikë Kurtiqi · Vëllimi II</small><h4>Vithkuqi, larg dhe afër</h4><p>Në intervistën e vitit 2009, Kurtiqi tregon si i mblodhi dëshmitë për vendlindjen. Teksti i plotë mungon në arkiv.</p><a href="https://botimetshqip1.wordpress.com/2009/11/26/nje-rrefim-per-vendin-e-te-pareve/" target="_blank" rel="noopener noreferrer">Lexo për vëllimin e dytë ↗</a></article>
+        <article class="ref-card" id="kodiku-koste-cepi" data-kind="study"><small>Studime filologjike · Dokument</small><h4>Kodiku i Kostë Cepit – Vithkuqarit</h4><p>Dokumente të viteve 1820–1822, me një shtojcë të përgatitur nga Bardhyl Demiraj.</p><a href="https://albanica.al/studime_filologjike/sq/article/view/3165" target="_blank" rel="noopener noreferrer">Lexo në Albanica ↗</a></article>
+        <article class="ref-card" id="arumanisht-kodiku" data-kind="study"><small>Studime filologjike · Gjuhësi</small><h4>Arumanisht në kodikun e Kostë Cepi-Vithkuqarit</h4><p>Studim për tekstet në gjuhën arumune të ruajtura në kodik.</p><a href="https://albanica.al/studime_filologjike/article/view/3223" target="_blank" rel="noopener noreferrer">Lexo në Albanica ↗</a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHURCHES -->
+  <section class="sec sec--church" id="kishat">
+    <div class="sec__head">
+      <p class="eyebrow" data-reveal>03 — Kishat &amp; monumentet</p>
+      <h2 class="sec__title" data-split>Hyr brenda <em>kishave</em> të Vithkuqit</h2>
+      <p class="sec__lead" data-reveal>Prezantime interaktive 3D: arkitekturë, afreske, histori. Kliko dhe eksploro.</p>
+    </div>
+    <div class="churches" id="churchGrid"></div>
+  </section>
+
+  <!-- MATERIALS (PDF) -->
+  <section class="sec" id="materiale">
+    <div class="sec__head sec__head--row">
+      <div>
+        <p class="eyebrow" data-reveal>04 — Materiale</p>
+        <h2 class="sec__title" data-split>Postera &amp; <em>broshura</em></h2>
+      </div>
+      <div class="chips" id="matChips" data-reveal></div>
+    </div>
+    <div class="mats" id="matGrid"></div>
+  </section>
+
+  <a href="fiset.html" class="family-link"><b>Pemët familjare të Vithkuqit</b><span>Eksploro fiset dhe brezat →</span></a>
+
+  <!-- ALPHABET -->
+  <section class="sec alpha" id="alfabeti">
+    <div class="alpha__copy">
+      <p class="eyebrow" data-reveal>06 — Trashëgimia</p>
+      <h2 class="sec__title" data-split>Alfabeti i <em>Vithkuqit</em></h2>
+      <p data-reveal>Në vitin 1844 Naum Veqilharxhi, bir i Vithkuqit, botoi <b>Evetarin</b> — abetaren e parë të shqipes me një alfabet të krijuar posaçërisht për të. Sot ky shkrim është pjesë e standardit Unicode. Prek shkronjat.</p>
+      <div class="alpha__cta" data-reveal>
+        <button type="button" class="btn btn--primary" data-open-evetari="book"><span>📖 Shfleto Ëvetarin (1844)</span><i>→</i></button>
+        <button type="button" class="btn btn--ghost" data-open-evetari="preface"><span>📜 Parathënia e Naumit</span></button>
+      </div>
+    </div>
+    <div class="alpha__grid" id="alphaGrid"></div>
+  </section>
+
+  <!-- FIGURES -->
+  <section class="sec sec--deep" id="figurat">
+    <div class="sec__head">
+      <p class="eyebrow" data-reveal>07 — Panteoni</p>
+      <h2 class="sec__title" data-split>Figurat e shquara të <em>Vithkuqit</em></h2>
+      <p class="sec__lead" data-reveal>Njerëz të lindur në Vithkuq, familje me rrënjë këtu dhe figura që i shërbyen fshatit.</p>
+      <input type="search" id="figQuery" placeholder="Kërko emrin ose mbiemrin" aria-label="Kërko një figurë">
+      <div class="chips" id="figChips" data-reveal></div>
+    </div>
+    <div class="timeline" id="figTimeline"></div>
+  </section>
+
+  <!-- FORUM -->
+  <section class="sec" id="forumi">
+    <div class="sec__head">
+      <p class="eyebrow" data-reveal>08 — Komuniteti</p>
+      <h2 class="sec__title" data-split>Forum, pyetje &amp; <em>debate</em></h2>
+      <div class="seg" id="forumSeg" data-reveal>
+        <span class="seg__blob"></span>
+        <button data-tab="forum" class="on">Forum</button>
+        <button data-tab="pyetje">Pyetje</button>
+        <button data-tab="debat">Debate</button>
+      </div>
+    </div>
+    <div class="forum">
+      <div class="forum__list" id="forumList"></div>
+      <aside class="forum__new" data-reveal="left">
+        <h3 id="forumFormTitle">Hap një temë të re</h3>
+        <form id="forumForm" autocomplete="off">
+          <input name="author" placeholder="Emri yt" maxlength="40" required>
+          <input name="title" placeholder="Titulli" maxlength="120" required>
+          <textarea name="body" rows="4" placeholder="Shkruaj…" maxlength="2000" required></textarea>
+          <button class="btn btn--primary" type="submit"><span>Publiko</span><i>↗</i></button>
+          <p class="fine">Postimet ruhen në këtë pajisje derisa të lidhet serveri i komunitetit.</p>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <!-- INVEST -->
+  <section class="sec sec--deep" id="investime">
+    <div class="sec__head">
+      <p class="eyebrow" data-reveal>09 — Investime</p>
+      <h2 class="sec__title" data-split>Ndërtojmë <em>bashkë</em> të nesërmen</h2>
+      <p class="sec__lead" data-reveal>Thirrje të hapura për investim dhe pasqyrim transparent i çdo leku të mbledhur.</p>
+    </div>
+    <div class="invest__totals" id="investTotals"></div>
+    <div class="invest" id="investGrid"></div>
+    <div class="ledger" data-reveal>
+      <h3>Pasqyra e investimeve</h3>
+      <div class="ledger__table" id="ledger"></div>
+    </div>
+  </section>
+
+  <!-- PROMO -->
+  <section class="sec" id="promovim">
+    <div class="sec__head">
+      <p class="eyebrow" data-reveal>10 — Promovim</p>
+      <h2 class="sec__title" data-split>Prodhuar &amp; ofruar në <em>Vithkuq</em></h2>
+    </div>
+    <div class="promo" id="promoGrid"></div>
+    <div class="promo__cta" data-reveal="scale">
+      <div>
+        <h3>Ke një biznes, produkt apo shtëpi pritjeje?</h3>
+        <p>Promovoje falas te komuniteti i Vithkuqit.</p>
+      </div>
+      <a class="btn btn--glow" data-ig href="https://www.instagram.com/vithkuqi___/" target="_blank" rel="noopener" data-magnetic><span>Na shkruaj në Instagram</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__grid">
+    <div>
+      <div class="brand brand--big"><span class="brand__name notranslate" translate="no">Vithkuqi___</span></div>
+      <p class="foot__tag" id="footTag">Komuniteti online i Vithkuqit.</p>
+    </div>
+    <div class="foot__contact" id="footContact"></div>
+  </div>
+  <div class="foot__bottom">
+    <span><span id="secretMark">©</span> <span id="year"></span> Vithkuqi___</span>
+
+  </div>
+</footer>
+
+<div id="floatTools" role="group" aria-label="Mjete të shpejta">
+  <button type="button" id="goUp" aria-label="Në krye të faqes"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+  <button class="iconbtn" id="searchBtn" aria-label="Kërko"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+</div>
+<!-- Modal -->
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__sheet">
+    <button class="modal__close" data-close aria-label="Mbyll">✕</button>
+    <div class="modal__body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- 3D / HTML viewer -->
+<div class="viewer" id="viewer" aria-hidden="true">
+  <div class="viewer__bar">
+    <b id="viewerTitle"></b>
+    <div class="viewer__btns">
+      <button class="btn btn--ghost btn--sm" id="viewerInfo"><span>ℹ Historia</span></button>
+      <button class="btn btn--ghost btn--sm" id="viewerNew"><span>⤢ Ekran i plotë</span></button>
+      <button class="iconbtn" id="viewerClose" aria-label="Mbyll">✕</button>
+    </div>
+  </div>
+  <div class="viewer__frame" id="viewerFrame"></div>
+</div>
+
+<!-- Shfletuesi 3D i librit real (Ëvetari 1844) -->
+<div class="rbook" id="bookViewer" aria-hidden="true" role="dialog" aria-modal="true" data-lenis-prevent>
+  <header class="rbook__bar">
+    <div class="rbook__meta">
+      <span class="tag tag--hot">1844 · Origjinali</span>
+      <b id="rbookTitle">Ëvetari — Abetarja e parë e shqipes</b>
+    </div>
+    <div class="seg rbook__tabs" id="rbookTabs">
+      <button type="button" class="on" data-rbtab="book">📖 Libër 3D</button>
+      <button type="button" data-rbtab="scroll">↕ Rrjedhë</button>
+      <button type="button" data-rbtab="preface">📜 Parathënia</button>
+    </div>
+    <div class="rbook__btns">
+      <button type="button" class="btn btn--ghost btn--sm" id="rbookZoomBtn" title="Zmadho faqen në rezolucion të plotë"><span>🔍 Zmadho</span></button>
+      <a class="btn btn--primary btn--sm" id="rbookDl" hidden download="Evetari-1844-Naum-Veqilharxhi.pdf"><span>PDF</span><i>⬇</i></a>
+      <button type="button" class="iconbtn" id="rbookClose" aria-label="Mbyll">✕</button>
+    </div>
+  </header>
+
+  <div class="rbook__stage" id="rbookStage">
+    <button type="button" class="rbook__nav rbook__nav--prev" id="rbookPrev" aria-label="Faqja e mëparshme">‹</button>
+    <div class="rbook__desk" id="rbookDesk"></div>
+    <button type="button" class="rbook__nav rbook__nav--next" id="rbookNext" aria-label="Faqja tjetër">›</button>
+  </div>
+
+  <div class="rbook__scroll" id="rbookScroll" hidden data-lenis-prevent></div>
+  <div class="rbook__preface" id="rbookPreface" hidden data-lenis-prevent></div>
+
+  <footer class="rbook__foot" id="rbookFoot">
+    <div class="rbook__cap" id="rbookCap"></div>
+    <div class="rbook__ctrl">
+      <div class="rbook__marks" id="rbookMarks"></div>
+      <div class="rbook__scrub">
+        <span id="rbookPageLbl">Faqja 1 / 18</span>
+        <input type="range" id="rbookRange" min="0" max="9" value="0" aria-label="Shfleto faqet">
+      </div>
+    </div>
+  </footer>
+
+  <div class="rbook__zoom" id="rbookZoom" hidden data-lenis-prevent>
+    <div class="rbook__zoombar">
+      <span id="rbookZoomLbl"></span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button type="button" class="btn btn--ghost btn--sm" id="rbookZoomPrev"><span>‹ Para</span></button>
+        <button type="button" class="btn btn--ghost btn--sm" id="rbookZoomNext"><span>Tjetra ›</span></button>
+        <button type="button" class="iconbtn" id="rbookZoomClose" aria-label="Mbyll zmadhimin">✕</button>
+      </div>
+    </div>
+    <div class="rbook__zoombody" id="rbookZoomBody"></div>
+  </div>
+</div>
+
+<!-- Lojtësi dhe Galeria Fullscreen e Web-it (pa dritare Instagrami) -->
+<div class="cinema" id="cinema" aria-hidden="true" role="dialog" aria-modal="true" data-lenis-prevent>
+  <header class="cinema__bar">
+    <div class="cinema__meta">
+      <span class="cinema__tag" id="cinemaTag"></span>
+      <b id="cinemaTitle"></b>
+    </div>
+    <div class="cinema__actions">
+      <span class="cinema__count" id="cinemaCount"></span>
+      <button type="button" class="btn btn--ghost btn--sm" id="cinemaTextBtn" hidden><span>📖 Teksti</span></button>
+      <button type="button" class="btn btn--ghost btn--sm" id="cinemaEditBtn" hidden><span>✎ Edito</span></button>
+      <button type="button" class="btn btn--ghost btn--sm" id="cinemaZoomBtn" title="Zmadho foton"><span>🔍 2×</span></button>
+      <button type="button" class="btn btn--ghost btn--sm" id="cinemaFsBtn" title="Ekran i plotë"><span>⛶ Ekran i plotë</span></button>
+      <button type="button" class="iconbtn" id="cinemaClose" aria-label="Mbyll">✕</button>
+    </div>
+  </header>
+  <div class="cinema__stage" id="cinemaStage">
+    <button type="button" class="cinema__nav cinema__nav--prev" id="cinemaPrev" aria-label="E mëparshmja">‹</button>
+    <div class="cinema__viewport" id="cinemaView"></div>
+    <button type="button" class="cinema__nav cinema__nav--next" id="cinemaNext" aria-label="Tjetra">›</button>
+    <aside class="cinema__drawer" id="cinemaDrawer" hidden>
+      <div class="cinema__drawer-head">
+        <b id="cinemaDrawerTitle"></b>
+        <button type="button" class="iconbtn" id="cinemaDrawerClose" aria-label="Mbyll tekstin">✕</button>
+      </div>
+      <div class="cinema__drawer-body" id="cinemaDrawerBody"></div>
+    </aside>
+  </div>
+  <footer class="cinema__foot">
+    <div class="cinema__strip" id="cinemaStrip"></div>
+    <div class="cinema__cite" id="cinemaCite"></div>
+  </footer>
+</div>
+
+<!-- Search -->
+<div class="search" id="search" aria-hidden="true">
+  <div class="search__box">
+    <input id="searchInput" placeholder="Kërko lajme, artikuj, libra, tema…" autocomplete="off">
+    <button class="iconbtn" data-close-search aria-label="Mbyll">✕</button>
+  </div>
+  <div class="search__results" id="searchResults"></div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<!-- Admin -->
+<div class="admin notranslate" translate="no" id="admin" aria-hidden="true"></div>
+<div id="gt" hidden></div>
+
+<script src="assets/js/emertimet.js"></script>
+<script src="assets/js/gjuha.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="data/redaksia/lagjet.js"></script>
+<script src="data/redaksia/figurat.js"></script>
+<script src="assets/js/redaksia.js"></script>
+<script src="assets/js/lokal.js"></script>
+<script src="assets/js/libra.js"></script>
+<script src="assets/js/trashegimi.js"></script>
+<script src="assets/atlas/atlas.js"></script>
+<script src="assets/atlas/bota.js"></script>
+<script src="assets/js/shpernda.js"></script>
+<script src="assets/js/faqet.js"></script>
+<script src="assets/js/app.js?v=49"></script>
+<script src="assets/js/drita.js"></script>
+<script src="assets/js/moti.js?v=6"></script>
+<script src="assets/js/planimetria.js"></script>
+<script src="assets/js/admin.js?v=48"></script>
+<script src="assets/js/kujdes-admin.js"></script>
+<script src="assets/js/emertimet-admin.js"></script>
+<script src="assets/js/insta.js?v=50"></script>
+<script src="assets/js/objekti-muze.js"></script>
+<script src="assets/js/koleksione.js"></script>
+<script src="assets/js/turi.js"></script>
+
+<script src="assets/js/agjent-admin.js"></script>
+<script src="assets/js/festat.js"></script>
+<script src="assets/js/pamja.js?v=8"></script>
+<script src="assets/js/tinguj.js"></script>
+<script src="assets/js/instalo.js"></script>
+<script src="assets/js/lundrimi.js"></script>
+<script src="assets/js/shenja.js"></script>
+</body>
+</html>

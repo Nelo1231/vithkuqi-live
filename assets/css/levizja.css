@@ -1,0 +1,173 @@
+/* Lëvizja ndahet nga pozicionimi dhe nga gjendja e kontrollit. */
+:root{--arrive:cubic-bezier(.16,.78,.24,1);--flow:cubic-bezier(.22,.64,.22,1)}
+#menu,#viewer,#modal,#cinema,#bookViewer,#search{
+ clip-path:none;transition:none;visibility:hidden;pointer-events:none;
+}
+:is(#menu,#viewer,#modal,#cinema,#bookViewer,#search):is(.open,.vk-leaving){
+ visibility:visible;opacity:1;clip-path:none;
+}
+:is(#menu,#viewer,#modal,#cinema,#bookViewer,#search).open{pointer-events:auto}
+:is(#menu,#viewer,#modal,#cinema,#bookViewer,#search).vk-leaving,
+:is(#menu,#viewer,#modal,#cinema,#bookViewer,#search).vk-leaving *{pointer-events:none!important}
+#menu.vk-leaving .menu__inner{visibility:visible}
+#menu .menu__links a{opacity:1;transform:none;transition:background-color .2s,color .22s,border-color .2s,translate .3s var(--arrive);position:relative}
+#menu{background:radial-gradient(ellipse at 0% 0%,#54b0a225,transparent 60%),radial-gradient(ellipse at 100% 85%,#8a8db120,transparent 65%),var(--bg)}
+#menu .menu__links a small{color:var(--tint);font-variant-numeric:tabular-nums}
+#menu .menu__links a[aria-current=page]{border-color:#89eabe8a;background-color:#a5efbc18}
+#menu .menu__links a:nth-child(2n){--stagger:20ms}
+#menu .menu__links a:nth-child(-n+4){--stagger:55ms}
+#menu .menu__links a:nth-child(n+5){--stagger:90ms}
+#menu .menu__links a:nth-child(n+9){--stagger:125ms}
+#modal .modal__sheet,#modal .modal__scrim{opacity:1;transform:none;transition:none}
+#modal .modal__sheet{box-shadow:0 32px 90px #0006,inset 0 1px 1px #fff2}
+#modal .modal__scrim{background:#050c0c9e;backdrop-filter:blur(11px) saturate(115%)}
+#weatherDetails,#sidebar,#timeDock,dialog{transform-origin:var(--vx,50%) var(--vy,50%)}
+#menu .menu__links a,#menu .settings{box-shadow:inset 0 1px 1px #ffffff13,0 8px 24px -18px #0003}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes vkSurface{from{opacity:0;translate:0 12px;scale:.993}to{opacity:1;translate:0 0;scale:1}}
+ @keyframes vkRise{from{opacity:0;translate:0 15px}to{opacity:1;translate:0 0}}
+
+ @keyframes vkSignature{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+ @keyframes vkTag{from{opacity:0;translate:0 -7px;scale:.9}}
+ @keyframes vkPhoto{from{opacity:.45;scale:1.013}}
+ @keyframes vkShift{from{opacity:0;translate:0 5px}}
+ #menu.open .menu__links a{animation:vkRise .38s var(--arrive) var(--stagger,0ms) backwards}
+ #menu.open .menu__side,#search.open .search__box,#modal.open .modal__sheet,
+ #bookViewer.open .rbook__desk,#viewer.open #viewerFrame{animation:vkSurface .44s var(--arrive) backwards}
+ #cinema.open #cinemaView>img,.vk-object canvas{animation:vkPhoto .34s var(--flow)}
+ #weatherDetails:not([hidden]){animation:vkTag .26s var(--arrive)}
+ #searchResults>:nth-child(-n+8){animation:vkShift .22s var(--arrive)}
+ body.ready.front #hero .hero__content,body.ready.collection .trail{animation:vkRise .62s var(--arrive) backwards}
+ body.ready.front #heroSub{animation:vkRise .6s var(--arrive) 70ms backwards}
+ body.ready.front #hero .hero__cta,body.ready.front #hero .story-foot{animation:vkRise .62s var(--arrive) 135ms backwards}
+
+ body.ready.front #heroTitle .ink-tail{animation:vkSignature .64s var(--arrive) .22s backwards}
+ #coverMark:not([hidden]){animation:vkTag .45s var(--arrive)}
+ .current-page .collection-controls,.current-page .tour-invite,.current-page .exhibits,.current-page .archive-links{animation:vkSurface .44s var(--arrive) backwards}
+ #kreu [data-reveal][data-reveal]{
+   rotate:none;clip-path:none;scale:none;transform-origin:50% 50%;translate:0 18px;
+   transition:opacity .45s var(--flow) var(--stagger,0s),translate .56s var(--arrive) var(--stagger,0s),scale .3s var(--flow),transform .38s var(--flow),box-shadow .32s,border-color .26s
+ }
+ #kreu [data-reveal].in{translate:none}
+ #kreu :is(.destination,.vk-kronike-card,.museum-card,.room,.ref-card).vk-appear{
+   animation:vkSurface .5s var(--arrive) var(--stagger,0s) backwards
+ }
+ #kreu .vk-kronike-card{animation:none}
+ #hero #heroImg{transition:translate .85s var(--flow),filter 1.4s ease}
+ #hero .scene-track i{transition:width .56s var(--arrive)}
+ @media(hover:hover){
+   #menu .menu__links a:hover{border-color:color-mix(in srgb,var(--tint),transparent 52%);translate:0 -2px;background-color:#90f4e510}
+   #hero .story-controls button:hover svg{translate:2px 0}
+   #hero .story-controls #prevScene:hover svg{translate:-2px 0}
+   #hero .story-controls button svg{transition:translate .26s var(--flow)}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ :is(#menu,#modal,#viewer,#cinema,#bookViewer,#search) *{animation-duration:0s!important;transition-duration:0s!important}
+ #kreu [data-reveal]{opacity:1!important;clip-path:none!important;scale:none!important;translate:none!important;rotate:none!important}
+}
+/* Ballina ruan një plan fotografie në sfond dhe tekst në plan të parë. */
+#hero{isolation:isolate;overflow:hidden;min-height:clamp(610px,79svh,910px);height:auto;padding-block:108px 125px}
+#hero #heroImg{filter:saturate(1.04);transform:scale(1.046);mask-image:linear-gradient(black 74%,#000b 85%,transparent 96%)}
+#hero .cover-before{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;pointer-events:none}
+#hero::after{
+ background:linear-gradient(90deg,#061313d6 0%,#0d1b197c 35%,#0717170a 74%),
+ linear-gradient(0deg,#041410bc,transparent 41%,transparent 73%,#06111550);
+ mask-image:linear-gradient(#000 84%,transparent)
+}
+#hero .hero__content{max-width:min(68%,900px)}
+.cover-name{position:relative;width:fit-content;max-width:100%;--title-size:clamp(82px,10vw,169px)}
+#hero #heroTitle{
+ font:540 var(--title-size)/1.09 var(--serif);letter-spacing:-.056em;white-space:nowrap;
+ margin:0 0 12px -.025em;color:#fffefa;text-wrap:nowrap;
+}
+#hero #heroTitle .ink-tail{display:inline-block;font:540 .44em/1 var(--sans);letter-spacing:.035em;color:#d1f6b2;margin-left:.12em}
+#hero #heroSub{max-width:31em;margin:0;color:#f4f7ef;font-size:clamp(17px,1.55vw,24px);line-height:1.45;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 1px 10px #07181555}
+#hero #heroSub:empty{display:none}
+#hero .hero__cta{margin-top:clamp(22px,2.6vw,38px)}
+#hero .atlas-launch{background:linear-gradient(118deg,#e1ff9f,#c3f573);box-shadow:inset 0 1px 1px #fff9,0 10px 30px #1224133b;color:#0e211d}
+#hero .scene-label{max-width:min(52%,550px);min-width:0;cursor:default}
+#hero .scene-label[href]{cursor:pointer}
+#hero .scene-label:not([href]) svg{display:none}
+#hero .scene-label span{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#hero .story-controls{font-variant-numeric:tabular-nums}
+#hero .scene-track{height:2px;border-radius:3px}
+#hero .scene-track i{box-shadow:0 0 9px #cbff7555}
+#coverMark{position:absolute;pointer-events:none;width:clamp(55px,6vw,96px);top:0;left:100%;filter:drop-shadow(0 4px 6px #0005)}
+#coverMark svg{width:100%;height:auto;display:block}
+#hero[data-festa="Viti i Ri"] #coverMark{
+ font-size:var(--title-size);width:.87em;left:-.045em;top:-.375em;bottom:auto;z-index:3;
+ rotate:-11deg;transform-origin:40% 68%
+}
+#hero[data-festa="Viti i Ri"] #heroTitle .ink-tail,#hero[data-festa="Krishtlindje"] #heroTitle .ink-tail{color:#ffda91}
+#hero[data-festa="Theofania"] #heroTitle .ink-tail{color:#aeeafb}
+@media(max-width:760px){
+ #hero{min-height:clamp(555px,82svh,800px);align-items:flex-end;padding-block:112px 130px}
+ #hero .hero__content{max-width:100%;width:100%}
+ #hero .cover-name{--title-size:clamp(48px,15.4vw,94px)}
+ #hero #heroTitle{margin-bottom:10px}
+ #hero #heroSub{max-width:25em;font-size:clamp(16px,4.3vw,21px)}
+ #hero::after{background:linear-gradient(0deg,#061515ef 2%,#0718158a 42%,#081a1420 79%,#07141353),linear-gradient(90deg,#08161147,transparent)}
+ #coverMark{top:auto;bottom:100%;left:0;width:56px}
+ #hero .scene-label{max-width:48%;padding:8px;gap:5px}
+ #hero .scene-label span{-webkit-line-clamp:3}
+}
+@media(orientation:landscape) and (max-height:560px){
+ #hero{min-height:100svh;padding-block:69px 76px;align-items:center}
+ #hero .hero__content{max-width:84%}
+ #hero .cover-name{--title-size:clamp(44px,16svh,74px)}
+ #hero #heroTitle{margin-bottom:6px}
+ #hero[data-festa="Viti i Ri"]{padding-top:95px}
+ #hero #heroSub{font-size:15px;max-width:30em}
+ #hero .hero__cta{margin-top:13px}
+ #coverMark{left:101%;bottom:12%;top:auto;width:46px}
+ #hero .scene-label{max-width:52%}
+}
+
+#menu::before{content:"";position:fixed;inset:0;pointer-events:none;background:url(../img/osum.svg) center 70% / cover;opacity:.1;z-index:-1}
+#menu .menu__links a{background-image:linear-gradient(116deg,#e7ffff09,transparent 59%),var(--vk-pane)}
+#hero .story-controls[hidden]+.scene-label{margin-left:auto}
+#hero .story-foot{align-items:center}
+#hero #sceneNumber{min-width:2ch}
+#hero .cover-name{isolation:isolate}
+#hero #coverMark{z-index:2}
+#hero #coverMark svg{overflow:visible}
+#hero[data-fit="icon"] #heroImg{filter:blur(25px) saturate(.76) brightness(.53);transform:scale(1.16)}
+#hero[data-fit="icon"] .cover-icon{
+ position:absolute;z-index:2;right:var(--gut);top:100px;width:35%;height:calc(100% - 210px);
+ object-fit:contain;filter:drop-shadow(0 12px 26px #0806048c);pointer-events:none
+}
+#hero[data-fit="icon"] .hero__content{max-width:56%}
+#hero[data-fit="icon"] .cover-name{--title-size:min(9vw,155px)}
+@media(max-width:760px) and (orientation:portrait), (max-width:540px){
+ #hero[data-fit="icon"]{flex-direction:column;align-items:stretch;justify-content:center;gap:54px;padding-block:88px 118px}
+ #hero[data-fit="icon"] .cover-icon{position:relative;inset:auto;width:100%;height:clamp(215px,37svh,470px)}
+ #hero[data-fit="icon"] .hero__content{max-width:100%}
+ #hero[data-fit="icon"] .cover-name{--title-size:clamp(45px,14vw,90px)}
+ #hero[data-fit="icon"]:not([data-festa="Viti i Ri"]) #coverMark{left:100%;top:-10%;width:14%;bottom:auto}
+}
+@media(orientation:landscape) and (min-width:541px) and (max-height:560px){
+ #hero[data-fit="icon"] .cover-icon{top:72px;height:calc(100% - 144px)}
+ #hero[data-fit="icon"] .cover-name{--title-size:min(8.6vw,16svh)}
+}
+@media(max-width:380px){
+ #hero .scene-label{font-size:10px}
+ #hero .story-controls{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){#hero #heroImg{translate:none!important}}
+
+@supports (transition-behavior:allow-discrete){
+ @media(prefers-reduced-motion:no-preference){
+  #top #weatherDetails{
+   opacity:1;scale:1;animation:none;
+   transition:opacity .18s ease,scale .25s var(--arrive),display .25s allow-discrete;
+  }
+  #top #weatherDetails[hidden]{opacity:0;scale:.91;pointer-events:none}
+  @starting-style{#top #weatherDetails:not([hidden]){opacity:0;scale:.91}}
+ }
+}
+@media(max-width:520px){
+ #hero .scene-label{max-height:72px}
+ #hero .story-foot{gap:8px}
+ #hero .story-foot .scene-label span{line-height:1.32}
+}

@@ -1,0 +1,50 @@
+.moti{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;width:fit-content;max-width:100%;margin-top:10px;padding:8px 14px;border-radius:18px;background:rgba(18,19,16,.84);color:#fff9ef;font:600 14px/1.5 var(--sans,sans-serif);border:1px solid #ffffff25}
+.moti a,.moti button{font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;color:#ddd9cc}
+.moti button{background:none;border:0;cursor:pointer;color:#ffb390;padding:3px 0}
+.moti button[hidden]{display:none}
+@media(max-width:520px){.moti{font-size:13px;gap:3px 9px;padding:6px 11px}.hero__content{min-width:0}}
+.vk-weather-layer{position:fixed;inset:0;z-index:72;pointer-events:none;overflow:hidden;contain:strict;user-select:none}
+.vk-weather-layer,.vk-weather-layer *{pointer-events:none!important}
+body.lock .vk-weather-layer,.vk-weather-layer[data-weather=""]{visibility:hidden}
+#reshje,.vk-air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}
+.vk-air{opacity:.46;mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.17) 24%,#000 65%);--sun:76%}
+.vk-air canvas{width:130%;height:clamp(125px,35vh,600px);position:absolute;top:0;left:-15%;animation:vkBreeze 90s ease-in-out infinite alternate;animation-play-state:inherit}
+@keyframes vkBreeze{from{transform:translate3d(-10%,0,0)}to{transform:translate3d(10%,3%,0)}}
+#hero #heroImg{transition:filter 1.4s ease}
+.vk-weather-layer[data-weather=clear] .vk-air{background:radial-gradient(ellipse 43% 53% at var(--sun) -11%,#fffde4c9,rgba(255,225,156,.33) 31%,#ffb75712 65%,transparent),linear-gradient(126deg,transparent 51%,#ffe8ad10 56%,transparent 58%,#ffebbe0a 59%,transparent 65%);mix-blend-mode:screen}
+#hero[data-weather=cloud] #heroImg{filter:saturate(.8) brightness(.92)}
+.vk-weather-layer[data-weather=fog] .vk-air canvas{height:110%;top:-10%}
+.vk-weather-layer[data-weather=fog] .vk-air{background:linear-gradient(#dae8ed54,#dceef432 50%,transparent)}
+.vk-weather-layer:is([data-weather=rain],[data-weather=storm]) .vk-air{background:linear-gradient(#1c3049ad,#6487a12e,transparent)}
+#hero:is([data-weather=rain],[data-weather=storm],[data-weather=fog]) #heroImg{filter:saturate(.68) brightness(.85)}
+#hero[data-weather=snow] #heroImg{filter:saturate(.38) brightness(1.06)}
+.vk-weather-layer[data-weather=snow] .vk-air{background:linear-gradient(165deg,#ecf4ff78,rgba(194,219,238,.24) 42%,transparent)}
+#hero.weather-night #heroImg{filter:saturate(.54) brightness(.52)}
+.vk-weather-layer.weather-night .vk-air{background:radial-gradient(ellipse at 81% -18%,#bfd6ff55,transparent 64%),linear-gradient(#0713337d,#01152b2e)}
+#hero .hero__mtn--1{pointer-events:none}
+@media(max-width:760px){.vk-air{mask-image:linear-gradient(#000,rgba(0,0,0,.44) 54%,transparent 80%)}}
+@media(prefers-reduced-motion:reduce){.vk-air canvas{animation:none!important}#hero #heroImg{transition:none}}
+
+/* Treguesi i borës qëndron pranë temperaturës dhe ndjek fshehjen e kreut. */
+#top .vk-weather-readout{display:grid;justify-items:start;line-height:1.15;gap:3px;font-variant-numeric:tabular-nums}
+#vkSnowToday,#vkSnowScroll{color:#c6e9ff;white-space:nowrap;font:700 11px/1.2 var(--sans,sans-serif);font-variant-numeric:tabular-nums}
+#vkSnowScroll{position:fixed;z-index:75;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));border:1px solid #d6ecff40;border-radius:30px;padding:7px 12px;background:linear-gradient(150deg,#295059e6,#101d24d6);box-shadow:0 3px 14px #0003,inset 0 1px #ffffff18;backdrop-filter:blur(16px);font-size:12px;opacity:0;pointer-events:none;user-select:none;transition:opacity .22s}
+body:not(.lock) #top.hide ~ #vkSnowScroll{opacity:1}
+#top #weatherDetails{width:274px;max-height:calc(100dvh - 110px);overflow:auto}
+#vkSnowDetails{display:grid;gap:6px;width:100%;padding-block:11px;border-block:1px solid #d1ecff21;font-size:13px}
+#vkSnowDetails>span{display:flex;gap:12px;justify-content:space-between}
+#vkSnowDetails strong{color:#cbebff;font-variant-numeric:tabular-nums;white-space:nowrap}
+#vkSnowDetails small{color:#c4d3d3;font-size:11px}
+@media(max-width:355px){#vkSnowToday{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#vkSnowScroll{transition:none}}
+
+/* Ndriçimi i skajeve pa ndryshuar masat e kopertinës. */
+@media(prefers-reduced-motion:no-preference){
+ #hero:is([data-weather=rain],[data-weather=storm]) #heroTitle{
+  text-shadow:0 1px 0 #b3dff21a,0 3px 7px #002a461a
+ }
+ #hero:is([data-weather=rain],[data-weather=storm]) .atlas-launch{
+  box-shadow:inset 0 2px 1px #fff9,inset 0 -3px 5px #0d8a7e36,0 8px 23px #09253440
+ }
+ #hero[data-weather=snow] .atlas-launch{box-shadow:inset 0 1px 0 white,0 6px 18px #b0d8f22b}
+}

@@ -1,0 +1,66 @@
+/* Redaktori privat i atlasit */
+#atlasAdd,#pinForm,#pinMsg,.water-panel{
+  position:absolute;z-index:8;bottom:calc(54px + env(safe-area-inset-bottom));
+  right:var(--gx);max-width:calc(100% - 2 * var(--gx));
+  color:#f2fbfc;background:linear-gradient(138deg,#173635ed,#071819f7);
+  border:1px solid #c1ffe52e;border-radius:22px;box-shadow:0 16px 36px #0004,inset 0 1px 1px #fff2;
+  backdrop-filter:blur(18px) saturate(140%);padding:10px;gap:8px;
+}
+#atlasAdd{display:flex;padding:4px;gap:3px;border-radius:30px}
+#stage :is(#atlasAdd,.water-panel,#pinForm,#pinMsg) button{
+  border-radius:24px;padding:8px 12px;font-size:13px;font-weight:750;background:#d7faff12;color:#defff2;min-height:38px;
+}
+#stage :is(#newSpring,#openWater){color:#a0ecff}
+#stage :is(#newPoint,#saveWater,#pinForm button[type=submit]){background:linear-gradient(130deg,#dbff87,#8cecd5);color:#0d2722}
+#stage #dropWater{color:#ffcab8}
+#stage :is(#pinForm,.water-panel,#atlasAdd,#pinMsg) button:enabled:hover{box-shadow:inset 0 0 0 1px #cfffa68c}
+.water-panel button:disabled{opacity:.45;cursor:default}
+#pinForm,.water-panel{
+  left:var(--gx);right:auto;display:grid;width:min(350px,calc(100% - 2 * var(--gx)));
+  bottom:max(14px,env(safe-area-inset-bottom));max-height:calc(100% - 28px);
+  overflow:auto;overscroll-behavior:contain;grid-template-columns:minmax(0,1fr);
+}
+#pinForm{padding:15px}
+#pinForm label{display:grid;gap:4px;color:#c4d1cd;font-size:12px;min-width:0}
+:is(#pinForm,.water-panel) :is(input,textarea,select){
+  width:100%;min-width:0;border-radius:11px;padding:9px;color:#fff;background:#112625;
+  border:1px solid #577671;height:auto;font:14px var(--sans);
+}
+:is(#pinForm,.water-panel) div{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#pinForm output{color:#ffd699}
+#waterForm #waterFields{display:grid;grid-template-columns:minmax(0,1fr) 122px}
+#waterFields :is(div,#waterSpring){grid-column:1/-1}
+.water-panel button{flex:1;white-space:nowrap}
+.water-panel button:is(#closeWater,#saveWater,#cancelWater){flex:none}
+#waterMeta{text-align:left;min-width:0;text-overflow:ellipsis;overflow:hidden}
+.water-panel output{font-size:12px;color:#bcf3ee;line-height:1.42;padding:1px 5px}
+#pinMsg{bottom:calc(111px + env(safe-area-inset-bottom));font-size:13px}
+body.placing #pinMsg{bottom:14px}
+#stage #pinMsg button,#stage #movePin{color:var(--accent)}
+body:is(.placing,.editingWater) #map{cursor:crosshair}
+body:is(.placing,.editingWater) .leaflet-marker-pane{pointer-events:none;opacity:.36}
+body:is(.placing,.editingWater) .leaflet-marker-pane *{pointer-events:none!important}
+body:is(.placing,.editingWater,:has(#pinForm:not([hidden]))) :is(header,#layers,#sidebar,#listToggle,#toolsToggle,#notice,#enter,#outlineState){display:none!important}
+body:has(#pinForm:not([hidden])) #stage .tools{display:none}
+body:has(#atlasAdd) #stage #enter{display:none}
+body.quietMap #atlasAdd{display:none}
+body:has(#atlasAdd) #stage .tools{gap:5px}
+body.editingWater #stage .tools{top:var(--gt)}
+.edit-node{display:grid;place-items:center}
+.edit-node::before{content:'';width:13px;height:13px;border:3px solid #102a2c;border-radius:50%;background:#75edff;box-shadow:0 0 0 1px #dfffff,0 2px 8px #00131d99}
+.edit-node.source::before{background:#ceff7b}
+.edit-node.chosen::before{box-shadow:0 0 0 3px #fff,0 0 0 6px #156680ab}
+@media(max-width:940px){
+ #sidebar.open+#stage #atlasAdd,body.quietMap #atlasAdd{display:none}
+ :is(#pinForm,.water-panel) :is(input,select,textarea){font-size:16px}
+}
+@media(max-width:580px){
+ #atlasAdd{bottom:calc(100px + env(safe-area-inset-bottom));left:var(--gx);right:auto}
+ #stage :is(#atlasAdd,.water-panel,#pinForm) button{padding-inline:9px;font-size:12px}
+ #pinMsg{bottom:calc(154px + env(safe-area-inset-bottom))}
+}
+@media(max-height:540px){
+ body:has(#atlasAdd) #stage .tools button{width:33px;height:33px}
+ body.editingWater #stage .tools button:not(#plus,#minus){display:none}
+ #stage .water-panel{bottom:7px;gap:5px;max-height:calc(100% - 15px);padding:8px}
+}

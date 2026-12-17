@@ -1,0 +1,386 @@
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), form=document.querySelector('form'), fields=form.elements;
+const key='vk_fiset_v1', tree=$('tree'), editor=$('editor');
+const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const keys=['full','group','era','born','died','parent1','parent2','book','page','notes'];
+const parents=p=>[p.parent1,p.parent2].filter(Boolean);
+const date=p=>[p.born,p.died&&'† '+p.died].filter(Boolean).join(' – ');
+const byQuarter={'Saraq':'Saraqi','Dukas':'Dukasi','Grekas (Krekas)':'Grekasi'};
+const quarters=(window.VK_HISTORY||[]).map(({name})=>byQuarter[name]||name).sort((a,b)=>a.localeCompare(b,'sq'));
+const incoming=new URLSearchParams(location.search).get('lagjja')||'';
+const selected=quarters.find(q=>clean(q)===clean(byQuarter[incoming]||incoming));
+const filters=['clan','period','quarter','generation','search'];
+let db,revision=0,previous=false,sharing=false,chronicle=false,files=[],pending=false,ready=false;
+let people=[],levels=new Map(),editId,active=[],rows=[],ranks=new Map();
+const validMedia={'image/jpeg':'/9j/','image/png':'iVBORw0KGgo','image/webp':'UklGR','application/pdf':'JVBERi0'};
+const family=new Intl.Collator('sq',{sensitivity:'base'});
+const linked=p=>[...parents(p),p.partner].filter(Boolean);
+const channel='BroadcastChannel' in window?new BroadcastChannel('fiset-rev'):null;
+const warn=message=>{$('notice').textContent=message;};
+const outside=()=>{ready=false;$('add').disabled=$('restore').disabled=true;warn('Regjistri ndryshoi në një skedë tjetër. Rifresko faqen para redaktimit.');};
+if(channel)channel.onmessage=e=>{if(e.data>revision)outside();};
+function normalize(p){
+  const row=Object.fromEntries(['id',...keys].map(k=>[k,p[k]]));
+  return {...row,lagjja:p.lagjja??'',surname:p.surname??'',partner:p.partner??'',
+    life:p.life??(p.died?'deceased':'unknown'),public:p.life==='deceased'&&p.public===true,
+    files:(p.files||[]).map(({name,kind,mime,data})=>({name,kind,mime,data}))};
+}
+function checkFiles(file){
+  if(typeof file.name!=='string'||file.name.length>255||!['house','docs'].includes(file.kind)||
+     !Object.hasOwn(validMedia,file.mime)||(file.kind==='house'&&file.mime==='application/pdf')||
+     typeof file.data!=='string'||file.data.length>12000000||!file.data.startsWith(validMedia[file.mime])||
+     /[^a-zA-Z0-9+/=]/.test(file.data))throw Error('Skedar i pavlefshëm. Pranohen PDF, JPEG, PNG ose WebP.');
+  atob(file.data);
+}
+function privacy(p){
+  if(typeof p.surname!=='string'||p.surname.length>90||typeof p.partner!=='string'||
+     (p.lagjja&&!quarters.includes(p.lagjja))||!['unknown','living','deceased'].includes(p.life)||
+     (p.died&&p.life!=='deceased')||p.files.length>12)throw Error('Kontrollo lagjen, gjendjen e personit dhe skedarët.');
+  p.files.forEach(checkFiles);
+}
+function request(req){
+  return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+}
+async function persist(next,keep=false){
+  if(!ready)throw Error('Ruajtja nuk është e disponueshme. Rifresko faqen.');
+  const tx=db.transaction('records','readwrite'),store=tx.objectStore('records');
+  const done=new Promise((resolve,reject)=>{
+    tx.oncomplete=resolve;tx.onabort=()=>reject(Error('Regjistri nuk u ruajt. Kontrollo hapësirën në pajisje.'));
+  });
+  const current=await request(store.get('revision'));
+  if((current||0)!==revision){outside();throw Error('Rifresko faqen. Arkivi ndryshoi.');}
+  if(keep)store.put(people,'previous');
+  store.put(next,'people');
+  store.put(revision+1,'revision');
+  await done;
+  revision++;channel?.postMessage(revision);
+  if(keep)previous=true;
+}
+async function commit(next,write=true,keep=false){
+  const degrees=validate(next);
+  if(next.reduce((sum,p)=>sum+p.files.reduce((n,f)=>n+f.data.length,0),0)>48000000)throw Error('Arkivi i skedarëve lejon deri në 36 MB.');
+  if(write)await persist(next,keep);
+  people=next;levels=degrees;
+  refresh();
+}
+function values(list){return [...new Set(list.filter(Boolean))].sort(family.compare);}
+function refresh(){
+  rows=sharing?redacted():people;
+  ranks=sharing?validate(rows):levels;
+  const choices={clan:['Të gjitha fiset',values(rows.map(p=>p.group))],period:['Të gjitha periudhat',values(rows.map(p=>p.era))],
+    quarter:['Të gjitha lagjet',quarters],generation:['Të gjithë brezat',[...new Set(ranks.values())].sort((a,b)=>a-b).map(String)]};
+  for(const [id,[label,list]] of Object.entries(choices)){
+    const select=$(id),value=select.value;
+    select.replaceChildren(new Option(label,''),...list.map(v=>new Option(id==='generation'?'Brezi '+v:v,v)));
+    if(list.includes(value))select.value=value;
+  }
+  for(const [list,k] of [['families','group'],['eras','era'],['surnames','surname']]){
+    $(list).replaceChildren(...values(rows.map(p=>p[k])).map(v=>new Option(v,v)));
+  }
+  $('save').disabled=!people.length;
+  $('restore').disabled=!ready;
+  $('undo').hidden=!previous;
+  $('add').hidden=$('backup').hidden=sharing;
+  $('add').disabled=!ready;
+  $('preview').textContent=sharing?'Kthehu te regjistri privat':'Shiko para ndarjes';
+  $('preview').setAttribute('aria-pressed',sharing);
+  $('share').hidden=!sharing;$('share').disabled=!rows.length;
+  $('intro').textContent=sharing?'Pamja për ndarje · Në kopje hyjnë të gjithë të ndjerët e miratuar, pavarësisht filtrave.':'Ndiq lidhjet mes fiseve, shtëpive dhe brezave të Vithkuqit.';
+  render();
+}
+function redacted(){
+  const visible=people.filter(p=>p.public&&p.life==='deceased');
+  const ids=new Map(visible.map((p,i)=>[p.id,'p'+(i+1)]));
+  return visible.map(p=>normalize({id:ids.get(p.id),full:p.full,group:p.group,lagjja:p.lagjja,surname:p.surname,
+    born:p.born,died:p.died,era:p.era,book:'',page:'',notes:'',life:'deceased',parent1:ids.get(p.parent1)||'',
+    parent2:ids.get(p.parent2)||'',partner:ids.get(p.partner)||''}));
+}
+function validate(rows){
+  if(!Array.isArray(rows)||rows.length>5000)throw Error('Kopja duhet të ketë deri në 5 000 persona.');
+  const ids=new Map(), ranks=new Map(), path=new Set();
+  for(const p of rows){
+    if(!p||typeof p.id!=='string'||!/^[-\w]{1,80}$/.test(p.id)||ids.has(p.id)||
+        keys.some(k=>typeof p[k]!=='string'||p[k].length>(fields[k].maxLength>0?fields[k].maxLength:80))||
+        !p.full.trim()||!p.group.trim())throw Error('Kontrollo emrin, fisin dhe formatin e të dhënave.');
+    if([p.born,p.died].some(v=>v&&!/^[1-9]\d{0,3}$/.test(v))||p.born&&p.died&&+p.died<+p.born)throw Error('Kontrollo vitet e lindjes dhe vdekjes.');
+    if(p.parent1&&p.parent1===p.parent2)throw Error('I njëjti prind është zgjedhur dy herë.');
+    privacy(p);ids.set(p.id,p);
+  }
+  function rank(id){
+    if(path.has(id))throw Error('Lidhja krijon një rreth në pemë. Kontrollo prindërit.');
+    if(ranks.has(id))return ranks.get(id);
+    const p=ids.get(id);
+    if(!p)throw Error('Mungon një prind i regjistruar në pemë.');
+    path.add(id);
+    const n=1+Math.max(0,...parents(p).map(rank));
+    path.delete(id);
+    for(const pid of parents(p)){
+      const adult=ids.get(pid);
+      if(adult.born&&p.born&&+adult.born>=+p.born)throw Error('Viti i lindjes së prindit duhet të jetë para lindjes së fëmijës.');
+    }
+    ranks.set(id,n);
+    return n;
+  }
+  rows.forEach(p=>rank(p.id));
+  function related(p,id,seen=new Set()){
+    if(seen.has(p.id))return false;
+    seen.add(p.id);
+    return parents(p).some(parent=>parent===id||related(ids.get(parent),id,seen));
+  }
+  for(const p of rows)if(p.partner){
+    if(p.partner===p.id||ids.get(p.partner)?.partner!==p.id||related(p,p.partner)||
+       parents(p).some(id=>parents(ids.get(p.partner)).includes(id)))throw Error('Kontrollo lidhjen e bashkëshortëve dhe prindërve.');
+  }
+  return ranks;
+}
+function add(el,tag,text,cls=''){
+  const node=document.createElement(tag);
+  node.textContent=text;node.className=cls;el.append(node);return node;
+}
+function connect(){
+  const svg=tree.querySelector('svg');
+  if(!svg)return;
+  svg.replaceChildren();
+  const rect=tree.getBoundingClientRect();
+  const boxes=new Map([...tree.querySelectorAll('.person')].map(b=>[b.dataset.id,b.getBoundingClientRect()]));
+  for(const p of active){
+    const child=boxes.get(p.id);
+    for(const id of parents(p)){
+      const parent=boxes.get(id);
+      if(!parent)continue;
+      const x=parent.x-rect.x+parent.width/2,y=parent.bottom-rect.y;
+      const u=child.x-rect.x+child.width/2,v=child.y-rect.y;
+      const path=document.createElementNS(svg.namespaceURI,'path');
+      path.setAttribute('d',`M${x},${y} C${x},${(y+v)/2} ${u},${(y+v)/2} ${u},${v}`);
+      svg.append(path);
+    }
+  }
+}
+function linkSection(){
+  const name=$('quarter').value,links=$('links');
+  links.replaceChildren();
+  if(!name)return;
+  add(links,'strong',name);
+  const encoded=encodeURIComponent(name);
+  add(links,'a','Kthehu në hartë ↗').href='harta.html?vendi='+encoded;
+  add(links,'a','Muzeu i lagjes ↗').href='index.html?faqja=muzeu&vendi='+encoded;
+}
+function network(){
+  const root=$('connections');root.replaceChildren();
+  if(!active.length)return;
+  const shown=new Set(active.map(p=>p.id)),index=new Map(rows.map(p=>[p.id,p]));
+  const connections=new Map();
+  for(const p of rows)for(const id of linked(p)){
+    if(!shown.has(id)&&!shown.has(p.id))continue;
+    const other=index.get(id);
+    if(other&&other.group!==p.group){
+      const pair=[p.group,other.group].sort(family.compare);
+      connections.set(JSON.stringify(pair),pair);
+    }
+  }
+  if(!connections.size)return;
+  add(root,'small','LIDHJE MES FISEVE');
+  for(const pair of connections.values()){
+    const item=add(root,'span','','couple');
+    pair.forEach((group,i)=>{
+      if(i)add(item,'span','↔');
+      add(item,'button',group).onclick=()=>{reset();$('clan').value=group;render();};
+    });
+  }
+}
+function displayFiles(el,items,editable){
+  for(const [i,f] of items.entries()){
+    const entry=add(el,'div','','media');
+    const link=add(entry,'a','');link.href='data:'+f.mime+';base64,'+f.data;
+    const ext={'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[f.mime];
+    link.download=f.name.replace(/\.[^.]*$/,'').replace(/[^\p{L}\p{N} _-]/gu,'_')+'.'+ext;
+    if(f.mime!=='application/pdf'){
+      const img=add(link,'img','');img.alt=f.kind==='house'?'Fotografi e shtëpisë':'Dokument';
+      img.loading='lazy';img.src=link.href;
+    }
+    add(link,'span',(f.kind==='house'?'Shtëpia':'Dokument')+' · '+f.name+' ↓');
+    if(editable){
+      const remove=add(entry,'button','Hiq');remove.type='button';
+      remove.onclick=()=>{files.splice(i,1);showFiles();};
+    }
+  }
+}
+function render(){
+  const query=clean($('search').value).split(/\s+/);
+  active=rows.filter(p=>(!$('clan').value||p.group===$('clan').value)&&(!$('period').value||p.era===$('period').value)&&
+    (!$('quarter').value||p.lagjja===$('quarter').value)&&(!$('generation').value||String(ranks.get(p.id))===$('generation').value)&&
+    query.every(token=>clean([p.full,p.surname,p.group,p.lagjja,p.book,p.notes].join(' ')).includes(token)));
+  $('count').textContent=active.length+' nga '+rows.length+' persona · '+new Set(active.map(p=>p.group)).size+' fise';
+  linkSection();network();
+  tree.replaceChildren();tree.classList.toggle('empty',!active.length);tree.classList.toggle('timeline',chronicle);
+  $('chart').setAttribute('aria-pressed',!chronicle);$('history').setAttribute('aria-pressed',chronicle);
+  if(!active.length){
+    const q=$('quarter').value;
+    add(tree,'h3',sharing?'Nuk ka persona për ndarje':q?'Lagjja '+q:people.length?'Asnjë përputhje':'Nis me një emër');
+    add(tree,'p',sharing?'Kontrollo miratimet dhe filtrat.':people.length?'Ndrysho filtrat ose shto një person në këtë degë.':'Shto prindërit dhe më pas zgjidhi te kartela e fëmijës.');
+    if(!sharing&&ready)add(tree,'button',q?'＋ Shto person në lagjen '+q:'＋ Hape kartelën').onclick=()=>edit();
+    return;
+  }
+  const generations=new Map(),profiles=new Map(rows.map(p=>[p.id,p]));
+  active.sort((a,b)=>ranks.get(a.id)-ranks.get(b.id)||family.compare(a.group,b.group)||(+a.born||9999)-(+b.born||9999));
+  for(const p of active){
+    const n=ranks.get(p.id);
+    if(!generations.has(n)){
+      if(chronicle)add(tree,'h3','Brezi '+n);
+      generations.set(n,add(tree,'div','','generation'));
+    }
+    const box=add(generations.get(n),'article','','person');
+    box.dataset.id=p.id;
+    const card=add(box,sharing?'div':'button','','profile');
+    add(card,'small',p.group+' · Brezi '+n);
+    add(card,'b',p.full);
+    if(p.surname)add(card,'span','Mbiemri i lindjes · '+p.surname);
+    if(p.era||date(p)||p.lagjja)add(card,'span',[date(p),p.era,p.lagjja].filter(Boolean).join(' · '));
+    if(p.partner)add(card,'span','♡ '+profiles.get(p.partner).full);
+    if(p.book||p.page)add(card,'span',[p.book,p.page&&'f. '+p.page].filter(Boolean).join(' · '));
+    if(!sharing){
+      if(p.files.length&&!chronicle)add(card,'span',p.files.length+' materiale · Shiko kartelën');
+      add(card,'small',p.public?'Miratuar për ndarje':'Private');
+      card.onclick=()=>edit(p);
+    }
+    if(chronicle){
+      const parentNames=parents(p).map(id=>profiles.get(id).full);
+      if(parentNames.length)add(box,'p','Prindërit · '+parentNames.join(' dhe '));
+      if(p.notes)add(box,'p',p.notes);
+      displayFiles(box,p.files,false);
+    }
+  }
+  if(!chronicle){tree.prepend(document.createElementNS('http://www.w3.org/2000/svg','svg'));connect();}
+}
+function reset(){for(const id of filters)$(id).value='';}
+$('clear').onclick=()=>{reset();render();};
+$('chart').onclick=()=>{chronicle=false;render();};
+$('history').onclick=()=>{chronicle=true;render();};
+$('preview').onclick=()=>{sharing=!sharing;reset();warn('');refresh();$('viewport').scrollIntoView({block:'center'});};
+filters.forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+function showFiles(){$('files').replaceChildren();displayFiles($('files'),files,true);}
+function consent(){
+  fields.public.disabled=fields.life.value!=='deceased';
+  if(fields.public.disabled)fields.public.checked=false;
+}
+fields.life.onchange=consent;
+fields.died.oninput=()=>{if(fields.died.value)fields.life.value='deceased';consent();};
+function edit(p){
+  if(!ready||sharing)return;
+  form.reset();editId=p?.id;$('error').textContent='';
+  $('title').textContent=p?'Kartela e personit':'Shto person';
+  $('del').hidden=!p;
+  for(const field of [fields.parent1,fields.parent2,fields.partner]){
+    field.replaceChildren(new Option('Pa zgjedhur',''),...people.filter(x=>x!==p&&(field!==fields.partner||!x.partner||x.partner===editId)).map(x=>new Option([x.full,x.group,date(x)].filter(Boolean).join(' · '),x.id)));
+  }
+  fields.lagjja.replaceChildren(new Option('Pa përcaktuar',''),...quarters.map(n=>new Option(n,n)));
+  if(p){
+    for(const k of [...keys,'surname','lagjja','partner','life'])fields[k].value=p[k];
+    fields.public.checked=p.public;
+  }else{
+    fields.group.value=$('clan').value;fields.era.value=$('period').value;fields.lagjja.value=$('quarter').value;
+  }
+  consent();files=[...(p?.files||[])];showFiles();
+  const children=people.filter(x=>parents(x).includes(editId)).map(x=>x.full);
+  $('children').textContent=children.length?'Fëmijët · '+children.join(', '):'';
+  editor.showModal();editor.scrollTop=0;
+}
+function lock(busy){
+  pending=busy;
+  for(const btn of form.querySelectorAll('button,input[type=file]'))btn.disabled=busy;
+}
+editor.oncancel=e=>{if(pending)e.preventDefault();};
+editor.onclose=()=>{files=[];form.reset();$('files').replaceChildren();};
+for(const id of ['house','docs'])$(id).onchange=async()=>{
+  if(pending)return;
+  try{
+    lock(true);$('error').textContent='';
+    const list=[...$(id).files];
+    if(files.length+list.length>12)throw Error('Lejohen 12 skedarë për person.');
+    const loaded=[];
+    for(const f of list){
+      if(f.size>9000000)throw Error('Secili skedar duhet të jetë deri në 9 MB.');
+      const data=await new Promise((resolve,reject)=>{
+        const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=()=>reject(Error('Leximi dështoi.'));r.readAsDataURL(f);
+      });
+      const obj={data,mime:f.type,name:f.name,kind:id};
+      checkFiles(obj);loaded.push(obj);
+    }
+    files.push(...loaded);showFiles();
+  }catch(e){$('error').textContent=e.message;}
+  finally{$(id).value='';lock(false);}
+};
+$('close').onclick=()=>editor.close();
+$('add').onclick=()=>edit();
+form.onsubmit=async e=>{
+  e.preventDefault();if(pending)return;
+  const p={id:editId||crypto.randomUUID(),files,public:fields.public.checked};
+  for(const k of [...keys,'surname','lagjja','partner','life'])p[k]=fields[k].value.trim();
+  try{
+    lock(true);
+    const next=people.map(x=>x.id===editId?p:x.id===p.partner?{...x,partner:p.id}:x.partner===p.id?{...x,partner:''}:x);
+    if(!editId)next.push(p);
+    await commit(next);
+    editor.close();
+    if(!active.some(x=>x.id===p.id))$('clear').click();
+    [...tree.querySelectorAll('.person')].find(b=>b.dataset.id===p.id)?.querySelector('button')?.focus();
+    warn('U ruajt në këtë shfletues.');
+  }catch(e){$('error').textContent=e.message;}
+  finally{lock(false);}
+};
+$('del').onclick=async()=>{
+  if(people.some(x=>parents(x).includes(editId))){$('error').textContent='Ndrysho fillimisht lidhjet te fëmijët e këtij personi.';return;}
+  if(!confirm('Të hiqet ky person bashkë me skedarët e kartelës?'))return;
+  try{
+    lock(true);
+    await commit(people.filter(x=>x.id!==editId).map(x=>x.partner===editId?{...x,partner:''}:x));
+    editor.close();
+  }catch(e){$('error').textContent=e.message;}
+  finally{lock(false);}
+};
+function download(publicView){
+  if(publicView!==sharing)return;
+  const content=publicView?{version:'public-1',people:redacted().map(({id,full,surname,group,lagjja,era,born,died,parent1,parent2,partner})=>({id,full,surname,group,lagjja,era,born,died,parent1,parent2,partner}))}:{version:2,people};
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:'application/json'}));
+  a.download='fiset-'+(publicView?'per-ndarje':'private')+'-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+}
+$('save').onclick=()=>download(false);
+$('share').onclick=()=>download(true);
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const file=$('file').files[0];if(!file||sharing)return;
+ try{
+   if(file.size>100000000)throw Error('Skedari është shumë i madh.');
+   const data=JSON.parse(await file.text());
+   if(![1,2].includes(data.version)||!Array.isArray(data.people)||!data.people.length)throw Error('Zgjidh kopjen private të regjistrit.');
+   const next=data.people.map(normalize);
+   validate(next);
+   if(people.length&&!confirm('Të zëvendësohen personat aktualë me '+next.length+' persona? Gjendja aktuale do të ruhet për rikthim.'))return;
+   await commit(next,true,people.length>0);$('clear').click();warn('Kopja u ngarkua.');
+ }catch(e){warn(e.message);}
+ finally{$('file').value='';}
+};
+$('undo').onclick=async()=>{
+ if(!confirm('Të rikthehet regjistri para importit?'))return;
+ try{
+   const prior=await request(db.transaction('records').objectStore('records').get('previous'));
+   await commit(prior,true,true);$('clear').click();warn('Gjendja e mëparshme u rikthye.');
+ }catch(e){warn(e.message);}
+};
+new ResizeObserver(connect).observe(tree);
+async function boot(){
+  const open=indexedDB.open('vk-fiset-private',1);
+  open.onupgradeneeded=()=>open.result.createObjectStore('records');
+  db=await request(open);
+  const store=db.transaction('records').objectStore('records');
+  const [v,existing,prior]=await Promise.all([request(store.get('revision')),request(store.get('people')),request(store.count('previous'))]);
+  const saved=existing??JSON.parse(localStorage.getItem(key)||'[]');
+  revision=v||0;previous=!!prior;ready=true;
+  await commit(saved.map(normalize),false);
+  if(selected){$('quarter').value=selected;render();}
+}
+boot().catch(()=>{ready=false;$('add').disabled=$('restore').disabled=true;warn('Nuk u lexua regjistri lokal. Kontrollo ruajtjen në shfletues. Të dhënat e mëparshme mbeten të paprekura.');});
+})();

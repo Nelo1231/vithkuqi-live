@@ -1,0 +1,1391 @@
+/* =========================================================
+   VITHKUQI___ — Paneli i fshehur i adminit
+   Hyrja: prek 5 herë "©" në fund të faqes, ose Ctrl+Shift+A, ose shto #admin te linku.
+   ========================================================= */
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const V = window.VK; const esc = V.esc;
+const root = $('#admin');
+
+/* ---------- Skemat ---------- */
+const SCHED_FIELD = ['publishAt', '🗓️ Skedulo publikimin për më vonë (opsionale — lëre bosh për publikim të menjëhershëm)', 'datetime-local'];
+const SCHEMA = {
+  covers:{label:'Kopertina e ballinës',icon:'▧',title:'title',fields:[
+    ['title','Përshkrimi i fotografisë','text'],['image','Foto e kopertinës · JPG, PNG ose WebP','image',1],
+    ['iconFit','Shfaq ikonën të plotë, pa prerje','check'],
+    ['focus','Pozicioni i subjektit','select',0,['Qendër','Majtas','Djathtas','Lart','Poshtë']],
+    ['theme','Festa','select',0,['Automatike','Pa festë','Krishtlindje','Viti i Ri','Theofania','Festë e fshatit']]
+  ]},
+  museum:{label:'Muzeu dhe dëshmitë',icon:'◇',title:'title',fields:[
+    ['title','Titulli','text',1],['category','Koleksioni','select',1,['Objekte','Kostume','Ikonostase','Ikona e afreske','Libra','Monedha','Dorëshkrime','Dokumente historike','Foto historike','Histori gojore']],
+    ['inventoryNo','Numri i inventarit (opsional)','text'],['exhibition','Emri i ekspozitës ose i sallës (opsional)','exhibition'],
+    ['year','Viti i objektit ose i ngjarjes','text'],['place','Vendi ose lagjja','place'],['source','Dëshmia ose autori','text'],
+    ['body','Historiku i shkurtër ose transkriptimi','longtext'],['image','Foto ose skanim','image'],
+    ['imageBack','Pamja nga pas · opsionale për muzeun 3D','image'],
+    ['gallerySlot','Vendosja në muzeun 3D','gallerySlot'],['audio','Zëri i dëshmitarit · me pëlqimin e tij','audio'],SCHED_FIELD]},
+  words:{label:'Fjalori',icon:'Aa',title:'title',fields:[
+    ['title','Fjalë ose shprehje','text',1],['body','Kuptimi','textarea',1],['example','Shembulli në përdorim','text'],['origin','Prejardhja e dokumentuar','text'],['place','Vendi ose lagjja','place'],['source','Dëshmia','text'],['audio','Shqiptimi · me leje','audio']]},
+  diaspora:{label:'Diaspora',icon:'◎',title:'title',fields:[
+    ['title','Personi ose shoqata','text',1],['city','Qyteti','text',1],['country','Shteti','text',1],['lat','Gjerësia gjeografike e qytetit','coordinate',1],['lon','Gjatësia gjeografike e qytetit','coordinate',1],
+    ['year','Viti ose periudha','text'],['body','Historia dhe kontributi','longtext'],['place','Lidhja me Vithkuqin','place'],['figure','Figura e lidhur','person'],['source','Burimi','text']]},
+  links:{label:'Lidhjet e arkivit',icon:'↗',title:'title',fields:[
+    ['title','Përshkrimi i lidhjes','text',1],['place','Vendi ose lagjja','place',1],['subject','Materiali','subject',1],['year','Viti historik, nëse dihet','text'],['source','Burimi','text']]},
+
+  news: { label: 'Lajme', icon: '📰', title: 'title', fields: [
+    ['title', 'Titulli', 'text', 1], ['category', 'Kategoria', 'text'], ['date', 'Data', 'date'], SCHED_FIELD,
+    ['summary', 'Përmbledhja', 'textarea'], ['body', 'Teksti i plotë', 'longtext'], ['image', 'Foto', 'image'],
+    ['featured', 'Lajm kryesor (del i madh)', 'check'], ['breaking', 'Etiketa “E fundit”', 'check']] },
+  media: { label: 'Foto & Video', icon: '🎞️', title: 'title', fields: [
+    ['type', 'Lloji', 'select', 0, ['photo', 'video']], ['title', 'Titulli', 'text', 1], ['date', 'Data', 'date'], SCHED_FIELD,
+    ['src', 'Foto / Video (ngarko, ose ngjit link YouTube / MP4)', 'media'], ['thumb', 'Kopertina e videos (opsionale)', 'image'],
+    ['caption', 'Përshkrimi', 'textarea']] },
+  articles: { label: 'Artikuj', icon: '✍️', title: 'title', fields: [
+    ['title', 'Titulli', 'text', 1], ['author', 'Autori', 'text'], ['date', 'Data', 'date'], SCHED_FIELD, ['cover', 'Kopertina', 'image'],
+    ['excerpt', 'Hyrja e shkurtër', 'textarea'], ['body', 'Teksti', 'longtext'], ['attachments','Foto dhe video · MP4, WebM ose YouTube','list'], ['tags', 'Etiketa (me presje)', 'text']] },
+  churches: { label: 'Kishat 3D', icon: '⛪', title: 'name', fields: [
+    ['name', 'Emri i kishës / monumentit', 'text', 1], ['year', 'Viti / shekulli', 'text'], SCHED_FIELD, ['cover', 'Foto kopertine', 'image'],
+    ['short', 'Përshkrim i shkurtër (në kartë)', 'textarea'], ['description', 'Historia', 'longtext'],
+    ['html', 'Prezantimi 3D (skedari .html)', 'html'], ['link', 'ose link i prezantimit (nëse është i hostuar diku tjetër)', 'url']] },
+  materials: { label: 'Postera & Fletëpalosje', icon: '📄', title: 'title', fields: [
+    ['title', 'Titulli', 'text', 1], ['kind', 'Lloji', 'select', 0, ['Fletëpalosje', 'Poster', 'Tjetër']],
+    ['about', 'Për kë / çfarë (p.sh. Kisha e Shën Pjetrit, Shën Nikodhimi)', 'text'], ['date', 'Data', 'date'], SCHED_FIELD,
+    ['pdf', 'Skedari PDF', 'pdf'], ['cover', 'Kopertina (krijohet vetë nga faqja e parë e PDF-së)', 'image'],
+    ['description', 'Përshkrim i shkurtër', 'textarea']] },
+  figures: { label: 'Figurat e shquara', icon: '🕯️', title: 'name', fields: [
+    ['name', 'Emri', 'text', 1], ['category', 'Kategoria', 'select', 0, ['Shenjtor', 'Rilindas', 'Klerik', 'Mësues', 'Artist', 'Art & Kulturë', 'Filantrop', 'Studiues', 'Diaspora', 'Arkitekt', 'Atdhetar', 'Dijetar', 'Tjetër']],
+    ['born', 'Lindur (viti)', 'text'], ['died', 'Vdekur (viti)', 'text'], ['role', 'Roli / titulli', 'text'], SCHED_FIELD, ['portrait', 'Portreti', 'image'],
+    ['short', 'Përshkrim i shkurtër', 'textarea'], ['bio', 'Biografia', 'longtext'], ['quote', 'Citim (opsional)', 'textarea'], ['legacy', 'Trashëgimia', 'textarea']] },
+  books: { label: 'Libra', icon: '📚', title: 'title', fields: [
+    ['title', 'Titulli', 'text', 1], ['author', 'Autori', 'text'], ['year', 'Viti', 'text'], SCHED_FIELD, ['pdf','Libri i skanuar (PDF)','pdf'], ['cover', 'Kopertina', 'image'],
+    ['description', 'Përshkrimi', 'longtext'], ['link', 'Link për lexim / shkarkim (PDF, Drive…)', 'url']] },
+  forum: { label: 'Forum & Debate', icon: '💬', title: 'title', fields: [
+    ['type', 'Lloji', 'select', 0, ['forum', 'pyetje', 'debat']], ['title', 'Titulli', 'text', 1], ['author', 'Autori', 'text'],
+    ['date', 'Data', 'date'], SCHED_FIELD, ['body', 'Teksti', 'longtext'], ['pinned', 'Ngjite lart (📌)', 'check'],
+    ['yes', 'Vota PRO (debat)', 'number'], ['no', 'Vota KUNDËR (debat)', 'number']] },
+  investments: { label: 'Investime', icon: '📈', title: 'title', fields: [
+    ['title', 'Titulli i projektit', 'text', 1], ['category', 'Kategoria', 'text'], ['status', 'Statusi', 'select', 0, ['Aktive', 'Në pritje', 'Përfunduar']],
+    SCHED_FIELD, ['description', 'Përshkrimi / thirrja', 'longtext'], ['goal', 'Objektivi (shuma)', 'number'], ['raised', 'Mbledhur deri tani', 'number'],
+    ['image', 'Foto', 'image'], ['contact', 'Kontakti për kontribut (link ose email)', 'text']] },
+  ledger: { label: 'Pasqyra financiare', icon: '🧾', title: 'description', fields: [
+    ['date', 'Data', 'date'], ['project', 'Projekti', 'text', 1], ['description', 'Përshkrimi', 'text'],
+    ['amount', 'Shuma (+ hyrje, − shpenzim)', 'number']] },
+  promos: { label: 'Promovime', icon: '⭐', title: 'name', fields: [
+    ['name', 'Emri', 'text', 1], ['category', 'Kategoria', 'text'], SCHED_FIELD, ['description', 'Përshkrimi', 'textarea'],
+    ['image', 'Foto', 'image'], ['link', 'Link (Instagram, faqe…)', 'url'], ['phone', 'Telefoni', 'text']] }
+};
+const SETTINGS = [
+  ['logo', 'Foto e profilit / logo (del lart majtas dhe në skedë)', 'image'],
+  ['siteName', 'Emri i faqes', 'text'], ['heroSub', 'Teksti nën titullin kryesor', 'textarea'],
+  ['hideHolidayIcons', 'Fshih simbolet automatike të festave në ballinë', 'check'],
+  ['footer', 'Teksti në fund', 'textarea'], ['instagram', 'Linku i Instagramit', 'url'],
+  ['email', 'Email kontakti', 'text'], ['phone', 'Telefon kontakti', 'text'], ['followers', 'Numri i ndjekësve', 'number'], ['currency', 'Monedha', 'text'],
+  ['visitorPosts', 'Lejo vizitorët të shkruajnë tema/komente në forum (si parazgjedhje: JO, vetëm admini)', 'check']
+];
+
+/* ---------- Fjalëkalimi & sesioni ---------- */
+async function sha(s) {
+  try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('vk::' + s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+  catch { let h = 5381; for (const c of 'vk::' + s) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return 'f' + h.toString(16); }
+}
+const isIn = () => { try { return sessionStorage.getItem('vk_admin') === '1'; } catch { return false; } };
+const setIn = v => { try { v ? sessionStorage.setItem('vk_admin', '1') : sessionStorage.removeItem('vk_admin'); } catch {} document.body.classList.toggle('is-admin', v); V.renderAll(); };
+const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+/* Faqja live (GitHub Pages): hyrja bëhet me tokenin e GitHub-it për depon live, jo me fjalëkalimin lokal. */
+const PUBLIC = !!document.querySelector('meta[name="vk-public"][content="yes"]');
+const LIVE = { owner: 'Nelo1231', repo: 'vithkuqi-live', branch: 'main' };
+const TOK_KEY = 'vk_live_token';
+let liveSha = '';
+
+/* ---------- Stilet ---------- */
+const css = document.createElement('style');
+css.textContent = `
+.admin{position:fixed;inset:0;z-index:400;background:var(--bg);display:none;font-size:15px}
+.admin.open{display:flex;animation:admIn .5s var(--ease)}
+@keyframes admIn{from{opacity:0;transform:scale(.98)}}
+.adm-login{margin:auto;width:min(400px,calc(100% - 32px));display:grid;gap:14px;text-align:center}
+.adm-login h2{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1}
+.adm-login p{color:var(--mute)}
+.adm-side{width:250px;flex:none;border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px;overflow:auto;background:var(--bg2)}
+.adm-side h3{font-family:var(--serif);font-size:24px;padding:4px 10px 14px}
+.adm-side button{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;font-weight:600;text-align:left;color:var(--mute);transition:all .3s}
+.adm-side button:hover{background:var(--bg3);color:var(--text)}
+.adm-side button.on{background:var(--text);color:var(--bg)}
+.adm-side .sp{flex:1}
+.adm-side small{margin-left:auto;font-size:12px;opacity:.7}
+.adm-side .adm-pub{background:var(--ember);color:#fff;justify-content:center;margin:6px 0;font-weight:800}
+.adm-side .adm-pub:hover{background:var(--ember);color:#fff;filter:brightness(1.1)}
+.adm-side .adm-pub.busy{animation:pubPulse 1s infinite}
+@keyframes pubPulse{50%{opacity:.6}}
+.adm-main{flex:1;overflow:auto;padding:24px clamp(16px,3vw,40px) 80px;min-width:0}
+.adm-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.adm-bar h2{font-family:var(--serif);font-size:clamp(28px,4vw,42px);font-weight:600}
+.adm-list{display:grid;gap:8px}
+.adm-museum-find{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.adm-museum-find input{flex:1 1 275px;min-width:0;max-width:100%;padding:12px 16px;border:1px solid var(--line2);border-radius:16px;background:var(--bg3);color:var(--text)}
+.adm-museum-find+.adm-list{grid-template-columns:minmax(0,1fr)}
+.adm-museum-find+.adm-list span{overflow-wrap:anywhere}
+.adm-museum-find+.adm-list .adm-row[hidden]{display:none}
+.adm-row{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:transform .3s var(--spring)}
+.adm-row:hover{transform:translateX(4px);border-color:var(--line2)}
+.adm-row img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;background:var(--bg3)}
+.adm-row div{flex:1;min-width:0}
+.adm-row b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-row span{font-size:12.5px;color:var(--mute)}
+.adm-row button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);flex:none}
+.adm-list:has(.adm-cover){grid-template-columns:minmax(0,1fr)}
+.adm-cover{display:grid;grid-template-columns:82px minmax(0,1fr) auto;gap:10px}
+.adm-cover img{width:82px;height:56px}
+.adm-cover span{overflow-wrap:anywhere}
+.adm-cover .cover-acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.adm-cover button:disabled{opacity:.35;cursor:default}
+.adm-form[data-covers] .adm-img img{width:100%;aspect-ratio:2.3;height:auto;object-fit:cover}
+.adm-form[data-covers] label,.adm-form[data-covers] select{min-width:0;max-width:100%}
+@media(max-width:660px){
+  .adm-cover{grid-template-columns:82px minmax(0,1fr)}
+  .adm-cover .cover-acts{grid-column:1/-1}
+}
+.adm-row button:hover{background:var(--ember);color:#fff}
+.adm-edit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.adm-edit.nopv{grid-template-columns:minmax(0,820px)}
+.adm-form{display:grid;gap:16px;min-width:0}
+.adm-form label{display:grid;gap:6px;font-weight:700;font-size:13.5px}
+.adm-form label.chk{display:flex;align-items:center;gap:10px}
+.adm-form label.chk input{width:22px;height:22px;accent-color:var(--ember)}
+.adm-form textarea.long{min-height:200px}
+.adm-img{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.adm-img img,.adm-img video{width:120px;height:90px;object-fit:cover;border-radius:12px;background:var(--bg3)}
+.adm-img .btn{cursor:pointer}
+.adm-img input[type=file]{display:none}
+.adm-img input[type=text]{flex:1;min-width:180px}
+.adm-actions{display:flex;gap:10px;flex-wrap:wrap;position:sticky;bottom:0;padding:14px 0;background:linear-gradient(transparent,var(--bg) 30%);z-index:2}
+.adm-pv{position:sticky;top:0;max-height:calc(100svh - 48px);overflow:auto;border-radius:22px;border:1px solid var(--line2);background:var(--bg);box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+.adm-pv__bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;background:var(--glass);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mute)}
+.adm-pv__bar i{font-style:normal;color:var(--moss)}
+.adm-pv__body{padding:0 clamp(14px,2.5vw,30px) 30px}
+.adm-pv__body.cards{padding:24px;display:grid;justify-content:center}
+.adm-pv__body.cards>*{width:min(380px,100%);opacity:1!important;transform:none!important}
+.adm-pv__body .paper{margin:20px 0;opacity:1!important;transform:none!important}
+.adm-pv__body .modal__hero{margin:0 calc(-1 * clamp(14px,2.5vw,30px)) 20px}
+.adm-pv__body .modal__hero iframe{pointer-events:none}
+.adm-pv [data-bind]{outline:1.5px dashed transparent;outline-offset:4px;border-radius:4px;transition:outline-color .2s;cursor:text}
+.adm-pv [data-bind]:hover{outline-color:color-mix(in srgb,var(--ember) 60%,transparent)}
+.adm-pv [data-bind]:focus{outline:2px solid var(--ember)}
+.adm-pv .admin-x,.adm-pv [data-share],.adm-pv [data-print]{display:none!important}
+.adm-tabs{display:none}
+.adm-tabs .seg button.on{background:var(--text);color:var(--bg)}
+.adm-li{display:grid;gap:8px;padding:14px;border-radius:16px;border:1px solid var(--line2);background:var(--bg2)}
+.adm-li__head{display:flex;align-items:center;gap:6px}
+.adm-li__head b{flex:1;font-size:13px;color:var(--mute)}
+.adm-li__head button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line2)}
+.adm-li__head button:hover{background:var(--ember);color:#fff}
+.adm-lst{display:grid;gap:10px}
+.adm-card{padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--card);display:grid;gap:12px;margin-bottom:16px;max-width:820px}
+.adm-card h3{font-family:var(--serif);font-size:22px}
+.adm-card p,.adm-card li{color:var(--mute);font-size:14.5px}
+.adm-card ol{padding-left:20px;display:grid;gap:6px}
+.adm-card code{background:var(--bg3);padding:2px 6px;border-radius:6px;color:var(--text)}
+.adm-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.adm-thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.adm-thumbs img{width:84px;height:84px;object-fit:cover;border-radius:10px}
+.adm-status{font-size:13px;font-weight:700}
+.adm-status.ok{color:var(--moss)} .adm-status.err{color:var(--ember)}
+@media (max-width:1100px){
+  .adm-edit{grid-template-columns:minmax(0,1fr)}
+  .adm-tabs{display:flex;position:sticky;top:-24px;z-index:4;margin:-8px 0 14px;padding:8px 0;background:var(--bg)}
+  .adm-edit[data-view="form"] .adm-pv{display:none}
+  .adm-edit[data-view="pv"] .adm-form{display:none}
+  .adm-pv{position:relative;max-height:none}
+}
+@media (max-width:820px){
+  .admin.open{flex-direction:column}
+  .adm-side{width:auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px;gap:6px;scrollbar-width:none;flex:none}
+  .adm-side h3,.adm-side .sp{display:none}
+  .adm-side button{flex:none;white-space:nowrap;padding:9px 12px}
+  .adm-side .adm-pub{margin:0}
+  .adm-side small{display:none}
+  .adm-grid2{grid-template-columns:1fr}
+}`;
+document.head.append(css);
+
+/* ---------- Hyrja e fshehur ---------- */
+let taps = [];
+$('#secretMark').addEventListener('click', () => {
+  const now = Date.now(); taps = taps.filter(t => now - t < 3000); taps.push(now);
+  if (taps.length >= 5) { taps = []; open(); }
+});
+addEventListener('keydown', e => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') { e.preventDefault(); open(); } });
+let entry='care';
+const checkHash = () => { if (['#admin','#admin-harta','#admin-muzeu','#admin-kopertina'].includes(location.hash)) { entry=location.hash==='#admin-kopertina'?'covers':location.hash==='#admin-harta'?'atlas':location.hash==='#admin-muzeu'?'museum':'care'; history.replaceState(null, '', location.pathname + location.search); open(); } };
+addEventListener('hashchange', checkHash); setTimeout(checkHash, 300);
+if (isIn()) document.body.classList.add('is-admin');
+
+function show() { root.classList.add('open'); root.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock'); }
+function hide() { root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock'); root.innerHTML = ''; }
+function open() { isIn() ? panel(entry) : login(); }
+
+/* Kodi rezervë: krijon fjalëkalimin herën e parë dhe e rivendos nëse harrohet */
+const recHash = async code => { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('vk::rec::' + code)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch { return ''; } };
+let fails = 0, lockUntil = 0;
+const shake = el => el.animate([{ transform: 'translateX(-10px)' }, { transform: 'translateX(10px)' }, { transform: 'none' }], { duration: 300 });
+
+function login(mode) {
+  if (PUBLIC) return liveLogin();
+  const S = V.DB.settings;
+  const reset = mode === 'reset' || !S.adminHash; // pa fjalëkalim → krijohet vetëm me kodin rezervë
+  root.innerHTML = `<form class="adm-login" id="admLogin">
+    <div style="font-family:var(--vith);font-size:64px;color:var(--ember)">𐕰</div>
+    <h2>${reset ? (S.adminHash ? 'Rivendos fjalëkalimin' : 'Krijo fjalëkalimin') : 'Hyrje admini'}</h2>
+    <p>${reset ? 'Shkruaj kodin rezervë dhe zgjidh një fjalëkalim të ri.' : 'Vendos fjalëkalimin për të menaxhuar faqen.'}</p>
+    ${reset ? `<input type="password" name="code" inputmode="numeric" placeholder="Kodi rezervë" required autocomplete="one-time-code">
+      <input type="password" name="p" placeholder="Fjalëkalimi i ri (min. 6)" required minlength="6" autocomplete="new-password">
+      <input type="password" name="p2" placeholder="Përsërite fjalëkalimin" required minlength="6" autocomplete="new-password">`
+      : '<input type="password" name="p" placeholder="Fjalëkalimi" required autocomplete="current-password">'}
+    <button class="btn btn--primary" style="justify-self:center"><span>${reset ? 'Ruaj dhe hyr' : 'Hyr'}</span><i>→</i></button>
+    ${!reset ? '<button type="button" class="fine" data-forgot style="justify-self:center;text-decoration:underline">Harrova fjalëkalimin</button>' : (S.adminHash ? '<button type="button" class="fine" data-back style="justify-self:center">← Kthehu te hyrja</button>' : '')}
+    <button type="button" class="fine" data-x style="justify-self:center">Anulo</button>
+  </form>`;
+  show();
+  const f = $('#admLogin'); (f.code || f.p).focus();
+  $('[data-x]', f).onclick = hide;
+  const fg = $('[data-forgot]', f); if (fg) fg.onclick = () => login('reset');
+  const bk = $('[data-back]', f); if (bk) bk.onclick = () => login();
+  f.onsubmit = async e => {
+    e.preventDefault();
+    if (Date.now() < lockUntil) return V.toast(`Shumë tentativa. Provo pas ${Math.ceil((lockUntil - Date.now()) / 1000)} sekondash.`);
+    if (reset) {
+      if (!S.recoveryHash || await recHash(f.code.value.trim()) !== S.recoveryHash) {
+        if (++fails >= 5) { lockUntil = Date.now() + 60000; fails = 0; }
+        shake(f); return V.toast('Kodi rezervë është i gabuar');
+      }
+      if (f.p.value !== f.p2.value) return V.toast('Fjalëkalimet nuk përputhen');
+      S.adminHash = await sha(f.p.value); await commit();
+      V.toast('Fjalëkalimi u ruajt në këtë shfletues.');
+    } else if (await sha(f.p.value) !== S.adminHash) {
+      if (++fails >= 5) { lockUntil = Date.now() + 60000; fails = 0; }
+      shake(f); return V.toast('Fjalëkalim i gabuar');
+    }
+    fails = 0; setIn(true); V.toast('Mirë se erdhe, admin!'); panel(entry);
+  };
+}
+
+/* Ruajtje lokale + publikim automatik (nëse është aktivizuar) */
+let autoT;
+async function commit() {
+  V.DB._v = Date.now(); await V.saveDB(); V.renderAll();
+  const g = gh();
+  if (g.auto && g.token) { clearTimeout(autoT); autoT = setTimeout(() => publishGH(), 1500); }
+}
+
+V.commit = commit;
+window.vkSaveTitles = commit;
+
+/* ---------- Paneli ---------- */
+let curTab = 'care';
+function countScheduled() {
+  const ch = window.vkChroniclesAPI?.scheduled?.().length || 0;
+  const dbS = Object.keys(SCHEMA).reduce((n, k) => n + (V.DB[k] || []).filter(x => V.isScheduledFuture?.(x)).length, 0);
+  return ch + dbS;
+}
+function mapPanel(){
+  const main=$('#admMain');
+  const frame=document.createElement('iframe');
+  frame.title='Redaktimi i hartës';
+  frame.style.cssText='display:block;width:100%;height:100%;border:0;min-height:420px';
+  main.style.padding='0';
+  main.replaceChildren(frame);
+  frame.onload=()=>{
+    if(!frame.isConnected || !isIn())return;
+    const {port1,port2}=new MessageChannel();
+    port1.onmessage=async({data:p})=>{
+      if(!frame.isConnected || !isIn() || curTab!=='atlas')return;
+      if(p?.type==='water'){
+        const before=V.DB.waterEdits||[];
+        try{
+          const {id,kind,name,points,deleted}=p.row;
+          const added=/^new-[a-z0-9-]{1,80}$/i.test(id);
+          if(typeof id!=='string'||(!added&&!/^(stream|river)-\d+$/.test(id)))throw Error();
+          const next=before.filter(x=>x.id!==id);
+          if(deleted===true){
+            if(!added)next.push({id,deleted:true});
+          }else{
+            const area=['lake','reservoir'].includes(kind);
+            if((!area&&!['stream','river'].includes(kind))||
+               typeof name!=='string'||!name.trim()||name.length>120||
+               !Array.isArray(points)||points.length>(added?500:10000)||
+               !points.every(pt=>Array.isArray(pt)&&pt.length===2&&pt.every(Number.isFinite)&&pt[0]>40.25&&pt[0]<40.8&&pt[1]>20.1&&pt[1]<20.95)||
+               new Set(points.map(pt=>pt.join())).size<(area?3:2))throw Error();
+            next.push({id,kind,name:name.trim(),points});
+          }
+          V.DB.waterEdits=next;
+          await commit();
+          const stored=await V.Store.get('vk_data');
+          if(JSON.stringify(stored?.waterEdits)!==JSON.stringify(next))throw Error();
+          port1.postMessage({type:'water',waterEdits:next});
+        }catch{
+          V.DB.waterEdits=before;
+          port1.postMessage({type:'water',error:'Nuk u ruajt. Kontrollo emrin, pikat e ndryshme dhe hapësirën e shfletuesit.'});
+        }
+        return;
+      }
+      if(p?.type==='outline'){
+        const previous=V.DB.villageOutline;
+        const type='outline';
+        try{
+          const g=p.geometry;
+          if(g!==null){
+            const polygons=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+            let count=0;
+            if(!['Polygon','MultiPolygon'].includes(g.type)||!Array.isArray(polygons)||!polygons.length||
+              !polygons.every(poly=>Array.isArray(poly)&&poly.length&&poly.every(ring=>Array.isArray(ring)&&ring.length>=4&&ring.every(pt=>
+                ++count<=80000&&Array.isArray(pt)&&pt.length===2&&pt.every(Number.isFinite)&&pt[0]>20.35&&pt[0]<20.8&&pt[1]>40.32&&pt[1]<40.7)&&ring[0].join()===ring.at(-1).join())))throw Error();
+            const inside=ring=>ring.reduce((hit,[x,y],i)=>{
+              const [a,b]=ring[(i+1)%ring.length];
+              return (y>40.5246)!==(b>40.5246)&&20.5828<(a-x)*(40.5246-y)/(b-y)+x?!hit:hit;
+            },false);
+            if(!polygons.some(poly=>inside(poly[0])&&!poly.slice(1).some(inside)))throw Error();
+            const extent=polygons.flat(2);
+            if(extent.some(([x,y])=>Math.abs(x-20.5828)>.125||Math.abs(y-40.5246)>.095))throw Error();
+            V.DB.villageOutline={type:g.type,coordinates:g.coordinates};
+          }else delete V.DB.villageOutline;
+          await commit();
+          const stored=await V.Store.get('vk_data');
+          if(JSON.stringify(stored?.villageOutline)!==JSON.stringify(V.DB.villageOutline))throw Error();
+          port1.postMessage({type,geometry:V.DB.villageOutline||null});
+        }catch{
+          V.DB.villageOutline=previous;
+          port1.postMessage({type,error:'Kufiri nuk u ruajt. Kontrollo poligonin dhe koordinatat e Vithkuqit.'});
+        }
+        return;
+      }
+      if(!p || !/^(p-\d+-\d+|new-[a-f0-9-]+)$/.test(p.id) ||
+        !['Lagje','Kisha','Manastire','Kroje','Ura','Toponime','Objekte','HEC','Fshat'].includes(p.cat) ||
+        !['unknown','current','old','both'].includes(p.period) ||
+        !Array.isArray(p.xy) || p.xy.length!==2 || !p.xy.every(Number.isFinite) ||
+        typeof p.name!=='string' || !p.name.trim() || p.name.length>120 || typeof p.notes!=='string' || p.notes.length>1600){
+        port1.postMessage({error:'Kontrollo emrin dhe të dhënat e pikës.'});return;
+      }
+      const extra={};
+      if(p.cat==='Lagje'){
+        if(typeof p.history!=='string'||p.history.length>6000||!Array.isArray(p.photos)||p.photos.length>24||
+            p.photos.some(ph=>!ph||typeof ph.caption!=='string'||ph.caption.length>200||typeof ph.src!=='string'||ph.src.length>9000000||
+            !/^(?:data:image\/jpeg;base64,[a-zA-Z0-9+/=]+|(?:media\/foto|assets\/uploads)\/[\w-]+\.(?:jpe?g|png|webp))$/.test(ph.src))){
+          port1.postMessage({error:'Kontrollo fotot dhe historikun.'});return;
+        }
+        extra.history=p.history;extra.photos=p.photos.map(({src,caption})=>({src,caption}));
+      }
+      const before=V.DB.atlasEdits||[];
+      const {id,cat,period,name,notes,xy}=p;
+      V.DB.atlasEdits=[...before.filter(x=>x.id!==id),{id,cat,period,name,notes,xy,...extra}];
+      try{
+        await commit();
+        const saved=await V.Store.get('vk_data');
+        if(JSON.stringify(saved?.atlasEdits)!==JSON.stringify(V.DB.atlasEdits))throw Error();
+        port1.postMessage({edits:V.DB.atlasEdits,id});
+      }catch{
+        V.DB.atlasEdits=before;
+        port1.postMessage({error:'Ruajtja nuk u krye. Kontrollo hapësirën e shfletuesit.'});
+      }
+    };
+    frame.contentWindow.postMessage({type:'vk-atlas',waterEdits:V.DB.waterEdits||[],quarters:V.DB.quarters,textChoices:V.DB.textChoices,textVersions:V.DB.textVersions,outline:V.DB.villageOutline,edits:V.DB.atlasEdits||[]},location.protocol==='file:'?'*':location.origin,[port2]);
+  };
+  frame.src='harta.html?niveli=fshat&panel=1';
+}
+
+function editorialPanel(){
+  const root=$('#admMain');
+  root.innerHTML='<div class="adm-bar"><h2>Tekstet e redaksisë</h2></div>';
+  const rows=window.VKEditorial.merge(V.DB);
+  const summary=document.createElement('p');
+  summary.setAttribute('role','status');
+  function updateSummary(){
+    const count=rows.filter(r=>r.conflict).length;
+    summary.textContent=count?'Tekste me dy versione · '+count+'. Zgjidh cilin të ruash ose bashkoji në fushën e redaktimit.'
+      :'Nuk ka përplasje mes teksteve. Ndryshimet e pavarura shfaqen automatikisht.';
+  }
+  updateSummary();
+  root.append(summary);
+  let saving=false;
+  for(const row of rows.sort((a,b)=>Number(b.conflict)-Number(a.conflict))){
+    const {obj,item,key,k,stamp}=row;
+    const el=document.createElement('details');el.className='adm-card';el.open=row.conflict;
+    const title=document.createElement('summary');title.style.cursor='pointer';
+    const name=item.name+' · '+({history:'Historiku',bio:'Biografia',short:'Përmbledhja'}[k]);
+    title.textContent=name+(row.conflict?' · Dy versione':' · Në rregull');
+    el.append(title);
+    const form=document.createElement('div');form.className='adm-form';
+    const textBox=(name,value,locked)=>{
+      const label=document.createElement('label');label.textContent=name;
+      const box=document.createElement('textarea');box.readOnly=locked;box.rows=6;box.value=value;
+      label.append(box);form.append(label);return box;
+    };
+    let old=obj[k]||'';
+    const local=textBox('Teksti i faqes',old,true);
+    textBox('Teksti nga redaksia',item[k],true);
+    const result=textBox('Versioni që do të ruhet',old,false);
+    const actions=document.createElement('div');actions.className='adm-actions';form.append(actions);
+    function button(name,handler){
+      const btn=document.createElement('button');btn.type='button';btn.className='btn btn--ghost btn--sm';
+      btn.textContent=name;btn.onclick=handler;actions.append(btn);
+    }
+    button('Përdor tekstin e faqes',()=>result.value=old);
+    button('Përdor tekstin e redaksisë',()=>result.value=item[k]);
+    button('Ruaj zgjedhjen',async()=>{
+      if(saving || !isIn() || !root.isConnected)return;
+      if(!result.value.trim() || obj[k]!==old)return V.toast('Rihap tekstin dhe kontrollo versionin aktual.');
+      if(k==='history' && result.value.length>6000)return V.toast('Historiku mund të ketë deri në 6000 shenja.');
+      saving=true;
+      const db=V.DB, previous=db._v;
+      const choices=db.textChoices,versions=db.textVersions;
+      try{
+        const saved=await V.Store.get('vk_data');
+        if((saved?._v||0)>Math.max(previous||0,db._published||0))return V.toast('Ka ndryshime më të reja në një dritare tjetër. Rifresko faqen para ruajtjes.');
+        if(!root.isConnected || db!==V.DB || previous!==db._v || obj[k]!==old || !isIn())return;
+        obj[k]=result.value.trim();
+        db.textChoices={...choices,[key]:stamp};
+        db.textVersions={...versions,[key]:stamp};
+        await commit();
+        const stored=await V.Store.get('vk_data');
+        if(stored?._v!==db._v || stored?.textChoices?.[key]!==stamp)throw Error();
+        old=local.value=result.value=obj[k];
+        row.conflict=false;el.open=false;title.textContent=name+' · U ruajt';
+        updateSummary();V.toast('Teksti u ruajt');
+      }catch{
+        obj[k]=old;db.textChoices=choices;db.textVersions=versions;db._v=previous;V.renderAll();
+        V.toast('Ruajtja nuk u konfirmua. Kontrollo versionin në shfletues.');
+      }finally{saving=false;}
+    });
+    el.append(form);root.append(el);
+  }
+}
+
+function panel(tab = curTab) {
+  curTab = tab;
+  const D = V.DB;
+  const schN = countScheduled();
+  const tabs = Object.entries(SCHEMA).map(([k, s]) => `<button data-tab="${k}" class="${k === tab ? 'on' : ''}">${s.icon} ${s.label}<small>${(D[k] || []).length}</small></button>`).join('');
+  root.innerHTML = `<aside class="adm-side"><h3>Vithkuqi</h3><small class="adm-label">REDAKSIA</small>
+    <button class="adm-pub ${pubBusy ? 'busy' : ''}" data-act="pub">☁️ ${pubBusy ? 'Duke publikuar…' : 'Ruaj & Publiko'}</button>
+    <button data-tab="care" class="${tab==='care'?'on':''}">Përmbledhja</button>
+    <button data-tab="agjent" class="${tab==='agjent'?'on':''}">Agjenti &amp; Instagram</button>
+    <button data-tab="auto"  class="${tab === 'auto' ? 'on' : ''}">⚡ Kronikat &amp; Skedulimi${schN ? `<small>🕒 ${schN}</small>` : ''}</button>
+    <button data-tab="titles" class="${tab==='titles'?'on':''}">Aa · Emrat dhe tekstet</button>
+    <button data-tab="editorial" class="${tab==='editorial'?'on':''}">✎ Tekstet e redaksisë</button>
+    <button data-tab="atlas" class="${tab==='atlas'?'on':''}">⌖ Harta · Vendndodhjet</button>
+    ${tabs}
+    <button data-tab="moderim" class="${tab === 'moderim' ? 'on' : ''}">🛡️ Moderim<small>${V.USER.forum.length}</small></button>
+    <button data-tab="settings" class="${tab === 'settings' ? 'on' : ''}">⚙️ Cilësimet & Profili</button>
+    <button data-tab="publish" class="${tab === 'publish' ? 'on' : ''}">🚀 Publikimi</button>
+    <span class="sp"></span>
+    <button data-act="site">👁️ Shiko faqen</button>
+    <button data-act="logout">⏻ Dil</button></aside>
+    <section class="adm-main" id="admMain"></section>`;
+  show();
+  $('.adm-side', root).onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.tab) return panel(b.dataset.tab);
+    if (b.dataset.act === 'pub') return quickPublish();
+    if (b.dataset.act === 'site') return hide();
+    if (b.dataset.act === 'logout') { if (PUBLIC) { activeToken = ''; liveSha = ''; try { localStorage.removeItem(TOK_KEY); } catch {} } setIn(false); hide(); V.toast('Dole nga paneli'); }
+  };
+  if (tab === 'care') window.VKCare($('#admMain')); else if(tab==='agjent') window.VKAgentPanel($('#admMain'),V,isIn); else if (tab === 'atlas') mapPanel(); else if (tab === 'titles') window.VKTextAdmin($('#admMain')); else if (tab === 'editorial') editorialPanel(); else if (tab === 'auto') autoHub(); else if (SCHEMA[tab]) list(tab); else if (tab === 'settings') settings(); else if (tab === 'publish') publish(); else moderim();
+}
+
+function thumbOf(it) { const s = it.image || it.cover || it.portrait || it.thumb || (it.type === 'photo' ? it.src : ''); return s && !/^data:video/.test(s) ? s : ''; }
+
+const galleryRooms = window.VKFloorPlan.wings;
+const galleryModes = new Map([
+  ['auto','Automatikisht sipas koleksionit'],
+  ...galleryRooms.map(({title},i) => ['auto-'+(i+1),title])
+]);
+// Vetëm vendet e rezervuara në sallat e para kanë nga një pronar.
+const gallerySlots = new Map(['Ikonostasi','Dorëshkrimi','Veshja qendrore'].flatMap((center, room) =>
+  [center,'Korniza 1','Korniza 2','Korniza 3','Korniza 4','Vitrina 1','Vitrina 2']
+    .map((name,i) => [(room+1)+'-'+(i+1), galleryRooms[room].title+' · '+name])
+));
+const museumKey=value=>String(value??'').trim().normalize('NFC').toLowerCase();
+const inventoryOwner=(item,rows=V.DB.museum)=>{
+  const code=museumKey(item.inventoryNo);
+  return code && (rows||[]).find(row=>row.id!==item.id && museumKey(row.inventoryNo)===code);
+};
+function galleryLabel(item) {
+  const mode=item.gallerySlot==='auto'?'3D':galleryModes.has(item.gallerySlot)?'3D · '+galleryModes.get(item.gallerySlot):gallerySlots.get(item.gallerySlot)||'Vetëm në arkiv';
+  const number=String(item.inventoryNo??'').trim();
+  return [number && 'Nr. '+number,item.category,item.exhibition,item.year,mode].filter(Boolean).join(' · ');
+}
+function filterMuseum(main) {
+  const input=$('[data-museum-find]',main), count=$('output',main);
+  const key=value=>museumKey(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const records=[...$$('.adm-list .adm-row',main)].map(row=>[row,key($('div',row).textContent)]);
+  input.oninput=()=>{
+    const words=key(input.value).split(/\s+/);
+    let shown=0;
+    for(const [row,text] of records){
+      row.hidden=!words.every(word=>text.includes(word));
+      if(!row.hidden)shown++;
+    }
+    count.textContent=shown||!records.length?shown+' / '+records.length:'Nuk u gjet asnjë objekt.';
+  };
+  input.oninput();
+}
+const galleryOwner = (slot, id, rows = V.DB.museum) => (rows || []).find(o => o.gallerySlot === slot && o.id !== id);
+function galleryError(item, rows) {
+  if (!item.gallerySlot) return '';
+  const fixed = gallerySlots.has(item.gallerySlot);
+  if (!fixed && !galleryModes.has(item.gallerySlot)) return 'Zgjidh një vend të vlefshëm në muze.';
+  if (!/^(?:data:image\/(?:jpeg|webp|gif|png);base64,[a-z0-9+/]+=*|(?:assets|media|materiale)\/(?!.*\.\.).+\.(?:jpe?g|webp|gif|png))$/i.test(item.image || ''))
+    return 'Ngarko një foto për muzeun 3D ose zgjidh “Vetëm në arkiv”.';
+  if (fixed && galleryOwner(item.gallerySlot, item.id, rows)) return 'Ky vend është zënë. Zgjidh një vend tjetër.';
+  return '';
+}
+
+const coverGuide = '<p class="fine">Ballina ka një fotografi të vetme. Ngarko foton dhe ruaje për ta zëvendësuar. Për ikona fetare mund të zgjedhësh pamjen e plotë.</p>';
+function list(col) {
+  const s = SCHEMA[col], items = V.DB[col] || [];
+  if(col==='covers'){
+    const current=items.find(c=>!c.private&&!c.draft&&c.image);
+    const legacy=V.DB.settings.heroImage;
+    return edit(col,current?.id,current?null:{image:legacy&&legacy!=='assets/img/ballina.webp'?legacy:'media/foto/DLdlKyvo762_slide_1.webp'});
+  }
+  const main = $('#admMain');
+  main.innerHTML = `<div class="adm-bar"><h2>${s.icon} ${s.label}</h2><div style="display:flex;gap:8px;flex-wrap:wrap">
+    ${col === 'materials' ? '<label class="btn btn--ghost" style="cursor:pointer"><span>📚 Ngarko disa PDF njëherësh</span><input type="file" accept="application/pdf,.pdf" multiple hidden data-bulk></label>' : ''}
+    <button class="btn btn--primary" data-new><span>Shto të re</span><i>+</i></button></div></div>
+    ${col === 'museum' ? '<div class="adm-museum-find"><input type="search" data-museum-find aria-label="Kërko në regjistrin e muzeut" placeholder="Kërko titull, nr. inventari ose ekspozitë…"><output class="fine"></output><a class="btn btn--ghost btn--sm" href="index.html?faqja=muzeu&amp;tur=3d" target="_blank" rel="noopener">Hap turin 3D ↗</a></div>' : ''}
+    <div class="adm-list">${items.length ? [...items].reverse().map(it => {
+      const samp = V.isSampleItem?.(it, col), sch = V.isScheduledFuture?.(it);
+      return `<div class="adm-row"${samp || sch ? ' style="border-style:dashed;opacity:.88"' : ''}>
+      ${thumbOf(it)?`<img ${col==='museum'?'loading="lazy" decoding="async"':''} src="${esc(thumbOf(it))}" alt="">`:'<span></span>'}<div><b>${esc(it[s.title] || '(pa titull)')}</b><span>${sch ? `<em style="color:#90b8ff;font-style:normal;font-weight:700">🕒 Skeduluar: ${esc(V.fmtSched(it.publishAt))}</em> · ` : ''}${samp ? '<em style="color:var(--ember);font-style:normal;font-weight:700">👁 Shembull (i fshehur për vizitorët)</em> · ' : ''}${col === 'museum' ? esc(galleryLabel(it)) : esc(it.date || it.category || it.type || it.year || '')}</span></div>
+      <button data-edit="${it.id}" title="Ndrysho">✎</button><button data-del="${it.id}" title="Fshi">🗑</button></div>`;
+    }).join('') : '<div class="empty">Bosh. Shto të parin!</div>'}</div>`;
+  if(col==='museum')filterMuseum(main);
+  main.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+
+    if (b.hasAttribute('data-new')) edit(col);
+    else if (b.dataset.edit) edit(col, b.dataset.edit);
+    else if (b.dataset.del) remove(col, b.dataset.del);
+  };
+  const bulk = $('[data-bulk]', main);
+  if (bulk) bulk.onchange = async e => {
+    const files = [...e.target.files]; if (!files.length) return;
+    let n = 0;
+    for (const fl of files) {
+      V.toast(`Duke përpunuar ${fl.name}…`);
+      let pdf, cover = '', pages = 0;
+      try { pdf = await storeBig(fl); } catch { V.toast(`${fl.name}: nuk u ruajt (hapësira plot?)`); continue; }
+      try { const th = await V.pdfThumb(fl); cover = th.cover; pages = th.pages; } catch {}
+      const kind = kindFromFile(fl.name);
+      V.DB.materials ||= [];
+      V.DB.materials.push({ id: V.uid(), title: titleFromFile(fl.name), kind, about: '', date: new Date().toISOString().slice(0, 10), pdf, cover, pages, description: '', download: kind === 'Fletëpalosje' });
+      n++;
+    }
+    if (n) { await commit(); V.toast(`✓ U shtuan ${n} PDF — kontrollo titujt dhe llojin`); }
+    panel('materials');
+  };
+}
+
+async function remove(col, id) {
+  const it = (V.DB[col] || []).find(x => x.id === id); if (!it) return;
+  if (!confirm(`Ta fshij "${it[SCHEMA[col].title] || 'këtë'}"? Ky veprim nuk kthehet pas.`)) return;
+  V.DB[col] = V.DB[col].filter(x => x.id !== id); await commit(); V.toast('U fshi');
+  if (root.classList.contains('open')) panel(col);
+}
+
+/* ---------- Fushat e formularit ---------- */
+const blobs = {};   // skedarë të ngarkuar (dataURL) sipas çelësit të fushës
+const htmls = {};   // prezantime HTML të ngarkuara (tekst); '' = hequr
+let rowSeq = 0;
+
+function imgBox(key, label, v, accept = 'image/*', name = '') {
+  const isVid = /^data:video|\.(mp4|webm|mov)(\?|$)/i.test(v || '');
+  const prev = key==='audio'?'<audio controls preload="none" '+(v&&/^(data:audio\/|assets\/|media\/)/.test(v)?'src="'+esc(v)+'"':'hidden')+'></audio>':v && !/^https?:\/\/(www\.)?(youtu|instagram)/.test(v) ? (isVid ? `<video src="${esc(v)}" muted></video>` : `<img src="${esc(v)}" alt="">`) :  '<img hidden alt="">' ;
+  if (String(v || '').startsWith('data:')) blobs[key] = v;
+  return `${label ? `<label>${label}</label>` : ''}<div class="adm-img" data-imgfield="${key}">${prev}
+    <label class="btn btn--ghost btn--sm"><span>📷 Ngarko</span><input type="file" accept="${accept}"></label>
+    <input type="text" ${name ? `name="${name}"` : 'data-f="image"'} value="${esc(String(v || '').startsWith('data:') ? '' : v || '')}" placeholder="ose ngjit një link…">
+    <button type="button" class="btn btn--ghost btn--sm" data-clear><span>Hiq</span></button></div>`;
+}
+
+function rowHTML(k, r = {}) {
+  const key = 'r' + (++rowSeq);
+  return `<div class="adm-li" data-key="${key}"><div class="adm-li__head"><b>Foto ose video</b>
+    <button type="button" data-up title="Lart">↑</button><button type="button" data-down title="Poshtë">↓</button><button type="button" data-rm title="Hiq">✕</button></div>
+    <input data-f="caption" placeholder="Diçitura" value="${esc(r.caption || '')}">
+    ${imgBox(`${k}:${key}`, '', r.image || '', 'image/*,video/mp4,video/webm')}</div>`;
+}
+
+function fieldHTML([k, label, type, req, opts], val, ownerId) {
+  const v = val ?? '';
+  const r = req ? 'required' : '';
+  switch (type) {
+    case 'textarea': return `<label>${label}<textarea name="${k}" rows="3" ${r}>${esc(v)}</textarea></label>`;
+    case 'longtext': return `<label>${label}<textarea class="long" name="${k}" rows="10" ${r}>${esc(v)}</textarea></label>`;
+    case 'check': return `<label class="chk"><input type="checkbox" name="${k}" ${v ? 'checked' : ''}>${label}</label>`;
+    case 'select': return `<label>${label}<select name="${k}">${opts.map(o => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select></label>`;
+    case 'exhibition': {
+      const names=new Map();
+      for(const row of V.DB.museum||[]){
+        const title=String(row.exhibition??'').trim();
+        if(title)names.set(museumKey(title),title);
+      }
+      const suggestions=[...names.values()].sort((a,b)=>a.localeCompare(b,'sq'));
+      return `<label>${label}<input type="text" name="${k}" value="${esc(v)}" list="admExhibitions" placeholder="Zgjidh ose shkruaj një emër të ri">
+        <datalist id="admExhibitions">${suggestions.map(name=>`<option value="${esc(name)}"></option>`).join('')}</datalist>
+        <small class="fine">Me vendosje automatike, muzeu i ndan objektet fillimisht sipas koleksionit dhe pastaj sipas emrit të ekspozitës. Koleksionet e ndryshme kanë salla të veçanta edhe kur ekspozita ka të njëjtin emër. Objektet me vend fiks qëndrojnë aty ku i ke caktuar.</small></label>`;
+    }
+    case 'gallerySlot': {
+      const placement = ownerId == null && val == null ? 'auto' : v;
+      const modes = [...galleryModes].map(([key,title]) =>
+        `<option value="${key}" ${placement === key ? 'selected' : ''}>${esc(title)}</option>`
+      );
+      const options = galleryRooms.slice(0,3).map(({title},i) => {
+        const entries = [...gallerySlots].filter(([slot]) => slot.startsWith((i+1)+'-')).map(([slot,name]) => {
+          const used = galleryOwner(slot, ownerId);
+          return `<option value="${slot}" ${slot === v ? 'selected' : ''} ${used ? 'disabled' : ''}>${esc(name)}${used ? ' · zënë' : ''}</option>`;
+        });
+        return `<optgroup label="Vend fiks · ${esc(title)}">${entries.join('')}</optgroup>`;
+      });
+      return `<label>${label}<select name="${k}"><option value="">Vetëm në arkiv</option>
+        <optgroup label="Vendosje automatike">${modes.join('')}</optgroup>${options.join('')}</select>
+        <small class="fine">Muzeu hap salla të reja kur mbushen ato ekzistuese. Me vendosje automatike sipas koleksionit, materialet pa foto mbeten në arkiv. Për veshjet mund të ngarkosh PNG me sfond transparent.</small></label>`;
+    }
+    case 'coordinate': {const n=k==='lat'?90:180;return `<label>${label}<input type="number" step="any" min="-${n}" max="${n}" name="${k}" value="${esc(v)}" ${r}></label>`;}
+    case 'place':
+    case 'person':
+    case 'subject': {
+      const entries=type==='place'?window.VKDiscover.places().map(p=>[p,p]):type==='person'?V.DB.figures.map(p=>[p.id,p.name]):window.VKDiscover.items().map(p=>[p.id,p.kind+' · '+p.title.slice(0,85)]);
+      if(v&&!entries.some(([id])=>id===v))entries.unshift([v,v]);
+      return `<label>${label}<select name="${k}" ${r}><option value="">Zgjidh…</option>${entries.map(([id,name])=>`<option value="${esc(id)}" ${id===v?'selected':''}>${esc(name)}</option>`).join('')}</select></label>`;
+    }
+    case 'audio': return imgBox(k,label,v,'audio/mpeg,audio/ogg,audio/wav,audio/mp4,audio/webm',k);
+    case 'image': return imgBox(k, label, v, 'image/*', k);
+    case 'media': return imgBox(k, label, v, 'image/*,video/*', k);
+    case 'list': {
+      const rows = Array.isArray(v) ? v : [];
+      return `<div><label>${label}</label><div class="adm-lst" data-list="${k}">${rows.map(x => rowHTML(k, x)).join('')}</div>
+        <button type="button" class="btn btn--ghost btn--sm" data-add="${k}" style="margin-top:10px"><span>+ Shto foto ose video</span></button></div>`;
+    }
+    case 'pdf': {
+      const local = /^(data|idb):/.test(String(v));
+      if (local) blobs[k] = v;
+      return `<label>${label}</label><div class="adm-img" data-pdffield="${k}">
+      <span class="fine" data-info>${v ? (local ? '✓ PDF i ruajtur në këtë pajisje (publikohet me “Ruaj & Publiko”)' : '✓ PDF i publikuar') : 'Asnjë skedar'}</span>
+      <label class="btn btn--ghost btn--sm"><span>📄 Ngarko PDF</span><input type="file" accept="application/pdf,.pdf"></label>
+      <input type="text" name="${k}" value="${esc(local ? '' : v)}" placeholder="ose ngjit linkun e PDF-së…">
+      <button type="button" class="btn btn--ghost btn--sm" data-clear><span>Hiq</span></button></div>`;
+    }
+    case 'html': return `<label>${label}</label><div class="adm-img" data-htmlfield="${k}">
+      <span class="fine" data-info></span>
+      <label class="btn btn--ghost btn--sm"><span>📄 Ngarko .html</span><input type="file" accept=".html,.htm,text/html"></label>
+      <button type="button" class="btn btn--ghost btn--sm" data-try><span>👁 Provo</span></button>
+      <button type="button" class="btn btn--ghost btn--sm" data-clear><span>Hiq</span></button></div>
+      <p class="fine">Skedari duhet të jetë një HTML i vetëm (fotot brenda tij ose me link). Nëse prezantimi ka dosje me skedarë të tjerë, hostoje dhe ngjit linkun më poshtë.</p>`;
+    default: return `<label>${label}<input type="${type === 'url' ? 'url' : type}" name="${k}" value="${esc(v)}" ${r} ${type === 'number' ? 'step="any"' : ''}></label>`;
+  }
+}
+
+/* Lexon formularin → objekt (pa e ruajtur) */
+function collect(f, fields, base) {
+  const out = { ...base };
+  fields.forEach(([k, , t]) => {
+    const el = f.elements[k];
+    if (t === 'check') out[k] = el.checked;
+    else if (t === 'number') out[k] = el.value === '' ? 0 : Number(el.value);
+    else if (t === 'image' || t==='audio' || t === 'media' || t === 'pdf') out[k] = blobs[k] || el.value.trim();
+    else if (t === 'list') out[k] = $$(`[data-list="${k}"] .adm-li`, f).map(li => ({
+      caption:$('[data-f=caption]',li).value.trim(),
+      image: blobs[`${k}:${li.dataset.key}`] || $('[data-f=image]', li).value.trim()
+    })).filter(x=>x.image);
+    else if (t === 'html') { if (k in htmls) { out[k] = htmls[k]; if (htmls[k] === '' || htmls[k]) out.file = ''; } }
+    else if (el) out[k] = el.value.trim();
+  });
+  return out;
+}
+
+/* Skedarët e mëdhenj (PDF A0/A1 etj.) ruhen si Blob në IndexedDB, jo si tekst — kështu faqja mban shumë material */
+const GH_MAX = 95 * 1048576;
+async function storeBig(file) {
+  try { navigator.storage?.persist?.(); } catch {}
+  if (file.size > GH_MAX) V.toast(`⚠️ ${file.name} është ${(file.size / 1048576).toFixed(0)} MB. GitHub pranon deri në 100 MB për skedar: ruaje PDF-në “për web” ose ngjit një link (Drive/Dropbox).`);
+  const key = 'f' + V.uid();
+  await V.Store.putFile(key, file);
+  return 'idb:' + key;
+}
+const titleFromFile = n => n.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^./, c => c.toUpperCase());
+const kindFromFile = n => /poster|afish/i.test(n) ? 'Poster' : 'Fletëpalosje';
+const readURL = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+async function resize(file, max = 1600, keepAlpha = false) {
+  const url = await readURL(file);
+  if (file.type === 'image/gif' || file.type === 'image/svg+xml') return url;
+  const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+  const sc = Math.min(1, max / Math.max(im.width, im.height));
+  const c = document.createElement('canvas'); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  if (keepAlpha && /^(image\/png|image\/webp)$/.test(file.type)) return c.toDataURL(file.type, .9);
+  return c.toDataURL('image/jpeg', max===2200 ? .91 : .84);
+}
+
+/* Lidh butonat e fotove, listave dhe HTML-ve brenda një formulari */
+function wire(f, onChange, base = {}) {
+  const wireImg = box => {
+    if (box.dataset.wired) return; box.dataset.wired = 1;
+    const k = box.dataset.imgfield, file = $('input[type=file]', box), txt = $('input[type=text]', box);
+    const setPrev = src => {
+      const old = box.querySelector('img,video,audio'); const isV = /^data:video|\.(mp4|webm|mov)(\?|$)/i.test(src);
+      const n = document.createElement(k==='audio'?'audio':isV ? 'video' : 'img'); if(k==='audio')n.controls=true; if(src) n.src = src; else n.hidden=true; if (isV) n.muted = true; old.replaceWith(n);
+    };
+    const cover=f.hasAttribute('data-covers')&&k==='image';
+    if(cover){
+      txt.hidden=true;
+      file.accept='image/jpeg,image/png,image/webp';
+      const position=()=>{
+        const preview=$('img',box);
+        const full=f.elements.iconFit.checked;
+        f.elements.focus.disabled=full;
+        if(!preview)return;
+        preview.style.objectFit=full?'contain':'cover';
+        preview.style.objectPosition=full?'center':({Majtas:'left',Djathtas:'right',Lart:'top','Poshtë':'bottom'})[f.elements.focus.value]||'center';
+      };
+      f.elements.iconFit.onchange=f.elements.focus.onchange=position;
+      position();
+      file.onchange=async()=>{
+        const upload=file.files[0]; if(!upload)return;
+        file.value='';
+        if(!['image/jpeg','image/png','image/webp'].includes(upload.type))return V.toast('Zgjidh një foto JPG, PNG ose WebP.');
+        const clear=$('[data-clear]',box);
+        file.disabled=clear.disabled=true;
+        try{
+          const src=await resize(upload,2200,true);
+          if(!f.isConnected)return;
+          if(!/^data:image\/(jpeg|png|webp);base64,/.test(src))throw new Error();
+          blobs[k]=src; txt.value='';setPrev(src);position();onChange();
+        }catch{V.toast('Fotoja nuk u lexua. Provo një skedar tjetër.');}
+        finally{file.disabled=clear.disabled=false;}
+      };
+      $('[data-clear]',box).onclick=()=>{delete blobs[k];txt.value='';setPrev('');onChange();};
+      return;
+    }
+    const museum = !!f.elements.gallerySlot;
+    if (museum && k!=='audio') file.accept='image/jpeg,image/png,image/webp,image/gif';
+    file.onchange = async () => {
+      const fl = file.files[0]; if (!fl) return;
+      if (museum) {
+        file.value='';
+        if(k!=='audio' && !/^image\/(jpeg|png|webp|gif)$/.test(fl.type))return V.toast('Zgjidh një foto JPG, PNG, WebP ose GIF.');
+        file.disabled=txt.disabled=$('[data-clear]',box).disabled=true;
+      }
+      try {
+        let src;
+        if(k==='audio'){
+          if(!/^audio\/(mpeg|ogg|wav|x-wav|mp4|webm)$/.test(fl.type)||fl.size>12e6)return V.toast('Zgjidh një regjistrim zanor deri në 12 MB.');
+          src=await readURL(fl);
+        } else if (fl.type.startsWith('video/')) {
+          if (fl.size > 25e6) return V.toast('Video shumë e madhe (>25MB). Ngarkoje në YouTube dhe ngjit linkun.');
+          src=await readURL(fl);
+        } else src=await resize(fl,1600,museum);
+        if(!box.isConnected)return;
+        blobs[k]=src;
+        txt.value = ''; setPrev(blobs[k]); V.toast('Skedari u ngarkua'); onChange();
+      } catch { V.toast('Nuk u lexua skedari'); }
+      finally { if(museum)file.disabled=txt.disabled=$('[data-clear]',box).disabled=false; }
+    };
+    txt.oninput = () => { delete blobs[k]; setPrev(/youtu|^$/i.test(txt.value)?'':txt.value); onChange(); };
+    $('[data-clear]', box).onclick = () => { delete blobs[k]; txt.value = ''; setPrev(''); onChange(); };
+  };
+  $$('[data-imgfield]', f).forEach(wireImg);
+
+  $$('[data-pdffield]', f).forEach(box => {
+    const k = box.dataset.pdffield, info = $('[data-info]', box), txt = $('input[type=text]', box);
+    $('input[type=file]', box).onchange = async e => {
+      const fl = e.target.files[0]; if (!fl) return;
+      info.textContent = 'Duke ruajtur PDF-në…';
+      try { blobs[k] = await storeBig(fl); } catch { return V.toast('Nuk u ruajt skedari — hapësira e pajisjes mund të jetë plot'); }
+      txt.value = '';
+      const t = f.elements.title; if (t && !t.value) t.value = titleFromFile(fl.name);
+      try {
+        const th = await V.pdfThumb(fl);
+        info.textContent = `✓ ${fl.name} · ${(fl.size / 1048576).toFixed(1)} MB · ${th.pages} faqe`;
+        f.dataset.pages = th.pages;
+        // kopertina automatike nga faqja e parë
+        const cb = $('[data-imgfield="cover"]', f);
+        if (cb && !blobs.cover && !f.elements.cover.value) { blobs.cover = th.cover; const im = cb.querySelector('img,video'); const n = document.createElement('img'); n.src = th.cover; im.replaceWith(n); }
+      } catch { info.textContent = `✓ ${fl.name} (kopertina nuk u krijua dot — shto një foto)`; }
+      onChange();
+    };
+    txt.oninput = () => { delete blobs[k]; onChange(); };
+    $('[data-clear]', box).onclick = () => { delete blobs[k]; txt.value = ''; info.textContent = 'Asnjë skedar'; onChange(); };
+  });
+  // Fletëpalosjet lejojnë shkarkimin si parazgjedhje, posterat jo
+  const kindSel = f.elements.kind, dl = f.elements.download;
+  if (kindSel && dl && kindSel.tagName === 'SELECT') kindSel.addEventListener('change', () => { dl.checked = kindSel.value === 'Fletëpalosje'; onChange(); });
+
+  $$('[data-htmlfield]', f).forEach(box => {
+    const k = box.dataset.htmlfield, info = $('[data-info]', box);
+    const cur = () => (k in htmls ? htmls[k] : base[k]) || '';
+    const upd = () => { const h = cur(); info.textContent = h ? `✓ Prezantim i ngarkuar (${Math.round(h.length / 1024)} KB)` : (base.file && !(k in htmls) ? `✓ Publikuar: ${base.file}` : 'Asnjë skedar'); };
+    upd();
+    $('input[type=file]', box).onchange = async e => {
+      const fl = e.target.files[0]; if (!fl) return;
+      htmls[k] = await fl.text(); upd(); V.toast('Prezantimi u ngarkua'); onChange();
+    };
+    $('[data-try]', box).onclick = () => {
+      const h = cur(); const d = collect(f, SCHEMA[curTab]?.fields || [], base);
+      if (h || d.file || d.link) V.openViewer({ ...d, html: h }); else V.toast('Ngarko fillimisht një skedar');
+    };
+    $('[data-clear]', box).onclick = () => { htmls[k] = ''; upd(); onChange(); };
+  });
+
+  f.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.add) { const lst = $(`[data-list="${b.dataset.add}"]`, f); lst.insertAdjacentHTML('beforeend', rowHTML(b.dataset.add)); $$('[data-imgfield]', lst).forEach(wireImg); onChange(); }
+    const li = b.closest('.adm-li'); if (!li) return;
+    if (b.hasAttribute('data-rm')) { li.remove(); onChange(); }
+    if (b.hasAttribute('data-up') && li.previousElementSibling) { li.previousElementSibling.before(li); onChange(); }
+    if (b.hasAttribute('data-down') && li.nextElementSibling) { li.nextElementSibling.after(li); onChange(); }
+  });
+  f.addEventListener('input', onChange);
+  f.addEventListener('change', onChange);
+}
+
+/* ---------- Editori me pamje live (preview i editueshëm) ---------- */
+function edit(col, id, draft) {
+  const s = SCHEMA[col]; const it = id ? V.DB[col].find(x => x.id === id) : null;
+  const base = draft || it || (col==='covers' ? {} : { date: new Date().toISOString().slice(0, 10), author: col === 'articles' ? 'Redaksia' : 'Admin', status: 'Aktive', ...(col === 'materials' ? { kind: 'Fletëpalosje', download: true } : {}) });
+  Object.keys(blobs).forEach(k => delete blobs[k]); Object.keys(htmls).forEach(k => delete htmls[k]);
+  const pv = V.detail[col];
+  const main = $('#admMain');
+  main.innerHTML = `<div class="adm-bar"><h2>${it ? 'Ndrysho' : 'Shto'} · ${s.label}</h2></div>
+    <div class="adm-edit ${pv ? '' : 'nopv'}" data-view="form">
+      ${pv ? `<div class="adm-tabs"><div class="seg"><button type="button" class="on" data-v="form">✎ Formulari</button><button type="button" data-v="pv">👁 Pamja</button></div></div>` : ''}
+      <form class="adm-form" id="admForm" ${col==='covers'?'data-covers':''}>${col==='covers'?coverGuide:''}${s.fields.map(f => fieldHTML(f, base[f[0]], it?.id)).join('')}
+        <div class="adm-actions"><button class="btn btn--primary"><span>Ruaj</span><i>✓</i></button>
+        <button type="button" class="btn btn--ghost" data-savepub><span>☁️ Ruaj & Publiko</span></button>
+        <button type="button" class="btn btn--ghost" data-back><span>Anulo</span></button>
+        ${it && col!=='covers' ? '<button type="button" class="btn btn--ghost" data-delete><span>🗑 Fshi</span></button>' : ''}</div></form>
+      ${pv ? `<div class="adm-pv"><div class="adm-pv__bar"><span>👁 Pamja live</span><i>Kliko tekstin për ta ndryshuar direkt</i></div><div class="adm-pv__body ${['investments', 'promos'].includes(col) ? 'cards' : ''}" id="admPv"></div></div>` : ''}
+    </div>`;
+  main.onclick = null;
+  const f = $('#admForm'), wrap = $('.adm-edit', main);
+  $$('.adm-tabs button', main).forEach(b => b.onclick = () => { wrap.dataset.view = b.dataset.v; $$('.adm-tabs button', main).forEach(x => x.classList.toggle('on', x === b)); renderPv(); });
+  $('[data-back]', f).onclick = () => panel(col);
+  if (it && col!=='covers') $('[data-delete]', f).onclick = () => remove(col, it.id);
+
+  // Pamja live
+  let pvT;
+  const renderPv = () => {
+    if (!pv) return;
+    const box = $('#admPv'); if (!box) return;
+    const d = collect(f, s.fields, base); d.id = d.id || 'draft';
+    if (col === 'churches' && !d.html && base.html && !('html' in htmls)) d.html = base.html;
+    box.innerHTML = pv(d);
+    $$('[data-reveal]', box).forEach(x => x.classList.add('in'));
+    $$('.meter i', box).forEach(m => m.style.transform = `scaleX(${m.dataset.pct / 100})`);
+    $$('[data-bind]', box).forEach(el => {
+      try { el.contentEditable = 'plaintext-only'; } catch { el.contentEditable = 'true'; }
+      if (el.contentEditable !== 'plaintext-only') el.contentEditable = 'true';
+      el.addEventListener('input', () => setField(f, el.dataset.bind, el.innerText.replace(/\n{3,}/g, '\n\n').replace(/^“|”$/g, '').trim()));
+    });
+  };
+  wire(f, () => { clearTimeout(pvT); pvT = setTimeout(renderPv, 160); }, base);
+  renderPv();
+
+  const save = async () => {
+    if (!f.reportValidity()) return false;
+    const out = collect(f, s.fields, it ? { ...it } : { ...base, id: base.id || V.uid() });
+    if (!out.id) out.id = V.uid();
+    if(col==='covers'){
+      const photo=$('input[type=file]',f);
+      if(photo.disabled){V.toast('Prit të përfundojë ngarkimi i fotos.');return false;}
+      if(out.theme==='Automatike')out.theme='';
+      if(!out.image){photo.focus();V.toast('Ngarko foton e kopertinës.');return false;}
+      delete out.from;delete out.until;delete out.annual;
+    }
+    if (col === 'museum' && inventoryOwner(out)) {
+      f.elements.inventoryNo.focus();
+      V.toast('Ky numër inventari i përket një objekti tjetër.');
+      return false;
+    }
+    if (col === 'museum' && $('input[type=file]:disabled',f)) {
+      V.toast('Prit të përfundojë ngarkimi i materialit.');
+      return false;
+    }
+    if (col === 'museum' && out.gallerySlot) {
+      if (!out.image && out.gallerySlot === 'auto') out.gallerySlot = '';
+      const error = galleryError(out);
+      if (error) { f.elements.gallerySlot.focus(); V.toast(error); return false; }
+    }
+    if (col === 'forum' && !out.replies) out.replies = [];
+    if (f.dataset.pages) out.pages = +f.dataset.pages;
+    if (col === 'news' && out.featured) V.DB.news.forEach(n => { if (n.id !== out.id) n.featured = false; });
+    V.DB[col] ||= [];
+    if (it) V.DB[col][V.DB[col].indexOf(it)] = out; else V.DB[col].push(out);
+    try { await commit(); V.toast('U ruajt ✓'); return true; } catch { V.toast('Nuk u ruajt — hapësira mund të jetë plot'); return false; }
+  };
+  f.onsubmit = async e => { e.preventDefault(); if (await save()) panel(col); };
+  $('[data-savepub]', f).onclick = async () => { if (await save()) { panel(col); quickPublish(); } };
+}
+
+// Shkruan në formular vlerën e ndryshuar direkt në pamje
+function setField(f, path, val) {
+  const p = path.split('.');
+  if (p.length === 3) {
+    const li = $$(`[data-list="${p[0]}"] .adm-li`, f)[+p[1]];
+    const el = li && $(`[data-f="${p[2]}"]`, li); if (el) el.value = val;
+    return;
+  }
+  const el = f.elements[path]; if (el && el.type !== 'file') el.value = val;
+}
+
+/* ---------- Cilësimet & Profili ---------- */
+function settings() {
+  const S = V.DB.settings, main = $('#admMain');
+  Object.keys(blobs).forEach(k => delete blobs[k]);
+  main.innerHTML = `<div class="adm-bar"><h2>⚙️ Cilësimet & Profili</h2></div>
+    <form class="adm-form" id="admSet" style="max-width:820px">${SETTINGS.map(f => fieldHTML(f, S[f[0]])).join('')}
+      <div class="adm-actions"><button class="btn btn--primary"><span>Ruaj</span><i>✓</i></button></div></form>
+    <form class="adm-card" id="admPass" style="margin-top:30px"><h3>Ndrysho fjalëkalimin</h3>
+      <input type="password" name="o" placeholder="Fjalëkalimi aktual" required autocomplete="current-password">
+      <input type="password" name="n" placeholder="Fjalëkalimi i ri (min. 6)" minlength="6" required autocomplete="new-password">
+      <button class="btn btn--ghost btn--sm" style="justify-self:start"><span>Ndrysho</span></button></form>
+    <form class="adm-card" id="admRec"><h3>Kodi rezervë</h3>
+      <p>Me këtë kod rivendos fjalëkalimin nëse e harron (“Harrova fjalëkalimin” te hyrja). Mbaje diku të sigurt.</p>
+      <input type="password" name="o" placeholder="Fjalëkalimi aktual" required autocomplete="current-password">
+      <input type="password" name="c" placeholder="Kodi rezervë i ri (min. 6 shifra/shkronja)" minlength="6" required autocomplete="off">
+      <button class="btn btn--ghost btn--sm" style="justify-self:start"><span>Ndrysho kodin</span></button></form>`;
+  main.onclick = null;
+  $('#admRec').onsubmit = async e => {
+    e.preventDefault(); const p = e.target;
+    if (await sha(p.o.value) !== S.adminHash) return V.toast('Fjalëkalimi aktual është gabim');
+    S.recoveryHash = await recHash(p.c.value.trim()); await commit(); p.reset(); V.toast('Kodi rezervë u ndryshua ✓');
+  };
+  const f = $('#admSet');
+  // pamje e menjëhershme në faqe (logo/ballina) pa pritur ruajtjen
+  wire(f, () => {});
+  f.onsubmit = async e => {
+    e.preventDefault();
+    Object.assign(S, collect(f, SETTINGS, {}));
+    await commit(); V.toast('Cilësimet u ruajtën ✓');
+  };
+  $('#admPass').onsubmit = async e => {
+    e.preventDefault(); const p = e.target;
+    if (await sha(p.o.value) !== S.adminHash) return V.toast('Fjalëkalimi aktual është gabim');
+    S.adminHash = await sha(p.n.value); await commit(); p.reset(); V.toast('Fjalëkalimi u ndryshua ✓');
+  };
+}
+
+/* ---------- Qendra e Kronikave, Skedulimit & Automatizimit ---------- */
+function autoHub() {
+  const main = $('#admMain');
+  const api = window.vkChroniclesAPI;
+  const chSched = api?.scheduled?.() || [];
+  const chAll = api?.all?.() || [];
+  const dbSched = Object.entries(SCHEMA).flatMap(([col, s]) => (V.DB[col] || []).filter(x => V.isScheduledFuture?.(x)).map(x => ({ col, label: s.label, icon: s.icon, id: x.id, title: x[s.title] || '(pa titull)', publishAt: x.publishAt })));
+
+  main.innerHTML = `<div class="adm-bar"><h2>⚡ Kronikat, Skedulimi &amp; Automatizimi</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn btn--primary" id="admNewChronicle"><span>+ Krijo / Skedulo Kronikë</span></button>
+    </div></div>
+
+    <div class="adm-card">
+      <h3>✨ Veprime Automatike me 1 Klik</h3>
+      <p>Përdor këto mjete për të rregulluar automatikisht titujt dhe citimet e gjithë arkivit.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn--ghost btn--sm" id="admAutoClean"><span>✨ Rregullo automatikisht titujt &amp; citimet</span></button>
+      </div>
+    </div>
+
+    <div class="adm-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h3>🗓️ Postime të skeduluara për më vonë (${chSched.length + dbSched.length})</h3>
+        ${chSched.length > 1 ? `<div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn btn--ghost btn--sm" data-autospace="12"><span>⏱️ Radhit çdo 12 orë</span></button>
+          <button type="button" class="btn btn--ghost btn--sm" data-autospace="24"><span>⏱️ Radhit çdo 24 orë (ora 10:00)</span></button>
+        </div>` : ''}
+      </div>
+      <p>Postimet e skeduluara fshihen për vizitorët dhe dalin <b>vetë automatikisht</b> në sekondën që vjen data dhe ora e caktuar (pasi të kesh shtypur “☁️ Ruaj &amp; Publiko”).</p>
+      <div class="adm-list">
+        ${chSched.map(p => `<div class="adm-row" style="border-style:dashed">
+          <img src="${esc(p.thumb || V.ph(p.id, ''))}" alt="">
+          <div><b>${esc(p.title)}</b><span><em style="color:#90b8ff;font-style:normal;font-weight:700">🕒 ${esc(V.fmtSched(p.publishAt))}</em> · Kronikë</span></div>
+          <button type="button" data-chpubnow="${esc(p.id)}" title="Publiko menjëherë">🚀</button>
+          <button type="button" data-chedit="${esc(p.id)}" title="Ndrysho / Riskedulo">✎</button>
+        </div>`).join('')}
+        ${dbSched.map(x => `<div class="adm-row" style="border-style:dashed">
+          <div><b>${esc(x.icon + ' ' + x.title)}</b><span><em style="color:#90b8ff;font-style:normal;font-weight:700">🕒 ${esc(V.fmtSched(x.publishAt))}</em> · ${esc(x.label)}</span></div>
+          <button type="button" data-dbpubnow="${esc(x.col)}|${esc(x.id)}" title="Publiko menjëherë">🚀</button>
+          <button type="button" data-dbedit="${esc(x.col)}|${esc(x.id)}" title="Ndrysho">✎</button>
+        </div>`).join('')}
+        ${(!chSched.length && !dbSched.length) ? '<div class="empty">Asnjë postim i skeduluar aktualisht. Shtyp “+ Krijo / Skedulo Kronikë” ose vendos datën/orën te çdo seksion.</div>' : ''}
+      </div>
+    </div>
+
+    <div class="adm-card" style="max-width:1000px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h3>📚 Kërko &amp; Redakto çdo Kronikë (${chAll.length})</h3>
+        <input id="admChSearch" placeholder="Kërko sipas titullit, datës, autorit…" style="max-width:320px;padding:9px 14px">
+      </div>
+      <div class="adm-list" id="admChList"></div>
+    </div>`;
+
+  const paintCh = (q = '') => {
+    const qq = q.trim().toLowerCase();
+    const rows = (qq ? chAll.filter(p => (p.title + ' ' + (p.body || '') + ' ' + p.date + ' ' + p.citimi).toLowerCase().includes(qq)) : chAll).slice(0, 40);
+    $('#admChList', main).innerHTML = rows.length ? rows.map(p => `<div class="adm-row">
+      <img src="${esc(p.thumb || V.ph(p.id, ''))}" alt="">
+      <div><b>${p.pinned ? '📌 ' : ''}${esc(p.title)}</b><span>${p.scheduled ? `<em style="color:#90b8ff;font-style:normal;font-weight:700">🕒 ${esc(V.fmtSched(p.publishAt))}</em> · ` : ''}${esc(p.date || '')} · ${esc(p.citimi || '')}</span></div>
+      <button type="button" data-chview="${esc(p.id)}" title="Shiko në ekran të plotë">⛶</button>
+      <button type="button" data-chedit="${esc(p.id)}" title="Edito titullin, fotot, citimin ose skedulo">✎</button>
+    </div>`).join('') : '<div class="empty">Asnjë kronikë nuk përputhet.</div>';
+  };
+  paintCh();
+  $('#admChSearch', main).oninput = e => paintCh(e.target.value);
+
+  $('#admNewChronicle', main).onclick = () => { hide(); api?.create?.(); };
+  $('#admAutoClean', main).onclick = async () => { await api?.autoCleanAll?.(); panel('auto'); };
+
+  main.onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.chedit) { hide(); api?.edit?.(b.dataset.chedit); return; }
+    if (b.dataset.chview) { hide(); api?.openCinema?.(b.dataset.chview, 0); return; }
+    if (b.dataset.chpubnow) {
+      const id = b.dataset.chpubnow;
+      V.DB.ig = V.DB.ig || {}; V.DB.ig.ov = V.DB.ig.ov || {};
+      V.DB.ig.ov[id] = { ...(V.DB.ig.ov[id] || {}), publishAt: '' };
+      const c = (V.DB.ig.custom || []).find(x => x.id === id); if (c) c.publishAt = '';
+      await commit(); V.toast('🚀 Kronika u publikua menjëherë!'); panel('auto'); return;
+    }
+    if (b.dataset.dbpubnow) {
+      const [col, id] = b.dataset.dbpubnow.split('|');
+      const it = (V.DB[col] || []).find(x => x.id === id);
+      if (it) { it.publishAt = ''; await commit(); V.toast('🚀 U publikua menjëherë!'); panel('auto'); }
+      return;
+    }
+    if (b.dataset.dbedit) {
+      const [col, id] = b.dataset.dbedit.split('|');
+      curTab = col; edit(col, id); return;
+    }
+    if (b.dataset.autospace) {
+      const hrs = +b.dataset.autospace;
+      let t = new Date();
+      if (hrs === 24) { t.setDate(t.getDate() + 1); t.setHours(10, 0, 0, 0); }
+      else { t = new Date(Date.now() + 2 * 3600000); t.setMinutes(0, 0, 0); }
+      V.DB.ig = V.DB.ig || {}; V.DB.ig.ov = V.DB.ig.ov || {};
+      chSched.forEach((p, i) => {
+        const dt = new Date(t.getTime() + i * hrs * 3600000);
+        const iso = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+        V.DB.ig.ov[p.id] = { ...(V.DB.ig.ov[p.id] || {}), publishAt: iso };
+        const c = (V.DB.ig.custom || []).find(x => x.id === p.id); if (c) c.publishAt = iso;
+      });
+      await commit(); V.toast(`⏱️ U radhitën automatikisht ${chSched.length} postime!`); panel('auto');
+    }
+  };
+}
+
+/* ---------- Moderimi ---------- */
+function moderim() {
+  const U = V.USER, main = $('#admMain');
+  const reps = Object.entries(U.replies).flatMap(([tid, arr]) => (arr || []).map((r, i) => ({ ...r, tid, i })));
+  main.innerHTML = `<div class="adm-bar"><h2>🛡️ Moderim</h2></div>
+    <div class="adm-card"><p>Këtu shfaqen temat dhe komentet e vizitorëve <b>në këtë pajisje</b>. “Mirato” i kalon në përmbajtjen zyrtare (që del te të gjithë pas publikimit).</p></div>
+    <h3 style="font-family:var(--serif);font-size:22px;margin:10px 0">Tema (${U.forum.length})</h3>
+    <div class="adm-list">${U.forum.map(t => `<div class="adm-row"><div><b>${esc(t.title)}</b><span>${esc(t.author)} · ${esc(t.type)} · ${esc(t.date)}</span></div>
+      <button data-ok="${t.id}" title="Mirato">✓</button><button data-rm="${t.id}" title="Fshi">🗑</button></div>`).join('') || '<div class="empty">Asnjë temë nga vizitorët.</div>'}</div>
+    <h3 style="font-family:var(--serif);font-size:22px;margin:24px 0 10px">Komente (${reps.length})</h3>
+    <div class="adm-list">${reps.map(r => `<div class="adm-row"><div><b>${esc(r.body)}</b><span>${esc(r.author)}</span></div>
+      <button data-rok="${r.tid}|${r.i}" title="Mirato">✓</button><button data-rrm="${r.tid}|${r.i}" title="Fshi">🗑</button></div>`).join('') || '<div class="empty">Asnjë koment nga vizitorët.</div>'}</div>`;
+  main.onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ok || b.dataset.rm) {
+      const id = b.dataset.ok || b.dataset.rm, t = U.forum.find(x => x.id === id);
+      U.forum = U.forum.filter(x => x.id !== id);
+      if (b.dataset.ok && t) { V.DB.forum.push(t); await commit(); }
+    } else {
+      const [tid, i] = (b.dataset.rok || b.dataset.rrm).split('|'); const r = U.replies[tid].splice(+i, 1)[0];
+      if (b.dataset.rok) { const t = V.DB.forum.find(x => x.id === tid) || U.forum.find(x => x.id === tid); if (t) { (t.replies ||= []).push(r); await commit(); } }
+    }
+    await V.saveUser(); V.renderAll(); panel('moderim');
+  };
+}
+
+/* =========================================================
+   PUBLIKIMI AUTOMATIK — GitHub Pages
+   Tokeni ruhet VETËM në këtë shfletues, kurrë në data.js.
+   ========================================================= */
+let activeToken = '';
+if (PUBLIC) {
+  let kept = ''; try { kept = localStorage.getItem(TOK_KEY) || ''; } catch {}
+  if (kept) activeToken = kept; else if (isIn()) setIn(false);
+}
+
+const fromB64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
+/* Versioni live i data.js. Nëse dikush tjetër (telefoni, kompjuteri ose një agjent) ka publikuar
+   pasi u hap kjo faqe, publikimi ndalet që të mos fshihen ndryshimet e tij. */
+async function liveBase() {
+  const f = await ghApi(`/contents/assets/js/data.js?ref=${encodeURIComponent(gh().branch || 'main')}`);
+  if (!f?.sha) throw new Error('data.js nuk u gjet te depoja live.');
+  const blob = await ghApi(`/git/blobs/${f.sha}`);
+  const txt = fromB64(blob.content), at = txt.indexOf('window.VK_DATA =');
+  const remote = JSON.parse(txt.slice(at + 16).trim().replace(/;\s*$/, ''));
+  if (JSON.stringify(remote) !== JSON.stringify(window.VK_DATA)) throw new Error('Faqja live ka ndryshime më të reja se kjo që ke hapur. Rifresko faqen dhe provo sërish.');
+  liveSha = f.sha;
+}
+function liveLogin() {
+  let kept = ''; try { kept = localStorage.getItem(TOK_KEY) || ''; } catch {}
+  root.innerHTML = `<form class="adm-login" id="admLogin">
+    <div style="font-family:var(--vith);font-size:64px;color:var(--ember)">𐕰</div>
+    <h2>Hyrje admini</h2>
+    <p>Vendos tokenin e GitHub-it për depon <b>${esc(LIVE.owner)}/${esc(LIVE.repo)}</b> (fine-grained, “Contents: Read and write”).</p>
+    <input type="text" name="u" value="${esc(LIVE.owner)}" autocomplete="username" hidden>
+    <input type="password" name="t" value="${esc(kept)}" placeholder="github_pat_…" required autocomplete="current-password">
+    <label class="fine" style="display:flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap"><input type="checkbox" name="keep" ${kept ? 'checked' : ''} style="width:20px;height:20px;flex:none;margin:0;accent-color:var(--ember)"> Mbaje mend në këtë pajisje</label>
+    <button class="btn btn--primary" style="justify-self:center"><span>Hyr</span><i>→</i></button>
+    <button type="button" class="fine" data-x style="justify-self:center">Anulo</button>
+  </form>`;
+  show();
+  const f = $('#admLogin'); f.t.focus();
+  $('[data-x]', f).onclick = hide;
+  f.onsubmit = async e => {
+    e.preventDefault();
+    if (Date.now() < lockUntil) return V.toast(`Shumë tentativa. Provo pas ${Math.ceil((lockUntil - Date.now()) / 1000)} sekondash.`);
+    const btn = $('button.btn', f); btn.disabled = true;
+    activeToken = f.t.value.trim();
+    lsSet('vk_gh', { ...LIVE, token: '', auto: false });
+    try {
+      const r = await ghApi('').catch(() => null);
+      if (!r) throw new Error('Tokeni nuk pranohet ose nuk ka qasje te ' + LIVE.repo + '.');
+      if (!r.permissions?.push) throw new Error('Tokeni nuk ka leje shkrimi te ' + LIVE.repo + '.');
+      await liveBase();
+    } catch (err) {
+      activeToken = ''; btn.disabled = false;
+      if (++fails >= 5) { lockUntil = Date.now() + 60000; fails = 0; }
+      shake(f); return V.toast(err.message);
+    }
+    try { f.keep.checked ? localStorage.setItem(TOK_KEY, activeToken) : localStorage.removeItem(TOK_KEY); } catch {}
+    fails = 0; setIn(true); V.toast('Mirë se erdhe, admin!'); panel(entry);
+  };
+}
+const gh = () => {
+  const cfg = lsGet('vk_gh', { owner: '', repo: '', branch: 'main', auto: false });
+  return { ...cfg, token: activeToken || '' };
+};
+let pubBusy = false;
+
+const b64Text = str => { const bytes = new TextEncoder().encode(str); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); };
+const fnv = s => { let h = 0x811c9dc5; const step = Math.max(1, Math.floor(s.length / 4000)); for (let i = 0; i < s.length; i += step) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + s.length.toString(36); };
+const extOf = mime => ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/svg+xml': 'svg', 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov', 'application/pdf': 'pdf' }[mime] || 'bin');
+const slug = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+
+async function ghApi(path, opts = {}) {
+  const g = gh();
+  const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}${path}`, {
+    ...opts, headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${g.token}`, ...(opts.body ? { 'Content-Type': 'application/json' } : {}) }
+  });
+  if (!r.ok && r.status !== 404) { let m = ''; try { m = (await r.json()).message; } catch {} throw new Error(`GitHub ${r.status}: ${m}`); }
+  return r.status === 404 ? null : r.json();
+}
+// Mbaje këtë përzgjedhje në përputhje me public_data te _burime/ndert_dist.py.
+function publicCopy(source) {
+  const now = Date.now();
+  const hidden = row => row && typeof row === 'object' && (row.private || row.draft ||
+    (row.publishAt && !(typeof row.publishAt === 'string' && Date.parse(row.publishAt) <= now)));
+  const omit = new Set(['textChoices','gazeta','_v','private','drafts','agentInbox']);
+  const secret = /^(?:adminHash|recoveryHash|password|token|accessToken|apiKey|privateKey|__proto__|constructor|prototype)$/i;
+  function copy(value) {
+    if (typeof value === 'string' && /^data:application\/pdf[;,]/i.test(value)) return '';
+    if (Array.isArray(value)) return value.filter(row => !hidden(row)).map(copy);
+    if (!value || typeof value !== 'object') return value;
+    return Object.fromEntries(Object.entries(value)
+      .filter(([key,row]) => !(value === source && omit.has(key)) && !secret.test(key) && !hidden(row))
+      .map(([key,row]) => [key,copy(row)]));
+  }
+  const data = copy(source);
+  data.settings.siteName = 'Vithkuqi___';
+  if (data.covers) {
+    data.covers = data.covers.filter(c => c.image).slice(0,1);
+    if (data.covers.length) delete data.settings.heroImage;
+  }
+  for (const col of ['materials','books']) for (const row of data[col] || []) {
+    delete row.download;
+    delete row.pdf;
+    if (/\.pdf(?:[?#]|$)/i.test(row.link || '')) delete row.link;
+  }
+  if (data.ig) {
+    const ig = data.ig, gone = new Set(ig.del || []), ok = new Set(ig.ok || []);
+    for (const [id,row] of Object.entries(source.ig.ov || {})) if (hidden(row)) gone.add(id);
+    for (const row of source.ig.custom || []) if (hidden(row) && row.id) gone.add(row.id);
+    ig.del = [...gone].sort();
+    ig.ov = Object.fromEntries(Object.entries(ig.ov || {}).filter(([id]) => !gone.has(id)));
+    ig.custom = (ig.custom || []).filter(p => !gone.has(p.id) && p.imja !== false && (!p.prit || ok.has(p.id)));
+  }
+  return data;
+}
+async function publicFile(key) {
+  if (!/^[\w.-]{1,160}$/.test(key)) throw new Error('Skedar i pavlefshëm.');
+  const file = await V.Store.getFile(key);
+  if (!file) throw new Error('Një skedar mungon në këtë pajisje. Ngarkoje sërish.');
+  if (!/^(image|video|audio)\//i.test(file.type)) throw new Error('Ky lloj skedari nuk mund të publikohet.');
+  return file;
+}
+/* Publikimi përdor Git Data API: të gjithë skedarët (deri 100 MB secili) shkojnë në NJË commit */
+async function publishGH(status) {
+  if (!isIn()) return false;
+  const g = gh();
+  if (!g.token || !g.owner || !g.repo) { V.toast('Lidh fillimisht GitHub te “Publikimi”'); panel('publish'); return false; }
+  if (pubBusy) return false;
+  pubBusy = true; refreshPubBtn();
+  const say = t => { if (status) status.textContent = t; };
+  try {
+    const DB = publicCopy(V.DB), files = [];
+    const branch = encodeURIComponent(g.branch);
+    const ref = await ghApi(`/git/ref/heads/${branch}`);
+    if (!ref) throw new Error(`Branch “${g.branch}” nuk u gjet. Ngarko fillimisht faqen në repository.`);
+    const headSha = ref.object.sha, head = await ghApi(`/git/commits/${headSha}`);
+    if (PUBLIC) {
+      if (!liveSha) await liveBase();
+      const now = await ghApi(`/contents/assets/js/data.js?ref=${headSha}`);
+      if (now?.sha !== liveSha) throw new Error('Dikush tjetër publikoi ndërkohë. Ruaj tekstin diku, rifresko faqen dhe bëje sërish ndryshimin.');
+    }
+    const blob = async (content, encoding) => (await ghApi('/git/blobs', { method: 'POST', body: JSON.stringify({ content, encoding }) })).sha;
+    const seen = new Map();
+    const add = async (path, content, encoding) => { if (seen.has(path)) return; say(`Duke ngarkuar ${path}…`); const sha = await blob(content, encoding); seen.set(path, sha); files.push({ path, mode: '100644', type: 'blob', sha }); };
+
+    // 1) Prezantimet HTML të kishave → kishat/<emri>.html
+    for (const c of DB.churches || []) {
+      if (!c.html) continue;
+      const path = `kishat/${slug(c.name) || c.id}.html`;
+      await add(path, c.html, 'utf-8'); c.file = path; c.html = '';
+    }
+    // 2) Vetëm media publike → assets/uploads/
+    const walk = async o => {
+      for (const k of Object.keys(o)) {
+        const v = o[k];
+        if (typeof v === 'string' && /^data:(image\/|video\/)/.test(v)) {
+          const path = `assets/uploads/${fnv(v)}.${extOf(v.slice(5, v.indexOf(';')))}`;
+          await add(path, v.slice(v.indexOf(',') + 1), 'base64'); o[k] = path;
+        } else if (typeof v === 'string' && v.startsWith('idb:')) {
+          const key = v.slice(4), b = await publicFile(key);
+          if (b.size > GH_MAX) throw new Error(`“${o.title || o.name || 'skedari'}” është ${(b.size / 1048576).toFixed(0)} MB. Zvogëlo skedarin ose vendos një lidhje.`);
+          const name = slug(o.title || o.name || '') || key;
+          const path = `assets/uploads/${name}-${key.slice(-5)}.${extOf(b.type)}`;
+          say(`Duke ngarkuar ${path} (${(b.size / 1048576).toFixed(1)} MB)…`);
+          const url = await readURL(b);
+          await add(path, url.slice(url.indexOf(',') + 1), 'base64'); o[k] = path;
+        } else if (v && typeof v === 'object') await walk(v);
+      }
+    };
+    await walk(DB);
+    // 3) data.js
+    const published = Date.now();
+    const d = DB; d._published = published;
+    await add('assets/js/data.js', `/* Vithkuqi___ — publikuar ${new Date().toLocaleString('sq-AL')} */\nwindow.VK_DATA = ${JSON.stringify(d, null, 1)};\n`, 'utf-8');
+    // 4) një commit i vetëm
+    say('Duke krijuar publikimin…');
+    const tree = await ghApi('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: head.tree.sha, tree: files }) });
+    const commit = await ghApi('/git/commits', { method: 'POST', body: JSON.stringify({ message: `Përditësim i faqes (${files.length} skedarë)`, tree: tree.sha, parents: [headSha] }) });
+    await ghApi(`/git/refs/heads/${branch}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) });
+    if (PUBLIC) liveSha = seen.get('assets/js/data.js') || '';
+
+    lsSet('vk_gh_last', { at: published, uploads: files.length });
+    say('✓ U publikua! Faqja përditësohet për rreth 1 minutë.');
+    V.toast('☁️ U publikua! Pas ~1 minute e shohin të gjithë.');
+    return true;
+  } catch (err) {
+    say('✕ ' + err.message); V.toast('Publikimi dështoi: ' + err.message); return false;
+  } finally { pubBusy = false; refreshPubBtn(); }
+}
+function refreshPubBtn() { const b = $('.adm-pub', root); if (b) { b.classList.toggle('busy', pubBusy); b.textContent = pubBusy ? '☁️ Duke publikuar…' : '☁️ Ruaj & Publiko'; } }
+async function quickPublish() {
+  const g = gh();
+  if (!g.token) { V.toast('Lidh GitHub në këtë sesion për të publikuar'); return panel('publish'); }
+  await publishGH($('#ghStatus'));
+}
+
+function download(name, text, type = 'text/javascript') {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
+  document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+function publish() {
+  const main = $('#admMain'), g = gh(), last = lsGet('vk_gh_last', null);
+  const size = (JSON.stringify(V.DB).length / 1048576).toFixed(2);
+  main.innerHTML = `<div class="adm-bar"><h2>🚀 Publikimi</h2></div>
+    <form class="adm-card" id="ghForm"><h3>☁️ Publikim automatik me një klik (GitHub Pages, falas)</h3>
+      <p>Lidhe panelin lokal me GitHub. Pastaj butoni <b>Ruaj & Publiko</b> i dërgon vetë ndryshimet, fotot dhe prezantimet HTML në internet.</p>
+      <div class="adm-grid2">
+        <label>Përdoruesi GitHub<input name="owner" value="${esc(g.owner)}" placeholder="p.sh. vithkuqi" autocomplete="off"></label>
+        <label>Repository<input name="repo" value="${esc(g.repo)}" placeholder="p.sh. vithkuqi-web" autocomplete="off"></label>
+        <label>Branch<input name="branch" value="${esc(g.branch || 'main')}"></label>
+        <label>Token (fine-grained, “Contents: Read and write”)<input name="token" type="password" value="${esc(g.token)}" placeholder="github_pat_…" autocomplete="off"></label>
+      </div>
+      <label class="chk" style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="auto" ${g.auto ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--ember)"> Publiko automatikisht pas çdo ruajtjeje</label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn--primary btn--sm"><span>Ruaj lidhjen</span></button>
+        <button type="button" class="btn btn--ghost btn--sm" data-test><span>Testo lidhjen</span></button>
+        <button type="button" class="btn btn--ghost btn--sm" data-pubnow><span>☁️ Publiko tani</span></button></div>
+      <span class="adm-status" id="ghStatus">${last ? `Publikimi i fundit: ${new Date(last.at).toLocaleString('sq-AL')}` : ''}</span>
+      <p class="fine">Pas ruajtjes së lidhjes, tokeni qëndron në memorie derisa të mbyllësh ose të ringarkosh faqen. Krijoje te GitHub → Settings → Developer settings → Fine-grained tokens, vetëm për këtë repository.</p>
+    </form>
+    <div class="adm-card"><h3>Publikim manual (pa GitHub)</h3>
+      <p>Të dhënat lokale zënë <b>${size} MB</b>. Shkarko <code>data.js</code> për eksportin publik. Për një kopje të plotë lokale hap “Kopjet dhe historiku”.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn--ghost btn--sm" data-exp><span>Shkarko data.js</span><i>⬇</i></button>
+      <button class="btn btn--ghost btn--sm" data-json><span>Kopjet dhe historiku</span></button>
+      <label class="btn btn--ghost btn--sm" style="cursor:pointer"><span>📂 Rikthe nga kopja</span><input type="file" accept=".json,.js" hidden data-imp></label>
+      <button class="btn btn--ghost btn--sm" data-reset><span>Rivendos</span></button></div></div>`;
+  const f = $('#ghForm'), st = $('#ghStatus');
+  const saveCfg = () => { const c = { owner: f.owner.value.trim(), repo: f.repo.value.trim(), branch: f.branch.value.trim() || 'main', token: f.token.value.trim(), auto: f.auto.checked }; activeToken = c.token; lsSet('vk_gh', { ...c, token: '' }); return c; };
+  f.onsubmit = e => { e.preventDefault(); saveCfg(); V.toast('Lidhja u ruajt ✓'); };
+  f.auto.onchange = saveCfg;
+  main.onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-test')) {
+      saveCfg(); st.className = 'adm-status'; st.textContent = 'Duke testuar…';
+      try { const r = await ghApi(''); if (!r) throw new Error('Repository nuk u gjet'); st.className = 'adm-status ok'; st.textContent = `✓ U lidh me ${r.full_name}${r.permissions && !r.permissions.push ? ' — por tokeni nuk ka leje shkrimi!' : ''}`; }
+      catch (err) { st.className = 'adm-status err'; st.textContent = '✕ ' + err.message; }
+    }
+    if (b.hasAttribute('data-pubnow')) { saveCfg(); st.className = 'adm-status'; const ok = await publishGH(st); st.className = 'adm-status ' + (ok ? 'ok' : 'err'); }
+    if (!isIn()) return;
+    if (b.hasAttribute('data-exp')) try {
+      const d = publicCopy(V.DB); d._published = Date.now();
+      const inl = async o => {
+        for (const [k,v] of Object.entries(o)) {
+          if (typeof v === 'string' && v.startsWith('idb:')) o[k] = await readURL(await publicFile(v.slice(4)));
+          else if (v && typeof v === 'object') await inl(v);
+        }
+      };
+      await inl(d);
+      if (!isIn()) return;
+      download('data.js', `/* Vithkuqi___ — të dhënat e publikuara ${new Date().toLocaleString('sq-AL')} */\nwindow.VK_DATA = ${JSON.stringify(d, null, 1)};\n`);
+      V.toast('data.js u shkarkua');
+    } catch (err) { V.toast(err.message || 'Shkarkimi dështoi.'); }
+    if (b.hasAttribute('data-json')) return window.VKCare(main,true);
+    if (b.hasAttribute('data-reset')) {
+      if (!confirm('Të fshihen të gjitha ndryshimet lokale që nuk i ke publikuar?')) return;
+      await V.Store.del('vk_data'); location.reload();
+    }
+  };
+  $('[data-imp]', main).onchange = async e => {
+    const fl = e.target.files[0]; if (!fl) return;
+    try {
+      let t = await fl.text(); t = t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1);
+      await window.VKCare.restoreLegacy(JSON.parse(t));
+    } catch (err) { V.toast(err instanceof SyntaxError ? 'Skedar i pavlefshëm' : err.message || 'Rikthimi dështoi.'); }
+    finally { e.target.value = ''; }
+  };
+}
+
+/* ---------- Butonat ✎ / ✕ mbi kartat e faqes ---------- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.admin-x button'); if (!b || !isIn()) return;
+  e.preventDefault(); e.stopPropagation();
+  const col = b.dataset.aedit || b.dataset.adel, id = b.dataset.id;
+  if (col === 'userforum') {
+    if (b.dataset.adel && confirm('Ta fshij këtë temë të vizitorit?')) { V.USER.forum = V.USER.forum.filter(x => x.id !== id); await V.saveUser(); V.renderAll(); }
+    else if (b.dataset.aedit) panel('moderim');
+    return;
+  }
+  if (b.dataset.adel) return remove(col, id);
+  panel(col); edit(col, id);
+}, true);
+})();

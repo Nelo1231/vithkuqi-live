@@ -1,0 +1,411 @@
+// Ngarkohet vetëm në dosjen private të punës.
+window.bindAtlasEditor = api => {
+  const $=id=>document.getElementById(id);
+  if(!new URLSearchParams(location.search).has('panel') || parent===window){
+    const link=document.createElement('a');
+    link.href='index.html#admin-harta';link.textContent='Redakto hartën · Admin';
+    link.style.cssText='display:block;padding:7px 6px 0;color:#b9c7c2';
+    document.querySelector('aside footer').append(link);
+    try{
+      const req=indexedDB.open('vithkuqi');
+      req.onupgradeneeded=()=>req.transaction.abort();
+      req.onsuccess=()=>{
+        const db=req.result;
+        if(db.objectStoreNames.contains('kv')){
+          const get=db.transaction('kv').objectStore('kv').get('vk_data');
+          get.onsuccess=()=>{
+            const saved=get.result;
+            if(saved?.waterEdits && !(saved._v<window.VK_DATA._published))api.setWater(saved.waterEdits);
+            if(saved?.villageOutline && !(saved._v<window.VK_DATA._published))api.setBoundary(saved.villageOutline);
+            if(saved && !(saved._v<window.VK_DATA._published))api.refresh(window.VKEditorial.atlas(saved.atlasEdits,saved.textChoices,saved.quarters,saved.textVersions));
+          };
+        }
+        db.close();
+      };
+    }catch{}
+    return;
+  }
+  addEventListener('message',function init(e){
+    if(e.source!==parent || (e.origin!==location.origin && !(location.protocol==='file:' && e.origin==='null')) || e.data?.type!=='vk-atlas' || !e.ports[0])return;
+    removeEventListener('message',init);
+    const port=e.ports[0];
+    const preview=edits=>window.VKEditorial.atlas(edits,e.data.textChoices,e.data.quarters,e.data.textVersions);
+    api.setWater(e.data.waterEdits||[]);
+    api.refresh(preview(e.data.edits));
+    if(e.data.outline)api.setBoundary(e.data.outline);
+    const tools=document.createElement('details');tools.id='outlineTools';
+    tools.innerHTML='<summary>Kufiri i fshatit</summary><button type="button">Ngarko GeoJSON</button><input type="file" accept=".geojson,.json" hidden><button type="button">Hiqe</button><output></output>';
+    document.querySelector('aside footer').append(tools);
+    const [upload,remove]=tools.querySelectorAll('button'),file=tools.querySelector('input'),result=tools.querySelector('output');
+    upload.onclick=()=>file.click();
+    file.onchange=async()=>{
+      try{
+        const selected=file.files[0];if(!selected)return;
+        if(selected.size>5000000)throw Error();
+        const raw=JSON.parse(await selected.text());
+        let g=raw;
+        if(g.type==='FeatureCollection'){
+          if(g.features?.length!==1)throw Error();
+          g=g.features[0];
+        }
+        if(g.type==='Feature')g=g.geometry;
+        if(!['Polygon','MultiPolygon'].includes(g.type))throw Error();
+        if(confirm('Të ruhet ky kufi i fshatit Vithkuq? Kontrollo që skedari të jetë për fshatin dhe jo për njësinë administrative.'))port.postMessage({type:'outline',geometry:g});
+      }catch{result.textContent='Duhet një poligon i vetëm GeoJSON në WGS84.';}
+      file.value='';
+    };
+    remove.onclick=()=>{if(confirm('Të hiqet konturi i ngarkuar?'))port.postMessage({type:'outline',geometry:null});};
+    document.querySelector('.home').remove();
+    document.querySelector('h1').textContent='Redakto hartën';
+    const css=document.createElement('link');
+    css.rel='stylesheet';css.href='assets/css/harta-admin.css';document.head.append(css);
+    $('stage').insertAdjacentHTML('beforeend',`
+      <nav id="atlasAdd" aria-label="Redaktimi i hartës">
+        <button id="newPoint">＋ Vend</button>
+        <button id="newSpring" title="Shto burim ose krua">＋ Krua</button>
+        <button id="openWater" title="Përrenj, lumenj, liqene dhe rezervuarë">≋ Ujërat</button>
+      </nav>
+      <section id="waterPicker" class="water-panel" aria-label="Rrjedhat" hidden>
+        <div><strong>Ujërat e Vithkuqit</strong><button id="closeWater">Mbyll</button></div>
+        <div><button id="newStream">＋ Përrua</button><button id="newRiver">＋ Lumë</button></div>
+        <div><button id="newLake">＋ Liqen</button><button id="newReservoir">＋ Rezervuar</button></div>
+        <select id="chooseWater" aria-label="Zgjidh një objekt ujor"></select>
+        <output id="waterHint" role="status"></output>
+      </section>
+      <section id="waterForm" class="water-panel" aria-label="Redakto objektin" hidden>
+        <div>
+          <button id="waterMeta" aria-expanded="false" aria-controls="waterFields" title="Emri, lloji dhe burimi"></button>
+          <button id="cancelWater">Anulo</button>
+          <button id="saveWater">Ruaj</button>
+        </div>
+        <div id="waterFields" hidden>
+          <input id="waterName" maxlength="120" autocomplete="off" placeholder="Emri në hartë" aria-label="Emri i objektit">
+          <select id="waterKind" aria-label="Lloji i rrjedhës"><option value="stream">Përrua</option><option value="river">Lumë</option><option value="lake">Liqen</option><option value="reservoir">Rezervuar</option></select>
+          <select id="waterSpring" aria-label="Fillo nga një krua"></select>
+          <div><button id="flipWater">Kthe drejtimin</button><button id="dropWater">Fshi nga harta</button></div>
+        </div>
+        <div>
+          <button id="undoWater">Zhbëj</button>
+          <button id="delNode">Hiq pikën</button>
+          <button id="fitWater" title="Shfaq gjithë rrjedhën">Shfaq</button>
+        </div>
+        <output id="waterStatus" role="status"></output>
+      </section>
+      <div id="pinMsg" hidden role="status"><span></span> <button>Anulo</button></div>
+      <form id="pinForm" hidden>
+       <div><strong></strong><button type="button" id="cancelPin">Anulo</button></div>
+       <label>Emri<input required maxlength="120" name="title" autocomplete="off"></label>
+       <label>Kategoria<select name="kind"></select></label>
+       <label id="when">Periudha<select name="era"></select></label>
+       <section id="qAdmin" hidden>
+         <label>Historiku i lagjes<textarea maxlength="6000" rows="6" name="history"></textarea></label>
+         <label>Shto fotografi<input type="file" name="images" multiple accept="image/jpeg,image/png,image/webp"></label>
+         <section id="qImages"></section>
+       </section>
+       <label>Shënime<textarea name="notes" maxlength="1600" rows="2"></textarea></label>
+       <div><label>Gjerësia N<input name="lat" required type="number" step="any"></label>
+       <label>Gjatësia E<input name="lng" required type="number" step="any"></label></div>
+       <button type="button" id="movePin">Zgjidh pozicionin në hartë</button>
+       <output role="status"></output><button type="submit">Ruaj vendin</button>
+      </form>`);
+    const form=$('pinForm'),f=form.elements,msg=$('pinMsg'),out=form.querySelector('output');
+    for(const c of Object.keys(api.colors))f.kind.add(new Option(api.labels[c]||c,c));
+    for(const key of ['unknown','old','current','both'])f.era.add(new Option(api.periods[key],key));
+    f.kind.onchange=()=>{$('when').hidden=f.kind.value!=='Ura';$('qAdmin').hidden=f.kind.value!=='Lagje';};
+    let photos=[];
+    function previews(){
+      const list=$('qImages');list.replaceChildren();
+      photos.forEach((ph,i)=>{
+        const row=document.createElement('div'),img=document.createElement('img'),cap=document.createElement('input'),del=document.createElement('button');
+        img.src=ph.src;img.width=50;
+        cap.value=ph.caption||'';cap.maxLength=200;cap.placeholder='Diçitura';cap.oninput=()=>ph.caption=cap.value;
+        del.textContent='Hiq';del.type='button';del.onclick=()=>{photos.splice(i,1);previews();};
+        row.append(img,cap,del);list.append(row);
+      });
+    }
+    f.images.onchange=async()=>{
+      if(busy)return;
+      busy=true;
+      try{
+        for(const file of f.images.files){
+          if(photos.length>=24){out.textContent='Lejohen deri në 24 foto për lagje.';break;}
+          const bmp=await createImageBitmap(file);
+          const scale=Math.min(1,1920/Math.max(bmp.width,bmp.height));
+          const canvas=document.createElement('canvas');
+          canvas.width=Math.round(bmp.width*scale);canvas.height=Math.round(bmp.height*scale);
+          canvas.getContext('2d').drawImage(bmp,0,0,canvas.width,canvas.height);bmp.close();
+          photos.push({src:canvas.toDataURL('image/jpeg',.87),caption:''});previews();
+        }
+      }catch{out.textContent='Nuk u lexua fotografia.';}finally{busy=false;f.images.value='';}
+    };
+    let point,choosing=false,marker,timer,busy=false;
+    const announce=(text,cancel)=>{
+      clearTimeout(timer);msg.hidden=false;msg.querySelector('span').textContent=text;
+      msg.querySelector('button').hidden=!cancel;
+      if(!cancel)timer=setTimeout(()=>msg.hidden=true,4200);
+    };
+    function end(){
+      choosing=false;api.map.off('click',place);msg.hidden=true;
+      document.body.classList.remove('placing');
+    }
+    function finish(){
+      end();marker?.remove();form.hidden=true;$('atlasAdd').hidden=false;
+    }
+    function setPosition(lat,lng){
+      f.lat.value=lat.toFixed(7);f.lng.value=lng.toFixed(7);
+      marker?.remove();
+      marker=L.circleMarker([lat,lng],{radius:11,fillColor:'#cdfc68',fillOpacity:.9,color:'#112018',weight:3,interactive:false}).addTo(api.map);
+    }
+    function place(e){
+      if(!api.bounds.pad(.1).contains(e.latlng)){announce('Zgjidh një vend në zonën e Vithkuqit.',true);return;}
+      end();setPosition(e.latlng.lat,e.latlng.lng);form.hidden=false;
+      if(!f.title.value)f.title.focus();
+    }
+    function choose(){
+      choosing=true;form.hidden=true;document.body.classList.add('placing');
+      announce('Prek vendin në hartë.',true);api.map.on('click',place);
+    }
+    function start(p,category){
+      if(busy)return;
+      finish();point=p;api.map.closePopup();$('sidebar').classList.remove('open');
+      $('atlasAdd').hidden=true;out.textContent='';
+      form.querySelector('strong').textContent=p?'Ndrysho vendin':'Vend i ri';
+      f.history.value=p?.history||'';photos=(p?.photos||[]).map(ph=>({...ph}));previews();
+      f.title.value=p?.name||'';f.notes.value=p?.notes||'';
+      f.kind.value=p?.cat||category||api.category||'Toponime';f.kind.onchange();
+      f.era.value=p?.period||api.period||'unknown';
+      if(p){setPosition(p.xy[1],p.xy[0]);form.hidden=false;}
+      else {f.lat.value=f.lng.value='';choose();}
+    }
+    msg.querySelector('button').onclick=()=>{end();if(f.lat.value)form.hidden=false;else finish();};
+    $('cancelPin').onclick=()=>{if(!busy)finish();};
+    $('movePin').onclick=()=>{if(!busy)choose();};
+    $('newPoint').onclick=()=>start();
+    $('newSpring').onclick=()=>start(null,'Kroje');
+    // Rrjedhat ruhen në drejtimin e ujit, nga kroi te derdhja.
+    const picker=$('waterPicker'),panel=$('waterForm'),waterChoice=$('chooseWater');
+    const fields=$('waterFields'),waterName=$('waterName'),kind=$('waterKind'),spring=$('waterSpring');
+    const waterOutput=$('waterStatus'),hint=$('waterHint');
+    let waterMap,paths,handles,baseRow,nodes=[],undo=[],active=-1,modified=false;
+    const drawActive=()=>!picker.hidden||!panel.hidden;
+    const allowed=ll=>api.bounds.pad(.1).contains(ll);
+    const pair=ll=>[+ll.lat.toFixed(7),+ll.lng.toFixed(7)];
+    const toPixel=ll=>waterMap.latLngToContainerPoint(ll);
+    const polygon=()=>['lake','reservoir'].includes(kind.value);
+    const label=row=>row.name||(row.kind==='river'?'Lumë':'Përrua');
+    const count=()=>nodes.length+' pika'+(active<0?'':' · Zgjedhur '+(active+1));
+    function showMeta(on){
+      fields.hidden=!on;
+      spring.hidden=polygon()||spring.options.length<2;
+      $('flipWater').hidden=polygon();$('waterMeta').setAttribute('aria-expanded',String(on));
+      $('waterMeta').textContent=(waterName.value.trim()||(polygon()?'Emri dhe lloji':'Emri dhe burimi'))+(on?' ▴':' ▾');
+    }
+    function renderNodes(){
+      handles.clearLayers();
+      if(panel.hidden||!nodes.length)return;
+      const visible=waterMap.getBounds().pad(.08);
+      let last;
+      nodes.forEach((xy,i)=>{
+        if(!visible.contains(xy))return;
+        const pixel=toPixel(xy);
+        if(last&&i!==active&&i!==nodes.length-1&&last.distanceTo(pixel)<22)return;
+        last=pixel;
+        const node=L.marker(xy,{
+          pane:'waterEditPins',draggable:true,autoPan:true,keyboard:true,bubblingMouseEvents:false,
+          title:'Pika '+(i+1),zIndexOffset:i===active?700:0,
+          icon:L.divIcon({className:'edit-node'+(i===active?' chosen':'')+(i===0?' source':''),iconSize:[32,32]})
+        }).addTo(handles);
+        node.on('click',()=>{if(!busy){active=i;sync();}});
+        node.on('drag',()=>{
+          const copy=nodes.slice();copy[i]=node.getLatLng();
+          paths.eachLayer(l=>l.setLatLngs(copy));
+        });
+        node.on('dragend',()=>{
+          const ll=node.getLatLng();
+          if(busy||!allowed(ll)){sync('Zgjidh një pikë në zonën e Vithkuqit.');return;}
+          remember();active=i;nodes[i]=pair(ll);sync();
+        });
+      });
+    }
+    function sync(note){
+      paths.clearLayers();
+      for(const [color,weight] of [['#03262b',8],['#49dffc',5]]){
+        (polygon()&&nodes.length>2?L.polygon:L.polyline)(nodes,{color,weight,interactive:false,smoothFactor:0,fillColor:'#21beff'}).addTo(paths);
+      }
+      renderNodes();
+      $('undoWater').disabled=!undo.length;
+      $('delNode').disabled=active<0;
+      $('flipWater').disabled=nodes.length<2;
+      $('fitWater').disabled=!nodes.length;
+      waterOutput.textContent=note||(!nodes.length?(polygon()?'Prek buzën e ujit në të paktën tri vende.':'Prek burimin në hartë ose zgjidh një krua.'):count()+' · Prek për të shtuar, tërhiq për të lëvizur.');
+    }
+    function fit(){
+      if(!nodes.length)return;
+      const size=waterMap.getSize();
+      const pad=Math.min(size.y*.45,panel.offsetHeight+56);
+      waterMap.fitBounds(nodes,{paddingTopLeft:[36,48],paddingBottomRight:[54,pad],maxZoom:waterMap.getMaxZoom()-1,animate:false});
+    }
+    function remember(){
+      modified=true;
+      undo.push([nodes.slice(),active]);if(undo.length>60)undo.shift();
+    }
+    function capacity(){
+      if(nodes.length<Math.max(500,baseRow?.points.length||0))return true;
+      waterOutput.textContent='U arrit kufiri i pikave.';return false;
+    }
+    function editWater(row,newKind){
+      picker.hidden=true;panel.hidden=false;baseRow=row;modified=false;undo=[];
+      nodes=row?row.points.slice():[];active=nodes.length-1;
+      waterName.value=row?.name||'';kind.value=row?.kind||newKind;
+      $('dropWater').hidden=!row;
+      spring.replaceChildren(new Option('Fillo nga një krua…',''));
+      for(const p of (api.points?.()||[]).filter(p=>p.cat==='Kroje').sort((a,b)=>a.name.localeCompare(b.name,'sq'))){
+        spring.add(new Option(p.name,p.id));
+      }
+      spring.hidden=spring.options.length<2;
+      showMeta(!row);sync();
+      if(row)fit();
+    }
+    // Zgjidh një rrjedhë ose fut një pikë të re mbi segmentin më pranë prekjes.
+    function nearest(rows,pt,radius){
+      let best;
+      for(const row of rows){
+        let prev;
+        const pts=row.kind==='lake'||row.kind==='reservoir'?[...row.points,row.points[0]]:row.points;
+        pts.forEach((ll,i)=>{
+          const next=toPixel(ll);
+          if(i){
+            const distance=L.LineUtil.pointToSegmentDistance(pt,prev,next);
+            if(distance<radius){radius=distance;best={row,i};}
+          }
+          prev=next;
+        });
+      }
+      return best;
+    }
+    function waterClick(evt){
+      if(busy)return;
+      if(!picker.hidden){
+        const hit=nearest(api.waterRows(),evt.containerPoint,22);
+        if(hit)editWater(hit.row);
+        else hint.textContent='Prek më pranë vijës së ujit ose zgjidhe nga lista.';
+        return;
+      }
+      if(!allowed(evt.latlng)){waterOutput.textContent='Zgjidh një pikë në zonën e Vithkuqit.';return;}
+      if(!capacity())return;
+      const hit=nearest([{points:nodes,kind:nodes.length>2?kind.value:null}],evt.containerPoint,12);
+      remember();active=hit?.i??nodes.length;
+      nodes.splice(active,0,pair(evt.latlng));showMeta(false);sync();
+    }
+    function attachWater(){
+      waterMap=api.map;
+      if(!waterMap.getPane('waterEditPins')){
+        const pane=waterMap.createPane('waterEditPins');pane.style.zIndex=665;
+      }
+      handles=L.layerGroup().addTo(waterMap);paths=L.layerGroup().addTo(waterMap);
+      waterMap.on('click',waterClick).on('moveend',renderNodes).once('unload',reloadWater);
+    }
+    function reloadWater(){
+      requestAnimationFrame(()=>{if(drawActive()){attachWater();if(!panel.hidden)sync();}});
+    }
+    function closeWater(){
+      waterMap.off('click',waterClick).off('moveend',renderNodes).off('unload',reloadWater);
+      handles.remove();paths.remove();picker.hidden=panel.hidden=true;
+      $('atlasAdd').hidden=false;document.body.classList.remove('editingWater');
+    }
+    function openWater(){
+      if(busy||drawActive())return;
+      api.map.closePopup();$('sidebar').classList.remove('open');
+      $('atlasAdd').hidden=true;picker.hidden=false;msg.hidden=true;
+      document.body.classList.add('editingWater');attachWater();
+      const rows=api.waterRows();
+      waterChoice.replaceChildren(new Option('Ndrysho nga lista…',''));
+      for(const row of rows)waterChoice.add(new Option(label(row),row.id));
+      hint.textContent='Për ndryshime, prek vijën në hartë ose zgjidh një emër nga lista.';
+    }
+    $('openWater').onclick=openWater;
+    $('closeWater').onclick=closeWater;
+    $('newStream').onclick=()=>editWater(null,'stream');
+    $('newRiver').onclick=()=>editWater(null,'river');
+    $('newLake').onclick=()=>editWater(null,'lake');
+    $('newReservoir').onclick=()=>editWater(null,'reservoir');
+    waterChoice.onchange=()=>{
+      const row=api.waterRows().find(r=>r.id===waterChoice.value);
+      if(row)editWater(row);
+    };
+    $('waterMeta').onclick=()=>showMeta(fields.hidden);
+    $('cancelWater').onclick=()=>{
+      if(!busy&&(!modified||confirm('Të anulohen ndryshimet e paruajtura?')))closeWater();
+    };
+    $('fitWater').onclick=fit;
+    waterName.oninput=()=>{modified=true;};
+    kind.onchange=()=>{modified=true;showMeta(true);sync();};
+    spring.onchange=()=>{
+      const p=api.points().find(x=>x.id===spring.value);
+      spring.value='';
+      if(!p||!capacity())return;
+      const from=[p.xy[1],p.xy[0]];
+      if(nodes.length&&L.latLng(from).equals(nodes[0]))return;
+      remember();nodes.unshift(from);active=0;showMeta(false);sync();fit();
+    };
+    $('flipWater').onclick=()=>{
+      remember();nodes.reverse();active=nodes.length-1-active;sync('Drejtimi u kthye. Pika e gjelbër shënon fillimin.');
+    };
+    $('undoWater').onclick=()=>{if(undo.length){[nodes,active]=undo.pop();sync();}};
+    $('delNode').onclick=()=>{
+      if(active<0)return;
+      remember();nodes.splice(active,1);active=Math.min(active,nodes.length-1);sync();
+    };
+    function waiting(on){
+      busy=on;panel.querySelectorAll('button,select,input').forEach(el=>el.disabled=on);
+      if(on)waterOutput.textContent='Duke ruajtur…';
+    }
+    $('saveWater').onclick=()=>{
+      if(busy)return;
+      const name=waterName.value.trim();
+      if(!name){showMeta(true);waterName.focus();waterOutput.textContent='Shkruaj një emër.';return;}
+      if(polygon()){
+        if(nodes.length>2&&L.latLng(nodes[0]).equals(nodes.at(-1)))nodes.pop();
+        const area=nodes.reduce((a,[x,y],i)=>{const [u,v]=nodes[(i+1)%nodes.length];return a+(x-u)*(y+v);},0);
+        if(nodes.length<3||Math.abs(area)<1e-14){showMeta(false);sync('Konturi kërkon tri pika që formojnë sipërfaqe.');return;}
+      }
+      if(nodes.length<2||nodes.some((p,i)=>i&&L.latLng(p).equals(nodes[i-1]))){
+        showMeta(false);waterOutput.textContent='Duhen të paktën dy pika të ndryshme. Hiq pikat e dyfishta.';return;
+      }
+      waiting(true);
+      port.postMessage({type:'water',row:{id:baseRow?.id||'new-'+crypto.randomUUID(),name,kind:kind.value,points:nodes}});
+    };
+    $('dropWater').onclick=()=>{
+      if(busy||!baseRow||!confirm('Të fshihet “'+label(baseRow)+'”?'))return;
+      waiting(true);port.postMessage({type:'water',row:{...baseRow,deleted:true}});
+    };
+    form.onsubmit=event=>{
+      event.preventDefault();
+      if(busy)return;
+      const lat=Number(f.lat.value),lng=Number(f.lng.value);
+      if(!api.bounds.pad(.1).contains([lat,lng])){out.textContent='Kontrollo koordinatat e vendit.';return;}
+      if(!f.title.value.trim()){out.textContent='Shkruaj një emër.';return;}
+      const id=point?.id||'new-'+crypto.randomUUID();
+      busy=true;out.textContent='Duke ruajtur…';
+      port.postMessage({id,...(f.kind.value==='Lagje'?{photos,history:f.history.value.trim()}:{}),name:f.title.value.trim(),cat:f.kind.value,period:api.dated(f.kind.value)?f.era.value:'unknown',notes:f.notes.value.trim(),xy:[lng,lat]});
+    };
+    port.onmessage=({data})=>{
+      if(data.type==='water'){
+        waiting(false);
+        if(data.error){sync(data.error);return;}
+        closeWater();api.setWater(data.waterEdits);
+        announce('Harta u ruajt në këtë shfletues.',false);
+        return;
+      }
+      if(data.type==='outline'){
+        result.textContent=data.error||'U ruajt në këtë shfletues.';
+        if(!data.error)api.setBoundary(data.geometry);
+        return;
+      }
+      busy=false;
+      if(data.error){out.textContent=data.error;return;}
+      finish();api.refresh(preview(data.edits),data.id);announce('U ruajt në këtë shfletues.',false);
+    };
+    api.enable({start,placing:()=>choosing||!form.hidden||drawActive()});
+  });
+};

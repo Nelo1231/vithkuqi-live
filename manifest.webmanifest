@@ -1,0 +1,36 @@
+{
+  "id": "./",
+  "name": "Vithkuqi___",
+  "short_name": "Vithkuqi___",
+  "description": "Zbulo hartën, historinë dhe arkivin e Vithkuqit.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "lang": "sq",
+  "display": "standalone",
+  "theme_color": "#0b100f",
+  "background_color": "#0b100f",
+  "icons": [
+    {
+      "src": "assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Atlasi i Vithkuqit",
+      "url": "./harta.html"
+    },
+    {
+      "name": "Pemët familjare",
+      "url": "./fiset.html"
+    }
+  ]
+}

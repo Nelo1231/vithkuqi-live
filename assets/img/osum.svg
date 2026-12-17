@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="530 140 2820 1140">
+<defs><path id="os" d="M480 130L655 201 720 141Q820 236 842 282L1036 266Q1070 300 1070 430L1118 516Q1065 631 1137 638T1270 655L1325 746Q1590 884 1610 890T1800 900L2100 830C2160 817 2180 675 2220 673S2370 681 2380 663Q2418 669 2485 803T2625 960L2755 1130 3015 1240 3380 1090"/></defs>
+<g fill="none" stroke="#a1e5bc" stroke-opacity=".055" stroke-width="2">
+<use href="#os" y="-90"/><use href="#os" y="-57"/><use href="#os" y="-28"/><use href="#os" y="-12"/><use href="#os" y="0"/><use href="#os" y="12"/><use href="#os" y="28"/><use href="#os" y="57"/><use href="#os" y="90"/></g></svg>

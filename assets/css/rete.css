@@ -1,0 +1,17 @@
+.vk-clouds{position:absolute;top:0;left:0;z-index:425;contain:strict;overflow:hidden;user-select:none;pointer-events:none!important;mask-image:radial-gradient(ellipse closest-side at center,#0008,#000);transition:opacity 2s ease}
+#mountains>.vk-clouds{z-index:auto;mask-image:linear-gradient(#000 8%,#000a 50%,#0007 100%)}
+.vk-clouds .vk-bank>div{position:absolute;aspect-ratio:448/272;background-size:100% 100%;pointer-events:none!important;animation:vkCloudPass linear infinite}
+.vk-clouds.vk-night .vk-bank>div{filter:brightness(.68) saturate(1.45)}
+.vk-clouds:is(.vk-paused,.vk-still) .vk-bank>div{animation-play-state:paused}
+@keyframes vkCloudPass{
+ 0%{transform:translate3d(calc(-50% - var(--x)),calc(-50% - var(--y)),0) rotate(var(--turn));opacity:0}
+ 16%,84%{opacity:1}
+ 100%{transform:translate3d(calc(-50% + var(--x)),calc(-50% + var(--y)),0) rotate(var(--turn));opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .vk-clouds .vk-bank>div{animation-play-state:paused}
+ .vk-clouds{transition:none}
+}
+.vk-clouds .vk-bank,.vk-clouds canvas{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none!important}
+
+#familyWeather{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3;opacity:.78}

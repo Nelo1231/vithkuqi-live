@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta name="vk-public" content="yes">
+<meta charset="utf-8">
+<link rel="icon" href="assets/img/vithkuq.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://di-albania-satellite1.img.arcgis.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'self' https://api.open-meteo.com https://translate.googleapis.com">
+<title>Atlasi i Vithkuqit · Harta interaktive · Vithkuqi___</title>
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/harta.css">
+<link rel="stylesheet" href="assets/css/gjuha.css">
+<link rel="stylesheet" href="assets/css/fluid.css">
+<link rel="stylesheet" href="assets/css/rete.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="stylesheet" href="assets/css/lundrimi.css">
+<link rel="stylesheet" href="assets/css/levizja.css">
+<script defer src="assets/js/levizja.js"></script>
+</head>
+<body>
+<header>
+  <a href="index.html" class="home" aria-label="Kthehu në faqen kryesore"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+  <h1>Atlasi i Vithkuqit</h1>
+  <div id="levels" class="switch"><button data-area="unit">Njësia administrative</button><button data-area="village">Fshati Vithkuq</button></div>
+  <select aria-label="Gjuha" translate="no" data-language class="vk-code"></select>
+</header>
+<main>
+  <aside id="sidebar">
+    <div class="finder">
+      <label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" autocomplete="off" placeholder="Kërko emrin e një vendi" aria-label="Kërko në hartë"></label>
+      <div id="categories"></div>
+      <div id="periods" hidden></div><div id="total" role="status"></div>
+    </div>
+    <div id="places"></div>
+    <footer><button id="export" hidden>Shkarko pikat · GeoJSON ↓</button></footer>
+  </aside>
+  <section id="stage" aria-label="Harta interaktive">
+    <div id="map"></div>
+    <div id="mountains" hidden>
+      <canvas id="terrain3D" tabindex="0" aria-label="Terreni në 3D. Tërhiq ose përdor shigjetat për lëvizje. Aktivizo Rrotullo për të ndryshuar këndin."></canvas>
+      <div id="pins3D"></div>
+      <div id="navigation3D" class="switch">
+        <button id="north3D" title="Veriu lart" aria-label="Veriu lart" translate="no">N ↑</button>
+        <button id="orbit3D" aria-pressed="false">⟳ Rrotullo</button>
+        <span id="height3D"></span>
+      </div>
+      <label id="pitchBox">Këndi <input id="pitch3D" type="range" min="0" max="76" step="1" value="51" aria-label="Këndi i kamerës"><output id="pitchAngle" for="pitch3D">51°</output></label>
+      <div role="status" id="satStatus" hidden></div>
+    </div>
+    <div class="switch" id="layers"><button data-layer="terrain">Reliev</button><button data-layer="sat">Satelit</button><button data-layer="3d">Reliev 3D</button><button data-layer="sat3d">Satelit 3D</button></div>
+    <button id="toolsToggle" type="button" aria-pressed="false" title="Fshih komandat" aria-label="Fshih komandat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path class="eyeLine" d="M4 4l16 16"/></svg></button>
+    <div class="tools">
+      <button id="homeView" title="Rikthe pamjen" aria-label="Rikthe pamjen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg></button>
+      <button id="plus" aria-label="Zmadho">+</button><button id="minus" aria-label="Zvogëlo">−</button>
+      <div id="mapAudio"></div>
+      <button id="full" aria-label="Ekran i plotë"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+    </div>
+    <button id="exploreTime" aria-controls="timeDock" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 5v6h6m3-5v6l4 2"/></svg><span>Koha &amp; turet</span></button>
+    <section id="timeDock" aria-label="Koha dhe turet" hidden>
+      <nav>
+        <button data-mode="era">Historia</button><button data-mode="trip">Turet 3D</button><button data-mode="light">Drita</button>
+        <button id="closeTime" aria-label="Mbyll panelin">×</button>
+      </nav>
+      <div data-view="era">
+        <input id="epochRange" type="range" min="0" max="4" value="4" step="1" aria-label="Viti i dokumentimit">
+        <div id="epochs"><button>1700</button><button>1850</button><button>1930</button><button>1990</button><button>Sot</button></div>
+        <p id="epochCaption" role="status"></p>
+        <button class="tourAction" id="compareStart">Krahaso fotot e lagjeve ↔</button>
+      </div>
+      <div data-view="trip" hidden>
+        <div class="tourChoices"><button data-tour="fly">Fluturim mbi fshat</button><button data-tour="walk">Shëtitje në lagje</button></div>
+        <p id="tripTitle">Ndiq një tur 3D në relievin e Vithkuqit.</p>
+        <div id="tripPlayer" hidden><button id="tripPlay">Pauzë</button><input id="tripPos" type="range" value="0" min="0" max="1000" aria-label="Pozicioni i turit"><button id="tripStop">Ndalo</button></div>
+        <small id="tripNote"></small>
+      </div>
+      <div data-view="light" hidden>
+        <label>Ora <input id="sunRange" type="range" min="0" max="23" step="1" value="14"><output id="sunLabel" for="sunRange">14:00</output></label>
+        <div id="seasons"><button>Pranverë</button><button>Verë</button><button>Vjeshtë</button><button>Dimër</button></div>
+        <p>Simulim i dritës dhe i stinëve në relievin 3D.</p>
+      </div>
+    </section>
+    <button id="enter">Hyr në fshat <span>↗</span></button>
+    <button id="listToggle" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24"><path d="M3 6h5m5 0h8M3 12h10m5 0h3M3 18h3m5 0h10"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>Vendet &amp; filtrat</button>
+    <div id="outlineState"></div><div id="credit" translate="no"></div>
+    <div id="notice" role="status" hidden></div>
+  </section>
+</main>
+<dialog id="quarter"></dialog>
+<dialog id="place3D"></dialog>
+<dialog id="comparison">
+  <button class="q-close" id="closeComparison" aria-label="Mbyll">×</button>
+  <small>Vithkuqi në fotografi</small>
+  <h2>Dikur dhe sot</h2>
+  <div id="photoPairs"></div>
+  <div id="pairImages">
+    <img id="nowView" alt="Pamja e re"><img id="thenView" alt="Pamja e vjetër">
+    <span id="thenLabel"></span><span id="nowLabel"></span>
+    <div aria-hidden="true" id="dragLine">↔</div>
+    <input id="dragCompare" type="range" min="0" max="100" value="50" aria-label="Rrëshqit për të krahasuar pamjet">
+  </div>
+  <p id="pairNote"></p>
+  <details><summary>Krahaso dy foto nga pajisja</summary>
+    <label>Dikur<input id="ownOld" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    <label>Sot<input id="ownNew" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    <small id="ownStatus" role="status">Zgjidh dy foto. Qëndrojnë në këtë dritare dhe nuk publikohen.</small>
+  </details>
+</dialog>
+<script src="assets/leaflet/leaflet.js"></script>
+<script src="assets/leaflet/proj4.js"></script>
+<script src="assets/atlas/atlas.js"></script>
+<script src="assets/js/emertimet.js"></script>
+<script src="assets/js/gjuha.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="data/redaksia/lagjet.js"></script>
+<script src="data/redaksia/figurat.js"></script>
+<script src="assets/js/redaksia.js"></script>
+<script src="assets/atlas/liqenet.js"></script>
+<script src="assets/atlas/rrjedha.js"></script>
+<script src="assets/atlas/dem-12.js"></script>
+<script src="assets/atlas/dem-14.js"></script>
+<script src="assets/atlas/pyjet.js"></script>
+<script src="assets/js/objekte3d.js"></script>
+<script src="assets/js/satelit3d.js"></script>
+<script src="assets/js/drita.js"></script>
+<script src="assets/js/terreni.js?v=2"></script>
+<script src="assets/js/harta-admin.js"></script>
+<script src="assets/js/udhetim.js"></script>
+<script src="assets/js/harta.js?v=50"></script>
+<script src="assets/js/rete.js"></script>
+<script src="assets/js/tinguj.js"></script>
+<script src="assets/js/instalo.js"></script>
+<script src="assets/js/lundrimi.js"></script>
+<script src="assets/js/shenja.js"></script>
+</body>
+</html>
