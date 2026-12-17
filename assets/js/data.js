@@ -1189,6 +1189,16 @@ window.VK_DATA = {
       "flipbook": "evetari-1844"
     },
     {
+      "id": "b-fare-i-ri-1845",
+      "title": "Fare i ri (1845)",
+      "author": "Naum Panajot Veqilharxhi",
+      "year": "1845",
+      "cover": "assets/uploads/fare-i-ri-1845.webp",
+      "description": "«Fare i ri Ëvetar shqip për djelm nismëtorë», botimi i dytë i abetares së Naum Veqilharxhit. Faksimile e restauruar grafikisht, me 52 faqe dhe kopertinat, në alfabetin origjinal të Vithkuqit. Burimi i skanimit: Wikimedia Commons.",
+      "pdf": "assets/uploads/fare-i-ri-1845-pergamene.pdf",
+      "link": "assets/uploads/fare-i-ri-1845-pergamene.pdf"
+    },
+    {
       "id": "b2",
       "title": "Shembull: Libër për historinë e Vithkuqit",
       "author": "Autor",
@@ -1546,5 +1556,6 @@ window.VK_DATA = {
       "history": "Makërza shënohet në skajin juglindor të hartës së lagjeve të vjetra, mes Skivanit dhe vendit të quajtur Çorrë.",
       "photos": []
     }
-  }
+  },
+  "_published": 1797544203573
 };
