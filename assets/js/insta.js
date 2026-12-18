@@ -239,6 +239,7 @@
         date: o.date !== undefined ? o.date : (p.data || ''),
         category: o.category !== undefined ? o.category : (p.category || 'Kronikë'),
         publishAt,
+        visibility:o.visibility || p.visibility || 'Publikuar',
         pinned: o.pinned !== undefined ? !!o.pinned : !!p.pinned,
         scheduled: isFuture(publishAt),
         url: p.url || '',
@@ -266,7 +267,14 @@
     pending = all.filter(p => p.prit);
     scheduled = all.filter(p => !p.prit && p.scheduled);
     // Vizitorët shohin vetëm postimet aktive; admini sheh edhe të skeduluarat me etiketë 🕒
-    const live = all.filter(p => !p.prit && (!p.scheduled || isAdmin()));
+    const live = all.filter(p => !p.prit && (isAdmin() || (!p.scheduled && p.visibility==='Publikuar')));
+    document.querySelectorAll('#lajme > .archive-preview').forEach(el=>el.remove());
+    if(!isAdmin()&&(!window.VKPages.key||window.VKPages.key==='lajme')){
+      for(const p of all.filter(p=>!p.prit&&!p.scheduled&&p.visibility==='Së shpejti')){
+        const node=document.createElement('p');
+        node.className='archive-preview';node.textContent='Së shpejti · '+p.title;$('#lajme').append(node);
+      }
+    }
     const pinnedLead = live.find(p => p.pinned);
     mineList = live.filter(p => p.mine && !p.scheduled);
     const lead = pinnedLead || mineList.find(p => p.kind === 'ig') || mineList[0];
@@ -297,7 +305,7 @@
   }
 
   // Vetëm postimet e publikuara mund të hapen nga një lidhje e jashtme.
-  const publicPost = p => p && p.mine && !p.prit && !p.scheduled &&
+  const publicPost = p => p && p.visibility==='Publikuar' && p.mine && !p.prit && !p.scheduled &&
     (!p.publishAt || Number.isFinite(new Date(p.publishAt).getTime()));
   function shareButton(p) {
     if (p && !publicPost(p)) return '';
@@ -615,6 +623,7 @@
       ${renderSlides(p, 'vk-kronike-media', true)}
       <div class="vk-kronike-body">
         <div>
+          ${isAdmin()&&p.visibility!=='Publikuar'?'<small>'+esc(p.visibility)+'</small>':''}
           <div class="vk-post-meta"><span class="vk-kronike-tag">${esc(p.category || 'Kronikë')}${p.date ? ' · ' + esc(p.date) : ''}${multiBadge}</span>${shareButton(p)}</div>
           <h3 class="vk-kronike-title">${esc(p.title)}</h3>
           ${p.body ? `<p class="vk-kronike-text">${esc(cut(p.body, 220))}</p>` : ''}
@@ -638,7 +647,7 @@
       </div>
       <h2>${esc(p.title)}</h2>
       ${renderSlides(p, 'vkig-full__media', false)}
-      ${p.body ? `<div class="vkig-full__text">${esc(p.body)}</div>` : ''}
+      ${p.body ? `<div class="vkig-full__text prose">${esc(p.body).split(/\n+/).filter(Boolean).map(line=>'<p>'+line+'</p>').join('')}</div>` : ''}
       <div class="vkig-full__foot">${citation(p)}</div>
     </article>`, 'wide');
   }
@@ -686,6 +695,10 @@
         </label>
       </div>
       <div class="vkig-edit__grid">
+        <label>Dukshmëria
+          <select name="visibility">${['Publikuar','Së shpejti','Fshehur'].map(s=>'<option'+(p.visibility===s?' selected':'')+'>'+s+'</option>').join('')}</select>
+          <small>Fshehja ndryshon pamjen e faqes. Për materiale private mos përdor arkivin publik.</small>
+        </label>
         <label>🗓️ Skedulo publikimin për më vonë (opsionale)
           <input type="datetime-local" name="pub" value="${esc(p.publishAt || '')}">
         </label>
@@ -771,7 +784,7 @@
         citimi: f.c.value.trim(),
         category: f.cat.value,
         date: f.dt.value.trim(),
-        publishAt: f.pub.value || '',
+        publishAt: f.pub.value || '', visibility:f.elements.visibility.value,
         pinned: f.pin.checked,
         media: workSlides,
         gallery: workSlides.map(x => x.s).filter(Boolean),
@@ -786,7 +799,7 @@
       if (isNew) {
         g.custom.unshift({
           id: p.id, isCustom: true, imja: true, lloji: 'ig',
-          data: rec.date, category: rec.category, publishAt: rec.publishAt, pinned: rec.pinned,
+          data: rec.date, category: rec.category, visibility:rec.visibility, publishAt: rec.publishAt, pinned: rec.pinned,
           tekst: rec.caption, foto: rec.full, mini: rec.thumb,
           galeri: rec.gallery, m: rec.media, video: rec.is_video
         });
@@ -868,7 +881,7 @@
   function archiveRows(){
     const rows=[];
     for(const collection of ['news','media']){
-      for(const item of V.DB[collection]||[]){
+      for(const item of V.visibleItems(collection)){
         if(V.isSampleItem(item,collection) || (!isAdmin() && V.isScheduledFuture(item)))continue;
         const is_video=item.type==='video';
         rows.push({manual:collection,id:item.id,title:item.title,category:item.category||'Redaksia',date:item.date,body:item.summary||item.caption,full:item.image||(is_video?item.thumb:item.src),is_video,mine:true});
@@ -934,7 +947,7 @@
   }
 
   function inject() {
-    if (!list.length) return;
+    if(window.VKPages.key&&window.VKPages.key!=='lajme'&&!isAdmin())return;
     const liveCount = list.filter(p => !p.scheduled).length;
     const stat = $('#statPosts'); if (stat) { stat.dataset.vkigCount = '1'; stat.dataset.count = liveCount; stat.textContent = liveCount; }
 

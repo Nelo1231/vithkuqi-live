@@ -1,0 +1,62 @@
+/* Muzika */
+:is(#muzika,.muz-player) [hidden]{display:none!important}
+:is(#muzika,.muz-player) svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+#muzika .sec__head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+#muzika .admin-x{position:static;inset:auto}
+#muzika input,#muzika .muz-more,#muzika .admin-x button,.muz-tabs button,.muz-controls button{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;width:fit-content;height:auto;
+ border:1px solid var(--vk-rim);border-radius:32px;background:var(--vk-pane);color:var(--text);
+ box-shadow:var(--vk-depth);padding:10px 18px;font:650 14px/1.4 var(--sans)
+}
+#muzika input{min-width:0;width:min(320px,100%);font:500 16px/1.4 var(--sans)}
+#muzika .muz-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(325px,100%),1fr));gap:16px}
+#muzika .muz-list article,#muzika .muz-empty:not(:empty){
+ display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0;
+ border-radius:22px;background:linear-gradient(118deg,color-mix(in srgb,var(--mist) 10%,transparent),transparent 62%),var(--vk-pane);
+ border:1px solid var(--vk-rim);box-shadow:var(--vk-depth);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)
+}
+#muzika .muz-empty:not(:empty){padding:26px;color:var(--mute);font:600 20px/1.3 var(--sans)}
+#muzika .muz-list .admin-x{margin:0 14px 14px}
+#muzika .muz-track{
+ width:100%;display:flex;align-items:center;text-align:left;flex:1;gap:clamp(10px,1.2vw,20px);padding:14px;color:var(--text);
+ border-radius:inherit;overflow-wrap:anywhere
+}
+#muzika .muz-track b{display:block;font:650 19px/1.25 var(--sans);letter-spacing:-.025em}
+#muzika .muz-track small{display:block;font:500 14px/1.45 var(--sans);color:var(--mute);margin-top:5px}
+.muz-art{
+ width:clamp(56px,7vw,82px);aspect-ratio:1;flex:none;display:grid;place-items:center;position:relative;overflow:hidden;
+ border-radius:16px;color:#dcff9c;box-shadow:inset 0 0 0 1px #ffffff24;
+ background:repeating-radial-gradient(circle at 80% 95%,transparent 0 6px,#fff1 7px 8px),linear-gradient(145deg,#196062,#152c46 58%,#3d3564)
+}
+.muz-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#muzika .muz-start,.muz-controls button{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;box-shadow:none}
+#muzika .muz-start{color:var(--ember);margin-left:auto;border:1px solid var(--vk-rim)}
+#muzika .muz-start span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#muzika button.muz-track:is(:hover,:focus-visible) .muz-start,.muz-tabs button[aria-pressed=true],.muz-controls button.muz-play{background:var(--ember);color:var(--bg)}
+#muzika .muz-more{display:flex;margin:26px auto 0}
+.muz-player{padding-top:56px;text-align:center;overflow-wrap:anywhere}
+.muz-player h2{margin:20px 0 8px;text-wrap:balance}
+.muz-player p{color:var(--mute)}
+.muz-player .muz-copy{white-space:pre-wrap;text-align:left;margin-top:22px;line-height:1.65}
+.muz-stage{display:grid;place-items:center}
+.muz-stage .muz-art{width:min(280px,45svh,90%);border-radius:22px;box-shadow:var(--vk-depth)}
+.muz-stage .muz-art svg{width:30%;height:30%;stroke-width:1.1}
+.muz-stage audio{display:none}
+.muz-stage video{width:100%;height:auto;max-height:45svh;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:16px}
+.muz-tabs,.muz-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px auto 0}
+.muz-controls input{flex:1;min-width:80px;width:auto;height:44px;accent-color:var(--ember);cursor:pointer}
+.muz-controls output{font:600 13px/1.3 var(--sans);font-variant-numeric:tabular-nums}
+.muz-player:fullscreen{background:var(--bg);padding:15px;overflow:auto;display:flex;flex-direction:column;justify-content:center}
+.muz-player:fullscreen .muz-stage video{max-height:calc(100dvh - 165px)}
+.muz-player:fullscreen :is(h2,p:not(.muz-message)){display:none}
+.muz-player:fullscreen .muz-controls{width:min(100%,850px)}
+@media(max-width:640px){
+ #muzika .muz-track{padding:10px}
+ #muzika .muz-track b{font-size:17px}
+ .muz-controls input{order:-1;flex-basis:100%;min-width:0}
+ .muz-controls{gap:5px 9px}
+ .muz-stage video{max-height:36svh}
+}
+@media(prefers-reduced-motion:no-preference){
+ #muzika .muz-start,.muz-tabs button{transition:background .22s ease,color .22s ease}
+}

@@ -497,7 +497,8 @@ window.VKGallery=function(canvas,ui){
  const pool=plane(rotunda,0,.007,0,12.6,12.6,halo,-half);
  pool.renderOrder=-1;
  const domeLight=put(scene,new T.PointLight(0xfff2cf,0,11,2),0,4.42,0);
- function arrange({shape,wing}){
+ function arrange({shape,style,wing:legacy}){
+   const wing=style??legacy;
    const [a,b,d,f,r,cx,cz,angle]=layouts[shape];
    depth=d;
    const width=Math.max(a,b);
@@ -573,7 +574,7 @@ window.VKGallery=function(canvas,ui){
  // Vetëm fotografitë e sallës aktive mbahen në memorien e kartës grafike.
  const images=new Map();
  function exhibit(m,i){
-   const {items,wing}=rooms[room],item=items[i];
+   const {items,style,wing:legacy}=rooms[room],item=items[i],wing=style??legacy;
    tag(m,item);
    m.item=item||{empty:true,title:slots[i]};
    m.art.visible=false;

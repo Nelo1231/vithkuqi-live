@@ -23,6 +23,7 @@
     day=date.format(new Date());
     const item=(window.VK.DB.covers||[]).find(c=>!c.private&&!c.draft&&usable(c.image))||{};
     const photo=new Image();
+    photo.fetchPriority='high';
     photo.src=item.image||(usable(s.heroImage)&&s.heroImage!=='assets/img/ballina.webp'?s.heroImage:fallback);
     let failed=false;
     try{await photo.decode()}catch{

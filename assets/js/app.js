@@ -137,11 +137,15 @@ function isSampleItem(x, col = '') {
 }
 const isScheduledFuture = x => !!(x && x.publishAt && new Date(x.publishAt).getTime() > Date.now());
 const fmtSched = s => { if (!s) return ''; const d = new Date(s); if (isNaN(d)) return esc(s); return `${d.getDate()} ${MONTHS[d.getMonth()]} · ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
-const isPublicItem = (x, col) => x && !x.private && !x.draft && !isSampleItem(x, col) &&
+const sectionStatus = id => id==='muzeu' ? (DB.settings?.museumStatus || 'Publikuar') :
+  id==='forumi' ? (DB.settings?.forumStatus || 'Fshehur') : 'Publikuar';
+const isPublicItem = (x, col) => x && (!x.visibility || x.visibility==='Publikuar') &&
+  (col!=='forum'||sectionStatus('forumi')==='Publikuar') && !x.private && !x.draft && !isSampleItem(x, col) &&
   (!x.publishAt || new Date(x.publishAt).getTime() <= Date.now());
 const visibleItems = col => {
   const arr = DB[col] || [];
-  return isAdmin() ? arr : arr.filter(x => isPublicItem(x, col));
+  return isAdmin() ? arr : arr.filter(x => isPublicItem(x, col) ||
+    (['music','daily'].includes(col)&&x?.visibility==='Së shpejti'&&isPublicItem({...x,visibility:'Publikuar'},col)));
 };
 const hasRealItems = col => (DB[col] || []).some(x => isPublicItem(x, col));
 const samplePill = (x, col) => {
@@ -624,7 +628,7 @@ const isEvetari = b => b && (b.flipbook === 'evetari-1844' || b.id === 'b1' || /
 const bookCoverOf = b => (isEvetari(b) && !b.cover) ? 'materiale/kopertina/evetari-1844.webp' : b.cover;
 
 function renderBooks() {
-  const list = visibleItems('books');
+  const list = visibleItems('books').slice().sort((a,b)=>(parseInt(a.year,10)||Infinity)-(parseInt(b.year,10)||Infinity));
   const shelf = $('#shelf');
   const solo = list.length === 1 && isEvetari(list[0]);
   shelf.classList.toggle('shelf--featured', solo);
@@ -672,7 +676,7 @@ const bookDetail = b => {
     </div>${shareBtns('books',b)}</div></div>`;
 };
 function openBook(id) {
-  const b = DB.books.find(x => x.id === id); if (!b) return;
+  const b = visibleItems('books').find(x => x.id === id); if (!b) return;
   if(b.pdf) return VKScans.open(b,{rb,pdfDoc,wireRealBook,rbSetTab,rbBuildBook,closeModal,toast});
   if (isEvetari(b)) return openRealBook('book');
   openModal(bookDetail(b));
@@ -997,6 +1001,7 @@ function wireRealBook() {
 }
 
 async function openRealBook(tab = 'book', startPage = 1) {
+  if(!visibleItems('books').some(isEvetari))return toast('Ky libër nuk është i disponueshëm.');
   VKScans.close(rb);
   wireRealBook();
   const D = await evetariData();
@@ -1097,7 +1102,7 @@ function renderAlpha() {
 /* ---------- Forumi ---------- */
 const COLORS = ['#ff6b3a', '#6aa84f', '#4f7ed8', '#c2569b', '#d4a017', '#2aa198'];
 const avatar = n => `<span class="avatar" style="background:${COLORS[hash(n) % COLORS.length]}">${esc((n || '?').trim()[0] || '?').toUpperCase()}</span>`;
-const allThreads = () => [...visibleItems('forum').map(t => ({ ...t, _src: 'db' })), ...USER.forum.map(t => ({ ...t, _src: 'user' }))];
+const allThreads = () => !isAdmin()&&sectionStatus('forumi')!=='Publikuar'?[]:[...visibleItems('forum').map(t => ({ ...t, _src: 'db' })), ...USER.forum.map(t => ({ ...t, _src: 'user' }))];
 const repliesOf = t => [...(t.replies || []), ...(USER.replies[t.id] || [])];
 const votesOf = t => { const v = USER.votes[t.id]; return { yes: (t.yes || 0) + (v === 'yes'), no: (t.no || 0) + (v === 'no'), mine: v }; };
 
@@ -1109,11 +1114,12 @@ function voteHTML(t) {
 }
 
 // Vetëm admini shkruan (përveç nëse e lejon vetë te Cilësimet)
-const canPost = () => isAdmin() || !!DB.settings.visitorPosts;
+const canPost = () => isAdmin() || (sectionStatus('forumi')==='Publikuar' && !!DB.settings.visitorPosts && forumTab!=='thirrje');
 function renderForum() {
   const all = isAdmin() ? allThreads() : allThreads().filter(t => t._src === 'user' || !isSampleItem(t, 'forum'));
-  const list = all.filter(t => t.type === forumTab).sort((a, b) => (b.pinned - a.pinned) || byDate(a, b));
-  $('#forumFormTitle').textContent = { forum: 'Hap një temë të re', pyetje: 'Bëj një pyetje', debat: 'Nis një debat' }[forumTab];
+  const list = all.filter(t => t.type === forumTab).sort((a, b) => (Number(!!b.pinned) - Number(!!a.pinned)) || byDate(a, b));
+  $('#forumFormTitle').textContent = { forum: 'Hap një temë të re', pyetje: 'Bëj një pyetje', debat: 'Nis një debat', thirrje: 'Publiko një thirrje' }[forumTab];
+  $('#forumPin').hidden=!isAdmin();
   $('.forum__new').hidden = !canPost();
   $('.forum').classList.toggle('forum--solo', !canPost());
   $('#forumList').innerHTML = list.length ? list.map((t, i) => `
@@ -1150,11 +1156,11 @@ $('#forumForm').addEventListener('submit', async e => {
   e.preventDefault();
   if (!canPost()) return;
   const f = new FormData(e.target);
-  const t = { id: uid(), type: forumTab, title: f.get('title').trim(), author: f.get('author').trim(), body: f.get('body').trim(), date: new Date().toISOString().slice(0, 10), pinned: false, replies: [], yes: 0, no: 0 };
+  const t = { id: uid(), type: forumTab, title: f.get('title').trim(), author: f.get('author').trim(), body: f.get('body').trim(), date: new Date().toISOString().slice(0, 10), pinned: isAdmin() && f.has('pinned'), replies: [], yes: 0, no: 0 };
   if (!t.title || !t.body) return;
   if (document.body.classList.contains('is-admin')) { DB.forum.push(t); await saveDB(); }
   else { USER.forum.push(t); await saveUser(); }
-  e.target.reset(); renderForum(); toast('U publikua! 🎉');
+  e.target.reset(); renderForum(); toast(isAdmin()?'U ruajt. Publiko nga paneli.':'U ruajt në këtë pajisje.');
 });
 
 document.addEventListener('submit', async e => {
@@ -1221,14 +1227,43 @@ function renderPromo() {
 /* Fsheh seksionet që janë ende vetëm me shembuj për vizitorët, por ua shfaq me shënim adminëve */
 function syncSectionVisibility() {
   const adm = isAdmin();
-  const realForum = hasRealItems('forum') || USER.forum.length > 0;
+  for(const id of ['muzeu','forumi']){
+    const sec=document.getElementById(id), state=sectionStatus(id);
+    const show=adm||state!=='Fshehur', locked=!adm&&state!=='Publikuar';
+    sec.hidden=!show&&window.VKPages.key!==id;
+    sec.classList.toggle('unavailable',locked);
+    const links=document.querySelectorAll('[data-destination="'+id+'"]'+(id==='muzeu'?',.room-art':''));
+    for(const a of links){
+      a.hidden=!show;
+      a.classList.toggle('coming-link',!adm&&state==='Së shpejti');
+    }
+    sec.querySelector(':scope > .section-notice')?.remove();
+    if(locked||adm&&state!=='Publikuar'){
+      const msg=document.createElement('p');
+      msg.className='section-notice';
+      msg.textContent=(id==='muzeu'?'Muzeu digjital':'Forumi')+' · '+(state==='Fshehur'&&!adm?'I padisponueshëm':state);
+      sec.prepend(msg);
+    }
+  }
+  if(!$('#forumi').hidden)moveSeg();
+  for(const [id,cols] of [['artikuj',['books','articles']],['lajme',['news','media']],['forumi',['forum']]]){
+    const target=document.getElementById(id);
+    target.querySelectorAll(':scope > .item-preview').forEach(el=>el.remove());
+    if(adm||target.classList.contains('unavailable'))continue;
+    for(const col of cols)for(const x of DB[col]||[]){
+      if(x.visibility!=='Së shpejti'||!isPublicItem({...x,visibility:'Publikuar'},col))continue;
+      const el=document.createElement('p');
+      el.className='item-preview';el.dataset.collection=col;
+      el.textContent='Së shpejti · '+x.title;
+      target.append(el);
+    }
+  }
   const realInvest = hasRealItems('investments') || hasRealItems('ledger');
   const checks = [
     ['artikuj', hasRealItems('articles') || hasRealItems('books') || !!$('#readingGrid .ref-card')],
     ['kishat', hasRealItems('churches')],
     ['materiale', hasRealItems('materials')],
     ['figurat', hasRealItems('figures')],
-    ['forumi', realForum],
     ['investime', realInvest],
     ['promovim', hasRealItems('promos')]
   ];
@@ -1265,8 +1300,12 @@ function syncSectionVisibility() {
 }
 
 function renderAll() {
-  renderSettings(); renderTicker(); renderNews(); renderArticles();
-  renderChurches(); renderMaterials(); renderBooks(); renderFigures(); renderForum(); renderInvest(); renderPromo();
+  renderSettings(); renderTicker();
+  const current=window.VKPages.key;
+  const renders={lajme:[renderNews],artikuj:[renderArticles,renderBooks],kishat:[renderChurches],
+    materiale:[renderMaterials],figurat:[renderFigures],forumi:[renderForum],investime:[renderInvest],promovim:[renderPromo]};
+  const tasks=current&&!isAdmin()?(renders[current]||[]):Object.values(renders).flat();
+  tasks.forEach(render=>render());
   syncSectionVisibility();
   observe(); tilt();
   window.dispatchEvent(new Event('vk-content'));
@@ -1524,14 +1563,16 @@ const searchText = value => String(value ?? '').toLowerCase().replace(/ë/g, 'e'
 function runSearch(q) {
   q = searchText(q.trim());
   const rawPool = [
-    ['Libër 3D', 'Ëvetari (1844) — Parathënie: Për djemtë e rinj shqiptarë!', 'Naum Panajot Veqilharxhi · Abetarja e parë e shqipes (18 faqe)', () => openRealBook('preface')],
+    ...(visibleItems('books').some(isEvetari)?[['Parathënie', 'Fare i ri (1845) — Për djemtë e rinj shqiptarë!', 'Naum Panajot Veqilharxhi · Bredhasi', () => openRealBook('preface')]]:[]),
+    ...(window.VKDaily?.search()||[]),
+    ...(window.VKMusic?.search()||[]),
     ...(window.VKDiscover?.search()||[]),
     ...(window.vkSearchPool?.() || []),
     ...visibleItems('news').map(x => ['Lajm', x.title, x.summary, () => openNews(x.id)]),
     ...visibleItems('articles').map(x => ['Artikull', x.title, x.excerpt, () => openArticle(x.id)]),
     ...visibleItems('books').map(x => ['Libër', x.title, x.author, () => openBook(x.id)]),
     ...visibleItems('media').map(x => [x.type === 'video' ? 'Video' : 'Foto', x.title, x.caption, () => openMedia(x.id)]),
-    ...(isAdmin() ? allThreads() : allThreads().filter(x => x._src === 'user' || !isSampleItem(x, 'forum'))).map(x => [{ forum: 'Forum', pyetje: 'Pyetje', debat: 'Debat' }[x.type], x.title, x.body, () => openThread(x.id)]),
+    ...(isAdmin() ? allThreads() : allThreads().filter(x => x._src === 'user' || !isSampleItem(x, 'forum'))).map(x => [{ forum: 'Forum', pyetje: 'Pyetje', debat: 'Debat', thirrje: 'Thirrje' }[x.type], x.title, x.body, () => openThread(x.id)]),
     ...visibleItems('investments').map(x => ['Investim', x.title, x.description, () => { location.hash = 'investime'; }]),
     ...visibleItems('promos').map(x => ['Promovim', x.name, x.description, () => { location.hash = 'promovim'; }]),
     ...visibleItems('churches').map(x => ['Kishë', x.name, x.short, () => openChurch(x.id)]),
@@ -1619,9 +1660,10 @@ async function boot() {
 
 /* API për panelin e adminit */
 window.VK = {
+  sectionStatus,
   get DB() { return DB; }, set DB(v) { DB = v; },
   get USER() { return USER; },
-  readItem(col,id){ ({news:openNews,media:openMedia,figures:openFigure,materials:openMaterial,books:openBook,articles:openArticle})[col]?.(id); },
+  readItem(col,id){ ({daily:window.VKDaily?.open,music:window.VKMusic?.open,news:openNews,media:openMedia,figures:openFigure,materials:openMaterial,books:openBook,articles:openArticle})[col]?.(id); },
   renderCollection(key) {
     ({artikuj:renderArticles,kishat:renderChurches,materiale:renderMaterials,biblioteka:renderBooks,figurat:renderFigures,forumi:renderForum,investime:renderInvest,promovim:renderPromo})[key]?.();
     observe();

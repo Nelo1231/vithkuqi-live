@@ -1,0 +1,29 @@
+/* Tekstet rrëfyese. Ruaj titujt, etiketat dhe rreshtat e origjinalit. */
+body :is(.prose,.read__body,.rbook__pbody,.fig__body,.acard__body,.card__body,.ccard__body,
+ .book-showcase__body,.ref-card,.thread__top,.reply,.curated,.local-context,.word-card,
+ #biopic,#quarter,#place3D,#tree,.sot-grid,.sot-article,.mat__body) p:not(.meta,.fine,.eyebrow,.verse),
+body :is(.vk-kronike-text,.vkig-full__text,.muz-description,.museum-history) {
+  text-align:justify;
+  text-align-last:start;
+  text-indent:clamp(1em,2.4vw,1.55em);
+  hyphens:auto;
+  overflow-wrap:break-word;
+  word-break:normal;
+  text-wrap:wrap;
+}
+#readingGrid [hidden],#menuLinks a[hidden],#collections .room[hidden],#kreu>section[hidden],
+#forumPin[hidden],#kreu .unavailable>:not(.section-notice){display:none!important}
+body.front #kreu #collections:has(.room-art[hidden]){grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+#kreu .section-notice,#kreu .item-preview,#kreu .archive-preview{
+  margin-block:1rem;padding:1.1rem 1.4rem;border:1px solid color-mix(in srgb,currentColor 18%,transparent);
+  border-radius:1.25rem;background:color-mix(in srgb,currentColor 4%,transparent);font-weight:600
+}
+.coming-link::after{content:'Së shpejti';font:600 .8rem/1.3 var(--sans);letter-spacing:normal;margin-inline-start:.5em}
+#forumSeg{max-width:100%;overflow-x:auto}
+#forumSeg button{flex:none}
+#forumPin{display:flex;align-items:center;gap:.65rem}
+#forumPin input{width:1.2rem;height:1.2rem}
+body.front #artikuj .item-preview[data-collection="articles"],
+#artikuj[data-reading="book"] .item-preview[data-collection="articles"],
+#artikuj[data-reading="article"] .item-preview[data-collection="books"],
+#artikuj:is([data-reading="ref"],[data-reading="study"]) .item-preview{display:none}

@@ -15,13 +15,16 @@
  const safe=(v,type='image')=>typeof v==='string'&&(/^(media|materiale|assets)\/(?!.*\.\.)/.test(v)||new RegExp('^data:'+type+'/(jpeg|webp|gif|png|mpeg|wav|mp4|ogg|webm);base64,','i').test(v))?E(v):'';
  const audio=t=>safe(t,'audio')?'<audio controls controlslist="nodownload" preload="none" src="'+safe(t,'audio')+'"></audio>':'';
  const placeURL=p=>'index.html?faqja=muzeu&vendi='+encode(p);
- const placeLink=p=>p?'<a class="vk-tie" href="'+placeURL(p)+'">'+E(p)+' ↗</a>':'';
- const listed=key=>(V.visibleItems(key)||[]).filter(o=>!o.private);
+ const available=()=>document.body.classList.contains('is-admin')||(V.sectionStatus?.('muzeu')??'Publikuar')==='Publikuar';
+ const placeLink=p=>p&&available()?'<a class="vk-tie" href="'+placeURL(p)+'">'+E(p)+' ↗</a>':'';
+ const published=o=>!o.private&&!o.draft&&(!o.visibility||o.visibility==='Publikuar');
+ const listed=key=>key==='museum'&&!available()?[]:(V.visibleItems(key)||[]).filter(published);
  const yearBook={'C_XvMVnu6k8':1697,DIpOZUpq6GR:1773,DRzAGYFCPYS:1908,'C-ktRGLsge9':1930,'C-ks6IBsz_e':1930,'C-qgf6aOwYR':1930};
  const labels={'C_XvMVnu6k8':'Ungjilli i kishës së Kryeengjëjve',DIpOZUpq6GR:'Zbritja në Hadh',DRzAGYFCPYS:'Valët e Detit · Spiro Dine','C-ktRGLsge9':'Vithkuqi në objektivin e Vangjush Mios','C-ks6IBsz_e':'Lagjet e Vithkuqit nga Miçuçi','C-qgf6aOwYR':'Pamje të Vithkuqit, 1930–1935'};
  let docs=window.vkLocalData?.materiale||[],all=[];
  const excerpt=o=>[o.body,o.short,o.description,o.excerpt,o.caption,o.bio,o.source,o.author].filter(Boolean).join(' ');
  function items(){
+   if(!available())return [];
    const records=[];
    const append=(col,o,kind,title,img,year,extra='')=>{
      const text=[title,o.name,excerpt(o),o.place,...(o.topics||[]),extra].filter(Boolean).join(' ');
@@ -46,7 +49,7 @@
    return records;
  }
  function show(item){
-   if(!item)return;
+   if(!item||!available()||!published(item.o))return;
    const {col,o}=item;
    if(col==='post')return o.is_video?window.vkChroniclesAPI.openCinema(o.id):window.vkChroniclesAPI.openPost(o.id);
    if(col==='museum'){
@@ -86,11 +89,30 @@
    sel.value=place;query.value=params.get('q')||'';
    const series=[['C_XvMVnu6k8','Dokumente historike','Fletët e historisë'],['DIpOZUpq6GR','Ikona e afreske','Arti i shenjtë'],['C-ktRGLsge9','Foto historike','Kujtesa në fotografi']];
    function catalog(){
+     box.hidden=!available();
+     if(box.hidden){all=[];$('museumList').replaceChildren();return;}
      const before=kind.value;
      all=items();
+     const rooms=window.VKRooms.rooms(all);
+     const pages=window.VKFloorPlan.build(all,rooms);
+     const used=new Set();
+     let position=0;
+     for(const page of pages)for(const r of page.items){
+       if(!r)continue;
+       used.add(page.roomId);
+       r.room=rooms[page.wing];
+       r.position=position++;
+       r.text+=' '+norm(r.room.title+' '+(r.room.description||''));
+     }
      const kinds=[...new Set(all.flatMap(r=>[r.kind,...(r.o.topics||[])]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'sq'));
      kind.replaceChildren(new Option('Të gjitha koleksionet',''),...kinds.map(n=>new Option(n,n)));
-     if(kinds.includes(before))kind.value=before;
+     if(used.size){
+       const group=document.createElement('optgroup');
+       group.label='Dhomat e muzeut';
+       for(const room of rooms)if(used.has(room.id))group.append(new Option(room.title,'room:'+room.id));
+       kind.add(group,1);
+     }
+     if([...kind.options].some(option=>option.value===before))kind.value=before;
      box.querySelector('.exhibits').innerHTML=series.map(([id,k,t])=>{
        const r=all.find(r=>r.o.id===id);return r?.img?'<button data-series="'+E(k)+'"><img src="'+r.img+'" alt=""><span>'+E(t)+'</span><i>↗</i></button>':'';
      }).join('');
@@ -102,14 +124,16 @@
      const core=['Grekasi','Saraqi','Dukasi'].includes(place);
      const rows=all.filter(r=>{
        if(place&&!r.links.some(l=>l.place===place)&&!rel(place,r.text)&&!(core&&r.o.id==='fg-vangjush-mio')&&!(place==='Bredhas'&&r.o.id==='fg-naum'))return false;
-       if(kind.value&&kind.value!==r.kind&&!r.o.topics?.includes(kind.value))return false;
+       if(kind.value.startsWith('room:')){
+         if(r.room?.id!==kind.value.slice(5))return false;
+       }else if(kind.value&&kind.value!==r.kind&&!r.o.topics?.includes(kind.value))return false;
        if(era.value){
          const year=Number(r.year.match(/\d{4}/)?.[0]);
          if(!year||String(year<1800?1:year<1912?2:year<1945?3:4)!==era.value)return false;
        }
        return words.every(w=>r.text.includes(w)||r.year.includes(w));
      });
-     if(!query.value)rows.sort((a,b)=>Number(!!b.links.length)-Number(!!a.links.length)||Number(!!b.year)-Number(!!a.year));
+     rows.sort((a,b)=>(a.position??Infinity)-(b.position??Infinity)||Number(!!b.links.length)-Number(!!a.links.length)||Number(!!b.year)-Number(!!a.year));
      $('context').innerHTML=place?onPlace(place):'';
      box.querySelector('.exhibits').hidden=!!place;
      for(const b of box.querySelectorAll('[data-series]'))b.setAttribute('aria-pressed',String(kind.value===b.dataset.series));
@@ -117,7 +141,8 @@
      $('museumList').innerHTML=rows.slice(0,limit).map(r=>{
        const link=r.links.find(l=>l.place===place);
        const inv=r.o.inventoryNo?' · Nr. inv. '+E(r.o.inventoryNo):'';
-       return '<button class="museum-card" data-item="'+E(r.id)+'">'+(r.img?'<img loading="lazy" src="'+r.img+'" alt="">':'')+'<span><small>'+E(r.kind)+(r.year?' · '+E(r.year):'')+inv+'</small><b>'+E(r.title)+'</b>'+(link?'<em>'+E(link.title)+'</em>':'')+'</span></button>';
+       const author=r.col==='books'&&r.o.author?'<em>'+E(r.o.author)+'</em>':'';
+       return '<button class="museum-card" data-item="'+E(r.id)+'">'+(r.img?'<img loading="lazy" src="'+r.img+'" alt="">':'')+'<span><small>'+E(r.room?.title||r.kind)+(r.year?' · '+E(r.year):'')+inv+'</small><b>'+E(r.title)+'</b>'+author+(link?'<em>'+E(link.title)+'</em>':'')+'</span></button>';
      }).join('');
      $('moreObjects').hidden=limit>=rows.length;
    }
@@ -132,6 +157,7 @@
    catalog();
    window.addEventListener('vk-archive',catalog);
    window.addEventListener('vk-ready',catalog);
+   window.addEventListener('vk-content',catalog);
    if(!docs.length)fetch('data/materiale.json').then(r=>r.json()).then(d=>{docs=d;catalog();}).catch(()=>{});
  }
 
@@ -205,9 +231,9 @@
    return [...listed('words').map(o=>['Fjalori',o.title,o.body,()=>location.href='index.html?faqja=fjalori&q='+encode(o.title)]),
      ...listed('museum').map(o=>['Muzeu',o.title,[o.inventoryNo,o.year,o.exhibition,o.body].filter(Boolean).join(' · '),()=>show({col:'museum',o})]),
      ...listed('diaspora').map(o=>['Diaspora',o.title,o.city,()=>location.href='index.html?faqja=diaspora&id='+encode(o.id)]),
-     ...placeData().map(n=>['Vendi',n,'Harta dhe arkivi',()=>location.href=placeURL(n)])];
+     ...(available()?placeData():[]).map(n=>['Vendi',n,'Harta dhe arkivi',()=>location.href=placeURL(n)])];
  }
- window.VKDiscover={items,places:placeData,search,show};
+ window.VKDiscover={items,places:placeData,search,show,available};
  function render(){
    if(VKPages.key==='fjalori'){words();const q=new URLSearchParams(location.search).get('q');if(q){$('lookupWord').value=q;$('lookupWord').oninput();}}
    if(VKPages.key==='diaspora')diaspora();

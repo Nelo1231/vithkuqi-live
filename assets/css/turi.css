@@ -13,25 +13,29 @@
 .tour-invite>strong{font:560 clamp(30px,4.1vw,74px)/1.04 Fraunces,Georgia,serif;letter-spacing:-.037em;margin:.4em 0 .7em;text-shadow:0 2px 14px #11070340}
 .tour-invite>b,.tour-load button{display:inline-flex;align-items:center;gap:18px;padding:14px 20px;border-radius:50px;background:#ffe3b3;color:#311e0f;font:800 14px var(--sans)}
 .tour-invite svg,#vkTour svg{width:21px;height:21px;flex:none}
-.tour-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:clamp(28px,5vw,64px)}
+#muzeu :is(.tour-invite,.tour-tabs,#museumRoom)[hidden]{display:none}
+.tour-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px;margin-bottom:clamp(28px,5vw,64px)}
 .tour-tabs a{
- grid-column:span 2;
+ min-width:0;overflow-wrap:anywhere;
  display:flex;align-items:center;gap:clamp(10px,1.3vw,20px);padding:clamp(14px,1.4vw,22px);
  border:1px solid var(--vk-rim);background:var(--vk-pane);border-radius:22px;box-shadow:var(--vk-depth);
  text-align:left;font:750 clamp(14px,1.2vw,19px)/1.25 var(--sans);color:var(--text);text-wrap:balance
 }
-.tour-tabs a:nth-last-child(-n+2){grid-column:span 3}
+.tour-tabs span{min-width:0}
+.museum-card[data-item^="books/"] img{
+ object-fit:contain;padding:clamp(12px,1.6vw,24px);
+ background:radial-gradient(ellipse at 50% 24%,#a98157,#332820 75%,#211710)
+}
 .tour-tabs a:hover,.tour-tabs a:focus-visible{border-color:var(--blush)}
 .tour-tabs svg{width:30px;height:30px;flex:none;color:var(--blush);stroke-width:1.35}
 .tour-tabs svg:last-child{margin-left:auto;width:20px;height:20px;transform:rotate(-40deg);color:inherit}
 .tour-tabs small{display:block;font:800 10px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--blush);margin-bottom:4px}
 @media(min-width:1440px){
- .tour-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
- .tour-tabs a:nth-child(n){grid-column:span 1;gap:12px;padding:18px 14px;font-size:16px}
+ .tour-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tour-tabs a{gap:12px;padding:18px 14px;font-size:16px}
 }
 @media(max-width:820px){
  .tour-tabs{grid-template-columns:minmax(0,1fr);gap:8px}
- .tour-tabs a:nth-child(n){grid-column:span 1}
 }
 @media(prefers-reduced-motion:no-preference){
  .tour-invite:before,.tour-invite svg{transition:transform .7s cubic-bezier(.21,.64,.32,1)}

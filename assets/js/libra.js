@@ -44,7 +44,7 @@
     }
     wireRealBook();
     closeModal();
-    rb.data = {scan:true, doc, pages:{length:doc.numPages}, tasks:new Map()};
+    rb.data = {scan:true, doc, pages:{length:doc.numPages}, tasks:new Map(), ratios:new Map()};
     rb.open = true;
     rb.page = 1;
     rb.spread = 0;
@@ -67,6 +67,39 @@
     const canvas = frame.querySelector('canvas');
     if (canvas) { canvas.width = 0; canvas.height = 0; canvas.remove(); }
   }
+  // Një skanim mund të jetë më i vogël se fleta PDF. Hiq vetëm hapësirën
+  // transparente rreth skanimit, pa prekur asnjë piksel të letrës ose tekstit.
+  function paper(canvas) {
+    const w=canvas.width,h=canvas.height,ctx=canvas.getContext('2d');
+    const pixels=ctx.getImageData(0,0,w,h).data;
+    let left=w,right=-1,top=h,bottom=-1;
+    for(let y=0;y<h;y++){
+      const row=y*w*4+3;
+      let x=0;
+      while(x<w&&!pixels[row+4*x])x++;
+      if(x===w)continue;
+      top=Math.min(top,y);bottom=y;left=Math.min(left,x);
+      x=w-1;
+      while(!pixels[row+4*x])x--;
+      right=Math.max(right,x);
+    }
+    const width=right-left+1,height=bottom-top+1;
+    if((width===w && height===h) || width<w*.75 || height<h*.75)return canvas;
+    const sheet=document.createElement('canvas');
+    sheet.width=width;sheet.height=height;
+    sheet.getContext('2d').drawImage(canvas,left,top,width,height,0,0,width,height);
+    canvas.width=canvas.height=0;
+    return sheet;
+  }
+  function fitSpread(data) {
+    const book=byId('rbookDesk').firstElementChild;
+    if(!book||!data.visible)return;
+    const [first,last]=data.visible;
+    const left=data.ratios.get(first),right=data.ratios.get(last);
+    if(!left&&!right)return;
+    book.style.setProperty('--verso',left||right);
+    book.style.setProperty('--recto',right||left);
+  }
   async function draw(data, frame, n, hd = false) {
     if (!n || n > data.doc.numPages || data.tasks.has(frame) || frame.querySelector('canvas')) return;
     data.tasks.set(frame, null);
@@ -84,13 +117,19 @@
       const canvas = document.createElement('canvas');
       canvas.width = Math.ceil(viewport.width);
       canvas.height = Math.ceil(viewport.height);
-      canvas.setAttribute('aria-label','Faqja ' + n);
-      task = page.render({canvasContext: canvas.getContext('2d'),viewport});
+      task = page.render({canvasContext: canvas.getContext('2d',{willReadFrequently:true}),viewport,background:'rgba(0,0,0,0)'});
       data.tasks.set(frame,task);
       await task.promise;
       if (needed() && data.tasks.get(frame) === task) {
+        const sheet=paper(canvas);
+        sheet.setAttribute('aria-label','Faqja ' + n);
+        const ratio=sheet.width/sheet.height;
+        if(frame.dataset.p){
+          data.ratios.set(n,ratio);
+          if(data.visible.includes(n))fitSpread(data);
+        }else if(!hd)frame.style.aspectRatio=String(ratio);
         delete frame.dataset.label;
-        frame.prepend(canvas);
+        frame.prepend(sheet);
       }
     } catch (e) {
       if (needed() && e.name !== 'RenderingCancelledException') frame.dataset.label = 'Faqja nuk u lexua';
@@ -115,6 +154,8 @@
     const cursor=mobile?rb.page:rb.spread;
     const first=mobile?rb.page:Math.max(1,2*cursor);
     const last=mobile?rb.page:Math.min(count,2*cursor+1);
+    data.visible=[first,last];
+    fitSpread(data);
     if (rb.page<first || rb.page>last) rb.page=first;
     book.dataset.pos=mobile?'open':cursor===0?'front':first===last?'back':'open';
     byId('rbookPrev').disabled=cursor===(mobile?1:0);

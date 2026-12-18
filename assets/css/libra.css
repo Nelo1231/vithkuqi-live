@@ -1,5 +1,18 @@
 .rbook.scanned :is(.rbook__meta .tag,[data-rbtab="preface"],#rbookDl,#rbookCap,#rbookMarks){display:none!important}
-.rbook.scanned :is(.rbook__face,.rbook__spage,.rbook__sframe){background:#fcfaf5}
+.rbook.scanned :is(.rbook__face,.rbook__spage,.rbook__sframe,.scan-zoom){background:#fff}
+.rbook.scanned .rbook__desk{container-type:size;min-height:0;min-width:0}
+.rbook.scanned :is(.rbook__book,.rbook__single){
+  --ratio:max(var(--verso,.65),var(--recto,.65));
+  --ph:min(66svh,calc((100vw - 140px) / 2 / var(--ratio)));
+  --pw:calc(var(--ph) * var(--ratio))
+}
+.rbook.scanned .rbook__single{--ph:min(65svh,calc(85vw / var(--ratio)))}
+@supports (height:1cqh){
+  .rbook.scanned .rbook__book{--ph:min(98cqh,calc(49cqw / var(--ratio)))}
+  .rbook.scanned .rbook__single{--ph:min(98cqh,calc(96cqw / var(--ratio)))}
+}
+.rbook.scanned .rbook__leaf{width:calc(var(--ph) * var(--recto,.65))}
+.rbook.scanned .rbook__leaf.flipped{width:calc(var(--ph) * var(--verso,.65))}
 .rbook.scanned canvas{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .rbook.scanned .rbook__sframe{aspect-ratio:1/1.36;padding:0}
 .rbook.scanned .scan-zoom{width:min(1750px,205vw);min-height:320px;position:relative;flex:none}

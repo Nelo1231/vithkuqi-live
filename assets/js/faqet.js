@@ -2,7 +2,7 @@
 (() => {
  'use strict';
  const get=id=>document.getElementById(id);
- const pages={muzeu:'Muzeu digjital',fjalori:'Fjalori',diaspora:'Diaspora',lajme:'Arkivi',foto:'Foto',video:'Video dhe Reels',artikuj:'Artikuj dhe libra',kishat:'Kishat 3D',materiale:'Postera & broshura',alfabeti:'Alfabeti i Vithkuqit',figurat:'Figurat e shquara',forumi:'Forumi',investime:'Investime',promovim:'Promovim'};
+ const pages={muzeu:'Muzeu digjital',fjalori:'Fjalori',diaspora:'Diaspora',lajme:'Arkivi',foto:'Foto',video:'Video dhe Reels',artikuj:'Libra dhe artikuj',kishat:'Kishat 3D',materiale:'Postera & broshura',alfabeti:'Alfabeti i Vithkuqit',figurat:'Figurat e shquara',forumi:'Forumi',investime:'Investime',promovim:'Promovim'};
  const params=new URLSearchParams(location.search);
  const rooms=['muzeu','fjalori','diaspora'];
  const hashRoom=!params.has('faqja')&&rooms.includes(location.hash.slice(1));
@@ -81,17 +81,23 @@
      dates=year||['lajme','artikuj','materiale','forumi'].includes(key);
      controls.innerHTML=(isArchive||key==='figurat'?'':'<input type="search" id="localQuery" aria-label="Kërko" placeholder="Kërko këtu…" autocomplete="off">')
        +(dates?'<label>Nga<input id="startDate" type="'+dt+'"></label><label>Deri<input id="endDate" type="'+dt+'"></label><select id="sortDate" aria-label="Renditja"><option value="">Renditja fillestare</option><option value="desc">Më të rejat</option><option value="asc">Më të vjetrat</option></select>':'')
-       +(key==='artikuj'?'<select id="bookType" aria-label="Lloji"><option value="">Të gjitha</option><option value="article">Artikuj</option><option value="book">Libra</option><option value="study">Studime</option><option value="read">Për lexim këtu</option><option value="ref">Referenca</option></select>':'')
+       +(key==='artikuj'?'<select id="bookType" aria-label="Lloji"><option value="book" selected>Libra</option><option value="article">Artikuj</option><option value="study">Studime</option><option value="ref">Referenca</option><option value="">Të gjitha</option></select>':'')
        +'<button id="resetPage" type="button">Pastro filtrat</button>';
      if(isArchive)controls.prepend(get('archiveSearch'),get('archiveTopic'));
      if(key==='figurat')controls.prepend(get('figQuery'));
      const chips=head.querySelector('.chips,.seg');
      if(chips)chips.before(controls);else head.append(controls);
      q=get('localQuery');from=get('startDate');until=get('endDate');sort=get('sortDate');types=get('bookType');
+     if(types){
+       const category=params.get('lloji');
+       types.value=location.hash&&get(location.hash.slice(1))?.matches('.ref-card')?'ref':
+         category!==null&&Array.from(types.options).some(o=>o.value===category)?category:'book';
+     }
      for(const el of [q,from,until,sort,types])el?.addEventListener('input',refresh);
      counter=document.createElement('p');counter.className='collection-count';counter.setAttribute('role','status');head.append(counter);
      get('resetPage').onclick=()=>{
        controls.querySelectorAll('input,select').forEach(el=>el.value='');
+       if(types)types.value='book';
        const first=head.querySelector('[data-mcat],[data-fcat],[data-ncat],#forumSeg button');
        if(isArchive)window.vkInjectNews(window.VKPages.format);
        else if(first)first.click();else refresh();
@@ -122,13 +128,14 @@
    const refs=[...get('readingGrid').querySelectorAll('.ref-card')];
    for(const el of refs)records.push({el,kind:el.dataset.kind,access:'ref',date:el.dataset.year||'',text:el.textContent});
    if(!key){
-     const first=kind=>records.find(r=>r.kind===kind);
-     const preview=[...new Set([first('article'),first('book'),records.find(r=>r.access==='ref'),...records].filter(Boolean))].slice(0,narrow.matches?2:3);
+     const books=records.filter(r=>r.kind==='book'&&r.access==='read');
+     const preview=(books.length?books:records).slice(0,narrow.matches?2:3);
      records.forEach(r=>r.el.hidden=!preview.includes(r));
      return;
    }
    const chosen=types.value;
-   const result=filter(records,r=>r.date,r=>r.text,r=>!chosen||r.kind===chosen||r.access===chosen);
+   get('artikuj').dataset.reading=chosen;
+   const result=filter(records,r=>r.date,r=>r.text,r=>chosen==='book'?r.kind==='book'&&r.access==='read':!chosen||r.kind===chosen||r.access===chosen);
    records.forEach(r=>r.el.hidden=true);
    result.forEach((r,i)=>{r.el.hidden=false;r.el.style.order=String(i);});
    counter.textContent=result.length?result.length+(result.length===1?' rezultat':' rezultate'):'Asnjë rezultat. Provo të ndryshosh filtrat.';

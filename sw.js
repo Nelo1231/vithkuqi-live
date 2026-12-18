@@ -2,13 +2,15 @@
 'use strict';
 const base=new URL(self.registration.scope);
 const prefix='vithkuq-'+base.pathname+'-shell-';
-const cacheName=prefix+'d9e37cb12e254f179b';
+const cacheName=prefix+'6eec41c96ce2292900';
 const pages=['index.html','harta.html','fiset.html'];
-const essential=[
+const onDemand=[
   'assets/js/three.min.js','assets/js/galeria3d.js','assets/img/salla-muze.webp','assets/atlas/materiale-muze.js',
+  'assets/atlas/reliev-12.webp','assets/atlas/reliev-14.webp'
+];
+const essential=[
   'manifest.webmanifest','assets/img/vithkuq.svg','assets/img/icon-192.png','assets/img/icon-512.png',
   'assets/img/ballina.webp','assets/img/logo.webp','assets/img/osum.svg','assets/img/vithkuqi-alfabeti.jpg',
-  'assets/atlas/reliev-12.webp','assets/atlas/reliev-14.webp',
   'data/postime.json','data/materiale.json','data/evetari.json',
   'media/foto/DLdlKyvo762_slide_1.webp',
   ...[1,3,4].map(n=>'media/foto/C-ktRGLsge9_slide_'+n+'.webp'),
@@ -19,7 +21,7 @@ const pathFor=url=>{
   if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))return null;
   const file=u.pathname.slice(base.pathname.length)||'index.html';
   if(file.includes('..')||/admin|uploads|_burime|private|session/i.test(file))return null;
-  if(pages.includes(file)||essential.includes(file))return file;
+  if(pages.includes(file)||essential.includes(file)||onDemand.includes(file))return file;
   if(/^(?:assets\/(?:atlas|js|css|leaflet)|data(?:\/redaksia)?)\/[\w.-]+\.(?:js|css)$/.test(file))return file;
   return null;
 };
@@ -49,7 +51,7 @@ async function install(){
     const text=await res.clone().text();
     for(const [,src] of text.matchAll(/<(?:link|script)\b[^>]*?\b(?:href|src)=["']([^"']+)["']/gi)){
       const name=pathFor(src);
-      if(name&&!pages.includes(name))files.add(name);
+      if(name&&!pages.includes(name)&&!onDemand.includes(name))files.add(name);
     }
   }
   const cache=await caches.open(cacheName);
@@ -76,6 +78,12 @@ self.addEventListener('fetch',e=>{
   e.respondWith((async()=>{
     const cache=await caches.open(cacheName);
     const saved=await cache.match(local(name));
+    if(onDemand.includes(name)){
+      if(saved)return saved;
+      const response=await fetch(req);
+      if(await verified(name,response))await cache.put(local(name),response.clone()).catch(()=>{});
+      return response;
+    }
     // Merr kodin e fundit nga Pages edhe kur redaktohet vetëm një skedar në GitHub.
     if(req.mode==='navigate'||/\.(js|css|json)$/.test(name)){
       try{

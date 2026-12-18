@@ -221,7 +221,10 @@
 </style>
 <link rel="stylesheet" href="assets/css/vithkuq.css?v=46">
 <link rel="stylesheet" href="assets/css/gjuha.css">
-<link rel="stylesheet" href="assets/css/libra.css">
+<link rel="stylesheet" href="assets/css/libra.css?v=3">
+<link rel="stylesheet" href="assets/css/sot.css">
+<link rel="stylesheet" href="assets/css/muzika.css">
+<link rel="stylesheet" href="assets/css/leximi.css">
 <link rel="stylesheet" href="assets/css/fluid.css">
 <link rel="stylesheet" href="assets/css/kujdes-admin.css">
 <link rel="stylesheet" href="assets/css/qelq.css?v=3">
@@ -263,7 +266,7 @@
     <a href="#kreu" class="on">Kreu</a>
     <a href="harta.html">Harta</a>
     <a href="#lajme">Arkivi</a>
-    <a href="#artikuj">Artikuj dhe libra</a>
+    <a href="#artikuj">Libra dhe artikuj</a>
     <a href="#materiale">Trashëgimia</a>
   </nav>
   <div class="top__actions">
@@ -292,17 +295,19 @@
       <a href="#muzeu"><small>◇</small>Muzeu digjital</a>
       <a href="#fjalori"><small>Aa</small>Fjalori</a>
       <a href="#diaspora"><small>◎</small>Diaspora</a>
+      <a href="index.html#sot" data-destination="sot" hidden><small>◷</small>Postimet e ditës</a>
+      <a href="index.html#muzika"><small>♫</small>Muzika e Vithkuqit</a>
       <a href="#lajme"><small>01</small>Arkivi</a>
 
       <a href="index.html?faqja=foto"><small>◫</small>Foto</a>
       <a href="index.html?faqja=video"><small>▷</small>Video dhe Reels</a>
-      <a href="#artikuj"><small>02</small>Artikuj dhe libra</a>
+      <a href="#artikuj"><small>02</small>Libra dhe artikuj</a>
       <a href="#kishat"><small>03</small>Kishat 3D</a>
       <a href="#materiale"><small>04</small>Postera &amp; broshura</a>
       <a href="fiset.html"><small>⌘</small>Pemët familjare</a>
       <a href="#alfabeti"><small>05</small>Alfabeti i Vithkuqit</a>
       <a href="#figurat"><small>06</small>Figurat e shquara</a>
-      <a href="#forumi"><small>07</small>Forum · Pyetje · Debate</a>
+      <a href="#forumi" hidden><small>07</small>Forumi</a>
       <a href="#investime"><small>08</small>Investime</a>
       <a href="#promovim"><small>09</small>Promovim</a>
     </nav>
@@ -369,6 +374,7 @@
   <section id="fjalori" class="sec room-page"><h2>Fjalori i Vithkuqit</h2><div id="wordRoom"></div></section>
   <section id="diaspora" class="sec room-page"><h2>Vithkuqarët në botë</h2><div id="worldRoom"></div></section>
   <!-- NEWS -->
+  <section class="sec" id="sot" hidden></section>
   <section class="sec" id="lajme">
     <div class="sec__head">
       <p class="eyebrow" data-reveal>01 — Kronika, foto dhe video</p>
@@ -390,7 +396,7 @@
   <section class="sec" id="artikuj">
     <div class="sec__head">
       <p class="eyebrow" data-reveal>02 — Histori dhe kulturë</p>
-      <h2 class="sec__title" id="biblioteka" data-split>Artikuj dhe <em>libra</em></h2>
+      <h2 class="sec__title" id="biblioteka" data-split>Libra dhe <em>artikuj</em></h2>
     </div>
     <div id="readingGrid">
       <div id="articlesGrid"></div>
@@ -455,7 +461,8 @@
   </section>
 
   <!-- FORUM -->
-  <section class="sec" id="forumi">
+  <section class="sec" id="muzika"></section>
+  <section class="sec" id="forumi" hidden>
     <div class="sec__head">
       <p class="eyebrow" data-reveal>08 — Komuniteti</p>
       <h2 class="sec__title" data-split>Forum, pyetje &amp; <em>debate</em></h2>
@@ -464,6 +471,7 @@
         <button data-tab="forum" class="on">Forum</button>
         <button data-tab="pyetje">Pyetje</button>
         <button data-tab="debat">Debate</button>
+        <button data-tab="thirrje">Thirrje</button>
       </div>
     </div>
     <div class="forum">
@@ -475,6 +483,7 @@
           <input name="title" placeholder="Titulli" maxlength="120" required>
           <textarea name="body" rows="4" placeholder="Shkruaj…" maxlength="2000" required></textarea>
           <button class="btn btn--primary" type="submit"><span>Publiko</span><i>↗</i></button>
+          <label id="forumPin" hidden><input type="checkbox" name="pinned"> Fikso në krye</label>
           <p class="fine">Postimet ruhen në këtë pajisje derisa të lidhet serveri i komunitetit.</p>
         </form>
       </aside>
@@ -662,27 +671,29 @@
 <script src="data/redaksia/figurat.js"></script>
 <script src="assets/js/redaksia.js"></script>
 <script src="assets/js/lokal.js"></script>
-<script src="assets/js/libra.js"></script>
+<script src="assets/js/libra.js?v=2"></script>
 <script src="assets/js/trashegimi.js"></script>
 <script src="assets/atlas/atlas.js"></script>
 <script src="assets/atlas/bota.js"></script>
-<script src="assets/js/shpernda.js"></script>
-<script src="assets/js/faqet.js"></script>
-<script src="assets/js/app.js?v=49"></script>
+<script src="assets/js/shpernda.js?v=2"></script>
+<script src="assets/js/faqet.js?v=2"></script>
+<script src="assets/js/app.js?v=50"></script>
+<script src="assets/js/sot.js"></script>
+<script src="assets/js/muzika.js"></script>
 <script src="assets/js/drita.js"></script>
 <script src="assets/js/moti.js?v=6"></script>
 <script src="assets/js/planimetria.js"></script>
-<script src="assets/js/admin.js?v=48"></script>
+<script src="assets/js/admin.js?v=49"></script>
 <script src="assets/js/kujdes-admin.js"></script>
 <script src="assets/js/emertimet-admin.js"></script>
-<script src="assets/js/insta.js?v=50"></script>
+<script src="assets/js/insta.js?v=51"></script>
 <script src="assets/js/objekti-muze.js"></script>
 <script src="assets/js/koleksione.js"></script>
 <script src="assets/js/turi.js"></script>
 
 <script src="assets/js/agjent-admin.js"></script>
 <script src="assets/js/festat.js"></script>
-<script src="assets/js/pamja.js?v=8"></script>
+<script src="assets/js/pamja.js?v=9"></script>
 <script src="assets/js/tinguj.js"></script>
 <script src="assets/js/instalo.js"></script>
 <script src="assets/js/lundrimi.js"></script>

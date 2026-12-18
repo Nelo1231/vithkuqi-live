@@ -9,7 +9,8 @@
  entry.setAttribute('aria-haspopup','dialog');
  entry.innerHTML='<span>Tur virtual</span><strong>Shëtit në sallat<br>e muzeut</strong><b>Hyr në muze · 3D '+arrow+'</b>';
  document.getElementById('museumRoom').before(entry);
- const {wings,build}=window.VKFloorPlan;
+ const {build}=window.VKFloorPlan;
+ let wings=[];
  const count=n=>n===1?'1 eksponat':n+' eksponate';
  const occupied=r=>r.items.filter(Boolean).length;
  const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
@@ -37,18 +38,21 @@
  const tabs=document.createElement('nav');
  tabs.className='tour-tabs';
  tabs.setAttribute('aria-label','Ekspozitat në muze');
- wings.forEach(({title},i)=>{
+ function makeTab({title,style,id,description},i){
    const tab=document.createElement('a');
-   tab.href='index.html?faqja=muzeu&tur=3d&salla='+(i+1);
+   tab.href='index.html?faqja=muzeu&tur=3d&dhoma='+encodeURIComponent(id);
    tab.setAttribute('aria-haspopup','dialog');
-   tab.innerHTML=icon(badges[i])+'<span><small></small>'+title+'</span>'+arrow;
+   tab.innerHTML=icon(badges[style])+'<span><small></small></span>'+arrow;
+   tab.querySelector('span').append(title);
+   if(description)tab.title=description;
    tab.onclick=e=>{
      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
      e.preventDefault();
      launch(i,tab);
    };
-   tabs.append(tab);
- });
+   return tab;
+ }
+ entry.hidden=tabs.hidden=true;
  entry.after(tabs);
  const scripts=new Map();
  function load(src){
@@ -64,18 +68,29 @@
  }
  const ready=document.body.classList.contains('ready')?Promise.resolve():new Promise(done=>addEventListener('vk-ready',done,{once:true}));
  function plan(){
-   const rooms=build(window.VKDiscover.items());
+   const items=window.VKDiscover.items();
+   const defs=window.VKDiscover.available()?window.VKRooms.rooms(items):[];
+   entry.hidden=tabs.hidden=!defs.length;
+   if(JSON.stringify(defs)!==JSON.stringify(wings)){
+     wings=defs;
+     tabs.replaceChildren(...wings.map(makeTab));
+   }
+   if(!wings.length)return [];
+   const rooms=build(items,wings);
    const counts=wings.map(()=>({parts:0,objects:0}));
    rooms.forEach(r=>{counts[r.wing].parts++;counts[r.wing].objects+=occupied(r);});
    counts.forEach(({parts,objects},i)=>{
-     tabs.children[i].querySelector('small').textContent=parts+(parts===1?' sallë':' salla')+(objects?' · '+count(objects):'');
+     tabs.children[i].querySelector('small').textContent=objects?parts+(parts===1?' sallë':' salla')+' · '+count(objects):'Në përgatitje';
    });
-   entry.querySelector('span').textContent='Tur virtual · '+rooms.length+' salla';
+   entry.querySelector('span').textContent='Tur virtual · '+rooms.length+(rooms.length===1?' sallë':' salla');
    return rooms;
  }
- ready.then(plan);
+ addEventListener('vk-content',()=>{
+   document.querySelector('#vkTour [data-do=close]')?.click();
+   plan();
+ });
  function launch(wing=0,opener=entry,part=1){
-   if(document.getElementById('vkTour'))return;
+   if(!window.VKDiscover.available()||!wings[wing]||document.getElementById('vkTour'))return;
    const shell=document.createElement('div');
    shell.id='vkTour';
    shell.setAttribute('role','dialog');
@@ -113,7 +128,7 @@
      function row(r,i,label,detail,place){
        const button=document.createElement('button');
        button.type='button';
-       button.innerHTML=icon(place==null?outlines[r.shape]:badges[r.wing])+'<span><small></small><b></b></span>'+arrow;
+       button.innerHTML=icon(place==null?outlines[r.shape]:badges[r.style])+'<span><small></small><b></b></span>'+arrow;
        if(place==null)button.className='tour-outline';
        button.querySelector('small').textContent='Salla '+(i+1)+' · '+detail;
        button.querySelector('b').textContent=label;
@@ -218,6 +233,7 @@
        const url=new URL(location.href);
        url.searchParams.delete('tur');
        url.searchParams.delete('salla');
+       url.searchParams.delete('dhoma');
        url.searchParams.delete('pjesa');
        try{history.replaceState(history.state,'',url);}catch{/* file:// */}
      }
@@ -238,13 +254,14 @@
      get('.tour-room').hidden=false;
      if(params.get('tur')==='3d'){
        const url=new URL(location.href);
-       url.searchParams.set('salla',r.wing+1);
+       url.searchParams.delete('salla');
+       url.searchParams.set('dhoma',r.roomId);
        if(r.parts>1)url.searchParams.set('pjesa',r.part);
        else url.searchParams.delete('pjesa');
        if(location.href!==url.href)try{history.replaceState(history.state,'',url);}catch{/* file:// */}
      }
      action('prev').hidden=action('next').hidden=total<2;
-     inspect.querySelector('small').textContent=item.empty?'Vend i lirë':(index+1)+' / '+total+'  ·  Shiko nga afër';
+     inspect.querySelector('small').textContent=item.empty?'Vend i lirë':(index+1)+' / '+total+'  ·  '+(item.col==='books'?'Shfleto librin':'Shiko nga afër');
      inspect.disabled=!!item.empty;
      get('strong').textContent=item.title;
      const details=metadata(item);
@@ -315,6 +332,7 @@
    Promise.all([ready,load('assets/js/three.min.js'),load('assets/atlas/materiale-muze.js').catch(()=>{}),load('assets/js/galeria3d.js')]).then(()=>{
      if(signal.aborted)return;
      rooms=plan();
+     if(!rooms.length)return close();
      const start=rooms.findIndex(r=>r.wing===wing&&r.part===(part<=r.parts?part:1));
      gallery=window.VKGallery(canvas,{select,open,error,rooms,start:Math.max(0,start)});
      if(!failed)reveal();
@@ -323,5 +341,9 @@
  entry.onclick=()=>launch();
  const params=new URLSearchParams(location.search),room=Number(params.get('salla'))-1;
  const part=Number(params.get('pjesa'));
- if(params.get('tur')==='3d')launch(wings[room]?room:0,entry,Number.isSafeInteger(part)&&part>0?part:1);
+ ready.then(()=>{
+   plan();
+   const selected=params.has('dhoma')?wings.findIndex(w=>w.id===params.get('dhoma')):wings[room]?room:0;
+   if(params.get('tur')==='3d')launch(selected,entry,Number.isSafeInteger(part)&&part>0?part:1);
+ });
 })();
