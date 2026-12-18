@@ -1225,8 +1225,10 @@ window.VK_DATA = {
       "author": "Naum Panajot Veqilharxhi",
       "year": "1844",
       "cover": "materiale/kopertina/evetari-1844.webp",
-      "description": "Abetarja e parë e gjuhës shqipe me alfabetin origjinal 33-shkronjësh të Vithkuqit (Νέον Ἀλβανικὸν Ἀλφαβητάριον, 1844). Shfletoje faqe më faqe si libër real, lexo «Parathënien për djemtë e rinj shqiptarë!» ose shkarko faksimilen PDF (18 faqe).",
-      "flipbook": "evetari-1844"
+      "description": "Abetarja e parë e gjuhës shqipe me alfabetin e Naum Veqilharxhit (1844). Faksimilja e restauruar për lexim përmban vetëm tetë faqet e abetares, në rendin e origjinalit, pa fletët bosh e shtesat e skanimit.",
+      "flipbook": "evetari-1844",
+      "pdf": "assets/uploads/evetari-1844-tete-faqet.pdf",
+      "link": "assets/uploads/evetari-1844-tete-faqet.pdf"
     },
     {
       "id": "b-fare-i-ri-1845",
@@ -1574,7 +1576,7 @@ window.VK_DATA = {
       "photos": []
     }
   },
-  "_published": 1797626638863,
+  "_published": 1797627407804,
   "_withheld": {
     "forum": [
       "f1",
