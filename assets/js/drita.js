@@ -60,6 +60,52 @@
       });
     }catch{return null}
   }
+  // The outline locates the ridge. A colour key recovers sky visible between
+  // twigs without eroding the canopy or projecting stars onto the mountains.
+  let canopy;
+  function treeMask(img,outline){
+    const c=document.createElement('canvas');
+    const w=c.width=Math.min(img.naturalWidth,2400);
+    const h=c.height=Math.round(w*img.naturalHeight/img.naturalWidth);
+    const g=c.getContext('2d',{willReadFrequently:true});
+    if(!g)return outline;
+    g.drawImage(outline,0,0,w,h);
+    const top=Math.ceil(h*.46);
+    if(location.protocol!=='file:'){
+      try{
+        const matte=g.getImageData(0,0,w,top);
+        g.drawImage(img,0,0,w,h);
+        const rgb=g.getImageData(0,0,w,top).data,alpha=matte.data;
+        const soft=t=>{const a=clamp(t);return a*a*(3-2*a)};
+        for(let x=0;x<w;x++){
+          let edge=0;
+          while(edge<top&&alpha[(edge*w+x)*4+3]>130)edge++;
+          const start=Math.max(0,edge-Math.ceil(h*.009));
+          const end=Math.min(top,edge+Math.ceil(h*.068));
+          for(let y=start;y<end;y++){
+            const i=(y*w+x)*4;
+            const red=rgb[i],green=rgb[i+1],blue=rgb[i+2];
+            const cool=soft((blue-red-4)/26)*soft((blue-green+1)/13);
+            const light=soft((blue-78)/80);
+            const haze=soft((Math.min(red,green,blue)-157)/63);
+            const coverage=Math.max(cool*light,haze);
+            const band=1-soft((y-edge-h*.016)/(h*.052));
+            alpha[i+3]=Math.round(255*Math.max(alpha[i+3]/255,band*soft(coverage*1.55)));
+          }
+        }
+        g.clearRect(0,0,w,h);g.putImageData(matte,0,0);
+        return c;
+      }catch{g.clearRect(0,0,w,h);g.drawImage(outline,0,0,w,h)}
+    }
+    // Local file previews cannot sample pixels. Feather only the skyline.
+    g.save();g.globalAlpha=.54;
+    g.filter='blur('+Math.max(1,w*.0009)+'px)';
+    g.drawImage(outline,0,h*.002,w,h);
+    g.globalAlpha=.24;g.filter='blur('+Math.max(2,w*.004)+'px)';
+    g.drawImage(outline,0,h*.006,w,h);
+    g.restore();
+    return c;
+  }
   let ridge;
   function render(){
     frame=0;
@@ -94,7 +140,9 @@
     if(masked){
       // Maska ndjek çdo degë dhe majë mali; buza e saj është e zbutur që të mos duket prerja.
       ctx.globalCompositeOperation='destination-in';
-      ctx.drawImage(mask,ox,oy,W,H);
+      canopy ||= treeMask(photo,mask);
+      ctx.imageSmoothingQuality='high';
+      ctx.drawImage(canopy,ox,oy,W,H);
       ctx.globalCompositeOperation='source-over';
     }
   }
@@ -112,7 +160,7 @@
     const name=decodeURIComponent(img.src.split(/[?#]/)[0].split('/').pop()||'');
     const next=SCENES[name]||null;
     if(next!==scene){
-      scene=next;mask=null;
+      scene=next;mask=null;canopy=null;
       if(scene?.mask){const m=new Image();m.decoding='async';m.onload=queue;m.src=scene.mask;mask=m}
     }
     queue();
