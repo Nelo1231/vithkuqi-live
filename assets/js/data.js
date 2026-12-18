@@ -291,16 +291,6 @@ window.VK_DATA = {
       "cover": "assets/uploads/vithkuqi-vendbanim-bizantin-icfar-2024.webp",
       "pdf": "assets/uploads/vithkuqi-vendbanim-bizantin-icfar-2024.pdf",
       "description": "Punimi origjinal i konferencës, f. 31–37, mbetet i paprekur. Pas tij vjen shkrimi në shqip mbi arkitekturën, banesat e gurit dhe ruajtjen e trashëgimisë."
-    },
-    {
-      "id": "pdf-alfabeti-vithkuqi-unicode-udhezues",
-      "title": "Alfabeti Vithkuqi në Unicode: shënim dhe burim",
-      "kind": "Studime në PDF",
-      "about": "Shënim redaksional · Dokumenti origjinal i Michael Everson: 22 faqe",
-      "date": "2026-12-18",
-      "cover": "assets/uploads/alfabeti-vithkuqi-unicode-udhezues.webp",
-      "pdf": "assets/uploads/alfabeti-vithkuqi-unicode-udhezues.pdf",
-      "description": "Ky PDF përmban shkrimin e redaksisë dhe lidhjen që hap dokumentin origjinal, 22 faqe, në faqen e Unicode-it. Propozimi nuk është ripublikuar si kopje lokale."
     }
   ],
   "figures": [
@@ -1218,16 +1208,6 @@ window.VK_DATA = {
       "body": "Më 1845, një vit pas abetares së parë, Naum Veqilharxhi botoi një vëllim shumë më të zgjeruar. Rëndësia e ndryshimit nuk qëndron vetëm te numri i faqeve. Siç vëren Rexhep Qosja, botimi i dytë na lejon ta shohim autorin jo vetëm si krijues të një alfabeti, por edhe si njeri që mendonte se çfarë duhej të mësonte lexuesi pasi të kishte marrë vesh shenjat e para.\n\nNga shkronjat te leximi\nAbetarja i paraprin ushtrimeve me një këshillë për djemtë, një përkushtim dhe një parathënie. Më pas vijnë shkronjat e mëdha e të vogla, shpjegimet dhe shembujt. Ushtrimi kalon gradualisht te tekste të shkurtra: përshkrime të stinëve, porosi e thënie, pastaj gjashtëmbëdhjetë mësime të mbështetura kryesisht në rrëfime nga Dhjata e Vjetër. Në fund vijnë porositë që i jepen Moisiut. Kështu, fëmija nuk mbetet te njohja e germës së veçuar: ai nis ta përdorë shkrimin për të lexuar një tregim.\n\nFjalët që i duheshin librit\nQosja tërheq vëmendjen te mënyra si Naumi emërton zanoret e bashkëtingëlloret dhe shpjegon zgjedhjet e veta. Ai nuk krijon një alfabet dhe pastaj merr të gatshme të gjitha fjalët që i duhen për ta mësuar atë. Herë formon fjalë të reja, herë rikthen në përdorim trajta të vjetra e herë i jep vend një fjale krahinore. Në këtë kuptim, abetarja është edhe një provë se si shqipja mund t’i shpjegojë vetë mjetet e saj.\n\nNjë hollësi me rëndësi për botimin tonë\nQosja vëren se botimi i parathënies në vitin 1900 nuk përputhej kudo me dëshminë e vitit 1845 dhe nuk e ruante të plotë një shënim ku Naumi shpjegonte një fjalë të krijuar prej tij. Kjo është arsyeja pse, kur krahasojmë transkriptime të ndryshme, duhet dalluar një ndryshim drejtshkrimor nga humbja e një pjese të tekstit ose nga një ndryshim kuptimi.\n\nBurimi: Rexhep Qosja, “Ëvetari (1845) i Naum Veqilharxhit dokument i rëndësishëm i Rilindjes Kombëtare”, Gjurmime albanologjike, seria e shkencave filologjike, nr. 13 (1983), f. 217–274. Ky është një shkrim redaksional mbështetur në studim, pa faksimilet e abetares. PDF i revistës: https://albanica.al/gjurmealbanlogjike/article/view/8209\n\nPDF-ja shoqëruese gjendet te Materiale → Studime në PDF, me titullin «Ëvetari i Naumit më 1845: studimi i Rexhep Qosjes»."
     },
     {
-      "id": "a-alfabeti-vithkuqi-unicode",
-      "title": "Alfabeti Vithkuqi në Unicode",
-      "author": "Redaksia · dokumenti i Michael Everson",
-      "date": "2026-12-18",
-      "cover": "assets/uploads/alfabeti-vithkuqi-unicode-udhezues.webp",
-      "excerpt": "Si kaluan shkronjat e Naum Veqilharxhit nga abetaret e shekullit XIX në standardin e shkrimit digjital.",
-      "tags": "alfabeti Vithkuqi, Unicode, Naum Veqilharxhi, dokumente",
-      "body": "Për ta lexuar alfabetin e Naum Veqilharxhit në një faqe interneti, mund të mjaftojë fotografia e abetares. Por për ta shkruar, kopjuar dhe kërkuar si tekst duhen edhe shkronja që kompjuteri i njeh më vete. Pikërisht këtë trajton propozimi i Michael Everson për kodimin e shkrimit Vithkuqi, i paraqitur më 2020 nga nisma e shkrimeve të Universitetit të Kalifornisë në Berkeley.\n\nDokumenti krahason dëshmi nga botimet e viteve 1844 e 1845 dhe i vendos pranë tabelave me format e mëdha e të vogla. Për punën me alfabetin ka rëndësi të dallohen tri gjëra: forma që shihet në faqen historike, forma me të cilën paraqitet një shkronjë në një font dhe shenja e koduar që ruhet në tekst. Një font i sotëm nuk e zëvendëson faksimilen. Nga ana tjetër, faksimilja nuk e zëvendëson tekstin e kërkueshëm.\n\nPropozimi përfshin gjithashtu forma të propozuara për përdorim bashkëkohor. Prandaj, kur rindërtojmë alfabetin e Naumit nga një botim i caktuar, së pari kontrollojmë çfarë dëshmohet në vetë faqen e atij botimi dhe nuk i paraqesim shtesat moderne si shkronja të shtypura në shekullin XIX.\n\nVithkuqi u përfshi në Unicode 14.0. Dokumenti teknik mbetet burim për arsyetimin dhe krahasimin e formave; standardi tregon se cilat shenja u koduan.\n\nBurimi: Michael Everson, Proposal for encoding the Vithkuqi script in the SMP of the UCS, N5138R2 / L2/20-187R2, 7 dhjetor 2020. PDF origjinal: https://www.unicode.org/L2/L2020/20187r2-n5138r2-vithkuqi.pdf\n\nPDF-ja shoqëruese gjendet te Materiale → Studime në PDF, me titullin «Alfabeti Vithkuqi në Unicode: shënim dhe burim»."
-    },
-    {
       "id": "a-vithkuqi-vendbanim-bizantin-icfar-2024",
       "title": "Vithkuqi, një vendbanim bizantin",
       "author": "Ernest Shtepani, Anna Yunitsyna, Minuel Çollaku · prezantim redaksional",
@@ -1594,7 +1574,7 @@ window.VK_DATA = {
       "photos": []
     }
   },
-  "_published": 1797626524989,
+  "_published": 1797626638863,
   "_withheld": {
     "forum": [
       "f1",
