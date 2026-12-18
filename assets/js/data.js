@@ -1246,50 +1246,7 @@ window.VK_DATA = {
       "link": ""
     }
   ],
-  "forum": [
-    {
-      "id": "f1",
-      "type": "forum",
-      "title": "Mirë se vini në forumin e Vithkuqit!",
-      "author": "Admin",
-      "date": "2026-11-13",
-      "body": "Ky është vendi për të ndarë ide, kujtime dhe propozime për fshatin. Respekt për njëri-tjetrin.",
-      "pinned": true,
-      "replies": [],
-      "yes": 0,
-      "no": 0
-    },
-    {
-      "id": "f2",
-      "type": "pyetje",
-      "title": "Si mund të arrij në Vithkuq nga Korça?",
-      "author": "Vizitor",
-      "date": "2026-11-12",
-      "body": "Pyetje shembull — vizitorët mund të bëjnë pyetje dhe të tjerët u përgjigjen.",
-      "pinned": false,
-      "replies": [
-        {
-          "author": "Admin",
-          "body": "Përgjigje shembull.",
-          "date": "2026-11-12"
-        }
-      ],
-      "yes": 0,
-      "no": 0
-    },
-    {
-      "id": "f3",
-      "type": "debat",
-      "title": "A duhet Vithkuqi të ketë një festival vjetor kulturor?",
-      "author": "Admin",
-      "date": "2026-11-10",
-      "body": "Debat shembull. Voto PRO ose KUNDËR dhe shkruaj argumentin tënd.",
-      "pinned": true,
-      "replies": [],
-      "yes": 12,
-      "no": 3
-    }
-  ],
+  "forum": [],
   "investments": [
     {
       "id": "i1",
@@ -1577,5 +1534,12 @@ window.VK_DATA = {
       "photos": []
     }
   },
-  "_published": 1797577894823
+  "_published": 1797577894823,
+  "_withheld": {
+    "forum": [
+      "f1",
+      "f2",
+      "f3"
+    ]
+  }
 };

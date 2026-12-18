@@ -7,15 +7,16 @@
     {title:'Dokumente historike',shapes:['fan','library','apse']},
     {title:'Fotografi',shapes:['panorama','octagon','atrium']}
   ];
+  const isVolume=kind=>/libr|dor[eë]shkrim|kodik/i.test(kind||'');
   function section(kind){
     if(/ikon|afresk/i.test(kind))return 0;
-    if(/libr|dor[eë]shkrim/i.test(kind))return 1;
+    if(isVolume(kind))return 1;
     if(/dokument|histori gojore/i.test(kind))return 3;
     if(/foto/i.test(kind))return 4;
     return 2;
   }
   function preferred(kind){
-    if(/monedh|libra|objekt|dor[eë]shkrim/i.test(kind))return [5,6,0,2,3,1,4];
+    if(/monedh|objekt/i.test(kind))return [5,6,0,2,3,1,4];
     return [0,1,2,3,4,5,6];
   }
   // Legacy slot numbers refer to these IDs, never to the new menu order.
@@ -86,7 +87,7 @@
             page=make();
             pages.push({items:page,title:label(item)});
           }
-          const pos=item.col==='books'?page.indexOf(null):preferred(item.kind).find(i=>!page[i]);
+          const pos=item.col==='books'||isVolume(item.kind)?page.indexOf(null):preferred(item.kind).find(i=>!page[i]);
           page[pos]=item;
         }
       }
@@ -98,5 +99,5 @@
     });
   }
   window.VKRooms={defaults,seed,rooms,bookRoom,inheritedRoom};
-  window.VKFloorPlan={wings,build};
+  window.VKFloorPlan={wings,build,isVolume};
 })();

@@ -381,19 +381,163 @@ window.VKGallery=function(canvas,ui){
    for(let i=0;i<64;i+=2)fill(c,'#77533055',0,i,w,1)
  });
  for(const [i,m] of mounts.entries()){
-   const volume=group(m.g,0,0,i<5?.113:.071);
-   box(volume,0,0,.01,.97,.98,.073,pages);
-   box(volume,0,0,-.036,1,1,.018,0x643026);
-   box(volume,0,0,.052,1,1,.012,0x682a19);
-   box(volume,-.5,0,.01,.036,1,.108,0x632617);
-   for(const y of [-.41,-.34,.34,.41])box(volume,-.5,y,.01,.04,.016,.112,brass);
-   m.volume=volume;
    const plaque=group(i<5?m.g:stands[i-5],0,i===0?-1.91:i<5?-m.h/2-.37:.5,i<5?.18:.45);
    if(i===0)plaque.scale.y=.71;
    const length=i===0?1.02:i<5?1.03:.96;
    box(plaque,0,0,-.016,length+.034,.224,.025,brass);
    m.tag=plane(plaque,0,0,.002,length,.20,track(new T.MeshBasicMaterial()));
    m.plaque=plaque;
+ }
+ // Në sallat e librave, numri i vendit përcakton radhën e leximit.
+ // Çdo vëllim ka një vitrinë të veçantë, edhe në një sallë me objekte të përziera.
+ const isBook=item=>!!item&&(item.col==='books'||window.VKFloorPlan.isVolume(item.kind));
+ const fixed=mounts.slice(),cases=[],bookWalls=group(faces[0],0,0,.035);
+ let bookCount=0,readingRoom=false;
+ const cloth=track(new T.MeshStandardMaterial({color:0x22423b,roughness:.94}));
+ const leather=track(new T.MeshStandardMaterial({color:0x602e20,roughness:.48}));
+ const roundSpine=track(new T.CylinderGeometry(.056,.056,1,24));
+ const gilding=track(new T.CylinderGeometry(.059,.059,.013,24));
+ const leafEdges=surface(paint(256,64,(c,w,h)=>{
+   fill(c,'#d6ba8a',0,0,w,h);
+   for(let i=0;i<h;i+=2)fill(c,'rgba(80,41,18,'+(.13+random()*.34)+')',0,i,w,1);
+   grain(c,w,h,12)
+ }));
+ // Raftet e bibliotekës anash emrit të sallës.
+ function libraryWall(){
+   const bindings=['#762e25','#62432a','#302923','#194039','#472e32','#534733'];
+   for(const x of [-4.43,4.43]){
+     const cabinet=group(bookWalls,x,.44,.06);
+     box(cabinet,0,1.58,.015,2.29,3.16,.09,timber);
+     const shelf=paint(512,960,(c,w,h)=>{
+       fill(c,'#170e09',0,0,w,h);
+       for(let y=157;y<h;y+=160){
+         let x=5;
+         for(;x<w-28;){
+           const dx=16+Math.floor(random()*17),height=Math.round(98+53*random());
+           fill(c,bindings[Math.floor(random()*bindings.length)],x,y-height,dx-1,height);
+           const shade=c.createLinearGradient(x,0,x+dx,0);
+           shade.addColorStop(0,'#000000b0');shade.addColorStop(.3,'#dda67545');shade.addColorStop(1,'#000000aa');
+           fill(c,shade,x,y-height,dx,height);
+           for(const dy of [7,11,height-12,height-9])fill(c,'#e2b45988',x+2,y-dy,dx-4,1.7);
+           fill(c,'#c5995140',x+4,y-height+23,dx-8,20);
+           x+=dx;
+         }
+         const shade=c.createLinearGradient(0,y-155,0,y);
+         shade.addColorStop(0,'#000000ca');shade.addColorStop(.65,'#00000012');shade.addColorStop(1,'#00000045');
+         fill(c,shade,0,y-155,w,155)
+       }
+       finish(c,w,h);
+     });
+     plane(cabinet,0,1.58,.068,2.13,3.07,shelf);
+     for(const side of [-1,1])box(cabinet,side*1.095,1.58,.12,.085,3.17,.22,timber);
+     for(let j=0;j<=6;j++){
+       box(cabinet,0,.045+j*.512,.14,2.22,.042,.18,timber);
+       box(cabinet,0,.052+j*.512,.236,2.18,.006,.006,brass)
+     }
+     box(cabinet,0,3.17,.125,2.38,.09,.32,timber);
+     box(cabinet,0,3.115,.177,2.26,.012,.045,lamp)
+   }
+   box(bookWalls,0,2.66,.04,4.74,2.84,.07,timber);
+   plane(bookWalls,0,2.66,.08,4.66,2.76,signMaterial);
+   plane(bookWalls,0,3.85,.14,5.6,1.65,halo)
+ }
+ function displayCase(slot){
+   const stand=group(scene,0,0,0);
+   plane(stand,0,.006,0,2.82,2.16,soft,-half);
+   box(stand,0,.05,0,1.22,.10,.87,black);
+   box(stand,0,.108,0,1.19,.016,.85,brass);
+   box(stand,0,.46,0,1.14,.69,.80,timber);
+   for(const d of [-1,1]){
+     box(stand,d*.57,.46,0,.013,.60,.685,brass);
+     box(stand,d*.578,.46,0,.016,.58,.665,timber);
+     box(stand,d*.533,.46,.403,.014,.68,.012,brass)
+   }
+   box(stand,0,.47,.405,1,.53,.025,0x271913);
+   box(stand,0,.47,.42,.96,.49,.025,timber);
+   box(stand,0,.805,0,1.25,.07,.92,black);
+   box(stand,0,.847,0,1.36,.018,1.04,brass);
+   box(stand,0,.873,0,1.34,.044,1.025,timber);
+   box(stand,0,.905,0,1.29,.02,.976,cloth);
+   // Xhami me kënde të lëmuara dhe ndriçim brenda bazamentit.
+   box(stand,0,1.32,0,1.292,.83,.976,glass);
+   for(const d of [-1,1]){
+     for(const z of [-.488,.488])box(stand,d*.646,1.32,z,.006,.83,.006,rim);
+     box(stand,d*.646,1.736,0,.007,.007,.976,rim);
+     box(stand,0,1.736,d*.488,1.292,.007,.007,rim);
+     box(stand,d*.593,.924,0,.024,.024,.91,brass);
+     box(stand,d*.58,.929,0,.004,.012,.888,lamp)
+   }
+   const g=group(stand,0,1.23,-.064);
+   g.rotation.x=-.83;
+   for(const d of [-1,1]){
+     box(stand,d*.205,1.105,-.23,.028,.39,.025,brass);
+     box(stand,d*.205,.932,-.015,.036,.035,.65,brass)
+   }
+   box(g,0,0,-.005,.93,.829,.062,timber);
+   box(g,0,0,.035,.915,.816,.013,brass);
+   box(g,0,0,.046,.90,.80,.015,cloth);
+   const back=plane(g,0,0,.055,.888,.796,cloth);
+   const art=plane(g,0,0,.17,.88,.78,track(new T.MeshBasicMaterial({transparent:true,alphaTest:.02})));
+   back.userData.slot=art.userData.slot=slot;
+   const volume=group(g,0,0,.104);
+   box(volume,0,0,.008,.977,.977,.076,pages);
+   // Rreshtat e fletëve ndjekin trashësinë e librit në secilën faqe të prerjes.
+   plane(volume,.489,0,.008,.973,.076,leafEdges).rotation.set(0,half,half);
+   plane(volume,0,-.489,.008,.975,.076,leafEdges,half);
+   plane(volume,0,.489,.008,.975,.076,leafEdges,-half);
+   for(const z of [-.038,.052])box(volume,0,0,z,1,1,.015,leather);
+   const spine=put(volume,new T.Mesh(roundSpine,leather),-.489,0,.008);
+   spine.scale.x=.62;
+   for(const y of [-.43,-.35,.35,.43]){
+     put(volume,new T.Mesh(gilding,brass),-.489,y,.008).scale.x=.62
+   }
+   box(g,0,-.397,.112,.76,.025,.132,brass);
+   box(g,0,-.381,.112,.75,.008,.127,cloth);
+   const plaque=group(stand,0,.725,.459);
+   plaque.rotation.x=-.34;
+   box(plaque,0,0,-.012,1.01,.219,.019,brass);
+   const tag=plane(plaque,0,0,0,.99,.198,track(new T.MeshBasicMaterial()));
+   stand.visible=false;
+   return {stand,g,back,art,plaque,volume,tag,placeholder:cloth,w:.85,h:.742}
+ }
+ function furnish(items){
+   const itemsHere=items.filter(Boolean);
+   bookCount=itemsHere.filter(isBook).length;
+   readingRoom=bookCount>0&&bookCount===itemsHere.length;
+   if(readingRoom&&!bookWalls.children.length)libraryWall();
+   bookWalls.visible=readingRoom;
+   pick.length=0;
+   let index=0;
+   for(let i=0;i<items.length;i++){
+     const book=isBook(items[i]),m=fixed[i],last=mounts[i];
+     const frame=i<5?m.g:stands[i-5];
+     frame.visible=!readingRoom&&!book;
+     if(i>=5){
+       if(!frame.visible)frame.removeFromParent();
+       else if(!frame.parent)scene.add(frame)
+     }
+     last.art.visible=false;
+     last.art.material.map=null;
+     if(cases[i])cases[i].stand.visible=false;
+     if(!book){
+       mounts[i]=m;
+       if(items[i])pick.push(m.back);
+       continue
+     }
+     const display=cases[i]??=displayCase(i);
+     const stand=display.stand;
+     stand.visible=true;
+     // Deri në tri vitrina për rresht, me korridor të lirë mes rreshtave.
+     const rows=Math.ceil(bookCount/3),row=Math.floor(index*rows/bookCount);
+     const start=Math.ceil(row*bookCount/rows),count=Math.ceil((row+1)*bookCount/rows)-start;
+     const column=index-start-(count-1)/2;
+     const front=readingRoom||rows>1 ? .32 : -2.95;
+     stand.position.set(column*1.84,0,front-(rows-row-1)*2.65+Math.abs(column)*.28);
+     stand.rotation.y=-column*.235;
+     mounts[i]=display;
+     pick.push(display.art,display.back);
+     index++
+   }
  }
  function tag(m,item){
    m.plaque.visible=!!item;
@@ -555,9 +699,15 @@ window.VKGallery=function(canvas,ui){
      stand.rotation.y=-sign*angle;
      if(shape==='library')stand.position.z+=sign*1.45;
    });
+   furnish(rooms[room].items);
    scene.updateMatrixWorld(true);
    for(const [i,m] of mounts.entries()){
      const point=m.g.getWorldPosition(new T.Vector3());
+     if(m.stand){
+       const yaw=m.stand.rotation.y,dist=1.14;
+       m.view=[point.x+Math.sin(yaw)*dist,2.065,point.z+Math.cos(yaw)*dist,yaw,-.62];
+       continue;
+     }
      const yaw=i<5?m.g.parent.rotation.y:stands[i-5].rotation.y;
      const distance=i===0?Math.min(d,6.2):i<5?3.15:1.48;
      m.view=[point.x+Math.sin(yaw)*distance,i<5?1.73:2.03,point.z+Math.cos(yaw)*distance,yaw,i<5?.11:-.53];
@@ -580,7 +730,7 @@ window.VKGallery=function(canvas,ui){
    m.art.visible=false;
    m.art.material.map=null;
    if(m.volume)m.volume.visible=false;
-   m.back.material=item?backs[wing]:m.placeholder;
+   m.back.material=item&&!m.stand?backs[wing]:m.placeholder;
    if(!item)return;
    function display(t){
      if(disposed||m.item!==item)return;
@@ -589,9 +739,11 @@ window.VKGallery=function(canvas,ui){
      const localRatio=aspect*scale.y/scale.x;
      const w=Math.min(m.w*.97,m.h*.97*localRatio),h=w/localRatio;
      m.art.scale.set(w,h,1);m.art.material.map=t;m.art.material.needsUpdate=true;
-     m.volume.visible=item.kind==='Libra';
-     m.volume.scale.set(w+.016,h+.016,1);
-     m.art.position.z=m.volume.visible ? m.volume.position.z+.061 : i<5?.132:.064;
+     if(m.stand){
+       m.volume.visible=true;
+       m.volume.scale.set(w+.016,h+.016,1);
+       m.art.position.z=m.volume.position.z+.061;
+     }else m.art.position.z=i<5?.132:.064;
      m.art.visible=true;reflectionDirty=true;requestDraw()
    }
    let entry=images.get(item.img);
@@ -619,6 +771,13 @@ window.VKGallery=function(canvas,ui){
    eye.position.set(x,y,z);eye.rotation.set(pitch,yaw,0,'YXZ')
  }
  function home(){
+   if(readingRoom){
+     const columns=Math.ceil(bookCount/Math.ceil(bookCount/3));
+     const extent=[0,.92,1.96,2.93][columns];
+     const range=clamp(extent/(Math.tan(eye.fov*pi/360)*eye.aspect)+1,bookCount===1?2.36:3.75,depth-.58);
+     const height=bookCount>3?2.57:2.14;
+     return [0,height,range,0,-Math.atan2(height-1.42,range)]
+   }
    const shape=rooms[room].shape;
    const pitch=shape==='atrium'?.21:shape==='library'?.115:.05;
    return [0,1.66,depth*(eye.aspect<.75?.78:shape==='atrium'?.72:.53),0,pitch]
@@ -628,9 +787,9 @@ window.VKGallery=function(canvas,ui){
    current=i;
    const m=mounts[current],to=overview?home():m.view.slice();
    if(!overview&&eye.aspect<.8){
-     const extra=current===0?depth*.78:current<=4?1.1:.44;
+     const extra=m.stand ? .42 : current===0?depth*.78:current<=4?1.1:.44;
      to[0]+=Math.sin(to[3])*extra;to[2]+=Math.cos(to[3])*extra;
-     if(current>4)to[4]=-.46;
+     if(m.stand||current>4)to[4]=-.46;
    }
    stop();
    const from=pose();
@@ -660,7 +819,8 @@ window.VKGallery=function(canvas,ui){
  }
  function blocked(x,z){
    if(bounds.some(b=>(x-b.x)*b.nx+(z-b.z)*b.nz<.52))return true;
-   return [...benches,...stands].some((obj,i)=>{
+   return [...benches,...stands,...cases.map(c=>c?.stand)].some((obj,i)=>{
+     if(!obj?.visible)return false;
      const dx=x-obj.position.x,dz=z-obj.position.z;
      const c=Math.cos(obj.rotation.y),s=Math.sin(obj.rotation.y);
      return Math.abs(dx*c-dz*s)<(i<2?1.22:1.02)&&Math.abs(dx*s+dz*c)<(i<2?.55:.75);

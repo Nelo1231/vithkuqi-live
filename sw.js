@@ -2,7 +2,7 @@
 'use strict';
 const base=new URL(self.registration.scope);
 const prefix='vithkuq-'+base.pathname+'-shell-';
-const cacheName=prefix+'01a4b5d9c0969a08ec';
+const cacheName=prefix+'63532493ba2fdb08d7';
 const pages=['index.html','harta.html','fiset.html'];
 const onDemand=[
   'assets/js/three.min.js','assets/js/galeria3d.js','assets/img/salla-muze.webp','assets/atlas/materiale-muze.js',
@@ -11,9 +11,6 @@ const onDemand=[
 const essential=[
   'manifest.webmanifest','assets/img/vithkuq.svg','assets/img/icon-192.png','assets/img/icon-512.png',
   'assets/img/ballina.webp','assets/img/logo.webp','assets/img/osum.svg','assets/img/vithkuqi-alfabeti.jpg',
-  'data/postime.json','data/materiale.json','data/evetari.json',
-  'media/foto/DLdlKyvo762_slide_1.webp',
-  ...[1,3,4].map(n=>'media/foto/C-ktRGLsge9_slide_'+n+'.webp'),
   ...['C_kLTjxsdn8','DCBWN0TueSj','DOAd95yCAvl'].map(id=>'assets/atlas/kuader-'+id+'.webp')
 ];
 const pathFor=url=>{
@@ -21,6 +18,8 @@ const pathFor=url=>{
   if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))return null;
   const file=u.pathname.slice(base.pathname.length)||'index.html';
   if(file.includes('..')||/admin|uploads|_burime|private|session/i.test(file))return null;
+  // Mos përdor kopje të vjetra të përmbajtjes pasi administratori ndryshon qasjen.
+  if(['assets/js/data.js','data/pamje-lokale.js'].includes(file))return null;
   if(pages.includes(file)||essential.includes(file)||onDemand.includes(file))return file;
   if(/^(?:assets\/(?:atlas|js|css|leaflet)|data(?:\/redaksia)?)\/[\w.-]+\.(?:js|css)$/.test(file))return file;
   return null;

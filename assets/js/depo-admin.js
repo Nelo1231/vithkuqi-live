@@ -1,0 +1,142 @@
+/* Ruajtja private përdor vetëm API-n e autentifikuar. Adresa live nuk shërben dokumente private. */
+(() => {
+  'use strict';
+  const endpoint = 'https://api.github.com/repos/Nelo1231/vithkuqi-privat';
+  const clone = value => JSON.parse(JSON.stringify(value));
+  function create(token, publicApi, toB64, fromB64) {
+    let state, aux, forumSha, saved, pending = Promise.resolve();
+    const previous = new Map();
+    const request = async (path, payload, method='POST') => {
+      const r=await fetch(endpoint+path,{
+        method:payload?method:'GET',cache:'no-store',credentials:'omit',redirect:'error',
+        headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',
+          ...(payload?{'Content-Type':'application/json'}:{})},
+        body:payload?JSON.stringify(payload):undefined
+      });
+      if(!r.ok)throw Error([409,422].includes(r.status)?
+        'Ka ndryshime në server. Rifresko panelin përpara se të shkruash përsëri.':
+        'Depoja private nuk u hap ('+r.status+'). Kontrollo lejen Contents për vithkuqi-privat.');
+      return r.json();
+    };
+    async function check(){
+      const repo=await request('');
+      if(!repo.private||repo.full_name.toLowerCase()!=='nelo1231/vithkuqi-privat'||!repo.permissions?.push)
+        throw Error('Ruajtja u ndal. Kërkohet depo private me leje shkrimi.');
+    }
+    async function read(path){
+      const file=await request('/contents/'+path);
+      const obj=file.encoding==='base64'?file:await request('/git/blobs/'+file.sha);
+      return {sha:file.sha,value:JSON.parse(fromB64(obj.content))};
+    }
+    async function load(db,head,local=false){
+      await check();
+      const forum=await read('forumi.json');
+      if(forum.value.version!==1||!Array.isArray(forum.value.threads))throw Error('Formati i forumit nuk njihet.');
+      const ref=db._vault;
+      if(ref&&!/^[a-f0-9-]{36}$/.test(ref))throw Error('Referencë arkivi e pavlefshme.');
+      state=ref?(await read('arkivi/'+ref+'.json')).value:{files:{},secret:null};
+      const sources=await Promise.all(['postime','materiale','evetari'].map(async name=>{
+        const f=await publicApi('/contents/data/'+name+'.json?ref='+head);
+        if(!f?.sha)throw Error('Mungon koleksioni '+name);
+        const content=f.encoding==='base64'?f.content:(await publicApi('/git/blobs/'+f.sha)).content;
+        if(!content)throw Error('Nuk u lexua koleksioni '+name);
+        return [name,JSON.parse(fromB64(content))];
+      }));
+      aux=Object.fromEntries(sources);
+      if(state.secret)window.VKSplit.restore(db,aux,clone(state.secret));
+      forumSha=forum.sha;
+      saved=JSON.stringify(forum.value.threads);
+      if(local && forum.value.threads.length && JSON.stringify(db.forum)!==saved)
+        throw Error('Forumi ka ndryshime private. Vazhdo nga paneli i faqes live.');
+      if(!local)db.forum=forum.value.threads;
+      for(const row of db.books||[])if(row.pdf&&row.pdf===row.link&&Object.hasOwn(state.files,row.pdf))previous.set(row.id,row.pdf);
+      return aux.postime;
+    }
+    function saveForum(rows){
+      const text=JSON.stringify(rows||[]);
+      const task=pending.catch(()=>{}).then(async()=>{
+        if(text===saved)return;
+        await check();
+        const result=await request('/contents/forumi.json',{
+          message:'Ruaj temat dhe përgjigjet e forumit',sha:forumSha,
+          content:toB64('{"version":1,"threads":'+text+'}')
+        },'PUT');
+        forumSha=result.content.sha;saved=text;
+      });
+      pending=task;
+      return task;
+    }
+    async function stage(source,db,head,add,remove,say,readLocal){
+      await check();
+      await saveForum(source.forum);
+      const {secret,paths,shared,aux:clean}=window.VKSplit.split(source,db,clone(aux));
+      if(shared.length)throw Error('I njëjti skedar përdoret edhe te një postim publik. Zëvendësoje ose fshih edhe atë postim përpara publikimit. Skedari '+shared[0]);
+      if(secret.rows)delete secret.rows.forum; // forumi.json ka kontrollin e vet të versionit.
+      const tree=await publicApi('/git/trees/'+head.tree.sha+'?recursive=1');
+      if(!tree||tree.truncated)throw Error('Lista e skedarëve nuk u lexua e plotë.');
+      const blobs=new Map(tree.tree.filter(x=>x.type==='blob').map(x=>[x.path,x.sha]));
+      const wanted=new Set(paths), files={}, changes=[];
+      const valid=path=>/^(?:assets\/uploads|media|materiale)\/[^?#\\]+[.](?:png|jpe?g|gif|webp|avif|webm|mp4|mov|m4a|mp3|wav|ogg|oga|aac|flac|pdf)$/i.test(path)&&!path.split('/').some(x=>!x||x==='..'||x==='.');
+      const entry=(path,sha)=>({path,sha,mode:'100644',type:'blob'});
+      const active=JSON.stringify([db,clean]);
+      for(const [path,sha] of Object.entries(state.files)){
+        if(!valid(path)||!/^[a-f0-9]{40}$/.test(sha))throw Error('Rrugë arkivi e pavlefshme.');
+        if(wanted.has(path)){files[path]=sha;continue;}
+        if(!active.includes(JSON.stringify(path)))continue;
+        if(blobs.has(path)&&blobs.get(path)!==sha)throw Error('Skedari është zëvendësuar ndërkohë. '+path);
+        if(!blobs.has(path)){
+          say('Po rikthehet '+path);
+          const media=await request('/git/blobs/'+sha);
+          await add(path,media.content.replace(/\s/g,''),'base64');
+        }
+      }
+      for(const path of wanted){
+        if(!valid(path))throw Error('Skedar i pambështetur për fshehje. '+path);
+        if(!blobs.has(path))continue;
+        const sha=blobs.get(path);
+        say('Po ruhet privatisht '+path);
+        if(files[path]!==sha){
+          const raw=await publicApi('/git/blobs/'+sha);
+          if(!raw?.content)throw Error('Nuk u lexua skedari '+path);
+          const copy=await request('/git/blobs',{content:raw.content.replace(/\s/g,''),encoding:'base64'});
+          if(copy.sha!==sha)throw Error('Kopja private nuk përputhet.');
+          changes.push(entry('skedare/'+sha,sha));
+          files[path]=sha;
+        }
+        remove(path);
+      }
+      const embed=async obj=>{
+        for(const [key,item] of Object.entries(obj)){
+          if(typeof item==='string'&&item.startsWith('idb:'))obj[key]=await readLocal(item.slice(4));
+          else if(item&&typeof item==='object')await embed(item);
+        }
+      };
+      await embed(secret);
+      const pack={files,secret};
+      const content=JSON.stringify(pack,(key,v)=>{
+        if(/^(?:adminHash|recoveryHash|password|token|accessToken|apiKey|privateKey|__proto__|constructor|prototype)$/i.test(key))return;
+        if(typeof v==='string'&&v.startsWith('idb:'))throw Error('Ngarko skedarin e fshehur nga skedari origjinal përpara sinkronizimit.');
+        return v;
+      });
+      if(new Blob([content]).size>90*1024*1024)throw Error('Arkivi privat i këtij botimi tejkalon 90 MB. Ndaje në materiale më të vogla.');
+      if(content!==JSON.stringify(state)){
+        const ref=crypto.randomUUID();
+        const main=await request('/git/ref/heads/main');
+        const parent=await request('/git/commits/'+main.object.sha);
+        const json=await request('/git/blobs',{content,encoding:'utf-8'});
+        changes.push(entry('arkivi/'+ref+'.json',json.sha));
+        const root=await request('/git/trees',{base_tree:parent.tree.sha,tree:changes});
+        const commit=await request('/git/commits',{message:'Ruaj versionin privat të arkivit',parents:[main.object.sha],tree:root.sha});
+        await request('/git/refs/heads/main',{sha:commit.sha,force:false},'PATCH');
+        db._vault=ref;
+      }
+      for(const [name,data] of Object.entries(clean)){
+        await add('data/'+name+'.json',JSON.stringify(data),'utf-8');
+      }
+      await add('data/pamje-lokale.js','window.vkLocalData = '+JSON.stringify(clean)+';\n','utf-8');
+      return ()=>{state=pack;source._vault=db._vault;};
+    }
+    return {load,saveForum,stage,knownScan:(id,path)=>previous.get(id)===path};
+  }
+  window.VKDepot={create};
+})();

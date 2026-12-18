@@ -1150,7 +1150,13 @@ function openThread(id) {
 }
 
 async function saveUser() { await Store.set('vk_user', USER); }
-async function saveDB() { await window.VKCare?.beforeSave?.(); await Store.set('vk_data', DB); }
+async function saveDB() {
+  if(isAdmin()) await window.VK?.syncForum?.();
+  const live=!!document.querySelector('meta[name=vk-public]');
+  if(live&&!window.VK?.safeDraft)return;
+  if(!live)await window.VKCare?.beforeSave?.();
+  await Store.set('vk_data', live ? window.VK.safeDraft() : DB);
+}
 
 $('#forumForm').addEventListener('submit', async e => {
   e.preventDefault();
@@ -1158,7 +1164,7 @@ $('#forumForm').addEventListener('submit', async e => {
   const f = new FormData(e.target);
   const t = { id: uid(), type: forumTab, title: f.get('title').trim(), author: f.get('author').trim(), body: f.get('body').trim(), date: new Date().toISOString().slice(0, 10), pinned: isAdmin() && f.has('pinned'), replies: [], yes: 0, no: 0 };
   if (!t.title || !t.body) return;
-  if (document.body.classList.contains('is-admin')) { DB.forum.push(t); await saveDB(); }
+  if (document.body.classList.contains('is-admin')) { DB.forum.push(t); try {await saveDB();}catch{DB.forum=DB.forum.filter(x=>x!==t);return;} }
   else { USER.forum.push(t); await saveUser(); }
   e.target.reset(); renderForum(); toast(isAdmin()?'U ruajt. Publiko nga paneli.':'U ruajt në këtë pajisje.');
 });
@@ -1171,7 +1177,7 @@ document.addEventListener('submit', async e => {
   const r = { author: d.get('author').trim(), body: d.get('body').trim(), date: new Date().toISOString() };
   if (!r.author || !r.body) return;
   const dbT = DB.forum.find(x => x.id === id);
-  if (document.body.classList.contains('is-admin') && dbT) { (dbT.replies ||= []).push(r); await saveDB(); }
+  if (document.body.classList.contains('is-admin') && dbT) { (dbT.replies ||= []).push(r); try{await saveDB();}catch{dbT.replies=dbT.replies.filter(x=>x!==r);return;} }
   else { (USER.replies[id] ||= []).push(r); await saveUser(); }
   openThread(id); renderForum(); toast('Komenti u shtua');
 });

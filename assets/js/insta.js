@@ -697,7 +697,7 @@
       <div class="vkig-edit__grid">
         <label>Dukshmëria
           <select name="visibility">${['Publikuar','Së shpejti','Fshehur'].map(s=>'<option'+(p.visibility===s?' selected':'')+'>'+s+'</option>').join('')}</select>
-          <small>Fshehja ndryshon pamjen e faqes. Për materiale private mos përdor arkivin publik.</small>
+          <small>Pas publikimit hiqen edhe skedarët nga faqja. Historiku i mëparshëm dhe lidhjet e jashtme mbeten jashtë kontrollit të saj.</small>
         </label>
         <label>🗓️ Skedulo publikimin për më vonë (opsionale)
           <input type="datetime-local" name="pub" value="${esc(p.publishAt || '')}">
@@ -805,6 +805,8 @@
         });
       }
       g.ov[p.id] = rec;
+      const own=(g.custom||[]).find(item=>item.id===p.id);
+      if(own)own.visibility=rec.visibility;
       V.closeModal();
       await save(rec.publishAt && isFuture(rec.publishAt) ? '🗓️ Kronika u skedulua ✓' : 'U ruajt ✓');
     };
@@ -984,6 +986,9 @@
     () => p.is_video ? openCinema(p.id) : openPost(p.id)
   ]);
   window.vkChroniclesAPI = {
+    restorePosts(posts){
+      raw=posts.filter(allowed).map(p=>({...p,imja:true}));
+    },
     all: () => [...scheduled, ...list, ...pending],
     scheduled: () => scheduled,
     pending: () => pending,
