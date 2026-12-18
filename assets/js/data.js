@@ -1203,100 +1203,20 @@ window.VK_DATA = {
       "title": "Varri i pagëzimit (1909)",
       "author": "Mihal Grameno",
       "year": "1909",
-      "cover": "assets/uploads/varri-i-pagezimit-1909.webp",
-      "description": "Botimi i parë i romanit dramatik. Selanik: Shtypëshkronja e librarija «Mbrothësija», Kristo Luarasi, 1909. Kopertina e përparme shënon Korçë. Faksimilja e plotë e Bibliotekës Kombëtare të Shqipërisë: 61 faqe të numëruara, 68 pamje gjithsej, me vulën dhe shenjën e bibliotekës.",
-      "pdf": "assets/uploads/varri-i-pagezimit-1909.pdf",
-      "link": "assets/uploads/varri-i-pagezimit-1909.pdf"
+      "cover": "assets/uploads/varri-i-pagezimit-1909-restauruar.webp",
+      "description": "Botimi i parë i romanit dramatik. Selanik: Shtypëshkronja e librarija «Mbrothësija», Kristo Luarasi, 1909. Kopertina e përparme shënon Korçë. Faksimile e restauruar: 61 faqe të numëruara, 68 pamje me kopertinat. Nga skanimi i Bibliotekës Kombëtare të Shqipërisë; vula e kopjes origjinale është ruajtur.",
+      "pdf": "assets/uploads/varri-i-pagezimit-1909-restauruar.pdf",
+      "link": "assets/uploads/varri-i-pagezimit-1909-restauruar.pdf"
     },
     {
       "id": "b-dine1908-1",
-      "title": "Valët e detit (1908) · Pjesa 1/9",
+      "title": "Valët e detit (1908)",
       "author": "Spiro Risto Dine",
       "year": "1908",
-      "cover": "assets/uploads/valet-e-detit-1908.jpg",
-      "description": "Botimi i parë: Sofje, Shtypshkronja Shqipe «Mbrothësia», Kristo P. Luarasi, 1908. Pjesa 1 nga 9: pamjet 001–100 të faksimiles. Të nëntë pjesët ruajnë rendin e skanimit dhe mbulojnë të 886 pamjet, përfshirë kopertinat dhe përmbajtjen. Burimi: skanimi i Bibliotekës Kombëtare të Shqipërisë, me shenjën e bibliotekës të paprekur.",
-      "pdf": "assets/uploads/valet-e-detit-1908-001-100.pdf",
-      "link": "assets/uploads/valet-e-detit-1908-001-100.pdf"
-    },
-    {
-      "id": "b-dine1908-2",
-      "title": "Valët e detit (1908) · Pjesa 2/9",
-      "author": "Spiro Risto Dine",
-      "year": "1908",
-      "cover": "assets/uploads/valet-e-detit-1908.jpg",
-      "description": "Botimi i parë: Sofje, Shtypshkronja Shqipe «Mbrothësia», Kristo P. Luarasi, 1908. Pjesa 2 nga 9: pamjet 101–200 të faksimiles. Të nëntë pjesët ruajnë rendin e skanimit dhe mbulojnë të 886 pamjet, përfshirë kopertinat dhe përmbajtjen. Burimi: skanimi i Bibliotekës Kombëtare të Shqipërisë, me shenjën e bibliotekës të paprekur.",
-      "pdf": "assets/uploads/valet-e-detit-1908-101-200.pdf",
-      "link": "assets/uploads/valet-e-detit-1908-101-200.pdf"
-    },
-    {
-      "id": "b-dine1908-3",
-      "title": "Valët e detit (1908) · Pjesa 3/9",
-      "author": "Spiro Risto Dine",
-      "year": "1908",
-      "cover": "assets/uploads/valet-e-detit-1908.jpg",
-      "description": "Botimi i parë: Sofje, Shtypshkronja Shqipe «Mbrothësia», Kristo P. Luarasi, 1908. Pjesa 3 nga 9: pamjet 201–300 të faksimiles. Të nëntë pjesët ruajnë rendin e skanimit dhe mbulojnë të 886 pamjet, përfshirë kopertinat dhe përmbajtjen. Burimi: skanimi i Bibliotekës Kombëtare të Shqipërisë, me shenjën e bibliotekës të paprekur.",
-      "pdf": "assets/uploads/valet-e-detit-1908-201-300.pdf",
-      "link": "assets/uploads/valet-e-detit-1908-201-300.pdf"
-    },
-    {
-      "id": "b-dine1908-4",
-      "title": "Valët e detit (1908) · Pjesa 4/9",
-      "author": "Spiro Risto Dine",
-      "year": "1908",
-      "cover": "assets/uploads/valet-e-detit-1908.jpg",
-      "description": "Botimi i parë: Sofje, Shtypshkronja Shqipe «Mbrothësia», Kristo P. Luarasi, 1908. Pjesa 4 nga 9: pamjet 301–400 të faksimiles. Të nëntë pjesët ruajnë rendin e skanimit dhe mbulojnë të 886 pamjet, përfshirë kopertinat dhe përmbajtjen. Burimi: skanimi i Bibliotekës Kombëtare të Shqipërisë, me shenjën e bibliotekës të paprekur.",
-      "pdf": "assets/uploads/valet-e-detit-1908-301-400.pdf",
-      "link": "assets/uploads/valet-e-detit-1908-301-400.pdf"
-    },
-    {
-      "id": "b-dine1908-5",
-      "title": "Valët e detit (1908) · Pjesa 5/9",
-      "author": "Spiro Risto Dine",
-      "year": "1908",
-      "cover": "assets/uploads/valet-e-detit-1908.jpg",
-      "description": "Botimi i parë: Sofje, Shtypshkronja Shqipe «Mbrothësia», Kristo P. Luarasi, 1908. Pjesa 5 nga 9: pamjet 401–500 të faksimiles. Të nëntë pjesët ruajnë rendin e skanimit dhe mbulojnë të 886 pamjet, përfshirë kopertinat dhe përmbajtjen. Burimi: skanimi i Bibliotekës Kombëtare të Shqipërisë, me shenjën e bibliotekës të paprekur.",
-      "pdf": "assets/uploads/valet-e-detit-1908-401-500.pdf",
-      "link": "assets/uploads/valet-e-detit-1908-401-500.pdf"
-    },
-    {
-      "id": "b-dine1908-6",
-      "title": "Valët e detit (1908) · Pjesa 6/9",
-      "author": "Spiro Risto Dine",
-      "year": "1908",
-      "cover": "assets/uploads/valet-e-detit-1908.jpg",
-      "description": "Botimi i parë: Sofje, Shtypshkronja Shqipe «Mbrothësia», Kristo P. Luarasi, 1908. Pjesa 6 nga 9: pamjet 501–600 të faksimiles. Të nëntë pjesët ruajnë rendin e skanimit dhe mbulojnë të 886 pamjet, përfshirë kopertinat dhe përmbajtjen. Burimi: skanimi i Bibliotekës Kombëtare të Shqipërisë, me shenjën e bibliotekës të paprekur.",
-      "pdf": "assets/uploads/valet-e-detit-1908-501-600.pdf",
-      "link": "assets/uploads/valet-e-detit-1908-501-600.pdf"
-    },
-    {
-      "id": "b-dine1908-7",
-      "title": "Valët e detit (1908) · Pjesa 7/9",
-      "author": "Spiro Risto Dine",
-      "year": "1908",
-      "cover": "assets/uploads/valet-e-detit-1908.jpg",
-      "description": "Botimi i parë: Sofje, Shtypshkronja Shqipe «Mbrothësia», Kristo P. Luarasi, 1908. Pjesa 7 nga 9: pamjet 601–700 të faksimiles. Të nëntë pjesët ruajnë rendin e skanimit dhe mbulojnë të 886 pamjet, përfshirë kopertinat dhe përmbajtjen. Burimi: skanimi i Bibliotekës Kombëtare të Shqipërisë, me shenjën e bibliotekës të paprekur.",
-      "pdf": "assets/uploads/valet-e-detit-1908-601-700.pdf",
-      "link": "assets/uploads/valet-e-detit-1908-601-700.pdf"
-    },
-    {
-      "id": "b-dine1908-8",
-      "title": "Valët e detit (1908) · Pjesa 8/9",
-      "author": "Spiro Risto Dine",
-      "year": "1908",
-      "cover": "assets/uploads/valet-e-detit-1908.jpg",
-      "description": "Botimi i parë: Sofje, Shtypshkronja Shqipe «Mbrothësia», Kristo P. Luarasi, 1908. Pjesa 8 nga 9: pamjet 701–800 të faksimiles. Të nëntë pjesët ruajnë rendin e skanimit dhe mbulojnë të 886 pamjet, përfshirë kopertinat dhe përmbajtjen. Burimi: skanimi i Bibliotekës Kombëtare të Shqipërisë, me shenjën e bibliotekës të paprekur.",
-      "pdf": "assets/uploads/valet-e-detit-1908-701-800.pdf",
-      "link": "assets/uploads/valet-e-detit-1908-701-800.pdf"
-    },
-    {
-      "id": "b-dine1908-9",
-      "title": "Valët e detit (1908) · Pjesa 9/9",
-      "author": "Spiro Risto Dine",
-      "year": "1908",
-      "cover": "assets/uploads/valet-e-detit-1908.jpg",
-      "description": "Botimi i parë: Sofje, Shtypshkronja Shqipe «Mbrothësia», Kristo P. Luarasi, 1908. Pjesa 9 nga 9: pamjet 801–886 të faksimiles. Të nëntë pjesët ruajnë rendin e skanimit dhe mbulojnë të 886 pamjet, përfshirë kopertinat dhe përmbajtjen. Burimi: skanimi i Bibliotekës Kombëtare të Shqipërisë, me shenjën e bibliotekës të paprekur.",
-      "pdf": "assets/uploads/valet-e-detit-1908-801-886.pdf",
-      "link": "assets/uploads/valet-e-detit-1908-801-886.pdf"
+      "cover": "assets/uploads/valet-e-detit-1908-restauruar.webp",
+      "description": "Botimi i parë: Sofje, Shtypshkronja Shqipe «Mbrothësia», Kristo P. Luarasi, 1908. Faksimile e restauruar në një PDF të vetëm: 856 faqe të numëruara, 886 pamje gjithsej, me kopertinat dhe treguesin. Burimi: Biblioteka Kombëtare e Shqipërisë.",
+      "pdf": "assets/uploads/valet-e-detit-1908-restauruar.pdf",
+      "link": "assets/uploads/valet-e-detit-1908-restauruar.pdf"
     },
     {
       "id": "b2",
@@ -1657,5 +1577,5 @@ window.VK_DATA = {
       "photos": []
     }
   },
-  "_published": 1797544867161
+  "_published": 1797577894823
 };
