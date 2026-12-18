@@ -2,7 +2,7 @@
 'use strict';
 const base=new URL(self.registration.scope);
 const prefix='vithkuq-'+base.pathname+'-shell-';
-const cacheName=prefix+'8df1c97c62e36cbfc9';
+const cacheName=prefix+'3f66757643555b502e';
 const pages=['index.html','harta.html','fiset.html'];
 const onDemand=[
   'assets/js/three.min.js','assets/js/galeria3d.js','assets/img/salla-muze.webp','assets/atlas/materiale-muze.js',
@@ -11,7 +11,6 @@ const onDemand=[
 const essential=[
   'manifest.webmanifest','assets/img/vithkuq.svg','assets/img/icon-192.png','assets/img/icon-512.png',
   'assets/img/ballina.webp','assets/img/logo.webp','assets/img/osum.svg','assets/img/vithkuqi-alfabeti.jpg',
-  ...['C_kLTjxsdn8','DCBWN0TueSj','DOAd95yCAvl'].map(id=>'assets/atlas/kuader-'+id+'.webp')
 ];
 const pathFor=url=>{
   const u=new URL(url,base);

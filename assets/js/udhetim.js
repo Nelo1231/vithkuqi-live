@@ -21,11 +21,13 @@ window.VKJourney=(()=>{
     'HEC Vithkuq 1 & 2':[1936,'Posteri i Ungjillëzimit përmend hidrocentralin e vitit 1936 pranë kishës. Datimi i referohet vetëm hidrocentralit të parë.',null,'ungjillezimi']
   };
   const lookup=p=>Object.hasOwn(history,p.slug)?history[p.slug]:Object.hasOwn(history,p.alias)?history[p.alias]:null;
+  const hiddenPosts=new Set(window.VK_DATA?._withheld?.posts||[]);
+  const available=file=>!hiddenPosts.has(String(file).split('_slide_')[0]);
   const pairs=[
     ['Grekasi','C-ktRGLsge9_slide_1','C_kLTjxsdn8','06.09.2024','Grekasi nga lëmi i Kolacit.'],
     ['Dukasi','C-ktRGLsge9_slide_3','DCBWN0TueSj','06.11.2024','Saraqi dhe Dukasi nga Miçuçi.'],
     ['Saraqi','C-ktRGLsge9_slide_4','DOAd95yCAvl','31.08.2025','Saraqi nga Miçuçi.']
-  ];
+  ].filter(([,old,current])=>available(old)&&available(current));
   const buttons=(id,selector='button')=>Array.from($(id).querySelectorAll(selector));
   const states=(items,index)=>items.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
   let api,epoch=4,total=0,mode='era',season=1,trip=null,animation=0;
@@ -35,7 +37,7 @@ window.VKJourney=(()=>{
     if(!doc)return;
     const para=document.createElement('p');para.className='attested';
     para.textContent=doc[1];
-    if(doc[2]||doc[3]){
+    if((doc[2]&&available(doc[2]))||doc[3]){
       const a=document.createElement('a');
       a.textContent=doc[2]?'Fotografia nga arkiv ↗':'Posteri ↗';
       a.href=doc[2]?pairPath(doc[2]):'materiale/posterat/'+doc[3]+'.pdf';
@@ -44,6 +46,7 @@ window.VKJourney=(()=>{
     box.append(para);
   }
   function selectPair(i){
+    if(!pairs[i])return;
     const [,first,last,date,caption]=pairs[i];
     $('thenView').src=pairPath(first);$('nowView').src='assets/atlas/kuader-'+last+'.webp';
     $('thenLabel').textContent='1930';$('nowLabel').textContent=date.slice(-4);
@@ -55,6 +58,7 @@ window.VKJourney=(()=>{
     $('pairImages').style.setProperty('--portion','50%');
   }
   function compare(p){
+    if(!pairs.length)return;
     stop();selectPair(Math.max(0,pairs.findIndex(x=>x[0]===p?.name)));
     $('comparison').showModal();$('comparison').scrollTop=0;
   }
@@ -192,6 +196,7 @@ window.VKJourney=(()=>{
     buttons('timeDock','[data-tour]').forEach(b=>b.onclick=()=>travel(b.dataset.tour));
     $('tripPlay').onclick=play;$('tripStop').onclick=stop;
     $('tripPos').oninput=e=>show(+e.target.value/1000);
+    $('compareStart').hidden=!pairs.length;
     $('compareStart').onclick=()=>compare();
     $('closeComparison').onclick=()=>$('comparison').close();
     $('dragCompare').oninput=e=>$('pairImages').style.setProperty('--portion',e.target.value+'%');

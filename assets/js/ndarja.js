@@ -111,7 +111,24 @@
         secret.articleCover=article.cover;article.cover='';
       }
     }
-    const privateFiles = files(secret), publicFiles = files([db,clean]);
+    const privateFiles=files(secret);
+    for(const id of redacted)if(/^[A-Za-z0-9_-]{11}$/.test(id)){
+      privateFiles.add('media/mini/'+id+'.webp');
+      if(['C_kLTjxsdn8','DCBWN0TueSj','DOAd95yCAvl'].includes(id))privateFiles.add('assets/atlas/kuader-'+id+'.webp');
+    }
+    // The same photograph can illustrate a biography and a neighbourhood.
+    // Keep just the removed references and their original order in the vault.
+    const detach=(row,kind,id)=>{
+      if(!Array.isArray(row?.photos))return;
+      row.photos=row.photos.filter((photo,index)=>{
+        if(!privateFiles.has(photo?.src))return true;
+        (secret.references ||= []).push({kind,id,index,photo:archive(photo)});
+        return false;
+      });
+    };
+    for(const person of listed(db.figures))detach(person,'figure',person.id);
+    for(const [id,q] of Object.entries(db.quarters||{}))detach(q,'quarter',id);
+    const publicFiles=files([db,clean]);
     oldScans(withheld.books || [], privateFiles);
     const paths = [], shared = [];
     for (const path of privateFiles) (publicFiles.has(path) ? shared : paths).push(path);
@@ -124,6 +141,12 @@
   }
   function restore(source,aux,secret) {
     if (!secret) return;
+    for(const ref of listed(secret.references)){
+      if(blocked(ref.id))continue;
+      const row=ref.kind==='figure'?listed(source.figures).find(o=>o.id===ref.id):source.quarters?.[ref.id];
+      if(row&&Array.isArray(row.photos)&&!row.photos.some(p=>p.src===ref.photo.src))
+        row.photos.splice(ref.index,0,clone(ref.photo));
+    }
     if(secret.articleCover){
       const article=source.articles?.find(o=>o.id==='a1');
       if(article&&!article.cover)article.cover=secret.articleCover;

@@ -76,13 +76,14 @@
       if(!tree||tree.truncated)throw Error('Lista e skedarëve nuk u lexua e plotë.');
       const blobs=new Map(tree.tree.filter(x=>x.type==='blob').map(x=>[x.path,x.sha]));
       const wanted=new Set(paths), files={}, changes=[];
-      const valid=path=>/^(?:assets\/uploads|media|materiale)\/[^?#\\]+[.](?:png|jpe?g|gif|webp|avif|webm|mp4|mov|m4a|mp3|wav|ogg|oga|aac|flac|pdf)$/i.test(path)&&!path.split('/').some(x=>!x||x==='..'||x==='.');
+      const valid=path=>/^assets\/atlas\/kuader-[\w-]{11}\.webp$/.test(path)||/^(?:assets\/uploads|media|materiale)\/[^?#\\]+[.](?:png|jpe?g|gif|webp|avif|webm|mp4|mov|m4a|mp3|wav|ogg|oga|aac|flac|pdf)$/i.test(path)&&!path.split('/').some(x=>!x||x==='..'||x==='.');
       const entry=(path,sha)=>({path,sha,mode:'100644',type:'blob'});
       const active=JSON.stringify([db,clean]);
       for(const [path,sha] of Object.entries(state.files)){
         if(!valid(path)||!/^[a-f0-9]{40}$/.test(sha))throw Error('Rrugë arkivi e pavlefshme.');
         if(wanted.has(path)){files[path]=sha;continue;}
-        if(!active.includes(JSON.stringify(path)))continue;
+        const preview=path.match(/^(?:media\/mini\/|assets\/atlas\/kuader-)([\w-]{11})\.webp$/);
+        if(!active.includes(JSON.stringify(path))&&!(preview&&clean.postime.some(o=>o.id===preview[1])))continue;
         if(blobs.has(path)&&blobs.get(path)!==sha)throw Error('Skedari është zëvendësuar ndërkohë. '+path);
         if(!blobs.has(path)){
           say('Po rikthehet '+path);

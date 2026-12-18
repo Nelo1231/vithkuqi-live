@@ -2,7 +2,7 @@
   const get = id => document.getElementById(id);
   const hero=get('hero'),bg=get('heroImg'),badge=get('coverMark');
 
-  const fallback='media/foto/DLdlKyvo762_slide_1.webp';
+  const fallback=window.VK_DATA?._withheld?.posts?.includes('DLdlKyvo762')?'assets/img/ballina.webp':'media/foto/DLdlKyvo762_slide_1.webp';
   const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Tirane',year:'numeric',month:'2-digit',day:'2-digit'});
   const usable=s=>typeof s==='string'&&/^(?:data:image\/(?:png|webp|jpeg|gif);base64,|(?:assets|media|materiale)\/[^"'()\\]+$|https:\/\/[^"'()\\]+$)/i.test(s);
   function holiday(day){
