@@ -254,13 +254,24 @@ function renderArticles() {
     </article>`).join('') : '<div class="empty">Asnjë artikull ende.</div>';
 }
 
+// Studimet shoqërojnë tekstin e artikullit, veçmas nga ekspozita e posterave.
+const studyFiles=new Map([
+  ['a-qosja-naum-veqilharxhi-1845','pdf-qosja-evetari-1845-studimi'],
+  ['a-vithkuqi-vendbanim-bizantin-icfar-2024','pdf-vithkuqi-vendbanim-bizantin-icfar-2024']
+]);
+function studyLink(a){
+  const id=studyFiles.get(a.id);
+  if(!id)return '';
+  const study=visibleItems('materials').find(m=>m.id===id&&m.pdf);
+  return study?`<div class="mat__btns"><button type="button" class="btn btn--ghost btn--sm" data-matview="${esc(id)}"><span>Lexo studimin në PDF</span></button></div>`:'';
+}
 function articleDetail(a) {
   const tags = String(a.tags || '').split(',').map(t => t.trim()).filter(Boolean).map(t => `<span class="tag">#${esc(t)}</span>`).join(' ');
   const isEv = a && (a.id === 'a1' || /[eë]vetar/i.test(a.title || ''));
   const evBtns = isEv ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button type="button" class="btn btn--primary btn--sm" data-open-evetari="book"><span>📖 Shfleto Ëvetarin origjinal (1844)</span><i>→</i></button><button type="button" class="btn btn--ghost btn--sm" data-open-evetari="preface"><span>📜 Lexo Parathënien e plotë</span></button></div>` : '';
   return `${a.cover?`<div class="modal__hero">${articleMedia({image:a.cover})}</div>`:''}
     <div class="meta"><span data-bind="author">${esc(a.author)}</span><span>·</span><span>${fmtDate(a.date)}</span></div>
-    <h2 data-bind="title">${esc(a.title)}</h2><div class="prose" data-bind="body">${paras(a.body)}</div>${articleAlbum(a)}<div style="display:flex;gap:6px;flex-wrap:wrap">${tags}</div>${evBtns}${shareBtns('articles',a)}`;
+    <h2 data-bind="title">${esc(a.title)}</h2><div class="prose" data-bind="body">${paras(a.body)}</div>${articleAlbum(a)}<div style="display:flex;gap:6px;flex-wrap:wrap">${tags}</div>${evBtns}${studyLink(a)}${shareBtns('articles',a)}`;
 }
 function openArticle(id) { const a = DB.articles.find(x => x.id === id); if (a) openModal(articleDetail(a)); }
 
@@ -342,9 +353,9 @@ const matCard = (g, i = 0) => {
   const items = Array.isArray(g) ? g : [g], m = items[0], dl = items.find(x => canDl(x) && x.pdf);
   const about = items.length > 1 ? 'Poster A1 + broshurë · shqip & anglisht · Minuel Çollaku' : m.about;
   return `
-    <article class="card mat${items.length > 1 ? ' mat--duo' : ''}" data-mat="${m.id}" data-reveal style="transition-delay:${(i % 4) * 80}ms" data-tilt>
+    <article class="card mat" data-mat="${m.id}" data-reveal style="transition-delay:${(i % 4) * 80}ms" data-tilt>
       ${items.map(x => adminX('materials', x.id)).join('')}
-      <div class="mat__paper">${items.slice(0, 2).map((x, k) => `<img loading="lazy" class="mat__pg${k ? ' mat__pg--2' : ''}" src="${img(x.cover, x.id, x.title)}" alt="${esc(x.title)} — ${esc(KIND_LBL(x.kind))}">`).join('')}</div>
+      <div class="mat__paper"><img loading="lazy" decoding="async" class="mat__pg" src="${img(m.cover, m.id, m.title)}" alt="${esc(m.title)} — ${esc(KIND_LBL(m.kind))}"></div>
       <div class="mat__body">
         <div class="mat__tags">${items.map(x => `<span class="tag ${x.kind === 'Fletëpalosje' ? 'tag--hot' : ''}">${esc(KIND_LBL(x.kind))}</span>`).join('')}</div>
         <h3 data-bind="title">${esc(m.title)}</h3>
@@ -356,7 +367,7 @@ const matCard = (g, i = 0) => {
     </article>`;
 };
 function renderMaterials() {
-  const L = visibleItems('materials');
+  const L = visibleItems('materials').filter(m=>['Poster','Fletëpalosje','Broshurë'].includes(m.kind));
   const kinds = ['Të gjitha', ...new Set(L.map(m => m.kind).filter(Boolean))];
   $('#matChips').innerHTML = kinds.length > 1 ? kinds.map(c => `<button class="chip ${c === matFilter ? 'on' : ''}" aria-pressed="${c===matFilter}" data-mcat="${esc(c)}">${esc(c === 'Fletëpalosje' ? 'Broshura' : c === 'Poster' ? 'Postera' : c)}</button>`).join('') : '';
   const groups = new Map();
@@ -420,7 +431,7 @@ function readHTML(t, lang) {
 }
 
 async function openMaterial(id) {
-  const m = (DB.materials || []).find(x => x.id === id); if (!m) return;
+  const m = visibleItems('materials').find(x => x.id === id); if (!m) return;
   if (m.tekst) return openMaterialLight(m);
   openModal(`<div class="pdfv">
     <div class="pdfv__head"><div><span class="tag ${m.kind === 'Fletëpalosje' ? 'tag--hot' : ''}">${esc(m.kind || 'Dokument')}</span>
