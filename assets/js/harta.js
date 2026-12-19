@@ -154,10 +154,19 @@
     if(editor)addText(dlg,'button','Ndrysho historikun dhe fotot','q-edit').onclick=()=>{dlg.close();editor.start(p);};
     dlg.showModal();dlg.scrollTop=0;
   }
+  const toponyms=new Set(['Kanellat','Matrënga','Caushkat','Turkat','Gjik Zaode','Cicpemë','Palasë','Miroçkas','Budere','Arra e thatë','Makërza']);
+  const historicalNames={'Cilia':'Prençka (Cilia)','Kallogjerkas':'Koligjergjas (Kallogjerkas)'};
   const originals=atlas.points.map(p=>{
-    const q=p.cat==='Lagje', name=q?currentNames[p.name]||p.name:p.name;
-    return {...p,cat:/^HEC\b/i.test(p.name)?'HEC':p.cat,...(q?window.VK_DATA.quarters?.[p.name]:{}),name,alias:p.name,period:q?(currentNames[p.name]?'current':'old'):knownPeriods.get(p.name)||'unknown',id:'p-'+p.u+'-'+p.v};
+    const cat=toponyms.has(p.name)?'Toponime':historicalNames[p.name]?'Lagje':/^HEC\b/i.test(p.name)?'HEC':p.cat;
+    const name=currentNames[p.name]||historicalNames[p.name]||p.name;
+    return {...p,...window.VK_DATA.quarters?.[p.name],cat,name,alias:p.name,
+      period:cat==='Lagje'?(currentNames[p.name]?'current':'old'):knownPeriods.get(p.name)||'unknown',id:'p-'+p.u+'-'+p.v};
   });
+  // Vendosje orientuese nga përshkrimet e historikut të vitit 1981.
+  originals.push(
+    {id:'lagje-qyran',name:'Qyran',cat:'Lagje',period:'old',xy:[20.5971,40.5280],history:'Lagjja shtrihej në perëndim të Urës së Zotos, rrëzë kodrës së Shën Pjetrit. Pozicioni në hartë është orientues.'},
+    {id:'lagje-palaja',name:'Palaja',cat:'Lagje',period:'old',xy:[20.5963,40.5204],history:'Lagjja shtrihej në lindje të Saraqit, pranë Bregut të Çupave dhe poshtë pyllit të Shën Kollit. Pozicioni në hartë është orientues.'}
+  );
   let period=params.get('kategoria')==='Lagje'&&params.get('periudha')==='current'?'current':'',editor;
   const baseVillages=atlas.villages.slice();
   function applyEdits(edits=[]){
@@ -166,6 +175,7 @@
       if(!row?.id || !Object.hasOwn(colors,row.cat) || !row.name || !Array.isArray(row.xy) || row.xy.length!==2 || !row.xy.every(Number.isFinite))continue;
       const previous=byId.get(row.id);
       const point={...previous,id:row.id,name:row.name,cat:row.cat,xy:row.xy,period:row.period,notes:row.notes,edited:true};
+      if(previous && toponyms.has(previous.alias) && point.cat==='Lagje')point.cat='Toponime';
       if(point.cat==='Lagje'){
         point.history=row.history??previous?.history??'';
         point.photos=row.photos??previous?.photos??[];
