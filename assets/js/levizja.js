@@ -105,3 +105,42 @@
  }
  window.VKTransition=transition;
 })();
+
+// Paleta ruhet veçmas nga pamja e çelët, e errët ose automatike.
+(()=>{
+ 'use strict';
+ const root=document.documentElement,group=document.getElementById('paletteSeg');
+ const names=new Map([['forest','Pyll'],['river','Osum'],['iris','Vjollcë'],['rose','Trëndafil'],['amber','Qelibar'],['mint','Mente']]);
+ const key='vk_palette';
+ function apply(value){
+   const choice=names.has(value)?value:'forest';
+   if(choice==='forest')delete root.dataset.palette;
+   else root.dataset.palette=choice;
+   for(const b of group?.querySelectorAll('button[data-swatch]')||[]){
+     b.setAttribute('aria-pressed',String(b.dataset.swatch===choice));
+   }
+ }
+ if(group){
+   const label=document.createElement('span');
+   label.className='settings__lbl';label.textContent='Ngjyra e faqes';
+   group.append(label);
+   for(const [id,name] of names){
+     const b=document.createElement('button');
+     b.type='button';b.dataset.swatch=id;b.textContent=name;
+     b.addEventListener('click',()=>{
+       if(b.getAttribute('aria-pressed')==='true')return;
+       const select=()=>{
+         apply(id);
+         try{localStorage.setItem(key,id)}catch{}
+       };
+       if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(select);
+       else select();
+     });
+     group.append(b);
+   }
+ }
+ let saved;
+ try{saved=localStorage.getItem(key)}catch{}
+ apply(saved);
+ addEventListener('storage',e=>{if(e.key===key||e.key===null)apply(e.newValue)});
+})();

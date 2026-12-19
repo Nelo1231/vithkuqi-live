@@ -541,17 +541,23 @@ window.VKGallery=function(canvas,ui){
  }
  function tag(m,item){
    m.plaque.visible=!!item;
+   if(item){
+     m.tag.userData.slot=m.back.userData.slot;
+     m.tag.userData.info=true;
+     pick.push(m.tag);
+   }
    if(m.tagged===item)return;
    const mat=m.tag.material;
    if(mat.map){resources.delete(mat.map);mat.map.dispose();mat.map=null}
    m.tagged=item;
    if(!item)return;
    mat.map=paint(640,128,(c,w,h)=>{
-     fill(c,'#241b16',0,0,w,h);
-     c.textAlign='center';
-     const line=[item.o.inventoryNo&&'Nr. inv. '+item.o.inventoryNo,item.year].filter(Boolean).join('   ·   ');
-     c.fillStyle='#fff2d9';c.font='38px Georgia';c.fillText(item.title,w/2,line?54:76,w-40);
-     if(line){c.fillStyle='#efc784';c.font='25px sans-serif';c.fillText(line,w/2,99,w-40)}
+     const {heading,meta,facts}=window.VKDiscover.labelData(item);
+     fill(c,'#f4ebd7',0,0,w,h);
+     fill(c,'#9a6f33',16,16,5,h-32);
+     c.fillStyle='#71491e';c.font='bold 21px sans-serif';c.fillText(meta,40,34,w-65);
+     c.fillStyle='#261b13';c.font='bold 36px Georgia';c.fillText(heading,40,facts?76:92,w-65);
+     if(facts){c.fillStyle='#524232';c.font='italic 23px Georgia';c.fillText(facts,40,110,w-65)}
    });
    mat.needsUpdate=true;
  }
@@ -863,7 +869,7 @@ window.VKGallery=function(canvas,ui){
  function hit(e){
    const r=canvas.getBoundingClientRect();
    ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},eye);
-   return ray.intersectObjects(pick.filter(mesh=>route.includes(mesh.userData.slot)),false)[0]?.object.userData.slot
+   return ray.intersectObjects(pick.filter(mesh=>route.includes(mesh.userData.slot)),false)[0]?.object.userData
  }
  listen(canvas,'pointerdown',e=>{
    if(!e.isPrimary||e.button!==0)return;
@@ -885,8 +891,15 @@ window.VKGallery=function(canvas,ui){
    if(!e.isPrimary||!drag)return;
    const click=!drag.moved;drag=null;canvas.style.cursor='grab';
    if(click){
-     const i=hit(e);
-     if(i!=null){select(i);if(!mounts[i].item.empty)ui.open(mounts[i].item)}
+     const target=hit(e);
+     if(target){
+       select(target.slot);
+       const item=mounts[target.slot].item;
+       if(!item.empty){
+         if(target.info)ui.label();
+         else ui.open(item);
+       }
+     }
    }
  });
  listen(canvas,'lostpointercapture',e=>{if(e.isPrimary)drag=null});

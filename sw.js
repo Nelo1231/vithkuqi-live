@@ -2,7 +2,7 @@
 'use strict';
 const base=new URL(self.registration.scope);
 const prefix='vithkuq-'+base.pathname+'-shell-';
-const cacheName=prefix+'3f66757643555b502e';
+const cacheName=prefix+'ac8e905328b18c14c5';
 const pages=['index.html','harta.html','fiset.html'];
 const onDemand=[
   'assets/js/three.min.js','assets/js/galeria3d.js','assets/img/salla-muze.webp','assets/atlas/materiale-muze.js',
@@ -37,9 +37,9 @@ const verified=async(file,resp)=>{
   return true;
 };
 async function install(){
-  const files=new Set(essential),docs=[];
-  async function get(file){
-    const res=await fetch(local(file),{credentials:'omit',cache:'reload',redirect:'error'});
+  const files=new Map(essential.map(path=>[path,path])),docs=[];
+  async function get(file,src=file){
+    const res=await fetch(local(src),{credentials:'omit',cache:pages.includes(file)?'no-cache':'default',redirect:'error'});
     if(!await verified(file,res))throw Error('Skedari nuk është publik ose është i papërshtatshëm: '+file);
     return res;
   }
@@ -49,7 +49,7 @@ async function install(){
     const text=await res.clone().text();
     for(const [,src] of text.matchAll(/<(?:link|script)\b[^>]*?\b(?:href|src)=["']([^"']+)["']/gi)){
       const name=pathFor(src);
-      if(name&&!pages.includes(name)&&!onDemand.includes(name))files.add(name);
+      if(name&&!pages.includes(name)&&!onDemand.includes(name))files.set(name,src);
     }
   }
   const cache=await caches.open(cacheName);
@@ -57,8 +57,8 @@ async function install(){
   const work=[...files];
   async function runner(){
     while(work.length){
-      const file=work.pop();
-      await cache.put(local(file),await get(file));
+      const [file,src]=work.pop();
+      await cache.put(local(file),await get(file,src));
     }
   }
   await Promise.all(Array.from({length:4},runner));
@@ -85,7 +85,7 @@ self.addEventListener('fetch',e=>{
     // Merr kodin e fundit nga Pages edhe kur redaktohet vetëm një skedar në GitHub.
     if(req.mode==='navigate'||/\.(js|css|json)$/.test(name)){
       try{
-        const response=await fetch(req,{cache:'no-cache'});
+        const response=await fetch(req,{cache:req.mode==='navigate'?'no-cache':'default'});
         if(response.ok&&saved)await cache.put(local(name),response.clone()).catch(()=>{});
         return response;
       }catch(error){if(!saved)throw error;}

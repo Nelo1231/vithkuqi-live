@@ -49,6 +49,7 @@
       if(local && forum.value.threads.length && JSON.stringify(db.forum)!==saved)
         throw Error('Forumi ka ndryshime private. Vazhdo nga paneli i faqes live.');
       if(!local)db.forum=forum.value.threads;
+      for(const row of db.materials||[])if(row.pdf&&Object.hasOwn(state.files,row.pdf))previous.set('material:'+row.id,row.pdf);
       for(const row of db.books||[])if(row.pdf&&row.pdf===row.link&&Object.hasOwn(state.files,row.pdf))previous.set(row.id,row.pdf);
       return aux.postime;
     }

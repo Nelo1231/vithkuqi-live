@@ -1,0 +1,15 @@
+/* Vetëm kartat jashtë ekranit mund ta shtyjnë vizatimin e brendshëm. */
+@supports(content-visibility:auto){
+ #kreu #newsGrid>.vk-kronike-card,#kreu #sotGrid>.sot-card,#kreu #readingGrid>article,#kreu #museumList>article{
+   content-visibility:auto;contain-intrinsic-block-size:auto 440px
+ }
+}
+html[data-compact] #kreu :is(.destination,.room-art,.sot-card,.vk-kronike-card,.acard,.pcard,.mat){
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+html[data-compact] #kreu #hero::before{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html[data-compact] #kreu #hero #heroImg{transition:none}
+html[data-compact] #top :is(.brand,#burger,#weatherButton,#langBtn){
+ backdrop-filter:blur(9px) saturate(1.12);-webkit-backdrop-filter:blur(9px) saturate(1.12)
+}
+.sound-settings:has(#installSite[hidden]){display:none}

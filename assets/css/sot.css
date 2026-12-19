@@ -1,4 +1,12 @@
 /* Postimet e ditës */
+.sot-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px}
+#sot .sot-format{display:inline-flex;align-self:start;border:1px solid var(--vk-rim);border-radius:2em;padding:5px 12px;font-weight:750;font-size:13px;margin:16px 0 0 20px;color:var(--sot-accent)}
+#sot .sot-photo+.sot-format{position:absolute;top:0;left:0;color:#fff;background:#111b}
+#sot .sot-history{margin-inline-end:6px}
+.daily-archive{position:relative}
+.daily-archive .vk-kronike-title button{font:inherit;text-align:start;color:inherit}
+.daily-archive .vk-kronike-title button:after{content:"";position:absolute;inset:0}
+.sot-detail video{background:#000}
 #sot{container:sot / inline-size}
 #sot .sec__title{max-width:100%}
 #sot .admin-x{position:static;z-index:auto}

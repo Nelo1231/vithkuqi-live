@@ -105,14 +105,18 @@
      '<button type="button" data-do="directory" aria-label="Zgjidh sallën ose kërko eksponat" aria-haspopup="dialog" title="Zgjidh sallën ose kërko eksponat">'+icon('M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z')+'<b aria-live="polite"></b></button>'+btn('nextRoom','Salla tjetër',right)+'</div>'+
      btn('close','Mbyll turin',icon('M6 6l12 12M6 18 18 6'))+'</div>'+
      '<div class="tour-foot" hidden><div class="tour-walk tour-pane">'+btn('forward','Ec përpara',icon('M5 15l7-7 7 7'))+btn('back','Ec prapa',icon('M5 9l7 7 7-7'))+'</div>'+
-     '<div class="tour-pane tour-plate">'+btn('prev','Eksponati i mëparshëm',left)+'<button type="button" data-do="inspect"><span aria-live="polite"><small></small><strong></strong><small class="tour-meta"></small></span>'+icon('M6 18 18 6M7 6h11v11')+'</button>'+btn('next','Eksponati tjetër',right)+'</div>'+
+     '<div class="tour-pane tour-plate">'+btn('prev','Eksponati i mëparshëm',left)+'<button type="button" data-do="inspect"><span aria-live="polite"><small></small><strong></strong><small class="tour-meta"></small></span>'+icon('M6 18 18 6M7 6h11v11')+'</button>'+
+     btn('info','Kartela e eksponatit',icon('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5m0-9v.4'))+btn('next','Eksponati tjetër',right)+'</div>'+
      '<div class="tour-tip">Tërhiq për të parë rreth e rrotull<span> · Ec me WASD ose me shigjetat</span></div></div>'+
      '<div class="tour-pane tour-load" role="status">Po hapet salla…</div>'+
      '<div class="tour-shade" hidden><div class="tour-pane tour-index" role="dialog" aria-modal="true" aria-label="Sallat e muzeut">'+
      '<div class="tour-caption">Sallat e muzeut'+btn('return','Kthehu në sallë',icon('M6 6l12 12M6 18 18 6'))+'</div>'+
      '<div class="tour-fields"><input type="search" aria-label="Kërko sallë, ekspozitë, eksponat ose numër inventari" placeholder="Titull ose nr. inventari…">'+
      '<select aria-label="Koleksioni"><option value="">Të gjitha koleksionet</option></select></div>'+
-     '<div class="tour-results"></div></div></div>';
+     '<div class="tour-results"></div></div>'+
+     '<div class="tour-record" role="dialog" aria-modal="true" aria-label="Kartela e eksponatit" hidden>'+
+     btn('dismiss','Mbyll kartelën',icon('M6 6l12 12M6 18 18 6'))+
+     '<div class="record-body"></div><button type="button" data-do="detail"></button></div></div>';
    document.body.append(shell);
    window.VKTransition?.(shell,true,opener,420);
    document.documentElement.classList.add('tour-open');
@@ -170,19 +174,37 @@
      more();
      results.scrollTop=0;
    }
-   function toggle(on){
+   const record=get('.tour-record'),indexPane=get('.tour-index'),info=action('info');
+   info.setAttribute('aria-haspopup','dialog');
+   function toggle(on,details=false){
+     const back=record.hidden?action('directory'):info;
      gallery?.move(0);
+     indexPane.hidden=details;
+     record.hidden=!details;
+     directory.classList.toggle('show-record',details);
      directory.hidden=!on;
      canvas.inert=foot.inert=get('.tour-top').inert=on;
-     if(on){
+     if(on&&details){
+       get('.record-body').innerHTML=window.VKDiscover.label(current,rooms[roomIndex].title);
+       action('detail').textContent=current.col==='books'?'Shfleto librin':'Shiko nga afër';
+       record.scrollTop=0;
+       window.VKTransition?.(record,true,info,180);
+     }else if(on){
        search.value=filter.value='';
        list();
        results.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
        window.VKTransition?.(get('.tour-index'),true,action('directory'),230);
      }
-     const initial=matchMedia('(pointer:coarse)').matches?action('return'):search;
-     (on?initial:action('directory')).focus({preventScroll:true});
+     const initial=details?action('dismiss'):matchMedia('(pointer:coarse)').matches?action('return'):search;
+     (on?initial:back).focus({preventScroll:true});
    }
+   function label(){
+     if(!current||current.empty||cover||shell.inert||canvas.inert)return;
+     toggle(true,true);
+   }
+   info.onclick=label;
+   action('dismiss').onclick=()=>toggle(false);
+   action('detail').onclick=()=>{toggle(false);open(current);};
    action('directory').onclick=()=>{if(!cover)toggle(true);};
    action('return').onclick=()=>toggle(false);
    directory.onclick=e=>{if(e.target===directory)toggle(false);};
@@ -262,7 +284,7 @@
      }
      action('prev').hidden=action('next').hidden=total<2;
      inspect.querySelector('small').textContent=item.empty?'Vend i lirë':(index+1)+' / '+total+'  ·  '+(item.col==='books'?'Shfleto librin':'Shiko nga afër');
-     inspect.disabled=!!item.empty;
+     info.hidden=inspect.disabled=!!item.empty;
      get('strong').textContent=item.title;
      const details=metadata(item);
      inspect.querySelector('.tour-meta').textContent=details;
@@ -316,7 +338,7 @@
      if(shell.inert)return;
      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&gallery&&!failed){
        e.preventDefault();e.stopImmediatePropagation();
-       if(directory.hidden)toggle(true);
+       if(directory.hidden||!record.hidden)toggle(true);
        search.focus();
      }else if(e.key==='Escape'){
        e.stopImmediatePropagation();
@@ -329,12 +351,12 @@
      }
    },{capture:true,signal});
    canvas.focus({preventScroll:true});
-   Promise.all([ready,load('assets/js/three.min.js'),load('assets/atlas/materiale-muze.js').catch(()=>{}),load('assets/js/galeria3d.js?v=3')]).then(()=>{
+   Promise.all([ready,load('assets/js/three.min.js'),load('assets/atlas/materiale-muze.js').catch(()=>{}),load('assets/js/galeria3d.js?v=4')]).then(()=>{
      if(signal.aborted)return;
      rooms=plan();
      if(!rooms.length)return close();
      const start=rooms.findIndex(r=>r.wing===wing&&r.part===(part<=r.parts?part:1));
-     gallery=window.VKGallery(canvas,{select,open,error,rooms,start:Math.max(0,start)});
+     gallery=window.VKGallery(canvas,{select,open,label,error,rooms,start:Math.max(0,start)});
      if(!failed)reveal();
    }).catch(error);
  }

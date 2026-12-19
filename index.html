@@ -6,7 +6,6 @@
 <link rel="icon" href="assets/img/vithkuq.svg">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; frame-src 'self' blob: https://www.youtube-nocookie.com https://translate.google.com https://translate.googleapis.com; worker-src 'self' blob:; connect-src 'self' blob: data: https://api.open-meteo.com https://translate.googleapis.com https://translate.google.com https://cdnjs.cloudflare.com https://api.github.com">
-<link rel="preload" as="image" href="media/foto/DLdlKyvo762_slide_1.webp">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vithkuqi___</title>
 <meta name="description" content="Vithkuqi___ — lajme, artikuj, foto, video, libra, forum, debate, investime dhe promovim për Vithkuqin.">
@@ -18,7 +17,8 @@
 <meta name="theme-color" content="#0d0e0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300..800&family=Noto+Sans+Vithkuqi:wght@400..700&display=swap" rel="stylesheet">
+<link media="print" id="vkFonts" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300..800&family=Noto+Sans+Vithkuqi:wght@400..700&display=swap" rel="stylesheet">
+<script src="assets/js/nisja.js?v=1"></script>
 <link rel="stylesheet" href="assets/css/style.css?v=24">
 <link rel="stylesheet" href="assets/css/moti.css">
 <style>
@@ -222,22 +222,24 @@
 <link rel="stylesheet" href="assets/css/vithkuq.css?v=46">
 <link rel="stylesheet" href="assets/css/gjuha.css">
 <link rel="stylesheet" href="assets/css/libra.css?v=3">
-<link rel="stylesheet" href="assets/css/sot.css">
+<link rel="stylesheet" href="assets/css/sot.css?v=1">
 <link rel="stylesheet" href="assets/css/muzika.css">
 <link rel="stylesheet" href="assets/css/leximi.css">
-<link rel="stylesheet" href="assets/css/fluid.css">
+<link rel="stylesheet" href="assets/css/fluid.css?v=2">
 <link rel="stylesheet" href="assets/css/kujdes-admin.css">
 <link rel="stylesheet" href="assets/css/qelq.css?v=3">
-<link rel="stylesheet" href="assets/css/turi.css?v=2">
+<link rel="stylesheet" href="assets/css/turi.css?v=3">
 
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/icon-192.png">
 <link rel="stylesheet" href="assets/css/lundrimi.css">
 <link rel="stylesheet" href="assets/css/levizja.css?v=2">
 <link rel="stylesheet" href="assets/css/ballina.css?v=2">
-<link rel="stylesheet" href="assets/css/shpernda.css">
+<link rel="stylesheet" href="assets/css/shpernda.css?v=1">
 <link rel="stylesheet" href="assets/css/shpernda-postime.css">
-<script defer src="assets/js/levizja.js"></script>
+<link rel="stylesheet" href="assets/css/vendet.css?v=1">
+<link rel="stylesheet" href="assets/css/ritmi.css?v=1">
+<script defer src="assets/js/levizja.js?v=2"></script>
 </head>
 <body>
 
@@ -320,8 +322,9 @@
             <button type="button" data-theme-set="dark" role="radio">☾ E errët</button>
             <button type="button" data-theme-set="auto" role="radio">◐ Auto</button>
           </div></div>
+        <div id="paletteSeg" role="group" aria-label="Ngjyra e faqes"></div>
         <div class="settings__row"><span class="settings__lbl" id="effectLabel">Efektet e motit</span><button type="button" role="switch" id="weatherSwitch" aria-labelledby="effectLabel" aria-checked="true"><span>Aktiv</span></button></div>
-        <div class="sound-settings"><button id="soundToggle" type="button" aria-pressed="false">Tingujt e natyrës</button><button id="installSite" hidden>Instalo aplikacionin</button></div>
+        <div class="sound-settings"><button id="installSite" hidden>Instalo aplikacionin</button></div>
         <div class="settings__row"><span class="settings__lbl">Gjuha</span>
           <div class="langrow" id="langRow" translate="no"></div></div>
       </section>
@@ -353,7 +356,7 @@
   </section>
 
   <section class="discover" id="zbulo" aria-label="Kategoritë e hartës">
-    <div class="discover-head"><h2>Zbulo Vithkuqin</h2><a href="harta.html?niveli=fshat">Shiko në hartë <span>↗</span></a></div>
+    <div class="discover-head"><h2>Zbulo Vithkuqin</h2></div>
     <div class="destinations">
       <a class="destination" href="harta.html?kategoria=Lagje"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><path d="M5 100 65 63 95 73 182 30 270 90M12 118Q145 74 246 110M152 98q-47 12-3 20t-3 50M209 116l26 6m-32-1 14 4"/><path d="M88 79l18-16h19l17 16H88l18-16 17 16v21H92v-21m46 0v21H123m-20 0V88h8v12m18-15h4v6h-4z"/><path d="M143 58l18-16h19l17 16H143l18-16 17 16v21H147v-21m46 0v21H178m-20 0V67h8v12m18-15h4v6h-4z"/><path d="M182 84l18-16h19l17 16H182l18-16 17 16v21H186v-21m46 0v21H217m-20 0V93h8v12m18-15h4v6h-4z"/><path d="M120 92l18-16h19l17 16H120l18-16 17 16v21H124v-21m46 0v21H155m-20 0V101h8v12m18-15h4v6h-4z"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11l6-6 6 6v9H3v-9m11-3 3-3 5 5v10h-5M7 20v-6h3v6"/></svg><span>Lagjet</span></a>
       <a class="destination" href="harta.html?kategoria=Kisha"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><path d="M112 111V77l46-21 58 20v35zm10-38V40l13-12 13 12v20M135 30V15m-6 6h12m-22 20h32m-23 17V49a7 7 0 0 1 14 0v8m-16 3h16m-39 21 55-25 66 23m-66-22v53m-47-30 47-19 58 19m-92 30V92a9 9 0 0 1 18 0v18m32-14V85a4 4 0 0 1 8 0v11zm21 0V85a4 4 0 0 1 8 0v11zm-110 15h152m-133 5h119"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v6M9 4h6M3 21h18M5 21V11l7-4 7 4v10m-9 0v-5a2 2 0 0 1 4 0v5"/></svg><span>Kishat</span></a>
@@ -673,31 +676,32 @@
 <script src="assets/js/lokal.js"></script>
 <script src="assets/js/libra.js?v=2"></script>
 <script src="assets/js/trashegimi.js"></script>
-<script src="assets/atlas/atlas.js"></script>
+<script src="assets/atlas/vendet.js?v=1"></script>
 <script src="assets/atlas/bota.js"></script>
-<script src="assets/js/shpernda.js?v=2"></script>
+<script src="assets/js/shpernda.js?v=3"></script>
 <script src="assets/js/faqet.js?v=2"></script>
 <script src="assets/js/app.js?v=51"></script>
-<script src="assets/js/sot.js"></script>
+<script src="assets/js/sot.js?v=1"></script>
 <script src="assets/js/muzika.js"></script>
-<script src="assets/js/drita.js?v=2"></script>
-<script src="assets/js/moti.js?v=6"></script>
+<script src="assets/js/drita.js?v=3"></script>
+<script src="assets/js/moti.js?v=7"></script>
 <script src="assets/js/planimetria.js?v=3"></script>
 <script src="assets/js/ndarja.js?v=2"></script>
-<script src="assets/js/depo-admin.js?v=2"></script>
-<script src="assets/js/admin.js?v=51"></script>
+<script src="assets/js/depo-admin.js?v=3"></script>
+<script src="assets/js/zgjedhja.js?v=1"></script>
+<script src="assets/js/admin.js?v=52"></script>
 <script src="assets/js/kujdes-admin.js"></script>
 <script src="assets/js/emertimet-admin.js"></script>
-<script src="assets/js/insta.js?v=52"></script>
+<script src="assets/js/insta.js?v=53"></script>
 <script src="assets/js/objekti-muze.js"></script>
-<script src="assets/js/koleksione.js?v=2"></script>
-<script src="assets/js/turi.js?v=3"></script>
+<script src="assets/js/koleksione.js?v=3"></script>
+<script src="assets/js/vendet.js?v=1"></script>
+<script src="assets/js/turi.js?v=4"></script>
 
 <script src="assets/js/agjent-admin.js"></script>
 <script src="assets/js/festat.js"></script>
 <script src="assets/js/pamja.js?v=10"></script>
-<script src="assets/js/tinguj.js"></script>
-<script src="assets/js/instalo.js"></script>
+<script src="assets/js/instalo.js?v=1"></script>
 <script src="assets/js/lundrimi.js"></script>
 <script src="assets/js/shenja.js"></script>
 </body>

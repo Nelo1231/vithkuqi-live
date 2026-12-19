@@ -322,7 +322,7 @@
     const index=cinema ? cin.slideIdx : album ? Math.round(album.scrollLeft/(album.clientWidth+8)) : 0;
     const slide=slides[index] ? index : 0;
     if (!window.VKShare?.open) return V.toast('Shpërndarja nuk u ngarkua.');
-    window.VKShare.open({kind:'post',id:p.id,title:p.title,image:slides[slide]?.s||'',slide,original:p.url});
+    window.VKShare.open({kind:'post',id:p.id,title:p.title,image:slides[slide]?.s||'',video:slides[slide]?.v||'',slide,original:p.url});
   }
 
   function renderSlides(p, cls, inCard = false) {
@@ -339,7 +339,7 @@
     }
 
     const els = slides.map((sl, i) => {
-      const lazy = i ? 'loading="lazy"' : '';
+      const lazy = i||inCard ? 'loading="lazy" decoding="async"' : '';
       if (sl.t === 'vid' && sl.v) {
         if (inCard) {
           return `<div class="vkig-mwrap" style="flex:0 0 100%;width:100%;scroll-snap-align:center">${imgTag(sl.s || p.thumb, cls, p.title, lazy)}<span class="vkig-play">▶</span></div>`;
@@ -751,6 +751,7 @@
 
     $('#vkigFiles').onchange = async e => {
       for (const fl of e.target.files) {
+        if(!/^(image\/(png|webp|jpe?g|avif|gif)|video\/(mp4|webm))$/i.test(fl.type)){V.toast('Zgjidh një foto ose video MP4 / WebM.');continue;}
         try {
           if (fl.type.startsWith('video/')) {
             if (fl.size > 45 * 1048576) { V.toast('Video > 45 MB: ngjishe pak më parë'); continue; }
@@ -889,10 +890,24 @@
         rows.push({manual:collection,id:item.id,title:item.title,category:item.category||'Redaksia',date:item.date,body:item.summary||item.caption,full:item.image||(is_video?item.thumb:item.src),is_video,mine:true});
       }
     }
-    return [...rows,...list];
+    const daily=window.VKDaily?.archive()||[];
+    const linked=new Set(daily.map(p=>p.linked).filter(Boolean));
+    return [...daily,...rows,...list.filter(p=>!linked.has(p.id))].sort((a,b)=>
+      Number(!!b.pinned)-Number(!!a.pinned)||window.VKPages.dateKey(b.date).localeCompare(window.VKPages.dateKey(a.date)));
+  }
+  function isReel(p){
+    return p.reel??/\/reel\//i.test(p.url||'');
   }
   function archiveCard(p){
     if(!p.manual)return card(p);
+    if(p.manual==='daily'){
+      const tag=(p.reel?'Reel':p.is_video?'Video':p.full?'Foto':p.category)+(p.attachment?' · PDF':'');
+      return `<article class="vk-kronike-card daily-archive">
+        ${p.full?imgTag(p.full,'vk-kronike-media',p.title,'loading="lazy" decoding="async"'):''}
+        <div class="vk-kronike-body"><span class="vk-kronike-tag">${esc(tag)} · ${esc(p.date)}</span>
+        <h3 class="vk-kronike-title"><button type="button" data-daily="${esc(p.id)}">${esc(p.title)}</button></h3>
+        <p class="vk-kronike-text">${esc(cut(p.body||'',220))}</p></div></article>`;
+    }
     return `<article class="vk-kronike-card" data-${p.manual}="${esc(p.id)}">
       ${p.full?imgTag(p.full,'vk-kronike-media',p.title,'loading="lazy"'):''}
       <div class="vk-kronike-body"><span class="vk-kronike-tag">${esc(p.category)} · ${esc(p.date)}</span>
@@ -907,7 +922,8 @@
   const topic=$('#archiveTopic'), search=$('#archiveSearch');
   const simple=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   topic.onchange=()=>injectNews();
-  search.oninput=()=>injectNews();
+  let searchTimer;
+  search.oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>injectNews(),130)};
   function injectNews(cat){
     if(cat!==undefined)curNewsCat=cat;
     const rows=window.VKPages.archive(archiveRows());
@@ -919,12 +935,14 @@
       topic.dataset.list=topics.join('|');
     }
     const tokens=simple(search.value).trim().split(/\s+/);
-    const pool=rows.filter(p=>(!topic.value||(p.topics||[p.category]).includes(topic.value))&&tokens.every(q=>simple([p.title,p.body,p.caption,p.category,p.date,p.citimi,...(p.topics||[])].join(' ')).includes(q)));
+    const pool=rows.filter(p=>(!topic.value||(p.topics||[p.category]).includes(topic.value))&&(!tokens[0]||tokens.every(q=>simple([p.title,p.body,p.caption,p.category,p.date,p.citimi,...(p.topics||[])].join(' ')).includes(q))));
     const groups=new Map([
       ['Të gjitha',pool],
       ['Foto',pool.filter(p=>!p.is_video && slidesOf(p).length)],
       ['Albume',pool.filter(p=>slidesOf(p).length>1)],
       ['Video',pool.filter(p=>p.is_video)],
+      ['Reels',pool.filter(isReel)],
+      ...(pool.some(p=>p.attachment)?[['Dokumente',pool.filter(p=>p.attachment)]]:[]),
     ]);
     $('#newsChips').innerHTML=Array.from(groups).map(([c,rows])=>`<button class="chip ${c===curNewsCat?'on':''}" aria-pressed="${c===curNewsCat}" data-ncat="${esc(c)}">${esc(c==="Video"?"Video dhe Reels":c)} <small>${rows.length}</small></button>`).join('')
       +(isAdmin()?'<button class="chip" data-vkig-new>+ Shto kronikë</button>':'');

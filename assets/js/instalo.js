@@ -16,6 +16,12 @@
       try{await current.prompt();await current.userChoice;}catch{/* Shfletuesi e kontrollon instalimin. */}
     });
   }
-  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
-    .catch(()=>console.warn('Leximi pa internet nuk u aktivizua.'));
+  function register(){
+    const start=()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+      .catch(()=>console.warn('Leximi pa internet nuk u aktivizua.'));
+    if(window.requestIdleCallback)requestIdleCallback(start,{timeout:4000});
+    else setTimeout(start,1200);
+  }
+  if(document.readyState==='complete')register();
+  else addEventListener('load',register,{once:true});
 })();

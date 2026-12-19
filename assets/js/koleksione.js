@@ -48,6 +48,26 @@
    }
    return records;
  }
+ // Përmbledhja përdoret si në vitrinë, ashtu edhe në katalog.
+ function labelData(item){
+   const {o,kind,title,year}=item;
+   const inventory=String(o.inventoryNo??'').trim();
+   const author=String(o.author||'').trim();
+   const heading=year&&title.endsWith(' ('+year+')')?title.slice(0,-year.length-3):title;
+   const facts=[author,o.place].filter(Boolean).join(' · ');
+   const meta=[kind,year,inventory&&'Nr. inv. '+inventory].filter(Boolean).join('   ·   ');
+   const description=String(o.short||o.description||o.excerpt||item.caption||o.caption||o.body||'').replace(/\s+/g,' ').trim();
+   const summary=description.length<=240?description:description.slice(0,239).replace(/\s+\S*$/,'')+'…';
+   return {heading,meta,facts,summary:description===title?'':summary};
+ }
+ function label(item,room){
+   const {heading,meta,facts,summary}=labelData(item);
+   const where=item.o.exhibition||room;
+   return '<span class="exhibit-label"><small>'+E(meta)+'</small><b>'+E(heading)+'</b>'+
+     (facts?'<em>'+E(facts)+'</em>':'')+
+     (summary?'<span class="exhibit-text">'+E(summary)+'</span>':'')+
+     (where&&where!==item.kind?'<span class="exhibit-room">'+E(where)+'</span>':'')+'</span>';
+ }
  function show(item){
    if(!item||!available()||!published(item.o))return;
    const {col,o}=item;
@@ -140,9 +160,7 @@
      $('museumCount').textContent=rows.length?rows.length+' materiale'+(era.value?' me datim historik':''):'Nuk ka materiale për këto filtra.';
      $('museumList').innerHTML=rows.slice(0,limit).map(r=>{
        const link=r.links.find(l=>l.place===place);
-       const inv=r.o.inventoryNo?' · Nr. inv. '+E(r.o.inventoryNo):'';
-       const author=r.col==='books'&&r.o.author?'<em>'+E(r.o.author)+'</em>':'';
-       return '<button class="museum-card" data-item="'+E(r.id)+'">'+(r.img?'<img loading="lazy" src="'+r.img+'" alt="">':'')+'<span><small>'+E(r.room?.title||r.kind)+(r.year?' · '+E(r.year):'')+inv+'</small><b>'+E(r.title)+'</b>'+author+(link?'<em>'+E(link.title)+'</em>':'')+'</span></button>';
+       return '<button class="museum-card" data-item="'+E(r.id)+'">'+(r.img?'<img loading="lazy" decoding="async" src="'+r.img+'" alt="">':'')+label(r,link?.title||r.room?.title)+'</button>';
      }).join('');
      $('moreObjects').hidden=limit>=rows.length;
    }
@@ -233,7 +251,7 @@
      ...listed('diaspora').map(o=>['Diaspora',o.title,o.city,()=>location.href='index.html?faqja=diaspora&id='+encode(o.id)]),
      ...(available()?placeData():[]).map(n=>['Vendi',n,'Harta dhe arkivi',()=>location.href=placeURL(n)])];
  }
- window.VKDiscover={items,places:placeData,search,show,available};
+ window.VKDiscover={items,places:placeData,search,show,available,labelData,label};
  function render(){
    if(VKPages.key==='fjalori'){words();const q=new URLSearchParams(location.search).get('q');if(q){$('lookupWord').value=q;$('lookupWord').oninput();}}
    if(VKPages.key==='diaspora')diaspora();

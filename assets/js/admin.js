@@ -17,7 +17,11 @@ const VISIBILITY_NOTE = '<p class="fine">Pas “Ruaj & Publiko”, përmbajtja e
 const SCHEMA = {
   daily:{label:'Postimet e ditës',icon:'◉',title:'title',fields:[
     ['title','Titulli','text',1],['kind','Lloji','select',0,['Lajm','Thirrje','Njoftim']],['date','Data','date',1],
-    ['body','Përmbajtja','longtext',1],['image','Fotografia','image'],['pinned','Mbaje në krye','check'],VISIBILITY_FIELD,SCHED_FIELD]},
+    ['body','Përmbajtja','longtext',1],['format','Në arkiv · Auto zgjedh sipas skedarit','select',0,['Auto','Foto','Video','Reel']],
+    ['image','Foto ose kopertinë e videos','image'],['video','Video ose Reel · MP4 deri në 25 MB','video'],
+    ['attachment','Dokument publik · PDF deri në 8 MB','attachment'],
+    ['instagramUrl','Postimi në Instagram (opsional) · instagram.com/p/… ose /reel/…','url'],
+    ['pinned','Mbaje në krye','check'],VISIBILITY_FIELD,SCHED_FIELD]},
   music:{label:'Muzika',icon:'♫',title:'title',fields:[
     ['title','Titulli','text',1],['artist','Interpretuesi','text'],['year','Viti','text'],['description','Përshkrimi','textarea'],
     ['audio','Audio · MP3, M4A, WAV ose OGG','audio'],['video','Video · MP4','video'],['cover','Kopertina','image'],VISIBILITY_FIELD]},
@@ -734,9 +738,15 @@ function fieldHTML([k, label, type, req, opts], val, ownerId) {
       return `<div><label>${label}</label><div class="adm-lst" data-list="${k}">${rows.map(x => rowHTML(k, x)).join('')}</div>
         <button type="button" class="btn btn--ghost btn--sm" data-add="${k}" style="margin-top:10px"><span>+ Shto foto ose video</span></button></div>`;
     }
+    case 'attachment':
     case 'pdf': {
       const local = /^(data|idb):/.test(String(v));
       if (local) blobs[k] = v;
+      if (type==='attachment') return `<label>${label}</label><div class="adm-img" data-attachment>
+        <span class="fine" data-info role="status">${v?'✓ PDF i bashkëngjitur':'Asnjë skedar'}</span>
+        <label class="btn btn--ghost btn--sm"><span>Skedarët e mi</span><input type="file" accept="application/pdf,.pdf"></label>
+        <input type="hidden" name="attachment" value="${esc(local?'':v)}">
+        <button type="button" class="btn btn--ghost btn--sm" data-clear><span>Hiq</span></button></div>`;
       return `<label>${label}</label><div class="adm-img" data-pdffield="${k}">
       <span class="fine" data-info>${v ? (local ? '✓ PDF i ruajtur në këtë pajisje (publikohet me “Ruaj & Publiko”)' : '✓ PDF i publikuar') : 'Asnjë skedar'}</span>
       <label class="btn btn--ghost btn--sm"><span>📄 Ngarko PDF</span><input type="file" accept="application/pdf,.pdf"></label>
@@ -760,7 +770,7 @@ function collect(f, fields, base) {
     const el = f.elements[k];
     if (t === 'check') out[k] = el.checked;
     else if (t === 'number') out[k] = el.value === '' ? 0 : Number(el.value);
-    else if (['image','audio','video','media','pdf'].includes(t)) out[k] = blobs[k] || el.value.trim();
+    else if (['image','audio','video','media','pdf','attachment'].includes(t)) out[k] = blobs[k] || el.value.trim();
     else if (t === 'list') out[k] = $$(`[data-list="${k}"] .adm-li`, f).map(li => ({
       caption:$('[data-f=caption]',li).value.trim(),
       image: blobs[`${k}:${li.dataset.key}`] || $('[data-f=image]', li).value.trim()
@@ -857,6 +867,7 @@ function wire(f, onChange, base = {}) {
           src=await readURL(fl.slice(0,fl.size,mime));
         } else if (fl.type.startsWith('video/')) {
           if (fl.size > 25e6) return V.toast('Video shumë e madhe. Zgjidh një video deri në 25 MB ose vendos një lidhje direkte.');
+          if(k==='video' && await fl.slice(4,8).text()!=='ftyp')return V.toast('Skedari nuk duket si video MP4.');
           src=await readURL(fl);
         } else src=await resize(fl,1600,museum);
         if(!box.isConnected)return;
@@ -869,6 +880,34 @@ function wire(f, onChange, base = {}) {
     $('[data-clear]', box).onclick = () => { delete blobs[k]; txt.value = ''; setPrev(''); onChange(); };
   };
   $$('[data-imgfield]', f).forEach(wireImg);
+
+  $$('[data-attachment]',f).forEach(box=>{
+    const file=$('input[type=file]',box), clear=$('[data-clear]',box), info=$('[data-info]',box);
+    file.onchange=async()=>{
+      const fl=file.files[0];
+      if(!fl)return;
+      file.value='';
+      file.disabled=clear.disabled=true;
+      try {
+        if(!/\.pdf$/i.test(fl.name) || (fl.type && fl.type!=='application/pdf') || fl.size>8e6 ||
+           await fl.slice(0,5).text()!=='%PDF-' || !(await fl.slice(-1024).text()).includes('%%EOF'))
+          return V.toast('Zgjidh një dokument PDF të vlefshëm deri në 8 MB.');
+        const src=await readURL(fl.slice(0,fl.size,'application/pdf'));
+        if(!box.isConnected)return;
+        blobs.attachment=src;
+        f.elements.attachment.value='';
+        info.textContent='✓ '+fl.name;
+        onChange();
+      } catch {V.toast('PDF-ja nuk u lexua.');}
+      finally {file.disabled=clear.disabled=false;}
+    };
+    clear.onclick=()=>{
+      delete blobs.attachment;
+      f.elements.attachment.value='';
+      info.textContent='Asnjë skedar';
+      onChange();
+    };
+  });
 
   $$('[data-pdffield]', f).forEach(box => {
     const k = box.dataset.pdffield, info = $('[data-info]', box), txt = $('input[type=text]', box);
@@ -937,6 +976,23 @@ function validTrack(value, kind) {
   if(kind==='audio' ? /^data:audio\/(mpeg|mp4|ogg|wav);base64,/i.test(value) : /^data:video\/mp4;base64,/i.test(value)) return true;
   if(!/^(?:https:\/\/|(?:assets|media|materiale)\/)/i.test(value) || value.includes('..')) return false;
   return (kind==='audio' ? /\.(mp3|m4a|ogg|wav)(?:[?#]|$)/i : /\.mp4(?:[?#]|$)/i).test(value);
+}
+function dailyPDF(value) {
+  return typeof value==='string' && (/^assets\/uploads\/[\w-]+\.pdf$/i.test(value) ||
+    (value.length<=10666696 && /^data:application\/pdf;base64,JVBERi0[A-Za-z0-9+/]+={0,2}$/.test(value)));
+}
+function dailyProblem(row) {
+  if (row.instagramUrl) {
+    const match=/^https:\/\/(?:www\.)?instagram\.com\/(?:vithkuqi___\/)?(p|reel)\/([A-Za-z0-9_-]{1,64})\/?(?:[?#].*)?$/.exec(row.instagramUrl);
+    if(!match)return 'Ngjit lidhjen e plotë të një postimi ose Reel nga Instagram.';
+    row.instagramUrl='https://www.instagram.com/'+match[1]+'/'+match[2]+'/';
+  }
+  if(row.attachment && !dailyPDF(row.attachment))return 'Ngarko sërish dokumentin PDF.';
+  if(!validTrack(row.video,'video'))return 'Përdor një video MP4 ose lidhjen direkte të saj.';
+  if(row.image && !/^(?:data:image\/(?:jpeg|png|webp|gif);base64,|https:\/\/|(?:assets|media|materiale)\/)/i.test(row.image))
+    return 'Ngarko një fotografi ose përdor lidhje HTTPS.';
+  if(row.format==='Foto' && (!row.image || row.video))return 'Për formatin Foto duhet një fotografi pa video.';
+  if((row.format==='Video'||row.format==='Reel') && !row.video)return 'Për këtë format duhet një video MP4.';
 }
 function edit(col, id, draft) {
   const s = SCHEMA[col]; const it = id ? V.DB[col].find(x => x.id === id) : null;
@@ -1015,9 +1071,13 @@ function edit(col, id, draft) {
       V.toast('Ky numër inventari i përket një objekti tjetër.');
       return false;
     }
-    if (['museum','music'].includes(col) && $('input[type=file]:disabled',f)) {
+    if (['museum','music','daily'].includes(col) && $('input[type=file]:disabled',f)) {
       V.toast('Prit të përfundojë ngarkimi i materialit.');
       return false;
+    }
+    if(col==='daily'){
+      const problem=dailyProblem(out);
+      if(problem){V.toast(problem);return false;}
     }
     if (col==='museum' && out.roomId) out.gallerySlot='auto';
     if (col === 'museum' && out.gallerySlot) {
@@ -1329,7 +1389,12 @@ function publicCopy(source) {
     if (!value || typeof value !== 'object') return value;
     return Object.fromEntries(Object.entries(value)
       .filter(([key,row]) => !(value === source && omit.has(key)) && !secret.test(key) && !hidden(row))
-      .map(([key,row]) => [key,copy(row)]));
+      .map(([key,row]) => {
+        // Vetëm bashkëngjitja e një postimi të dukshëm lejohet si PDF publik.
+        if(key==='attachment' && Array.isArray(source.daily) && source.daily.includes(value))
+          return [key,dailyPDF(row)?row:''];
+        return [key,copy(row)];
+      }));
   }
   const data = copy(source);
   if(data.settings.forumStatus!=='Publikuar')data.forum=[];
@@ -1347,6 +1412,8 @@ function publicCopy(source) {
       row.link=row.pdf;
       continue;
     }
+    if(col==='materials' && /^assets\/uploads\/[\w-]+\.pdf$/i.test(row.pdf||'') &&
+       (depot?.knownScan('material:'+row.id,row.pdf)||window.VK_DATA.materials?.some(m=>m.id===row.id&&m.pdf===row.pdf)))continue;
     delete row.pdf;
     if (/\.pdf(?:[?#]|$)/i.test(row.link || '')) delete row.link;
   }
@@ -1416,7 +1483,8 @@ async function publishGH(status) {
     const walk = async o => {
       for (const k of Object.keys(o)) {
         const v = o[k];
-        if (typeof v === 'string' && /^data:(image\/|video\/|audio\/)/.test(v)) {
+        const attachment=k==='attachment' && DB.daily?.includes(o) && dailyPDF(v) && v.startsWith('data:');
+        if (attachment || (typeof v === 'string' && /^data:(image\/|video\/|audio\/)/.test(v))) {
           const path = `assets/uploads/${fnv(v)}.${extOf(v.slice(5, v.indexOf(';')))}`;
           await add(path, v.slice(v.indexOf(',') + 1), 'base64'); o[k] = path;
         } else if (typeof v === 'string' && v.startsWith('idb:')) {

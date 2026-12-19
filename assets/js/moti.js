@@ -5,6 +5,7 @@
   if(!hero||!canvas||!status||!toggle) return;
   const ctx=canvas.getContext('2d');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const compact=document.documentElement.dataset.compact==='1';
   const demo=new URLSearchParams(location.search).get('moti');
   const url='https://api.open-meteo.com/v1/forecast?latitude=40.52458&longitude=20.58279&current=temperature_2m,weather_code,rain,showers,snowfall,cloud_cover,wind_speed_10m,wind_direction_10m,is_day&timezone=Europe%2FTirane&hourly=snow_depth,snowfall,rain,showers&forecast_days=1';
   const air=document.createElement('div'), mist=document.createElement('canvas');
@@ -24,9 +25,9 @@
 
   // A seamless bank of mist is generated once. Only the compositor moves it.
   function vapour(){
-    if(mist.width===768)return;
+    const W=compact?384:768,H=W/4;
+    if(mist.width===W)return;
     const c=mist.getContext('2d'); if(!c)return;
-    const W=768,H=192;
     mist.width=W;mist.height=H;
     const pixels=c.createImageData(W,H),cloud=new Float32Array(W*H);
     const ease=t=>t*t*(3-2*t);
@@ -56,10 +57,10 @@
     dirty=true;w=sky.clientWidth;h=sky.clientHeight;
     ripples.length=0;
     if(!w||!h||!ctx||!wet()||!enabled||motion.matches)return;
-    const ratio=Math.min(devicePixelRatio||1,2.5,3840/w,2160/h,Math.sqrt(8294400/(w*h)));
+    const ratio=Math.min(devicePixelRatio||1,compact?1.25:2,3840/w,2160/h,Math.sqrt((compact?1100000:4200000)/(w*h)));
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
     ctx.setTransform(ratio,0,0,ratio,0,0);
-    const count=Math.min(1550,Math.max(85,Math.round(w*h*intensity/(mode==='snow'?3150:2600))));
+    const count=Math.min(compact?225:850,Math.max(compact?48:85,Math.round(w*h*(compact?.7:1)*intensity/(mode==='snow'?3150:2600))));
     drops=Array.from({length:count},()=>({
       x:Math.random()*w,y:Math.random()*h,z:.22+.78*Math.random()**1.65,
       phase:Math.random()*Math.PI*2,flutter:Math.random()+.6,
@@ -283,7 +284,7 @@
   }
   function draw(now){
     frame=requestAnimationFrame(draw);
-    if(now-last<(w*h>2200000?30:15))return;
+    if(now-last<(compact?32:w*h>2200000?30:15))return;
     const dt=Math.min(.07,(now-last)/1000);last=now;
     if(!w||!h)return;
     const snow=mode==='snow';

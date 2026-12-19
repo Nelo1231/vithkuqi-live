@@ -28,9 +28,12 @@
       }
       return u.href;
     }
+    return instagramURL(original);
+  }
+  function instagramURL(original){
     try{
       const u=new URL(original);
-      if(u.protocol==='https:'&&/^(www\.)?instagram\.com$/.test(u.hostname)&&/^\/(?:vithkuqi___\/)?(p|reel|tv)\/[\w-]+\/?$/.test(u.pathname))return u.origin+u.pathname;
+      if(u.protocol==='https:'&&!u.port&&/^(www\.)?instagram\.com$/.test(u.hostname)&&/^\/(?:vithkuqi___\/)?(p|reel|tv)\/[\w-]+\/?$/.test(u.pathname))return u.origin+u.pathname;
     }catch{}
     return '';
   }
@@ -48,9 +51,11 @@
     let photo=false;
     if(info.image){
       try{
-        const url=new URL(info.image,location.href);
+        const local=await window.VK.fileBlob(info.image);
+        const url=new URL(local?URL.createObjectURL(local):info.image,location.href);
         if(!['data:','blob:'].includes(url.protocol)&&(url.origin!==location.origin||url.protocol==='file:'))throw Error();
-        const img=new Image();img.src=url.href;await img.decode();
+        const img=new Image();
+        try{img.src=url.href;await img.decode()}finally{if(local)URL.revokeObjectURL(url.href)}
         const k=Math.max(w/img.naturalWidth,h/img.naturalHeight),x=k*img.naturalWidth,y=k*img.naturalHeight;
         ctx.drawImage(img,(w-x)/2,(h-y)/2,x,y);photo=true;
       }catch{}
@@ -58,6 +63,18 @@
     const shade=ctx.createLinearGradient(0,h*.34,0,h);
     shade.addColorStop(0,'#02151d09');shade.addColorStop(.65,'#02151dc9');shade.addColorStop(1,'#02151df7');
     ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
+    if(info.video||info.attachment){
+      const label=[info.video&&'VIDEO',info.attachment&&'PDF'].filter(Boolean).join('  ·  ');
+      ctx.save();ctx.translate(76,h*.16);ctx.font='700 34px sans-serif';ctx.fillStyle='#02151dda';
+      const width=ctx.measureText(label).width+119;
+      if(ctx.roundRect){ctx.beginPath();ctx.roundRect(0,0,width,84,42);ctx.fill()}
+      else ctx.fillRect(0,0,width,84);
+      ctx.fillStyle='#dcff94';ctx.fillText(label,85,54);
+      ctx.beginPath();
+      if(info.video){ctx.moveTo(34,23);ctx.lineTo(65,42);ctx.lineTo(34,61);ctx.fill()}
+      else{ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=3;ctx.strokeRect(30,20,32,44);ctx.fillRect(36,33,20,3);ctx.fillRect(36,44,14,3)}
+      ctx.restore();
+    }
     ctx.save();ctx.translate(w/2,h/2);ctx.strokeStyle='#dcff94';ctx.lineWidth=7;ctx.lineJoin='round';ctx.lineCap='round';
     ctx.shadowColor='#071b1b';ctx.shadowBlur=10;
     ctx.beginPath();ctx.moveTo(-59,0);ctx.lineTo(-23,-59);ctx.lineTo(13,0);ctx.lineTo(51,0);ctx.lineTo(18,-50);ctx.lineTo(4,-27);ctx.stroke();
@@ -76,9 +93,33 @@
     return {photo,blob};
   }
 
+  function publicItem(kind,id){
+    return window.VK.visibleItems(kind).find(x=>String(x.id)===String(id)&&!x.draft&&!x.private&&
+      (!x.visibility||x.visibility==='Publikuar')&&!window.VK.isSampleItem(x,kind)&&
+      (!x.publishAt||new Date(x.publishAt).getTime()<=Date.now()));
+  }
+  const admin=()=>document.body.classList.contains('is-admin');
+  async function originalFile(src,video){
+    const type=video?'video/mp4':'application/pdf',max=25*1024*1024;
+    let blob=await window.VK.fileBlob(src);
+    if(!blob){
+      const u=new URL(src,location.href),base=new URL('.',location.href);
+      if(!/^https?:$/.test(u.protocol)||!u.href.startsWith(base.href)||
+        !/^(assets\/uploads|media|materiale)\//.test(u.href.slice(base.href.length))||
+        !(video?/\.mp4$/i:/\.pdf$/i).test(u.pathname))throw Error();
+      const res=await fetch(u,{credentials:'omit',redirect:'error'});
+      if(!res.ok||Number(res.headers.get('Content-Length'))>max)throw Error();
+      blob=await res.blob();
+    }
+    if(!blob.size||blob.size>max||blob.type!==type)throw Error();
+    return new File([blob],video?'vithkuqi.mp4':'vithkuqi.pdf',{type});
+  }
   function open(info){
     if(document.getElementById('shareSheet'))return;
-    const url=publicURL(info),title=String(info.title||'Vithkuqi___');
+    const available=()=>!groups.includes(info.kind)||!!publicItem(info.kind,info.id);
+    if(!available())return window.VK.toast('Materiali ende nuk është publik.');
+    const original=instagramURL(info.instagramUrl||info.original);
+    const url=publicURL({...info,original}),title=String(info.title||'Vithkuqi___');
     const text=title+' · @vithkuqi___';
     const full=[text,url].filter(Boolean).join('\n');
     const el=document.createElement('dialog');
@@ -98,17 +139,34 @@
       parent.append(a);return a;
     }
     const row=$('.sh-choices'),formats=$('.sh-formats'),preview=$('.sh-preview');
+    el.addEventListener('click',e=>{
+      if(!available()){e.preventDefault();e.stopImmediatePropagation();el.close();window.VK.toast('Materiali nuk është i disponueshëm.')}
+    },true);
     const share=async data=>{try{await navigator.share(data)}catch(e){if(e.name!=='AbortError')status.textContent='Pajisja nuk e pranoi ndarjen. Provo kopjimin.'}};
-    if(url)control(row,'Facebook',icon('M14 22V13h3l1-4h-4V7q0-2 2-2h2V2h-4q-4 0-4 5v2H7v4h3v9Z'),'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url));
-    control(row,'WhatsApp',icon('M4 16a9 9 0 1 1 4 4l-6 2 2-6M9 7q-3 2 1 6t6 1l-2-1-1 1-4-4 1-1Z'),'https://wa.me/?text='+encodeURIComponent(full));
-    if(navigator.share)control(row,'Më shumë',send,()=>share({title,text,...(url?{url}:{})}));
-    control(row,url?'Kopjo lidhjen':'Kopjo tekstin',icon('M8 8h13v13H8ZM4 15H3V3h12v1'),async()=>{
-      try{await navigator.clipboard.writeText(url||text);status.textContent='U kopjua.'}catch{
-        const input=document.createElement('textarea');input.readOnly=true;input.value=url||text;preview.replaceChildren(input);input.select();status.textContent='Kopjo tekstin e zgjedhur.';
+    const copyIcon=icon('M8 8h13v13H8ZM4 15H3V3h12v1');
+    async function copy(value){
+      try{await navigator.clipboard.writeText(value);status.textContent='U kopjua.';return true}catch{
+        const input=document.createElement('textarea');input.readOnly=true;input.value=value;preview.replaceChildren(input);input.select();status.textContent='Kopjo tekstin e zgjedhur.';return false;
       }
+    }
+    const native=()=>share({title,text,...(url?{url}:{})});
+    const mobile=navigator.share&&matchMedia('(pointer:coarse)').matches;
+    const ig=icon('M8 3h8q5 0 5 5v8q0 5-5 5H8q-5 0-5-5V8q0-5 5-5ZM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17 7h.1');
+    const messenger=icon('M4 17a9 9 0 1 1 5 4l-5 1v-5ZM7 14l4-5 3 3 4-2-4 5-3-3Z');
+    control(row,'Instagram',ig,()=>prepare(false,'Instagram'));
+    if(url||mobile)control(row,'Facebook',icon('M14 22V13h3l1-4h-4V7q0-2 2-2h2V2h-4q-4 0-4 5v2H7v4h3v9Z'),mobile?native:'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url));
+    control(row,'WhatsApp',icon('M4 16a9 9 0 1 1 4 4l-6 2 2-6M9 7q-3 2 1 6t6 1l-2-1-1 1-4-4 1-1Z'),'https://wa.me/?text='+encodeURIComponent(full));
+    control(row,'Messenger',messenger,navigator.share?native:async()=>{
+      preview.replaceChildren();
+      if(await copy(full))status.textContent='U kopjua. Hape Messenger dhe ngjite në bisedë.';
+      control(preview,'Hap Messenger',messenger,'https://www.messenger.com/');
     });
+    if(navigator.share)control(row,'Më shumë',send,native);
+    control(row,url?'Kopjo lidhjen':'Kopjo tekstin',copyIcon,()=>copy(url||text));
+    if(original)control(row,'Shiko në Instagram',ig,original).className='sh-wide';
+    if(navigator.share)status.textContent='Zgjidh aplikacionin në menynë e pajisjes.';
     if(!url)status.textContent='Kjo pamje lokale nuk ka ende adresë publike. Mund të ndash tekstin ose kartolinën.';
-    async function prepare(story){
+    async function prepare(story,target){
       const canvas=document.createElement('canvas');canvas.setAttribute('aria-label',title);
       preview.replaceChildren(canvas);status.textContent='Po përgatitet kartolina…';
       try{
@@ -118,7 +176,7 @@
         const hint=photo?'':'Kartolinë me titullin e materialit. ';
         if(navigator.share&&navigator.canShare?.({files:[file]})){
           control(preview,'Shpërndaj kartolinën',send,()=>share({files:[file]}));
-          status.textContent=hint+'Zgjidh aplikacionin dhe destinacionin nga menyja e pajisjes.';
+          status.textContent=hint+(target?'Shtyp “Shpërndaj kartolinën” dhe zgjidh Instagram në menynë e pajisjes.':'Zgjidh aplikacionin dhe destinacionin nga menyja e pajisjes.');
         }else if(navigator.clipboard?.write&&window.ClipboardItem){
           control(preview,'Kopjo kartolinën',send,async()=>{
             try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);status.textContent='Kartolina u kopjua.'}
@@ -126,17 +184,40 @@
           });
           status.textContent=hint+'Ngjite kartolinën në aplikacionin ku do ta publikosh.';
         }else status.textContent=hint+'Shfletuesi nuk e mbështet ndarjen e figurave. Përdor lidhjen ose tekstin.';
+        if(target)control(preview,'Hap Instagram',ig,'https://www.instagram.com/');
+        status.scrollIntoView({block:'nearest'});
       }catch{if(canvas.isConnected)status.textContent='Kartolina nuk u krijua. Provo ndarjen si tekst.'}
     }
     control(formats,'Story · 9∶16',icon('M6 2h12v20H6ZM10 18h4'),()=>prepare(true));
     control(formats,'Postim · 4∶5',icon('M4 2h16v20H4ZM4 16l5-6 4 5 3-3 4 5'),()=>prepare(false));
+    if(admin()&&info.body)control(formats,'Kopjo përshkrimin',copyIcon,()=>admin()&&copy([title,info.body,'@vithkuqi___',url].filter(Boolean).join('\n\n'))).className='sh-wide';
+    if(admin()&&navigator.share&&navigator.canShare){
+      for(const [src,video] of [[info.video,true],[info.attachment,false]]){
+        if(!src)continue;
+        const name=video?'videon':'PDF-në';
+        control(formats,'Përgatit '+name,send,async()=>{
+          if(!admin())return;
+          const waiting=document.createElement('span');
+          preview.replaceChildren(waiting);status.textContent='Po përgatitet skedari…';
+          try{
+            const file=await originalFile(src,video);
+            if(!waiting.isConnected||!admin()||!available())return;
+            if(!navigator.canShare({files:[file]}))throw Error();
+            preview.replaceChildren();
+            control(preview,'Shpërndaj '+name,send,()=>admin()&&share({files:[file]}));
+            status.textContent='Vetëm për administratorin. Do të dërgosh skedarin origjinal pa markë shtesë.';
+          }catch{if(waiting.isConnected)status.textContent='Skedari nuk u hap ose pajisja nuk e mbështet. Përdor kartolinën ose lidhjen.'}
+          status.scrollIntoView({block:'nearest'});
+        });
+      }
+    }
     (document.fullscreenElement||document.body).append(el);el.showModal();
   }
   function item(el){
     const kind=el.dataset.kind,id=el.dataset.ref;
-    const row=groups.includes(kind)&&window.VK.visibleItems(kind).find(x=>String(x.id)===id);
-    if(row&&(row.private||row.draft||window.VK.isScheduledFuture(row)))return window.VK.toast('Materiali ende nuk është publik.');
-    open({kind,id,title:el.dataset.share,image:row&&(row.cover||row.image||row.photo||row.thumb||(row.type==='photo'?row.src:''))});
+    const row=groups.includes(kind)&&publicItem(kind,id);
+    open({kind,id,title:el.dataset.share,image:row&&(row.cover||row.image||row.photo||row.thumb||(row.type==='photo'?row.src:'')),
+      ...(kind==='daily'&&row?{video:row.video,attachment:row.attachment,instagramUrl:row.instagramUrl,body:row.body}:{})});
   }
   window.VKShare={open,button,item};
   addEventListener('vk-ready',()=>{
@@ -146,7 +227,7 @@
     }
     const p=new URLSearchParams(location.search),kind=p.get('lloji'),id=p.get('id');
     if(!groups.includes(kind)||!id)return;
-    const row=window.VK.visibleItems(kind).find(x=>String(x.id)===id&&!x.draft&&!x.private&&!window.VK.isScheduledFuture(x));
+    const row=publicItem(kind,id);
     if(row)window.VK.readItem(kind,row.id);
     else window.VK.toast('Materiali nuk është i disponueshëm.');
   },{once:true});

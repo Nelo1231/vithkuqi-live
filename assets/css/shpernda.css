@@ -23,7 +23,17 @@ html[data-theme=light] .vk-share svg{color:#137061}
 #shareSheet :is(a,button):is(:focus-visible,:hover){border-color:#bced93;background:#e8fff222}
 #shareSheet p{margin:12px 0;color:#e0f5f0;font-size:14px;overflow-wrap:anywhere}
 #shareSheet .sh-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#shareSheet .sh-preview:not(:empty){display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}
+#shareSheet .sh-wide{grid-column:1/-1}
+#shareSheet .sh-choices>:only-child,#shareSheet .sh-choices>:last-child:nth-child(odd){grid-column:1/-1}
+#shareSheet .sh-preview:not(:empty){display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+#shareSheet .sh-preview :is(button,a){flex:1 1 140px}
+#shareSheet .sh-preview button{background:#d9ffb41c;border-color:#ccf69080}
+#shareSheet [role=status]{font-size:13px;line-height:1.45;color:#c6dedb;margin-bottom:0;scroll-margin-block:18px}
+#shareSheet :is(a,button){text-align:center;overflow-wrap:anywhere}
+@media(max-width:390px){
+ #shareSheet .sh-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #shareSheet .sh-choices :is(a,button){gap:5px;padding:8px 4px;font-size:13px}
+}
 #shareSheet canvas{max-height:160px;width:auto;border-radius:12px}
 #shareSheet textarea{width:100%;color:#102021;background:white}
 #shareSheet [role=status]:empty{display:none}

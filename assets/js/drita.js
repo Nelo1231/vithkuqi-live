@@ -112,7 +112,7 @@
     if(!bg||!photo||!state||state.phase==='day'||hero.dataset.fit==='icon'||!bg.clientWidth){
       layer.hidden=true;return;
     }
-    const w=bg.clientWidth,h=bg.clientHeight,d=Math.min(2,devicePixelRatio||1);
+    const w=bg.clientWidth,h=bg.clientHeight,d=Math.min(document.documentElement.dataset.compact?1.35:2,devicePixelRatio||1);
     layer.width=Math.round(w*d);layer.height=Math.round(h*d);
     const ctx=layer.getContext('2d');if(!ctx)return;
     ctx.scale(d,d);layer.hidden=false;

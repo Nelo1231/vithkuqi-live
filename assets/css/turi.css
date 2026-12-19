@@ -180,3 +180,40 @@ html.tour-open,html.tour-open body{overflow:hidden;overscroll-behavior:none}
 }
 @keyframes vkTourEnter{from{opacity:0}to{opacity:1}}
 @keyframes vkTourRest{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* Kartela e ekspozimit, e njëjtë në katalog dhe në sallën 3D. */
+#vkTour .show-record{place-items:center}
+#vkTour .tour-record{
+ position:relative;box-sizing:border-box;width:min(425px,100%);max-height:100%;
+ overflow:auto;overscroll-behavior:contain;border-radius:6px;
+ background:linear-gradient(125deg,#fffaf0,#efe4cd);color:#2c2016;
+ box-shadow:0 16px 48px #110b0770,inset 0 0 0 1px #ffecca;padding:clamp(16px,4vw,28px)
+}
+#vkTour [data-do=info]{background:#ffdda916;color:#ffdfa6;width:42px;height:42px}
+#vkTour [data-do=dismiss]{position:absolute;right:4px;top:4px}
+#vkTour .tour-record :focus-visible{outline-color:#9a642b}
+#vkTour [data-do=detail]{background:#35261e;color:#fff3d9;border-radius:24px;margin-top:18px;min-height:44px;padding:10px 20px}
+#vkTour .exhibit-label,#museumList .exhibit-label{
+ display:flex;flex-direction:column;gap:7px;text-align:left;line-height:1.4;overflow-wrap:anywhere;
+ border-left:3px solid #b78e51;padding:0 0 0 16px
+}
+#museumList .exhibit-label{margin:clamp(17px,1.6vw,24px);background:none}
+#museumList .exhibit-label span{display:block;background:none;padding:0;flex:none}
+#vkTour .exhibit-label small,#museumList .exhibit-label small{
+ font:750 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.07em;font-variant-numeric:tabular-nums
+}
+#vkTour .exhibit-label small{color:#754717;padding-right:34px}
+#vkTour .exhibit-label b,#museumList .exhibit-label b{
+ font:600 clamp(20px,1.65vw,24px)/1.2 Fraunces,Georgia,serif;letter-spacing:-.025em;text-wrap:pretty
+}
+#vkTour .exhibit-label b{font-size:clamp(22px,4vw,30px)}
+#vkTour .exhibit-label em,#museumList .exhibit-label em{font:italic 16px/1.35 Georgia,serif}
+#vkTour .exhibit-text,#museumList .exhibit-label .exhibit-text{font:450 14px/1.53 var(--sans)}
+#museumList .exhibit-label .exhibit-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#vkTour .exhibit-room,#museumList .exhibit-label .exhibit-room{
+ margin-top:auto;border-top:1px solid #ae854e66;padding-top:8px;font:650 12px/1.35 var(--sans)
+}
+@media(max-width:400px){
+ #vkTour .tour-plate [data-do=inspect] svg{display:none}
+ #vkTour .tour-plate .turn{width:40px}
+}
