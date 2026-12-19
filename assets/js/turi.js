@@ -285,10 +285,11 @@
      action('prev').hidden=action('next').hidden=total<2;
      inspect.querySelector('small').textContent=item.empty?'Vend i lirë':(index+1)+' / '+total+'  ·  '+(item.col==='books'?'Shfleto librin':'Shiko nga afër');
      info.hidden=inspect.disabled=!!item.empty;
-     get('strong').textContent=item.title;
+     const exhibitTitle=item.year&&item.title?.endsWith(' ('+item.year+')')?item.title.slice(0,-String(item.year).length-3):item.title;
+     get('strong').textContent=exhibitTitle;
      const details=metadata(item);
      inspect.querySelector('.tour-meta').textContent=details;
-     inspect.title=[item.title,details].filter(Boolean).join(' · ');
+     inspect.title=[exhibitTitle,details].filter(Boolean).join(' · ');
    }
    function error(){
      if(signal.aborted)return;

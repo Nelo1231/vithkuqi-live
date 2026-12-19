@@ -22,7 +22,7 @@
   // Legacy slot numbers refer to these IDs, never to the new menu order.
   const ids=['ikonografia','libra','etnografia','dokumente','fotografi'];
   const kinds=['Ikona e afreske','Libra','Kostume','Dokumente historike','Fotografi'];
-  const scans=new Set(['b-fare-i-ri-1845','b-dine1908-1','b-grameno1909']);
+  const scans=new Set(['b1','b-fare-i-ri-1845','b-dine1908-1','b-grameno1909']);
   const defaults=()=>[
     {id:'rilindas',name:'Dhoma e Rilindasve',kind:'Libra',description:'Botime të Rilindjes Kombëtare, sipas vitit të botimit.'},
     ...wings.map(({title},i)=>({id:ids[i],name:title,kind:kinds[i],description:''}))

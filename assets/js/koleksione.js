@@ -36,6 +36,7 @@
      append('post',o,o.category||'Kronikë',labels[o.id]||o.title,o.full||o.thumb,yearBook[o.id],o.caption);
    }
    for(const o of listed('materials')){
+     if(!['Poster','Fletëpalosje','Broshurë'].includes(o.kind))continue;
      const d=docs.find(e=>e.id===o.tekst);
      append('materials',o,'Postera dhe broshura',o.title+' · '+(o.kind==='Fletëpalosje'?'Broshurë':o.kind),o.cover,'',JSON.stringify(d?.tekst?.sq||''));
    }
