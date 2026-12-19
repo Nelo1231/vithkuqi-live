@@ -20,7 +20,7 @@ body.front #kreu #zbulo{padding-top:clamp(16px,2.5vw,40px)}
 }
 #kreu #hero:not([data-fit=icon]) #heroImg{
  inset:-3.2%;opacity:1;background-position:50% 9%;transform:none;
- mask-image:none;filter:saturate(1.03);transition:filter 2s
+ mask-image:none;filter:saturate(1.03);transition:none
 }
 #kreu #hero:not([data-fit=icon])::after{
  background:linear-gradient(to top,#061516ed,rgba(4,18,19,.65) 14%,rgba(4,18,19,.21) 32%,transparent 48%,transparent 85%,#0914173b);

@@ -2,7 +2,7 @@
 'use strict';
 const base=new URL(self.registration.scope);
 const prefix='vithkuq-'+base.pathname+'-shell-';
-const cacheName=prefix+'9b0dc459f93884538d';
+const cacheName=prefix+'19e5e71f1a2a05e452';
 const pages=['index.html','harta.html','fiset.html'];
 const onDemand=[
   'assets/js/three.min.js','assets/js/galeria3d.js','assets/img/salla-muze.webp','assets/atlas/materiale-muze.js',

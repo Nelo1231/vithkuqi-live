@@ -11,9 +11,21 @@
     navigator.hardwareConcurrency<=4||matchMedia('(pointer:coarse)').matches)root.dataset.compact='1';
   const params=new URLSearchParams(location.search);
   if(!params.has('faqja')&&!params.has('lloji')&&!['#muzeu','#fjalori','#diaspora'].includes(location.hash)){
+    const mask=new Image();
+    mask.decoding='async';mask.src='assets/img/qielli-ballina.png';
+    window.VKCanopy=mask;
     const hint=document.createElement('link');
     hint.rel='preload';hint.as='image';hint.fetchPriority='high';hint.href='media/foto/DLdlKyvo762_slide_1.webp';
     document.head.append(hint);
+  }
+  // Një kërkesë për vizitë. Moti dhe fotografia përgatiten paralelisht.
+  const forecast='https://api.open-meteo.com/v1/forecast?latitude=40.52458&longitude=20.58279&current=temperature_2m,weather_code,rain,showers,snowfall,cloud_cover,wind_speed_10m,wind_direction_10m,is_day&timezone=Europe%2FTirane&hourly=snow_depth,snowfall,rain,showers&forecast_days=1';
+  window.VKForecast=()=>{
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+    return fetch(forecast,{signal:controller.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(timer));
+  };
+  if(!['nate','diell','re','shi','bore','stuhi','mjegull'].includes(params.get('moti'))){
+    window.VKFirstWeather=window.VKForecast();
   }
   const fonts=document.getElementById('vkFonts');
   if(fonts&&!saved){

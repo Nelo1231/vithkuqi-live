@@ -492,11 +492,11 @@
   async function refresh(){
     if(loading)return;
     loading=true;
-    const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),10000);
     try{
-      const response=await fetch(url,{signal:abort.signal});
-      if(!response.ok)throw Error();
-      const data=await response.json();
+      const request=window.VKFirstWeather;
+      window.VKFirstWeather=null;
+      const data=await (request||window.VKForecast?.()||fetch(url).then(r=>r.json()));
+      if(!data?.current)throw Error();
       const current=data.current;
       window.dispatchEvent(new CustomEvent('vk-snow-data',{detail:data}));
       weather(current);
@@ -513,7 +513,7 @@
         }
       }catch{}
       snowData(null);status.title='';show('','Moti në Vithkuq s’u ngarkua');
-    }finally{clearTimeout(timer);loading=false;}
+    }finally{loading=false;}
   }
   function change(){
     enabled=!enabled;
@@ -541,7 +541,20 @@
         refresh();
       }
     };
-    refresh();setInterval(refresh,15*60*1000);addEventListener('online',refresh);
+    let cached=false;
+    try{
+      const saved=JSON.parse(localStorage.getItem('vkLastWeather'));
+      const age=Date.now()-saved.at;
+      if(age>=0&&age<15*60*1000){
+        weather(saved.current);
+        snowData(saved.current.time?.startsWith(localDay()+'T')?saved:null);
+        cached=true;
+      }
+    }catch{}
+    const initial=refresh();
+    // Pa matje të ruajtur, mos e blloko faqen në një rrjet të ngadaltë.
+    if(enabled&&!cached)window.VKWeatherReady=Promise.race([initial,new Promise(done=>setTimeout(done,1000))]);
+    setInterval(refresh,15*60*1000);addEventListener('online',refresh);
     setInterval(checkDate,60000);
     document.addEventListener('visibilitychange',checkDate);
   }

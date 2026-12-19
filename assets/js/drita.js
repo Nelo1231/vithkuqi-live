@@ -161,9 +161,13 @@
     const next=SCENES[name]||null;
     if(next!==scene){
       scene=next;mask=null;canopy=null;
-      if(scene?.mask){const m=new Image();m.decoding='async';m.onload=queue;m.src=scene.mask;mask=m}
+      if(scene?.mask){
+        const m=window.VKCanopy||new Image();
+        m.decoding='async';m.onload=queue;if(!m.src)m.src=scene.mask;mask=m;
+      }
     }
-    queue();
+    // Vizato qiellin në të njëjtën kornizë me fotografinë e parë.
+    cancelAnimationFrame(frame);render();
   }};
   addEventListener('vk-weather',e=>{
     enabled=e.detail.enabled;

@@ -26,7 +26,7 @@
 #weatherDetails{position:absolute;right:0;top:100%;width:245px;max-width:75vw;padding:16px;background:#16201f;box-shadow:0 12px 28px #0004;gap:10px}
 #weatherDetails button{color:var(--acid)}
 #hero{margin-top:78px;min-height:0;height:clamp(498px,40vw,670px);padding:0 var(--gut) 44px;background:#0a1111;color:white;isolation:isolate;display:flex;align-items:center}
-#heroImg{position:absolute;inset:0 0 0 22%;background:url('../../media/foto/DLdlKyvo762_slide_1.webp') center 51% / cover no-repeat;transform:scale(1.065);opacity:1;filter:saturate(.93);z-index:0}
+#heroImg{position:absolute;inset:0 0 0 22%;background:none center 51% / cover no-repeat;transform:scale(1.065);opacity:1;filter:saturate(.93);z-index:0}
 #heroImg:after,#heroImg:before{display:none}
 #hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0a1111 0%,#0a1111 22%,#0a1111ed 25%,#091110b5 35%,#09111028 64%,#0911100a),linear-gradient(0deg,#07100feb,#07100f22 30%,transparent 72%,#07100f26);z-index:0}
 #hero .hero__content{transform:none;margin:0;position:relative;z-index:3;max-width:52%;padding:0}

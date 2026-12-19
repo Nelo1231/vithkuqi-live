@@ -32,6 +32,12 @@
       try{await photo.decode()}catch{return}
     }
     if(id!==serial)return;
+    const waits=[window.VKWeatherReady];
+    if(window.VKLight.now().phase!=='day'&&window.VKCanopy&&photo.src.endsWith('/DLdlKyvo762_slide_1.webp')){
+      waits.push(Promise.race([window.VKCanopy.decode().catch(()=>{}),new Promise(done=>setTimeout(done,350))]));
+    }
+    await Promise.all(waits);
+    if(id!==serial)return;
     const theme=previewTheme||(item.theme==='Pa festë'?'':item.theme)||(item.theme==='Pa festë'||s.hideHolidayIcons?'':holiday(day));
     const icon=window.VKFestat?.(theme)||'';
     hero.dataset.festa=icon?theme:'';
