@@ -500,6 +500,14 @@ window.VKGallery=function(canvas,ui){
    stand.visible=false;
    return {stand,g,back,art,plaque,volume,tag,placeholder:cloth,w:.85,h:.742}
  }
+ // Librat ndjekin dy anët e korridorit, nga hyrja drejt bibliotekës.
+ function readingPosition(index,total,d){
+   const side=index%2?1:-1,row=Math.floor(index/2),pairs=Math.ceil(total/2);
+   const near=pairs<3?.35:Math.min(2.25,d-4.35);
+   const far=Math.max(-d+2.05,pairs<=2?-3.95:-6.1);
+   const z=pairs===1?-.85:near+(far-near)*row/(pairs-1);
+   return {x:side*2.3,z,yaw:-side*.63};
+ }
  function furnish(items){
    const itemsHere=items.filter(Boolean);
    bookCount=itemsHere.filter(isBook).length;
@@ -527,13 +535,18 @@ window.VKGallery=function(canvas,ui){
      const display=cases[i]??=displayCase(i);
      const stand=display.stand;
      stand.visible=true;
-     // Deri në tri vitrina për rresht, me korridor të lirë mes rreshtave.
-     const rows=Math.ceil(bookCount/3),row=Math.floor(index*rows/bookCount);
-     const start=Math.ceil(row*bookCount/rows),count=Math.ceil((row+1)*bookCount/rows)-start;
-     const column=index-start-(count-1)/2;
-     const front=readingRoom||rows>1 ? .32 : -2.95;
-     stand.position.set(column*1.84,0,front-(rows-row-1)*2.65+Math.abs(column)*.28);
-     stand.rotation.y=-column*.235;
+     if(readingRoom){
+       const {x,z,yaw}=readingPosition(index,bookCount,depth);
+       stand.position.set(x,0,z);
+       stand.rotation.y=yaw;
+     }else{
+       const rows=Math.ceil(bookCount/3),row=Math.floor(index*rows/bookCount);
+       const start=Math.ceil(row*bookCount/rows),count=Math.ceil((row+1)*bookCount/rows)-start;
+       const column=index-start-(count-1)/2;
+       const front=rows>1?.32:-2.95;
+       stand.position.set(column*1.84,0,front-(rows-row-1)*2.65+Math.abs(column)*.28);
+       stand.rotation.y=-column*.235;
+     }
      mounts[i]=display;
      pick.push(display.art,display.back);
      index++
@@ -778,10 +791,10 @@ window.VKGallery=function(canvas,ui){
  }
  function home(){
    if(readingRoom){
-     const columns=Math.ceil(bookCount/Math.ceil(bookCount/3));
-     const extent=[0,.92,1.96,2.93][columns];
-     const range=clamp(extent/(Math.tan(eye.fov*pi/360)*eye.aspect)+1,bookCount===1?2.36:3.75,depth-.58);
-     const height=bookCount>3?2.57:2.14;
+     const near=readingPosition(0,bookCount,depth);
+     const extent=Math.abs(near.x)+.88;
+     const range=clamp(near.z+.65+extent/(Math.tan(eye.fov*pi/360)*eye.aspect),near.z+4.4,depth-.65);
+     const height=2.08;
      return [0,height,range,0,-Math.atan2(height-1.42,range)]
    }
    const shape=rooms[room].shape;
@@ -838,7 +851,10 @@ window.VKGallery=function(canvas,ui){
    const z=eye.position.z-Math.cos(a)*amount-Math.sin(a)*across;
    if(!blocked(x,eye.position.z))eye.position.x=x;
    if(!blocked(eye.position.x,z))eye.position.z=z;
-   eye.position.y=1.7
+   if(amount||across){
+     const blend=1-Math.exp(-Math.hypot(amount,across)*2.6);
+     eye.position.y+=(1.7-eye.position.y)*blend;
+   }
  }
  function draw(now){
    frame=0;
@@ -916,7 +932,12 @@ window.VKGallery=function(canvas,ui){
  observer.observe(canvas);resize();enter(ui.start||0);
  return {
    room:enter,step(delta){select(route[mod(route.indexOf(current)+delta,route.length)])},
-   move(dir){held=dir;if(dir){flight=null;requestDraw()}else stop()},
+   move(dir){
+     if(!dir){stop();return}
+     flight=null;
+     if(!held)walk(.13*dir);
+     held=dir;requestDraw()
+   },
    dispose(){
      disposed=true;abort.abort();observer.disconnect();cancelAnimationFrame(frame);
      resources.forEach(r=>r.dispose());engine.dispose();engine.forceContextLoss();

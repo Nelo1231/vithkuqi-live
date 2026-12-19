@@ -352,7 +352,7 @@
      }
    },{capture:true,signal});
    canvas.focus({preventScroll:true});
-   Promise.all([ready,load('assets/js/three.min.js'),load('assets/atlas/materiale-muze.js').catch(()=>{}),load('assets/js/galeria3d.js?v=4')]).then(()=>{
+   Promise.all([ready,load('assets/js/three.min.js'),load('assets/atlas/materiale-muze.js').catch(()=>{}),load('assets/js/galeria3d.js?v=5')]).then(()=>{
      if(signal.aborted)return;
      rooms=plan();
      if(!rooms.length)return close();
