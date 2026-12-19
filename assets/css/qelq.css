@@ -83,6 +83,7 @@ html[data-theme=light] body #floatTools button{background-color:#04191e73;color:
 .museum-record>div,.curated h2,.curated p,.museum-card small{overflow-wrap:anywhere;min-width:0}
 .curated h3{margin-top:22px}
 .local-context h3,.geo-scene h3,.word-studio h3{font-size:clamp(24px,2.5vw,40px)}
+.local-context p{white-space:pre-line}
 .local-context p,.curated p,.word-card p,#biopic p{max-width:74ch;line-height:1.7;margin:12px 0}
 .vk-tie,.sound-settings button{display:inline-flex;align-items:center;padding:11px 17px;border-radius:40px;border:1px solid var(--vk-rim);background:var(--vk-pane);color:var(--text);font:700 14px/1.35 var(--sans);margin:5px 6px 4px 0;text-decoration:none}
 .vk-tie:hover,.sound-settings button[aria-pressed=true]{background:var(--ember);color:var(--bg)}
