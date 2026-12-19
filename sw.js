@@ -2,7 +2,7 @@
 'use strict';
 const base=new URL(self.registration.scope);
 const prefix='vithkuq-'+base.pathname+'-shell-';
-const cacheName=prefix+'95ddfeec52f5da850e';
+const cacheName=prefix+'b77ba5baeee7a3eef8';
 const pages=['index.html','harta.html','fiset.html'];
 const onDemand=[
   'assets/js/three.min.js','assets/js/galeria3d.js','assets/img/salla-muze.webp','assets/atlas/materiale-muze.js',
@@ -63,7 +63,8 @@ async function install(){
   }
   await Promise.all(Array.from({length:4},runner));
 }
-self.addEventListener('install',e=>e.waitUntil(install()));
+// Aktivizo vetëm pasi të jetë gati e gjithë kopja e leximit.
+self.addEventListener('install',e=>e.waitUntil(install().then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==cacheName)await caches.delete(key);
   await self.clients.claim();
@@ -77,7 +78,8 @@ self.addEventListener('fetch',e=>{
     const cache=await caches.open(cacheName);
     const saved=await cache.match(local(name));
     if(onDemand.includes(name)){
-      if(saved)return saved;
+      // Një tur i ruajtur për ?v=4 nuk zëvendëson dot kodin e ?v=5.
+      if(saved&&saved.url===req.url)return saved;
       const response=await fetch(req);
       if(await verified(name,response))await cache.put(local(name),response.clone()).catch(()=>{});
       return response;
@@ -85,7 +87,8 @@ self.addEventListener('fetch',e=>{
     // Merr kodin e fundit nga Pages edhe kur redaktohet vetëm një skedar në GitHub.
     if(req.mode==='navigate'||/\.(js|css|json)$/.test(name)){
       try{
-        const response=await fetch(req,{cache:req.mode==='navigate'?'no-cache':'default'});
+        const refresh=req.mode==='navigate'||name.startsWith('data/redaksia/');
+        const response=await fetch(req,{cache:refresh?'no-cache':'default'});
         if(response.ok&&saved)await cache.put(local(name),response.clone()).catch(()=>{});
         return response;
       }catch(error){if(!saved)throw error;}
