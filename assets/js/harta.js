@@ -192,6 +192,12 @@
   }
   applyEdits(window.VK_DATA?.atlasEdits);
   const norm = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  // Katalog vendor: emrat pa koordinata mbeten vetëm në listë.
+  const springKey = value => String(value).normalize('NFC').toLocaleLowerCase('sq').replace(/[’']/g,'').trim().replace(/\s+/g,' ');
+  function unlocatedSprings(points, names){
+    const mapped = new Set(points.filter(p=>p.cat==='Kroje').map(p=>springKey(p.name)));
+    return names.filter(name=>!mapped.has(springKey(name))).map((name,i)=>({id:'krua-liste-'+i,name,cat:'Kroje',listOnly:true}));
+  }
   const lookup = params.get('vendi');
   const initialPlace = atlas.points.concat(waters).find(p => lookup && (p.slug===lookup || norm(p.name).startsWith(norm(lookup))));
   const unit = 'unit', village = 'village';
@@ -429,7 +435,7 @@
     markers.push(item);
   }
   function pick(p){
-    if(editor?.placing())return;
+    if(p.listOnly||editor?.placing())return;
     if(!p.cat && p.name==='Vithkuq'){time.inform(p);changeArea(village);return;}
     time.inform(p);
     selected=p;
@@ -497,12 +503,13 @@
     if(!outlineGroup||!map.hasLayer(outlineGroup)||outlineGroup.mode!==area){showBoundary();outlineGroup.mode=area;}
     const q=norm($('query').value);
     const villages=[...atlas.villages].sort((a,b)=>a.name==='Vithkuq'?-1:b.name==='Vithkuq'?1:a.name.localeCompare(b.name,'sq'));
-    const localPlaces=atlas.points.concat(area===unit?waters:waters.filter(p=>!p.water.regional));
+    const listSprings=(category==='Kroje'||q)&&!panelOnly?unlocatedSprings(atlas.points,window.VK_KROJET||[]):[];
+    const localPlaces=atlas.points.concat(area===unit?waters:waters.filter(p=>!p.water.regional),listSprings);
     const entries=area===unit?(q?[...villages,...localPlaces]:villages):localPlaces;
     for(const btn of $('categories').querySelectorAll('[data-water]')){
       btn.hidden=!localWaterCategory(btn.dataset.category);
     }
-    pointsShown=entries.filter(p=>time.visible(p)&&(!category || p.cat===category)&&(!period || (p.period||'unknown')===period || p.period==='both' && period!=='unknown')&&q.split(/\s+/).every(word=>norm(p.name+' '+(p.alias||'')+(p.name==='Nasto Kroi'?' Kroi i Nastos':'')).includes(word)));
+    pointsShown=entries.filter(p=>(p.listOnly||time.visible(p))&&(!category || p.cat===category)&&(!period || (p.period||'unknown')===period || p.period==='both' && period!=='unknown')&&q.split(/\s+/).every(word=>norm(p.name+' '+(p.alias||'')+(p.name==='Nasto Kroi'?' Kroi i Nastos':'')).includes(word)));
     $('enter').hidden=area!==unit;
     $('categories').hidden=area===unit;
     $('periods').hidden=area===unit || !dated(category);
@@ -516,7 +523,8 @@
     activeButtons('periods','period',period);
     activeButtons('levels','area',area);
     activeButtons('categories','category',category);
-    $('total').textContent=pointsShown.length+(area===unit&&!q?' vendbanime':pointsShown.length===1?' vend':' vende')+(area===village?' · pozicione të përafërta':'');
+    const unlocated=pointsShown.filter(p=>p.listOnly).length;
+    $('total').textContent=pointsShown.length+(area===unit&&!q?' vendbanime':pointsShown.length===1?' vend':' vende')+(unlocated?' · '+unlocated+' pa koordinata':area===village?' · pozicione të përafërta':'');
     time.count(pointsShown.length);
     $('places').replaceChildren();
     $('places').scrollTop=0;
@@ -526,6 +534,12 @@
       row.dataset.name=p.name;row.dataset.id=p.id||'';
       row.append(glyph(p.cat,p.period));
       const text=addText(row,'span',p.name);
+      if(p.cat==='Kroje')text.translate=false;
+      if(p.listOnly){
+        addText(text,'small','Në listë · pa koordinata');
+        row.disabled=true;
+        continue;
+      }
       addText(text,'small',p.water?hydro[p.water.kind].label:dated(p.cat)?p.cat+' · '+(periods[p.period]||periods.unknown):labels[p.cat]||p.cat||(p.name==='Vithkuq'?'Hyr në fshat':'Fshat'));
       row.onclick=()=>pick(p);
       if(!p.water||p.edited||category||q)pin(p);
@@ -566,7 +580,7 @@
     button.prepend(glyph(cat||'All'));
     button.onclick=()=>{
       category=cat;period='';selected=null;map.closePopup();$('query').value='';update();home();
-      if(!dated(cat))$('sidebar').classList.remove('open');
+      if(!dated(cat)&&cat!=='Kroje')$('sidebar').classList.remove('open');
     };
   }
   for(const [key,title] of [['','Të gjitha'],['old','Të vjetra'],['current','Aktuale'],['unknown','Pa klasifikuar']]){
@@ -625,7 +639,7 @@
   if(panelOnly){$('export').hidden=false;rail.classList.add('open');}
   else $('export').remove();
   if(panelOnly)$('export').onclick=()=>{
-    const features=pointsShown.map(p=>({type:'Feature',geometry:p.water?waterGeometry(p.water):{type:'Point',coordinates:p.xy},properties:{name:p.name,category:p.cat||'Fshat',period:dated(p.cat)?periods[p.period]||periods.unknown:undefined,notes:p.notes,source:p.edited?'Redaksia e Vithkuqit':!p.cat||p.water?.regional||p.water?.kind==='river'?'OpenStreetMap · ODbL':'Minuel Çollaku · pozicion i përafërt'}}));
+    const features=pointsShown.filter(p=>!p.listOnly).map(p=>({type:'Feature',geometry:p.water?waterGeometry(p.water):{type:'Point',coordinates:p.xy},properties:{name:p.name,category:p.cat||'Fshat',period:dated(p.cat)?periods[p.period]||periods.unknown:undefined,notes:p.notes,source:p.edited?'Redaksia e Vithkuqit':!p.cat||p.water?.regional||p.water?.kind==='river'?'OpenStreetMap · ODbL':'Minuel Çollaku · pozicion i përafërt'}}));
     const link=document.createElement('a');
     link.href=URL.createObjectURL(new Blob([JSON.stringify({type:'FeatureCollection',features})],{type:'application/geo+json'}));
     link.download='Vithkuq.geojson';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
@@ -648,6 +662,7 @@
   addBase();
   if(['3d','sat3d'].includes(params.get('pamja')))start3D(params.get('pamja')==='sat3d');
   if(initialPlace)pick(initialPlace);
+  if(category==='Kroje'&&!initialPlace)rail.classList.add('open');
   if(!panelOnly)time.init(params);
   window.bindAtlasEditor?.({
     get map(){return map;},colors,labels,periods,dated,bounds,
