@@ -198,6 +198,10 @@
     const mapped = new Set(points.filter(p=>p.cat==='Kroje').map(p=>springKey(p.name)));
     return names.filter(name=>!mapped.has(springKey(name))).map((name,i)=>({id:'krua-liste-'+i,name,cat:'Kroje',listOnly:true}));
   }
+  function unlocatedToponyms(points,names){
+    const mapped=new Set(points.flatMap(p=>[p.name,p.alias].filter(Boolean).map(springKey)));
+    return names.filter(name=>!mapped.has(springKey(name))).map((name,i)=>({id:'toponim-liste-'+i,name,cat:'Toponime',listOnly:true}));
+  }
   const lookup = params.get('vendi');
   const initialPlace = atlas.points.concat(waters).find(p => lookup && (p.slug===lookup || norm(p.name).startsWith(norm(lookup))));
   const unit = 'unit', village = 'village';
@@ -504,7 +508,8 @@
     const q=norm($('query').value);
     const villages=[...atlas.villages].sort((a,b)=>a.name==='Vithkuq'?-1:b.name==='Vithkuq'?1:a.name.localeCompare(b.name,'sq'));
     const listSprings=(category==='Kroje'||q)&&!panelOnly?unlocatedSprings(atlas.points,window.VK_KROJET||[]):[];
-    const localPlaces=atlas.points.concat(area===unit?waters:waters.filter(p=>!p.water.regional),listSprings);
+    const listToponyms=(category==='Toponime'||q)&&!panelOnly?unlocatedToponyms(atlas.points.concat(atlas.villages,waters),window.VK_TOPONIMET||[]):[];
+    const localPlaces=atlas.points.concat(area===unit?waters:waters.filter(p=>!p.water.regional),listSprings,listToponyms);
     const entries=area===unit?(q?[...villages,...localPlaces]:villages):localPlaces;
     for(const btn of $('categories').querySelectorAll('[data-water]')){
       btn.hidden=!localWaterCategory(btn.dataset.category);
@@ -534,7 +539,7 @@
       row.dataset.name=p.name;row.dataset.id=p.id||'';
       row.append(glyph(p.cat,p.period));
       const text=addText(row,'span',p.name);
-      if(p.cat==='Kroje')text.translate=false;
+      if(p.cat==='Kroje'||p.cat==='Toponime')text.translate=false;
       if(p.listOnly){
         addText(text,'small','Në listë · pa koordinata');
         row.disabled=true;
@@ -580,7 +585,7 @@
     button.prepend(glyph(cat||'All'));
     button.onclick=()=>{
       category=cat;period='';selected=null;map.closePopup();$('query').value='';update();home();
-      if(!dated(cat)&&cat!=='Kroje')$('sidebar').classList.remove('open');
+      if(!dated(cat)&&!['Kroje','Toponime'].includes(cat))$('sidebar').classList.remove('open');
     };
   }
   for(const [key,title] of [['','Të gjitha'],['old','Të vjetra'],['current','Aktuale'],['unknown','Pa klasifikuar']]){
@@ -662,7 +667,7 @@
   addBase();
   if(['3d','sat3d'].includes(params.get('pamja')))start3D(params.get('pamja')==='sat3d');
   if(initialPlace)pick(initialPlace);
-  if(category==='Kroje'&&!initialPlace)rail.classList.add('open');
+  if(['Kroje','Toponime'].includes(category)&&!initialPlace)rail.classList.add('open');
   if(!panelOnly)time.init(params);
   window.bindAtlasEditor?.({
     get map(){return map;},colors,labels,periods,dated,bounds,

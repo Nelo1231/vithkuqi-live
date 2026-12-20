@@ -72,5 +72,6 @@ window.VK_KROJET = [
   "Burimi i Pëllumbave",
   "Burimi i Shekes",
   "Burimi i Kol Rriskës",
-  "Burimi i Fishkazit"
+  "Burimi i Fishkazit",
+  "Burimi i Mitros"
 ];
