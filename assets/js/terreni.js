@@ -273,12 +273,19 @@
       return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.)),f.x),f.y);
     }
     uniform float season;
+    uniform vec4 climate;
     vec3 illuminate(vec3 c){
       float leaves=smoothstep(.0,.10,c.g-c.r);
       if(season<.5)c=mix(c,c*vec3(1.16,1.16,.96),leaves);
       else if(season>2.5)c=mix(c,vec3(.75,.86,.97)*(.56+.43*sun),.59);
       else if(season>1.5)c=mix(c,c*vec3(1.83,.89,.62),leaves);
-      return mix(c,vec3(.58,.71,.79),haze)*sunlight;
+      c*=1.-.22*climate.y;
+      if(climate.x>.001){
+        float patchiness=field(uv*172.)*.38+field(uv*39.)*.25+.24*clamp(abs(sun-1.)*2.,0.,1.);
+        float coat=smoothstep(.08,.64,climate.x*1.26+elevation*.60-patchiness+.14);
+        c=mix(c,vec3(.79,.87,.94)*(.62+.35*sun),coat*.96);
+      }
+      return mix(c,vec3(.58,.71,.79),min(.78,haze*(1.+climate.z)+climate.w*.33))*sunlight;
     }
     vec4 imageAt(sampler2D source,vec3 bounds){
       vec2 pos=(ground-bounds.xy)/bounds.z;
@@ -286,7 +293,10 @@
       return texture2D(source,pos);
     }
     void main(){
-      if(objects>.5){gl_FragColor=vec4(mix(tint,vec3(.58,.71,.79),haze)*sunlight,1.);return;}
+      if(objects>.5){
+        vec3 surface=mix(tint*(1.-.17*climate.y),vec3(.78,.86,.91),climate.x*smoothstep(.14,.52,tint.r)*.83);
+        gl_FragColor=vec4(mix(surface,vec3(.58,.71,.79),haze+climate.w*.28)*sunlight,1.);return;
+      }
       float high=smoothstep(-.025,.145,elevation);
       float canopy=.7*field(uv*78.)+.3*field(uv*394.);
       vec3 col=mix(vec3(.083,.202,.173),vec3(.53,.59,.40),high)*(.82+.32*canopy);
@@ -311,7 +321,7 @@
           bool river=way.b>.9;
           float pulse=river?dot(way.rg*2.-1.,vec2(cos(tick),sin(tick))):0.;
           vec2 p=uv*1200.;
-          float phase=tick*.44;
+          float phase=tick*(.44+.37*climate.y);
           float swell=sin(p.y*1.63+p.x*.32+phase+sin(.28*p.x-phase*.4)*1.6);
           float ripple=cos(p.x*1.13-p.y*2.61+phase*1.3+.8*swell);
           float crossWave=sin(p.x*.41+p.y*.85-phase*.63+.36*ripple);
@@ -343,10 +353,37 @@
     gl.linkProgram(shader);
     if(!gl.getProgramParameter(shader,gl.LINK_STATUS))throw Error('WebGL');
     gl.useProgram(shader);
-    return Object.fromEntries(['angle','center','scale','grain','tick','rgb','sharp','rect','uvBox','objects','satellite','camera','horizon','sunlight','season'].map(key=>[key,gl.getUniformLocation(shader,key)]).concat(['point','light','national','paint'].map(key=>[key,gl.getAttribLocation(shader,key)])));
+    return Object.fromEntries(['angle','center','scale','grain','tick','rgb','sharp','rect','uvBox','objects','satellite','camera','horizon','sunlight','season','climate'].map(key=>[key,gl.getUniformLocation(shader,key)]).concat(['point','light','national','paint'].map(key=>[key,gl.getAttribLocation(shader,key)])));
+  }
+  // I njëjti projeksion Mercator për kuotat e afërta dhe rrethinat.
+  const mercY=lat=>Math.asinh(Math.tan(lat*Math.PI/180));
+  const fromY=y=>Math.atan(Math.sinh(y))*180/Math.PI;
+  const [[s0,w0],[n0,e0]]=atlas.detail;
+  const spanX=e0-w0,spanY=mercY(n0)-mercY(s0);
+  const wide=[[fromY(mercY(s0)-.75*spanY),w0-.5*spanX],[fromY(mercY(n0)+.25*spanY),e0+.5*spanX]];
+  const dem=z=>new Uint16Array(Uint8Array.from(atob(window['VKHeight'+z]),v=>v.charCodeAt(0)).buffer);
+  function villageGrid(N){
+    const near=dem(14),far=dem(12),out=new Float32Array((N+1)**2);
+    const [[s,w],[n,e]]=atlas.overview;
+    const step=mercY(n)-mercY(s);
+    function sample(grid,x,y){
+      const u=Math.max(0,Math.min(240,240*x)),v=Math.max(0,Math.min(240,240*y));
+      const a=Math.min(239,Math.floor(u)),b=Math.min(239,Math.floor(v)),k=b*241+a;
+      return ((1-u+a)*grid[k]+(u-a)*grid[k+1])*(1-v+b)+((1-u+a)*grid[k+241]+(u-a)*grid[k+242])*(v-b);
+    }
+    for(let j=0;j<=N;j++){
+      const y=2*j/N-.25,v=(mercY(n)-mercY(n0)+y*spanY)/step;
+      for(let i=0;i<=N;i++){
+        const x=2*i/N-.5,u=(w0+x*spanX-w)/(e-w);
+        const t=Math.max(0,Math.min(1,Math.min(x,1-x,y,1-y)*15));
+        const alpha=t*t*(3-2*t);
+        out[j*(N+1)+i]=sample(far,u,v)*(1-alpha)+sample(near,x,y)*alpha;
+      }
+    }
+    return out;
   }
   function build(gl,U){
-    const N=240;
+    const large=!!gl.getExtension('OES_element_index_uint')&&!(navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4);
     const buffer=gl.createBuffer(),indices=gl.createBuffer(),tex=gl.createTexture();
     gl.enable(gl.DEPTH_TEST);
     const objects=gl.createBuffer();
@@ -371,20 +408,24 @@
       gl.uniform1f(U.objects,1);gl.drawArrays(gl.TRIANGLES,0,objectCount);
       terrainAttributes();
     }
-    const triangles=new Uint16Array(N*N*6);
+    function mesh(N){
+    const triangles=N>255?new Uint32Array(N*N*6):new Uint16Array(N*N*6);
     for(let y=0;y<N;y++)for(let x=0;x<N;x++){
       const i=y*(N+1)+x;
       triangles.set([i,i+1,i+N+1,i+N+1,i+1,i+N+2],(y*N+x)*6);
     }
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indices);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,triangles,gl.STATIC_DRAW);
+    return triangles;
+    }
     gl.bindTexture(gl.TEXTURE_2D,tex);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
     return (local,border)=>{
-      const z=local?14:12;
-      const heights=new Uint16Array(Uint8Array.from(atob(window['VKHeight'+z]),v=>v.charCodeAt(0)).buffer);
-      const [[south,west],[north,east]]=local?atlas.detail:atlas.overview;
+      const N=local&&large?480:240;
+      const triangles=mesh(N);
+      const heights=local?villageGrid(N):dem(12);
+      const [[south,west],[north,east]]=local?wide:atlas.overview;
       const metres=40075017*Math.cos((north+south)*Math.PI/360)*(east-west)/360;
       levelWater(heights,N,south,west,north,east);
       const relief=(local?1.45:2.35)/metres,baseline=local?1180:1200;
@@ -477,7 +518,7 @@
       }
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,surface);
       gl.generateMipmap(gl.TEXTURE_2D);
-      return {project,altitude,renderObjects,grid,local,count:triangles.length,exaggeration:relief*metres};
+      return {project,altitude,renderObjects,grid,local,count:triangles.length,indexType:N>255?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,exaggeration:relief*metres};
     };
   }
   window.mountains=({glyph,pick,close})=>{
@@ -498,16 +539,30 @@
     let satellite=false;
     function light(hour,season,direct){
       const angle=(hour-12)*Math.PI/12;
-      const intensity=direct??Math.max(0,Math.min(1,Math.cos(angle)*1.66+[0,.14,-.04,-.24][season]+.38));
-      const warm=4*intensity*(1-intensity);
+      let intensity=direct??Math.max(0,Math.min(1,Math.cos(angle)*1.66+[0,.14,-.04,-.24][season]+.38));
+      const cloud=conditions();
+      intensity*=1-.25*cloud;
+      const warm=4*intensity*(1-intensity)*(1-cloud);
       gl.uniform2f(U.horizon,Math.sin(angle)*1.30,.35+.47*Math.cos(angle));
       gl.uniform3f(U.sunlight,.25+.75*intensity+.24*warm,.34+.66*intensity-.06*warm,.56+.44*intensity-.27*warm);
       gl.uniform1f(U.season,season);
       panel.style.background='linear-gradient('+['#02050e','#573e54','#38667e'][intensity<.2?0:intensity<.92?1:2]+','+['#132033','#eda578','#aac8ce'][intensity<.2?0:intensity<.92?1:2]+' 55%,#122d32)';
-      stars.hidden=intensity>=.2;
+      stars.hidden=intensity>=.2||cloud>.76;
+      if(cloud>.45)panel.style.background="linear-gradient("+ (intensity<.2?"#091426,#263342":"#566c7d,#a8b9c4") +")";
       draw();
     }
     let manualLight=false;
+    function conditions(){
+      const current=window.VKTerrainWeather;
+      const note=$('terrainWeather');
+      const w=manualLight?null:current;
+      const snow=w?.snow||0,rain=w?.rain||0,cloud=w?.cloud||0,fog=w?.fog||0;
+      gl.uniform4f(U.climate,snow,rain,cloud,fog);
+      if(note)note.textContent=manualLight?'Simulim manual':!w?'Moti aktual nuk është i disponueshëm':
+        ['Vithkuq',w.time,w.label,Number.isFinite(w.temp)?Math.round(w.temp)+' °C':'',w.cm>0?'Borë në tokë ≈ '+w.cm+' cm':''].filter(Boolean).join(' · ');
+      return cloud;
+    }
+
     function daylight(){
       if(manualLight)return;
       const now=window.VKLight?.now();
@@ -517,6 +572,7 @@
       light(now.hour,1,direct);
     }
     addEventListener('vk-light',daylight);
+    addEventListener('vk-terrain-weather',daylight);
     daylight();
     const imagery=window.satellite3D(gl,U,()=>{
       if(reduced.matches){cancelAnimationFrame(frameId);frame(performance.now());}
@@ -526,7 +582,7 @@
       if(panel.hidden||document.hidden)return;
       gl.uniform1f(U.tick,reduced.matches?0:t*.0038);
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-      gl.drawElements(gl.TRIANGLES,model.count,gl.UNSIGNED_SHORT,0);
+      gl.drawElements(gl.TRIANGLES,model.count,model.indexType,0);
       model.renderObjects();
       if(!reduced.matches)frameId=requestAnimationFrame(next);
     }
@@ -562,7 +618,9 @@
       gl.uniform2f(U.scale,2*size/w,2*size/h);
       $('north3D').style.transform='rotate('+(-az)+'rad)';
       const occupied=[],labels=[];
+      const context=local&&items.some(item=>item.p.contextOnly);
       for(const {point:{x,y,z},button,p} of items){
+        if(context&&((mag<1.74)!==!!p.contextOnly)){button.hidden=true;continue}
         const dx=x-centerX,dy=y-centerY;
         const along=dy*cos-dx*sin;
         const factor=1-(along*s+(z-base)*c)*perspective;
@@ -574,7 +632,7 @@
         label.hidden=true;
         button.classList.toggle('active',p===active);
         occupied.push([X,Y,15,15]);
-        if(p===active||p.name==='Vithkuq'||items.length<=22||mag>=3.8){
+        if(p===active||p.contextOnly||p.name==='Vithkuq'||items.length<=22||mag>=3.8){
           labels.push({label,X,Y,half:p.name.length*(w<550?3.25:3.9)+5});
         }
       }
@@ -600,8 +658,8 @@
       cancelAnimationFrame(frameId);frame(performance.now());
     }
     function home(){
-      az=.09;tilt=.89;mag=local?1.37:.97;
-      centerX=local?.61:.5;centerY=local?.478:.52;
+      az=local?0:.09;tilt=local?.69:.89;mag=local?1.27:.97;
+      centerX=local?.535:.5;centerY=local?.475:.52;
       active=null;draw();
     }
     const maxTilt=76*Math.PI/180;
@@ -614,7 +672,7 @@
     }
     // Inverto perspektivën në planin e qendrës për të mbajtur pikën nën kursor.
     function zoom(by,x,y){
-      const next=clamp(mag*by,.65,11);
+      const next=clamp(mag*by,.65,local?22:11);
       if(next===mag)return;
       if(Number.isFinite(x)&&Number.isFinite(y)){
         const rect=canvas.getBoundingClientRect();
@@ -736,7 +794,7 @@
       scene(xy,angle,pitch,distance){
         const point=model.project({xy});
         if(!Number.isFinite(point.z))return;
-        centerX=point.x;centerY=point.y;az=angle;tilt=pitch;mag=distance;
+        centerX=point.x;centerY=point.y;az=angle;tilt=pitch;mag=distance*(local?2:1);
         draw();
       },
       hide(){imagery.clear();panel.hidden=true;cancelAnimationFrame(frameId);cancelAnimationFrame(gestureFrame);gestureFrame=0;hands.clear();lastPair=lastTap=null;},
@@ -744,7 +802,7 @@
         active=p;
         const point=model.project(p);
         if(!Number.isFinite(point.z))return;
-        mag=Math.max(mag,2.8);
+        mag=Math.max(mag,local?5.6:2.8);
         centerX=point.x;
         centerY=point.y;
         items.sort((a,b)=>Number(b.p===p)-Number(a.p===p));draw();

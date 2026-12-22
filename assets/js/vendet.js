@@ -7,7 +7,7 @@
   // Lidhjet e dokumentuara në harta.js dhe udhetim.js.
   const photos = new Map([
     ['Manastiri i Apostujve Pjetër dhe Pavël','DLdlKyvo762_slide_1'],
-    ['Kisha e Shën Gjergjit','C_zjJwLMZjA_slide_1'],['Nasto Kroi','C0ZjgmzskC3'],
+    ['Kisha e Shën Gjergjit','CrWQbXyMmlM_slide_1'],['Nasto Kroi','C0ZjgmzskC3'],
     ['Ura e Zotos','C6mIYBiMTlG'],['Kisha e Shën Parashqevisë','C-ktRGLsge9_slide_3'],
     ['Varri i Pagëzimit','C-qgf6aOwYR_slide_1']
   ]);

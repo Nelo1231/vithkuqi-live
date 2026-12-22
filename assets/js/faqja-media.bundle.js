@@ -333,6 +333,11 @@
     'spiro risto dine':['spiro dine','spiro dines']
   };
   const versions={'C-ktRGLsge9':'Origjinale · 1930','C-ks6IBsz_e':'Të ngjyrosura · 1930','C-qgf6aOwYR':'Arkivi i Mios · 1930–35','DA8RyMqO8s3':'Arkivi i Mios · 1930–35'};
+  // Ruaj identitetin e fotove që mbeten edhe kur hiqet një faqe e albumit.
+  function originalIndex(s,index){
+    const number=s.s?.match(/_slide_(\d+)\.webp$/)?.[1];
+    return number?Number(number)-1:index;
+  }
   function related(name,category){
     if(V.sectionStatus('lajme')!=='Publikuar')return [];
     const key=cleanName(name);
@@ -358,7 +363,7 @@
         if(!direct&&!matches(cleanName(part))&&!tagged.has(s.s))return;
         const src=s.v||s.s;if(!src||seen.has(src))return;
         seen.add(src);
-        links.push({...s,post:p,index,caption:part?.trim().split('\n')[0]||p.title,version:versions[p.id]||''});
+        links.push({...s,post:p,index,originalIndex:originalIndex(s,index),caption:part?.trim().split('\n')[0]||p.title,version:versions[p.id]||''});
       });
     }
     return links;
@@ -380,12 +385,12 @@
     if(['Kisha','Manastire','church'].includes(box.dataset.subject)){
       const kind=s=>{
         const title=cleanName(s.post.caption?.split('#')[0]||s.caption);
-        const key=s.post.id+':'+s.index;
+        const key=s.post.id+':'+s.originalIndex;
         if(['DaKHI8giEeV:3','DaKHI8giEeV:4','DaKHI8giEeV:5','DaKHI8giEeV:6','CncX6CPNZvv:2'].includes(key))return 'Ikonostase';
-        if(s.post.id==='DLdlKyvo762')return [0,1,3].includes(s.index)?'Nga jashtë':'Afreske';
-        if(s.post.id==='CncX6CPNZvv'&&s.index!==2||s.post.id==='DCEpGGToDeI'&&s.index===1)return 'Nga jashtë';
-        if(s.post.id==='C_zjJwLMZjA')return s.index===0?'Nga jashtë':'Afreske';
-        if(['CrWQbXyMmlM','CsigOQdMo8R','C7KDtpmMUfv','C3zRDUMM1tw','DaKHI8giEeV'].includes(s.post.id)&&s.index<({CrWQbXyMmlM:3,CsigOQdMo8R:4,C7KDtpmMUfv:7,C3zRDUMM1tw:2,DaKHI8giEeV:3})[s.post.id])return 'Nga jashtë';
+        if(s.post.id==='DLdlKyvo762')return [0,1,3].includes(s.originalIndex)?'Nga jashtë':'Afreske';
+        if(s.post.id==='CncX6CPNZvv'&&s.originalIndex!==2||s.post.id==='DCEpGGToDeI'&&s.originalIndex===1)return 'Nga jashtë';
+        if(s.post.id==='C_zjJwLMZjA')return s.originalIndex===0?'Nga jashtë':'Afreske';
+        if(['CrWQbXyMmlM','CsigOQdMo8R','C7KDtpmMUfv','C3zRDUMM1tw','DaKHI8giEeV'].includes(s.post.id)&&s.originalIndex<({CrWQbXyMmlM:3,CsigOQdMo8R:4,C7KDtpmMUfv:7,C3zRDUMM1tw:2,DaKHI8giEeV:3})[s.post.id])return 'Nga jashtë';
         if(/afresk/.test(title))return 'Afreske';
         if(/ikonostas/.test(title)||s.post.id==='DL-vOO2okE1')return 'Ikonostase';
         if(/panair|kremtu|mesho/.test(title))return 'Kremtime';
@@ -1173,7 +1178,7 @@
       for(const p of list){
         if(!publicPost(p)||p.private||p.draft||Date.parse(p.publishAt)>Date.now())continue;
         slidesOf(p).forEach((s,i)=>{
-          if(s.s&&s.t==='img'&&!s.v&&!s.yt)map.set(p.id+':'+i,{src:s.s,title:[p.date,p.title,'Foto '+(i+1)].filter(Boolean).join(' · ')});
+          if(s.s&&s.t==='img'&&!s.v&&!s.yt)map.set(p.id+':'+originalIndex(s,i),{src:s.s,title:[p.date,p.title,'Foto '+(i+1)].filter(Boolean).join(' · ')});
         });
       }
       return map;
@@ -1657,7 +1662,7 @@ window.VKObjectView = async function (o, reverse) {
   // Lidhjet e dokumentuara në harta.js dhe udhetim.js.
   const photos = new Map([
     ['Manastiri i Apostujve Pjetër dhe Pavël','DLdlKyvo762_slide_1'],
-    ['Kisha e Shën Gjergjit','C_zjJwLMZjA_slide_1'],['Nasto Kroi','C0ZjgmzskC3'],
+    ['Kisha e Shën Gjergjit','CrWQbXyMmlM_slide_1'],['Nasto Kroi','C0ZjgmzskC3'],
     ['Ura e Zotos','C6mIYBiMTlG'],['Kisha e Shën Parashqevisë','C-ktRGLsge9_slide_3'],
     ['Varri i Pagëzimit','C-qgf6aOwYR_slide_1']
   ]);

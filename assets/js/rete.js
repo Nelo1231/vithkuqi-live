@@ -305,9 +305,29 @@ function moved(){
 addEventListener('scroll',moved,{passive:true,capture:true});
 addEventListener('resize',moved,{passive:true});
 
- let emitted;
+ let emitted,hourly,lastClimate;
  function arrange(){
    power=weather?.power??strength(weather);
+   const active=enabled?weather:null;
+   if(!family&&active!==lastClimate){
+     lastClimate=active;
+     let state=null;
+     if(active){
+       const code=active.weather_code;
+       const snow=active.snowfall>0||[71,73,75,77,85,86].includes(code);
+       const rain=active.rain>0||active.showers>0||code>=51&&code<=67||code>=80&&code<=82||code>=95;
+       const fog=code===45||code===48;
+       const i=hourly?.time?.findLastIndex(t=>t<=active.time)??-1;
+       const cm=i<0?0:Math.max(0,Math.round((hourly.snow_depth?.[i]||0)*100));
+       const cloud=clamp(active.cloud_cover/100);
+       state={time:active.time?.slice(11,16),temp:active.temperature_2m,cm,cloud,fog:fog?1:0,
+         snow:Math.max(1-Math.exp(-cm/7),snow?Math.min(.23,power*.12):0),
+         rain:rain?Math.min(1,power*.65):0,
+         label:snow?'Borë':code>=95?'Stuhi':rain?'Shi':fog?'Mjegull':cloud>.75?'Vranët':cloud>.25?'Me re':'Kthjellët'};
+     }
+     window.VKTerrainWeather=state;
+     window.dispatchEvent(new Event('vk-terrain-weather'));
+   }
    if(!tracking||!enabled||!weather||weather!==lastRimWeather||reduced.matches!==lastReduced){
      lastRimWeather=weather;lastReduced=reduced.matches;refreshRims();
    }
@@ -364,7 +384,7 @@ addEventListener('resize',moved,{passive:true});
      const item=JSON.parse(localStorage.getItem('vkLastWeather'));
      const age=Date.now()-item.at;
      if(age>=0&&age<ttl&&item.at>lastRead&&valid(item.current)){
-       weather=item.current;
+       weather=item.current;hourly=item.hourly;
        lastRead=item.at;
      }
    }catch{}
@@ -381,7 +401,7 @@ addEventListener('resize',moved,{passive:true});
      if(!res.ok)throw Error();
      const data=await res.json(),current=data.current;
      if(!valid(current))throw Error();
-     weather=current;
+     weather=current;hourly=data.hourly;
      lastRead=Date.now();
      try{localStorage.setItem('vkLastWeather',JSON.stringify({at:lastRead,current,hourly:data.hourly}))}catch{}
    }catch{weather=null;}

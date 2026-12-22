@@ -256,7 +256,7 @@
   const placePhotos = {
     'Manastiri i Apostujve Pjetër dhe Pavël':'DLdlKyvo762_slide_1',
     'Grekas (Krekas)':'DCM2kwSuLPT', 'Saraq':'DOAd95yCAvl',
-    'Kisha e Shën Gjergjit':'C_zjJwLMZjA_slide_1', 'Nasto Kroi':'C0ZjgmzskC3', 'Ura e Zotos':'C6mIYBiMTlG'
+    'Kisha e Shën Gjergjit':'CrWQbXyMmlM_slide_1', 'Nasto Kroi':'C0ZjgmzskC3', 'Ura e Zotos':'C6mIYBiMTlG'
   };
   const transform = proj4('EPSG:4326','+proj=tmerc +lat_0=0 +lon_0=20 +k=1 +x_0=500000 +y_0=0 +ellps=GRS80 +units=m +no_defs');
   // Shkallët e shërbimit ASIG në KRGJSH, EPSG:6870.
@@ -290,7 +290,12 @@
     $(group).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===value)));
   }
   let villageOutline=window.VK_DATA?.villageOutline||null, outlineGroup;
-  const villageBounds=()=>villageOutline?L.geoJSON(villageOutline).getBounds():L.latLngBounds(atlas.points.map(coords));
+  // Kuadri i pamjes nuk është kufi administrativ.
+  const villageBounds=()=>{
+    const extent=L.latLngBounds([[40.485,20.540],[40.546,20.617]]);
+    if(villageOutline)extent.extend(L.geoJSON(villageOutline).getBounds());
+    return extent;
+  };
   function showBoundary(){
     outlineGroup?.remove();
     outlineGroup=L.layerGroup().addTo(map);
@@ -303,11 +308,15 @@
     L.polygon([[[39,19],[39,22],[42,22],[42,19]],...rings],{interactive:false,stroke:false,fillColor:'#061111',fillOpacity:.65,fillRule:'evenodd',smoothFactor:0}).addTo(outlineGroup);
     L.geoJSON(geo,{interactive:false,style:{fill:false,weight:2,smoothFactor:0,color:'#cef96a'}}).addTo(outlineGroup);
   }
+  let wideResolution=Infinity;
+  const viewScale=()=>map.distance(map.containerPointToLatLng([0,0]),map.containerPointToLatLng([100,0]))/100;
   function home(){
     if(showing3D)terrain3D.home();
     const target=waterCats.includes(category)&&pointsShown.length
       ?L.latLngBounds(pointsShown.flatMap(p=>p.water.points)):area===unit?bounds:villageBounds();
-    map.fitBounds(target,{paddingTopLeft:[32,118],paddingBottomRight:[51,94],animate:false});
+    const wideView=area===village&&!waterCats.includes(category);
+    map.fitBounds(target,{paddingTopLeft:wideView?[8,60]:[32,118],paddingBottomRight:wideView?[10,40]:[51,94],animate:false});
+    if(wideView)wideResolution=viewScale();
   }
   function addBase(){
     const sat=layer==='sat';
@@ -367,6 +376,8 @@
       }
     }
     // Grupe pranë njëra-tjetrës në ekran, pa ndryshuar koordinatat e pikave.
+    const context=markers.some(m=>m.p.contextOnly);
+    const overview=context&&viewScale()>=wideResolution*.76;
     const groups=[];
     const sorted=markers.slice().sort((a,b)=>Number(b.p===selected)-Number(a.p===selected));
     const radius=mobile.matches?36:32;
@@ -375,6 +386,7 @@
       const anchor=marker.getElement();
       if(!anchor)continue;
       item.group=null;
+      if(context&&overview!==!!p.contextOnly){anchor.hidden=true;continue}
       anchor.hidden=false;
       const at=map.latLngToContainerPoint(coords(p));
       const group=p.cat && z<map.getMaxZoom() && groups.find(g=>g.p.cat && g.p!==selected && g.at.distanceTo(at)<radius);
@@ -440,6 +452,11 @@
   }
   function pick(p){
     if(p.listOnly||editor?.placing())return;
+    if(p.contextOnly&&p.name==='Vithkuq'){
+      if(showing3D)terrain3D.focus(p);
+      else map.setView(coords(p),Math.min(map.getZoom()+1.75,map.getMaxZoom()),{animate:false});
+      return;
+    }
     if(!p.cat && p.name==='Vithkuq'){time.inform(p);changeArea(village);return;}
     time.inform(p);
     selected=p;
@@ -534,6 +551,10 @@
     $('places').replaceChildren();
     $('places').scrollTop=0;
     zoomGroup.clearLayers();markers=[];
+    if(area===village&&!q&&!category&&!period){
+      const nearby=villageBounds().pad(.09);
+      for(const p of villages)if(nearby.contains(coords(p)))pin({...p,contextOnly:true});
+    }
     for(const p of pointsShown){
       const row=addText($('places'),'button','');
       row.dataset.name=p.name;row.dataset.id=p.id||'';

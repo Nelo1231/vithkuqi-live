@@ -5,11 +5,7 @@
  const labels=['Grekasi nga lëmi i Kolacit','Grekasi nga spitali','Saraqi dhe Dukasi nga Miçuçi','Saraqi nga Miçuçi'];
  const seed=labels.map((title,i)=>({title,a:'C-ktRGLsge9:'+i,b:'C-ks6IBsz_e:'+i,color:true}));
  seed.push(
-   {title:'Manastiri i Apostujve Pjetër dhe Pavël',a:'CncX6CPNZvv:1',b:'DLdlKyvo762:3',label:'HYRJA E MANASTIRIT',tags:['Dikur','Pamje e re']},
    {title:'Ikonostasi i kishës së manastirit',a:'DOJLsEYiB6z:0',b:'DLdm7QLI_dM:0',label:'APOSTUJT PJETËR DHE PAVËL',tags:['Vitet 1970–80','Pamje e re']},
-   {title:'Kisha e Shën Gjergjit',a:'CrWQbXyMmlM:1',b:'C_zjJwLMZjA:0',label:'PAMJE TË JASHTME',tags:['Dikur','Pamje e re']},
-   {title:'Kisha e Kryeengjëjve Mikael dhe Gabriel',a:'C3zRDUMM1tw:1',b:'DCEpGGToDeI:1',label:'PORTIKU NË DY PAMJE',tags:['Pamja I','Pamja II']},
-   {title:'Kisha e Shën Nikollës',a:'CsigOQdMo8R:0',b:'C7KDtpmMUfv:0',label:'DY KËNDVËSHTRIME',tags:['Fasada','Hyrja']}
  );
  let active='',signature='';
  const pairs=()=>Array.isArray(V.DB.settings.photoPairs)?V.DB.settings.photoPairs:seed;
@@ -68,7 +64,7 @@
  }
  function attach(el,links){
    if(V.sectionStatus('krahaso')!=='Publikuar')return;
-   const keys=new Set(links.map(s=>s.post.id+':'+s.index));
+   const keys=new Set(links.map(s=>s.post.id+':'+(s.originalIndex??s.index)));
    const rows=pairs().filter(r=>keys.has(r.a)&&keys.has(r.b));
    if(!rows.length)return;
    const pics=pictures(),valid=available(pics,rows);

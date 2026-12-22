@@ -92,11 +92,11 @@
         clear();model=scene;
         gl.uniform1f(U.satellite,1);
         status('Po ngarkohet sateliti…');
-        load(slots[0],local?6:4,scene.grid(.5,.5),local?5:6);
+        load(slots[0],local?5:4,scene.grid(.5,.5),local?5:6);
       }
       clearTimeout(timer);
       timer=setTimeout(()=>{
-        const z=local?(mag>5.6?9:mag>2.4?8:7):(mag>6.4?7:mag>2.7?6:5);
+        const z=local?(mag>11.2?9:mag>4.8?8:mag>2?7:6):(mag>6.4?7:mag>2.7?6:5);
         load(slots[1],z,scene.grid(x,y),8);
       },360);
     }
