@@ -361,11 +361,11 @@
    function comparisonEditor(){
      revoke();panel.replaceChildren();
      const api=window.VKCompare,pics=api.pictures(),rows=api.pairs().slice();
-     el(panel,'h3','Dikur / Sot');
-     el(panel,'p','Zgjidh dy pamje të të njëjtit vend nga fotot publike. Pas ruajtjes përdor Publikimi për t’i nxjerrë në faqe.');
+     el(panel,'h3','Bardhezi dhe me ngjyra');
+     el(panel,'p','Zgjidh të njëjtën fotografi nga arkivi publik, fillimisht bardhezi dhe pastaj versionin me ngjyra. Pas ruajtjes përdor Publikimi për t’i nxjerrë në faqe.');
      const title=el(panel,'input');title.placeholder='Vendi dhe këndvështrimi';title.maxLength=100;title.setAttribute('aria-label',title.placeholder);
      const fields=el(panel,'div','','care-grid');
-     const options=['Dikur','Sot'].map(label=>{
+     const options=['Bardhezi','Me ngjyra'].map(label=>{
        const side=el(fields,'div');el(side,'b',label);
        const search=el(side,'input');search.type='search';search.placeholder='Kërko foto';search.setAttribute('aria-label',search.placeholder+' · '+label);
        const choose=el(side,'select');choose.setAttribute('aria-label',label);
@@ -391,8 +391,8 @@
      button(bar,'Shto çiftin',()=>{
        const [a,b]=options.map(x=>x.value);
        if(!a||!b||pics.get(a).src===pics.get(b).src||!title.value.trim())throw Error('Vendos titullin dhe dy fotografi të ndryshme.');
-       if(rows.some(x=>x.a===a&&x.b===b))throw Error('Ky çift ekziston.');
-       rows.unshift({a,b,title:title.value.trim()});drawRows();title.value='';
+       if(rows.some(x=>(x.a===a&&x.b===b)||(x.a===b&&x.b===a)))throw Error('Ky çift ekziston.');
+       rows.unshift({a,b,color:true,title:title.value.trim()});drawRows();title.value='';options.forEach(x=>{x.value='';x.onchange()});
      });
      button(bar,'Rikthe shembujt e arkivit',()=>{
        for(const row of api.seed)if(!rows.some(x=>x.a===row.a&&x.b===row.b))rows.push(row);
@@ -406,7 +406,7 @@
      });
      drawRows();
    }
-   for(const [title,run] of [['Biblioteka mediatike',media],['Dikur / Sot',comparisonEditor],['Kopjet dhe historiku',versions]]){
+   for(const [title,run] of [['Biblioteka mediatike',media],['Bardhezi / Me ngjyra',comparisonEditor],['Kopjet dhe historiku',versions]]){
      const b=button(nav,title,()=>{
        for(const child of nav.children)child.setAttribute('aria-pressed',String(child===b));
        return run();

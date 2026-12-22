@@ -1,0 +1,6 @@
+.cf-public/
+.wrangler/
+cloudflare/videos.json
+.dev.vars*
+.env*
+node_modules/

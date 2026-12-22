@@ -3,12 +3,10 @@
  'use strict';
  const V=window.VK,root=document.getElementById('krahaso');
  const labels=['Grekasi nga lëmi i Kolacit','Grekasi nga spitali','Saraqi dhe Dukasi nga Miçuçi','Saraqi nga Miçuçi'];
- const seed=labels.map((title,i)=>({title,a:'C-ktRGLsge9:'+i,b:'C-ks6IBsz_e:'+i,color:true}));
- seed.push(
-   {title:'Ikonostasi i kishës së manastirit',a:'DOJLsEYiB6z:0',b:'DLdm7QLI_dM:0',label:'APOSTUJT PJETËR DHE PAVËL',tags:['Vitet 1970–80','Pamje e re']},
- );
+ const seed=labels.map((title,i)=>({title,a:'C-ktRGLsge9:'+i,b:'C-ks6IBsz_e:'+i,color:true,label:'ARKIVI I VANGJUSH MIOS · 1930'}));
+
  let active='',signature='';
- const pairs=()=>Array.isArray(V.DB.settings.photoPairs)?V.DB.settings.photoPairs:seed;
+ const pairs=()=>Array.isArray(V.DB.settings.photoPairs)?V.DB.settings.photoPairs.filter(r=>r?.color===true):seed;
  const pictures=()=>window.vkChroniclesAPI?.pictures?.()||new Map();
  const available=(pics,records=pairs())=>records.filter(r=>r?.title&&r.a!==r.b&&pics.has(r.a)&&pics.has(r.b));
  function mount(host,rows,pics,start=0){
@@ -31,13 +29,13 @@
      index=(n+rows.length)%rows.length;
      const r=rows[index];
      if(host===root)active=r.a;
-     const names=r.tags||(r.color?['Origjinale','E ngjyrosur']:['Dikur','Sot']);
+     const names=['Bardhezi','Me ngjyra'];
      [r.a,r.b].forEach((key,i)=>{
        tags[i].textContent=names[i];imgs[i].alt=r.title+' · '+names[i];
        imgs[i].src=pics.get(key).src;
      });
      $('h3').textContent=r.title;
-     $('small').textContent=r.label||(r.color?'ARKIVI I VANGJUSH MIOS · 1930':'VITHKUQI · DIKUR / SOT');
+     $('small').textContent=r.label||'VITHKUQI · BARDHEZI / ME NGJYRA';
      $('.cmp-stage').classList.toggle('cmp-fit',!r.color);
      $('p').textContent='Tërhiq vijën për të krahasuar dy pamjet.';
      $('output').textContent=(index+1)+' / '+rows.length;
@@ -52,7 +50,7 @@
    if(!root||window.VKPages?.key)return;
    const state=V.sectionStatus('krahaso');
    if(state==='Së shpejti'){
-     root.hidden=false;root.innerHTML='<h2 class="sec__title">Dikur dhe sot</h2><p>Së shpejti</p>';signature='';return;
+     root.hidden=false;root.innerHTML='<h2 class="sec__title">Bardhezi dhe me ngjyra</h2><p>Së shpejti</p>';signature='';return;
    }
    const pics=pictures(),rows=V.sectionStatus('krahaso')==='Publikuar'?available(pics):[];
    const sig=JSON.stringify(rows.map(r=>[r,pics.get(r.a).src,pics.get(r.b).src]));

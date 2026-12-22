@@ -251,6 +251,10 @@ $('#secretMark').addEventListener('click', () => {
 });
 addEventListener('keydown', e => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') { e.preventDefault(); open(); } });
 let entry='care';
+$('#adminEntry')?.addEventListener('click',()=>{
+  if($('#menu')?.classList.contains('open'))$('#burger').click();
+  entry='care';open();
+});
 const checkHash = () => { if (['#admin','#admin-harta','#admin-muzeu','#admin-kopertina'].includes(location.hash)) { entry=location.hash==='#admin-kopertina'?'covers':location.hash==='#admin-harta'?'atlas':location.hash==='#admin-muzeu'?'museum':'care'; history.replaceState(null, '', location.pathname + location.search); open(); } };
 addEventListener('hashchange', checkHash); setTimeout(checkHash, 300);
 if (PUBLIC) {
@@ -1311,10 +1315,10 @@ V.syncForum=async()=>{
   catch(e){V.toast('Forumi nuk u ruajt në server. '+e.message);throw e;}
 };
 V.safeDraft=()=>publicCopy(V.DB);
-async function connectPrivate(head){
+async function connectPrivate(head,single=false){
   const next=window.VKDepot.create(activeToken,ghApi,b64Text,fromB64);
   const copy=V.clone(V.DB);
-  const posts=await next.load(copy,head,!PUBLIC);
+  const posts=await next.load(copy,head,!PUBLIC,single);
   V.DB=copy;depot=next;
   window.vkChroniclesAPI?.restorePosts(posts);
 }
@@ -1336,7 +1340,9 @@ function liveLogin() {
   root.innerHTML = `<form class="adm-login" id="admLogin">
     <div style="font-family:var(--vith);font-size:64px;color:var(--ember)">𐕰</div>
     <h2>Hyrje admini</h2>
-    <p>Vendos tokenin e GitHub-it për <b>vithkuqi-live</b> dhe <b>vithkuqi-privat</b> (fine-grained, “Contents: Read and write”).</p>
+    <p>Përdor një token GitHub vetëm për <b>vithkuqi-live</b> me lejen “Contents · Read and write”.</p>
+    <label class="fine"><input type="checkbox" name="vault" style="width:auto" ${V.DB._vault?'checked disabled':''}> Lidh edhe arkivin privat për materialet e fshehura dhe forumin</label>
+    <p role="alert" hidden></p>
     <input type="text" name="u" value="${esc(LIVE.owner)}" autocomplete="username" hidden>
     <input type="password" name="t" placeholder="github_pat_…" required autocomplete="current-password">
     <p class="fine">Çelësi mbahet në memorie vetëm për këtë seancë.</p>
@@ -1349,17 +1355,18 @@ function liveLogin() {
   f.onsubmit = async e => {
     e.preventDefault();
     if (Date.now() < lockUntil) return V.toast(`Shumë tentativa. Provo pas ${Math.ceil((lockUntil - Date.now()) / 1000)} sekondash.`);
-    const btn = $('button.btn', f); btn.disabled = true;
+    const btn = $('button.btn', f); btn.disabled = true; $('[role=alert]',f).hidden=true;
     activeToken = f.t.value.trim();
     lsSet('vk_gh', { ...LIVE, token: '', auto: false });
     try {
-      const r = await ghApi('').catch(() => null);
+      const r = await ghApi('');
       if (!r) throw new Error('Tokeni nuk pranohet ose nuk ka qasje te ' + LIVE.repo + '.');
       if (!r.permissions?.push) throw new Error('Tokeni nuk ka leje shkrimi te ' + LIVE.repo + '.');
       await liveBase();
-      await connectPrivate('main');
+      await connectPrivate('main',!f.vault.checked);
     } catch (err) {
       activeToken = ''; btn.disabled = false;
+      const msg=$('[role=alert]',f);msg.hidden=false;msg.textContent=err.message;
       if (++fails >= 5) { lockUntil = Date.now() + 60000; fails = 0; }
       shake(f); return V.toast(err.message);
     }
@@ -1559,7 +1566,7 @@ function publish() {
         <button type="button" class="btn btn--ghost btn--sm" data-test><span>Testo lidhjen</span></button>
         <button type="button" class="btn btn--ghost btn--sm" data-pubnow><span>☁️ Publiko tani</span></button></div>
       <span class="adm-status" id="ghStatus">${last ? `Publikimi i fundit: ${new Date(last.at).toLocaleString('sq-AL')}` : ''}</span>
-      <p class="fine">Pas ruajtjes së lidhjes, tokeni qëndron në memorie derisa të mbyllësh ose të ringarkosh faqen. Krijoje te GitHub → Settings → Developer settings → Fine-grained tokens, për vithkuqi-live dhe vithkuqi-privat, me lejen Contents për lexim dhe shkrim.</p>
+      <p class="fine">Pas ruajtjes së lidhjes, tokeni qëndron në memorie derisa të mbyllësh ose të ringarkosh faqen. Krijoje te GitHub → Settings → Developer settings → Fine-grained tokens, për vithkuqi-live, me lejen Contents për lexim dhe shkrim.</p>
     </form>
     <div class="adm-card"><h3>Publikim manual (pa GitHub)</h3>
       <p>Të dhënat lokale zënë <b>${size} MB</b>. Shkarko <code>data.js</code> për eksportin publik. Për një kopje të plotë lokale hap “Kopjet dhe historiku”.</p>

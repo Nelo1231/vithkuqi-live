@@ -4,7 +4,7 @@
   const endpoint = 'https://api.github.com/repos/Nelo1231/vithkuqi-privat';
   const clone = value => JSON.parse(JSON.stringify(value));
   function create(token, publicApi, toB64, fromB64) {
-    let state, aux, forumSha, saved, pending = Promise.resolve();
+    let single=false, state, aux, forumSha, saved, pending = Promise.resolve();
     const previous = new Map();
     const request = async (path, payload, method='POST') => {
       const r=await fetch(endpoint+path,{
@@ -28,9 +28,11 @@
       const obj=file.encoding==='base64'?file:await request('/git/blobs/'+file.sha);
       return {sha:file.sha,value:JSON.parse(fromB64(obj.content))};
     }
-    async function load(db,head,local=false){
-      await check();
-      const forum=await read('forumi.json');
+    async function load(db,head,local=false,liveOnly=false){
+      single=liveOnly;
+      if(single&&db._vault)throw Error('Ky version kërkon lidhjen me arkivin privat.');
+      if(!single)await check();
+      const forum=single?{value:{version:1,threads:[]}}:await read('forumi.json');
       if(forum.value.version!==1||!Array.isArray(forum.value.threads))throw Error('Formati i forumit nuk njihet.');
       const ref=db._vault;
       if(ref&&!/^[a-f0-9-]{36}$/.test(ref))throw Error('Referencë arkivi e pavlefshme.');
@@ -57,6 +59,7 @@
       const text=JSON.stringify(rows||[]);
       const task=pending.catch(()=>{}).then(async()=>{
         if(text===saved)return;
+        if(single)throw Error('Për forumin hyr me arkivin privat të lidhur.');
         await check();
         const result=await request('/contents/forumi.json',{
           message:'Ruaj temat dhe përgjigjet e forumit',sha:forumSha,
@@ -68,11 +71,17 @@
       return task;
     }
     async function stage(source,db,head,add,remove,say,readLocal){
-      await check();
+      if(!single)await check();
       await saveForum(source.forum);
       const {secret,paths,shared,aux:clean}=window.VKSplit.split(source,db,clone(aux));
       if(shared.length)throw Error('I njëjti skedar përdoret edhe te një postim publik. Zëvendësoje ose fshih edhe atë postim përpara publikimit. Skedari '+shared[0]);
       if(secret.rows)delete secret.rows.forum; // forumi.json ka kontrollin e vet të versionit.
+      if(single){
+        const populated=v=>v&&typeof v==='object'?Object.values(v).some(populated):v!=null;
+        if(paths.length||populated(secret)||source._vault||source.forum?.length)
+          throw Error('Ky ndryshim kërkon arkivin privat. Publikimi u ndal për të mbrojtur materialet e fshehura.');
+        return ()=>{};
+      }
       const tree=await publicApi('/git/trees/'+head.tree.sha+'?recursive=1');
       if(!tree||tree.truncated)throw Error('Lista e skedarëve nuk u lexua e plotë.');
       const blobs=new Map(tree.tree.filter(x=>x.type==='blob').map(x=>[x.path,x.sha]));
