@@ -1672,7 +1672,17 @@ function runSearch(q) {
   });
   if (!res.length) box.innerHTML = '<div class="empty">Asnjë rezultat.</div>';
 }
-$('#searchInput').addEventListener('input', e => runSearch(e.target.value));
+let searchFrame=0;
+function syncSearch(){
+  if(searchFrame||!search.classList.contains('open'))return;
+  searchFrame=requestAnimationFrame(()=>{
+    searchFrame=0;
+    if(search.classList.contains('open'))runSearch($('#searchInput').value);
+  });
+}
+$('#searchInput').addEventListener('input',syncSearch);
+window.addEventListener('vk-archive',syncSearch);
+window.addEventListener('vk-content',syncSearch);
 
 /* ---------- Gjuhët: përkthim automatik nga shqipja ---------- */
 const curLang = window.VKLanguage.current;

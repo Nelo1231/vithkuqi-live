@@ -211,6 +211,8 @@ function render(){
   active=rows.filter(p=>(!$('clan').value||p.group===$('clan').value)&&(!$('period').value||p.era===$('period').value)&&
     (!$('quarter').value||p.lagjja===$('quarter').value)&&(!$('generation').value||String(ranks.get(p.id))===$('generation').value)&&
     query.every(token=>clean([p.full,p.surname,p.group,p.lagjja,p.book,p.notes].join(' ')).includes(token)));
+  $('journey').disabled=!active.length&&(sharing||people.length>0);
+  $('journey').textContent=active.length?'▷ Udhëtimi i brezave':'▷ Shiko shembullin';
   $('count').textContent=active.length+' nga '+rows.length+' persona · '+new Set(active.map(p=>p.group)).size+' fise';
   linkSection();network();
   tree.replaceChildren();tree.classList.toggle('empty',!active.length);tree.classList.toggle('timeline',chronicle);
@@ -253,6 +255,115 @@ function render(){
   }
   if(!chronicle){tree.prepend(document.createElementNS('http://www.w3.org/2000/svg','svg'));connect();}
 }
+// Pamja përdor vetëm rreshtat që lejon filtri aktual dhe mënyra e privatësisë.
+const story=$('story'), film=$('lineage'), brush=film.getContext('2d'), seek=$('seek');
+const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+let sequence=[],cursor=0,tick=0,lastTick=0,playing=false;
+function drawStory(){
+  const w=film.clientWidth,h=film.clientHeight,d=Math.min(2,devicePixelRatio||1);
+  if(!w||!h||!sequence.length)return;
+  if(film.width!==Math.round(w*d)||film.height!==Math.round(h*d)){
+    film.width=Math.round(w*d);film.height=Math.round(h*d);
+  }
+  const c=brush;
+  c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+  const i=Math.min(sequence.length-1,Math.floor(cursor)),focus=sequence[i];
+  const t=cursor-i,ease=t*t*(3-2*t),next=sequence[i+1]||focus;
+  const step=Math.max(46,Math.min(88,h/5)),lane=Math.min(96,w/7);
+  const camera=focus.x+(next.x-focus.x)*ease;
+  const X=p=>w/2+(p.x-camera)*lane;
+  const Y=p=>h*.18+(cursor-p.i)*step;
+  const point=(x,y,r,color)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()};
+  const first=Math.max(0,i-Math.ceil(h/step)-1);
+  for(let j=first;j<=Math.min(i+1,sequence.length-1);j++){
+    const p=sequence[j],x=X(p),y=Y(p),future=j>i;
+    const color=p.color;
+    c.save();
+    if(future)c.globalAlpha=ease;
+    for(const a of p.from){
+      const sy=Y(a),sx=X(a),bend=Math.min(step*.87,(sy-y)*.48);
+      c.save();
+      if(future){
+        const u=1-ease;
+        const cut=sy*u*u*u+3*(sy-bend)*u*u*ease+3*(y+bend)*u*ease*ease+y*ease*ease*ease;
+        c.beginPath();c.rect(0,cut,w,h);c.clip();
+      }
+      c.beginPath();c.moveTo(sx,sy);c.bezierCurveTo(sx,sy-bend,x,y+bend,x,y);
+      c.strokeStyle=color;c.lineWidth=j>=i?2.1:1.35;c.globalAlpha=j>=i?.95:.58;c.stroke();
+      c.restore();
+      if(future&&ease>.03){
+        const u=1-ease;
+        point(sx+(x-sx)*ease*ease*(3-2*ease),sy*u*u*u+3*(sy-bend)*u*u*ease+3*(y+bend)*u*ease*ease+y*ease*ease*ease,2.5,color);
+      }
+    }
+    if(!p.from.length){
+      c.strokeStyle=color;c.globalAlpha=future?.5*ease:.5;c.beginPath();c.moveTo(x,y+step*.4);c.lineTo(x,y);c.stroke()
+    }
+    c.restore();
+    if(future)continue;
+    if(j===i){
+      const glow=c.createRadialGradient(x,y,1,x,y,32);
+      glow.addColorStop(0,color+'99');glow.addColorStop(1,color+'00');point(x,y,32,glow);
+      c.strokeStyle=color;c.beginPath();c.arc(x,y,10,0,2*Math.PI);c.stroke();
+    }
+    point(x,y,j===i?4.8:3.2,j===i?'white':color);
+    if(j<i&&y<h-4){
+      c.font='500 13px system-ui';
+      const needed=Math.min(235,c.measureText(p.full).width);
+      const left=x<w/2?x>=needed+16:w-x<needed+16;
+      c.textAlign=left?'right':'left';
+      const tx=x+(left?-11:11),max=Math.max(40,Math.min(left?tx-4:w-tx-4,235));
+      c.strokeStyle='#071612';c.lineWidth=4;c.lineJoin='round';c.strokeText(p.full,tx,y+4,max);
+      c.fillStyle='#c5dcd8';c.fillText(p.full,tx,y+4,max);
+    }
+  }
+  $('storyYear').textContent=focus.born||'Brezi '+focus.rank;
+  $('storyName').textContent=focus.full;
+  $('storyClan').textContent=focus.group+' · '+(i+1)+' / '+sequence.length;
+  seek.value=cursor;
+  seek.setAttribute('aria-valuetext',focus.full+' · '+$('storyYear').textContent);
+}
+function playStory(on){
+  cancelAnimationFrame(tick);
+  playing=on;
+  $('playStory').textContent=on?'Ⅱ Pauzë':cursor>=sequence.length-1?'↻ Riluaj':'▶ Vazhdo';
+  lastTick=performance.now();
+  if(on)tick=requestAnimationFrame(advance);
+}
+function advance(now){
+  cursor+=Math.max(0,Math.min(80,now-lastTick))/2100;lastTick=now;
+  if(cursor>=sequence.length){cursor=sequence.length-1;playStory(false)}
+  drawStory();
+  if(playing)tick=requestAnimationFrame(advance);
+}
+$('journey').onclick=()=>{
+  const lookup=new Map(),palette=['#ffda96','#87e1d0','#afa7ff','#ffa790'];
+  // Shembulli nuk ruhet në regjistër.
+  const demo=['A','B','C','D','E','F','G'].map((id,i)=>({id,full:'Personi '+id,group:'Shembull',parent1:['','A','A','B','C','C','E'][i],rank:[1,2,2,3,3,3,4][i]}));
+  const data=active.length?active:demo;
+  const totals=new Map(),counts=new Map();
+  for(const p of data){const n=p.rank||ranks.get(p.id);totals.set(n,(totals.get(n)||0)+1)}
+  sequence=data.map((p,i)=>{
+    const rank=p.rank||ranks.get(p.id),pos=counts.get(rank)||0;
+    counts.set(rank,pos+1);
+    const from=parents(p).map(id=>lookup.get(id)).filter(Boolean);
+    const item={...p,rank,i,x:pos-(totals.get(rank)-1)/2,from,color:palette[(rank-1)%palette.length]};
+    lookup.set(p.id,item);return item;
+  });
+  cursor=0;seek.max=sequence.length-1;seek.disabled=sequence.length===1;
+  $('playStory').disabled=seek.disabled;
+  story.showModal();drawStory();playStory(!quiet.matches&&!seek.disabled);
+};
+$('playStory').onclick=()=>{
+  if(!playing&&cursor>=sequence.length-1)cursor=0;
+  playStory(!playing);drawStory();
+};
+seek.oninput=()=>{cursor=+seek.value;playStory(false);drawStory()};
+$('storyClose').onclick=()=>story.close();
+story.onclose=()=>{playStory(false);sequence=[];film.width=1;for(const id of ['storyName','storyClan','storyYear'])$(id).textContent=''};
+new ResizeObserver(()=>{if(story.open)drawStory()}).observe(film);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&story.open)playStory(false)});
+
 function reset(){for(const id of filters)$(id).value='';}
 $('clear').onclick=()=>{reset();render();};
 $('chart').onclick=()=>{chronicle=false;render();};

@@ -33,7 +33,7 @@
    for(const o of listed('museum'))append('museum',o,o.category,o.title,o.image,o.year,[o.exhibition,o.inventoryNo,norm(o.inventoryNo).replaceAll(' ','')].join(' '));
    for(const o of window.vkChroniclesAPI?.live()||[]){
      if(o.scheduled||o.prit)continue;
-     append('post',o,o.category||'Kronikë',labels[o.id]||o.title,o.full||o.thumb,yearBook[o.id],o.caption);
+     append('post',o,o.category||'Kronikë',labels[o.id]||o.title,o.thumb||o.full,yearBook[o.id],o.caption);
    }
    for(const o of listed('materials')){
      if(!['Poster','Fletëpalosje','Broshurë'].includes(o.kind))continue;
@@ -173,10 +173,16 @@
      if(b.dataset.series){kind.value=kind.value===b.dataset.series?'':b.dataset.series;limit=9;draw();}
      if(b.dataset.item)show(all.find(r=>r.id===b.dataset.item));
    };
-   catalog();
-   window.addEventListener('vk-archive',catalog);
-   window.addEventListener('vk-ready',catalog);
-   window.addEventListener('vk-content',catalog);
+   let queued=false;
+   function scheduleCatalog(){
+     if(queued)return;
+     queued=true;
+     requestAnimationFrame(()=>{queued=false;catalog()});
+   }
+   scheduleCatalog();
+   window.addEventListener('vk-archive',scheduleCatalog);
+   window.addEventListener('vk-ready',scheduleCatalog);
+   window.addEventListener('vk-content',scheduleCatalog);
    if(!docs.length)fetch('data/materiale.json').then(r=>r.json()).then(d=>{docs=d;catalog();}).catch(()=>{});
  }
 

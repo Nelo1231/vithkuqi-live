@@ -14,4 +14,8 @@
 }
 .vk-clouds .vk-bank,.vk-clouds canvas{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none!important}
 
+#pageWeather,.vk-rims{position:fixed;inset:0;pointer-events:none!important;width:100%;height:100%;overflow:hidden;z-index:73}
+#pageWeather{opacity:.74}
+body.lock #pageWeather{z-index:302;opacity:.52}
+.vk-rims{z-index:305}
 #familyWeather{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3;opacity:.78}

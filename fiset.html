@@ -8,15 +8,15 @@
 <meta name="referrer" content="no-referrer">
 <title>Fiset e Vithkuqit · Pemët familjare · Vithkuqi___</title>
 <link rel="icon" href="assets/img/vithkuq.svg">
-<link rel="stylesheet" href="assets/css/fiset.css">
+<link rel="stylesheet" href="assets/css/fiset.css?v=c442b865d87d">
 <link rel="stylesheet" href="assets/css/fluid.css?v=2">
 <script defer src="data/emertimet.js"></script>
 <script defer src="assets/js/emertimet.js"></script>
 <script defer src="data/redaksia/lagjet.js?v=20261219a"></script>
-<script defer src="assets/js/fiset.js"></script>
+<script defer src="assets/js/fiset.js?v=1e1f9ccf8b50"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/icon-192.png">
-<link rel="stylesheet" href="assets/css/rete.css">
+<link rel="stylesheet" href="assets/css/rete.css?v=40fc947a6784">
 <link rel="stylesheet" href="assets/css/lundrimi.css">
 <link rel="stylesheet" href="assets/css/levizja.css">
 <script defer src="assets/js/levizja.js?v=2"></script>
@@ -43,6 +43,13 @@
 <div class="mode"><button id="chart" aria-pressed="true">Pema</button><button id="history" aria-pressed="false">Kronika e brezave</button></div>
 <span id="count" role="status"></span>
 </div>
+<button id="journey" disabled>▷ Udhëtimi i brezave</button>
+<dialog id="story" aria-label="Udhëtimi i brezave">
+<div class="row"><span id="storyClan"></span><button id="storyClose" aria-label="Mbyll">✕</button></div>
+<div id="storyYear"></div><strong id="storyName"></strong>
+<canvas id="lineage" aria-hidden="true"></canvas>
+<div class="row"><button id="playStory">Ⅱ Pauzë</button><input id="seek" type="range" min="0" step="0.01" aria-label="Pozicioni në pemë"></div>
+</dialog>
 <div id="viewport" tabindex="0" aria-label="Pema familjare"><div id="tree"></div></div>
 <div id="connections"></div>
 <p role="status" id="notice"></p>
@@ -92,7 +99,7 @@
 </dialog>
 <script src="assets/js/instalo.js"></script>
 <div id="familyWeather" aria-hidden="true"></div>
-<script src="assets/js/rete.js"></script>
+<script src="assets/js/rete.js?v=6465e31f2289"></script>
 <script src="assets/js/shenja.js"></script>
 </body>
 </html>

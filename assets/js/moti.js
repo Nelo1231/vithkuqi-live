@@ -18,6 +18,7 @@
   sky.setAttribute('aria-hidden','true');
   sky.append(air,canvas);
   document.body.append(sky);
+  let weatherDirection=255;
   let enabled=true, mode='', night=window.VKLight.now().phase==='night', clouds=0, cloudCover=0, sun=75;
   let frame=0, last=0, wind=0, intensity=1, w=0, h=0, depth=0, drops=[], gust=0;
   const wet=()=>['snow','rain','storm'].includes(mode);
@@ -60,7 +61,8 @@
     const ratio=Math.min(devicePixelRatio||1,compact?1.25:2,3840/w,2160/h,Math.sqrt((compact?1100000:4200000)/(w*h)));
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
     ctx.setTransform(ratio,0,0,ratio,0,0);
-    const count=Math.min(compact?225:850,Math.max(compact?48:85,Math.round(w*h*(compact?.7:1)*intensity/(mode==='snow'?3150:2600))));
+    const base=Math.min(compact?112:400,Math.max(42,w*h*(compact?.7:1)/(mode==='snow'?3150:2600)));
+    const count=Math.min(compact?225:850,Math.round(base*intensity));
     drops=Array.from({length:count},()=>({
       x:Math.random()*w,y:Math.random()*h,z:.22+.78*Math.random()**1.65,
       phase:Math.random()*Math.PI*2,flutter:Math.random()+.6,
@@ -303,6 +305,7 @@
       p.y+=dt*speed;
       p.x+=dt*dx;
       // Grimcat e planit të mesëm prekin skajin, ato më afër kalojnë përpara.
+      if(z>.32&&z<.84&&window.VKLand?.(p.x,from,p.y)){p.y=-26;p.x=Math.random()*w;continue}
       if(z>.32&&z<.84)for(const e of ledges){
         if(!e.visible||p.x<e.x||p.x>=e.x+e.W)continue;
         const i=Math.floor(p.x-e.x),y=e.y+e.top[i];
@@ -352,7 +355,7 @@
       const label=settings.querySelector('span');
       if(label)label.textContent=enabled?'Aktiv':'Joaktiv';
     }
-    window.dispatchEvent(new CustomEvent('vk-weather',{detail:{enabled,mode,night,cloudCover}}));
+    window.dispatchEvent(new CustomEvent('vk-weather',{detail:{enabled,mode,night,cloudCover,wind,intensity,direction:weatherDirection}}));
     const on=enabled&&!!mode;
     const visible=!document.body.classList.contains('lock')&&!document.hidden;
     sky.dataset.weather=on?mode:'';
@@ -362,8 +365,8 @@
     air.hidden=!on;
     air.style.animationPlayState=visible?'running':'paused';
     if(on){
-      if(clouds>0)vapour();
-      mist.style.opacity=String(clouds);
+      if(clouds>0&&(!window.VKPrecipitation||mode==='fog'))vapour();
+      mist.style.opacity=String(window.VKPrecipitation&&mode!=='fog'?0:clouds);
       mist.style.animationDuration=Math.max(26,89-wind*2.1)+'s';
       mist.style.animationDirection=gust<0?'reverse':'normal';
       air.style.setProperty('--sun',sun+'%');
@@ -406,9 +409,10 @@
     const rain=c.rain>0||c.showers>0||code>=51&&code<=67||code>=80&&code<=82;
     night=window.VKLight.now().altitude<0;
     cloudCover=(c.cloud_cover??(code?70:0))/100;
+    weatherDirection=c.wind_direction_10m??255;
     wind=Math.max(0,c.wind_speed_10m||0);
     gust=-Math.sin((c.wind_direction_10m??255)*Math.PI/180)*Math.min(wind,55)*4;
-    intensity=[65,75,82,86,99].includes(code)?1.55:[51,61,71].includes(code)? .68:1;
+    intensity=window.VKPrecipitation?.(c)??1;
     const kind=snow?'snow':code>=95?'storm':rain?'rain':[45,48].includes(code)?'fog':code>=2?'cloud':night?'night':'clear';
     clouds=kind==='fog'? .72:Math.min(.56,Math.max(0,(c.cloud_cover??(code?70:0))*.0056))*(night? .44:1);
     sun=70+Math.max(0,Math.min(1,(Number(c.time?.slice(11,13)||12)-6)/13))*22;
@@ -488,7 +492,7 @@
   }
   snowData(null);
   window.addEventListener('vk-snow-data',e=>snowData(e.detail));
-  let loading=false;
+  let loading=false,received=0;
   async function refresh(){
     if(loading)return;
     loading=true;
@@ -500,7 +504,8 @@
       const current=data.current;
       window.dispatchEvent(new CustomEvent('vk-snow-data',{detail:data}));
       weather(current);
-      try{localStorage.setItem('vkLastWeather',JSON.stringify({at:Date.now(),current,hourly:data.hourly}));}catch{}
+      received=Date.now();
+      try{localStorage.setItem('vkLastWeather',JSON.stringify({at:received,current,hourly:data.hourly}));}catch{}
     }catch{
       try{
         const previous=JSON.parse(localStorage.getItem('vkLastWeather'));
@@ -524,7 +529,11 @@
   if(settings)settings.onclick=change;
   addEventListener('storage',e=>{if(e.key==='vkWeather'){enabled=e.newValue!=='off';sync();}});
   new ResizeObserver(resize).observe(sky);
-  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+  let locked=document.body.classList.contains('lock');
+  new MutationObserver(()=>{
+    const next=document.body.classList.contains('lock');
+    if(locked!==next){locked=next;sync()}
+  }).observe(document.body,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',sync);
   motion.addEventListener('change',sync);
   resize();
@@ -541,20 +550,24 @@
         refresh();
       }
     };
-    let cached=false;
-    try{
-      const saved=JSON.parse(localStorage.getItem('vkLastWeather'));
-      const age=Date.now()-saved.at;
-      if(age>=0&&age<15*60*1000){
+    function applySaved(){
+      const saved=window.VKFreshWeather?.();
+      if(!saved)return false;
+      if(saved.at>received){
+        received=saved.at;
         weather(saved.current);
         snowData(saved.current.time?.startsWith(localDay()+'T')?saved:null);
-        cached=true;
       }
-    }catch{}
-    const initial=refresh();
+      return true;
+    }
+    const cached=applySaved();
+    const initial=cached?Promise.resolve():refresh();
+    const update=()=>{if(!document.hidden&&!applySaved())refresh()};
+    addEventListener('storage',e=>{if(e.key==='vkLastWeather')applySaved()});
+    document.addEventListener('visibilitychange',update);
     // Pa matje të ruajtur, mos e blloko faqen në një rrjet të ngadaltë.
-    if(enabled&&!cached)window.VKWeatherReady=Promise.race([initial,new Promise(done=>setTimeout(done,1000))]);
-    setInterval(refresh,15*60*1000);addEventListener('online',refresh);
+    if(enabled&&!cached)window.VKWeatherReady=Promise.race([initial,new Promise(done=>setTimeout(done,280))]);
+    setInterval(update,60000);addEventListener('online',update);
     setInterval(checkDate,60000);
     document.addEventListener('visibilitychange',checkDate);
   }

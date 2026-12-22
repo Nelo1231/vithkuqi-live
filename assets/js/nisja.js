@@ -24,7 +24,14 @@
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
     return fetch(forecast,{signal:controller.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(timer));
   };
-  if(!['nate','diell','re','shi','bore','stuhi','mjegull'].includes(params.get('moti'))){
+  window.VKFreshWeather=()=>{
+    try{
+      const saved=JSON.parse(localStorage.getItem('vkLastWeather')),age=Date.now()-saved.at;
+      if(age>=0&&age<900000&&saved.hourly&&Number.isFinite(saved.current?.temperature_2m)&&Number.isFinite(saved.current.weather_code))return saved;
+    }catch{}
+    return null;
+  };
+  if(!window.VKFreshWeather()&&!['nate','diell','re','shi','bore','stuhi','mjegull'].includes(params.get('moti'))){
     window.VKFirstWeather=window.VKForecast();
   }
   const fonts=document.getElementById('vkFonts');

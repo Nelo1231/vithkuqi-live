@@ -341,17 +341,23 @@
     }
 
     const els = slides.map((sl, i) => {
-      const lazy = i||inCard ? 'loading="lazy" decoding="async"' : '';
+      const lazy = i||inCard ? 'loading="lazy"' : '';
+      // Kartela merr miniaturën. Kinemaja dhe lexuesi përdorin origjinalet.
+      const picture=(extra='')=>{
+        const source=i===0&&inCard&&p.thumb?.startsWith('media/mini/')?p.thumb:sl.s||p.thumb;
+        const tag=imgTag(source,cls,p.title,lazy+extra);
+        return i&&inCard?tag.replace(' src="',' data-slide-src="'):tag;
+      };
       if (sl.t === 'vid' && sl.v) {
         if (inCard) {
-          return `<div class="vkig-mwrap" style="flex:0 0 100%;width:100%;scroll-snap-align:center">${imgTag(sl.s || p.thumb, cls, p.title, lazy)}<span class="vkig-play">▶</span></div>`;
+          return `<div class="vkig-mwrap" style="flex:0 0 100%;width:100%;scroll-snap-align:center">${picture()}<span class="vkig-play">▶</span></div>`;
         }
         return `<div class="vkig-slide-v"><video class="${cls}" src="${esc(sl.v)}" ${sl.s ? `poster="${esc(sl.s)}"` : ''} controls controlslist="nodownload" playsinline preload="metadata"></video></div>`;
       }
       if (sl.t === 'vid' && sl.yt && !inCard) {
         return `<div class="vkig-player vkig-player--yt" data-vkig-play="${esc(sl.yt)}">${sl.s ? imgTag(sl.s, 'vkig-player__cover', p.title, ytAlt(sl.s)) : ''}<button type="button" class="vkig-player__btn" aria-label="Luaj videon">▶</button></div>`;
       }
-      return imgTag(sl.s, cls, p.title, `${lazy} data-cinema-open="${esc(p.id)}" data-cinema-idx="${i}" style="cursor:zoom-in"`);
+      return picture(` data-cinema-open="${esc(p.id)}" data-cinema-idx="${i}" style="cursor:zoom-in"`);
     });
 
     if (els.length === 1) return els[0];
@@ -363,11 +369,19 @@
       </div></div>`;
   }
 
+  function revealSlide(g,i){
+    const slide=g.children[i];
+    const im=slide?.matches('img')?slide:slide?.querySelector('img');
+    if(im?.dataset.slideSrc){im.src=im.dataset.slideSrc;delete im.dataset.slideSrc;}
+  }
   document.addEventListener('scroll', e => {
     const g = e.target;
     if (!g.matches?.('.vk-album .vkig-gal')) return;
     const n = g.children.length;
     const current = Math.min(n, 1 + Math.round(g.scrollLeft / (g.clientWidth + 8)));
+    const position=g.scrollLeft/(g.clientWidth+8);
+    revealSlide(g,Math.floor(position));
+    revealSlide(g,Math.ceil(position));
     const sp = g.parentElement.querySelector('.vk-controls span');
     if (sp) sp.textContent = current + ' / ' + n;
   }, true);
@@ -857,7 +871,9 @@
       e.preventDefault(); e.stopPropagation();
       const g = el.closest('.vk-album').querySelector('.vkig-gal');
       const i = Math.round(g.scrollLeft / (g.clientWidth + 8)), n = g.children.length;
-      g.scrollTo({ left: ((i + Number(el.dataset.step) + n) % n) * (g.clientWidth + 8), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      const target=(i + Number(el.dataset.step) + n) % n;
+      revealSlide(g,target);
+      g.scrollTo({ left: target * (g.clientWidth + 8), behavior: Math.abs(target-i)>1||matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       return;
     }
     if ((el = t.closest('[data-cinema-open]'))) {
@@ -978,7 +994,10 @@
   }
 
   function inject() {
-    if(window.VKPages.key&&window.VKPages.key!=='lajme'&&!isAdmin())return;
+    if(window.VKPages.key&&window.VKPages.key!=='lajme'&&!isAdmin()){
+      window.dispatchEvent(new Event('vk-archive'));
+      return;
+    }
     const liveCount = list.filter(p => !p.scheduled).length;
     const stat = $('#statPosts'); if (stat) { stat.dataset.vkigCount = '1'; stat.dataset.count = liveCount; stat.textContent = liveCount; }
 
@@ -1040,7 +1059,7 @@
 
   const posts = window.vkLocalData
     ? Promise.resolve(window.vkLocalData.postime)
-    : fetch('data/postime.json', { cache: 'no-cache' })
+    : fetch('data/postime.json', {cache:'no-cache',priority:!window.VKPages.key||window.VKPages.key==='lajme'?'auto':'low'})
         .then(r => r.ok ? r.json() : []).catch(() => []);
   const allowed=p=>p.lloji==='ig' && ((p.imja===true && p.burimi==='@vithkuqi___')||p.coauthors?.some?.(name=>name==='vithkuqi___'));
   function openSharedPost() {
