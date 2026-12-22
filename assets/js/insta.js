@@ -315,13 +315,106 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>
     </button>`;
   }
+  // Albumet përdorin vetëm postimet publike të ngarkuara në arkiv.
+  const cleanName=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const locations={
+    'grekasi':['grekas','grekasi','grekasit','krekas'],'saraqi':['saraq','saraqi','saraqit'],'dukasi':['dukas','dukasi','dukasit'],
+    'kisha e kryeengjejve mikael dhe gabriel':['kryeengjejve','kryeengjej','shen mehilli','kryeengjellit'],
+    'kisha e shen marise':['shen marise','fjetjes se hyjlindeses','zonja e madhe'],
+    'kisha e ungjillezimit':['ungjillezimit','ungjillizimit','vangjelizmoi'],
+    'kisha e anargjendeve kozma dhe damian':['anargjendeve','kozma dhe damian'],
+    'manastiri i apostujve pjeter dhe pavel':['pjeter dhe pavel','pjeter dhe pavli','pjetrit dhe pavlit','manastiri i shen pjetrit','apostujve pjeter'],
+    'manastiri i shen nikolles':['kisha e shen nikolles','manastiri i shen nikolles','manastirit te shen nikolles'],
+    'kisha e shen nikodhimit':['shen nikodhimit','shen nikodhimi'],
+    'kisha e shen parashqevise':['shen parashqevise','shen e premtja'],
+    'vangjush mio':['vangjush mio','vangjush mios','vangjush mion'],
+    'naum panajot bredhi veqilharxhi':['naum veqilharxhi','naum veqilharxhit','naum bredhi','veqilharxhi'],
+    'spiro risto dine':['spiro dine','spiro dines']
+  };
+  const versions={'C-ktRGLsge9':'Origjinale · 1930','C-ks6IBsz_e':'Të ngjyrosura · 1930','C-qgf6aOwYR':'Arkivi i Mios · 1930–35','DA8RyMqO8s3':'Arkivi i Mios · 1930–35'};
+  function related(name,category){
+    if(V.sectionStatus('lajme')!=='Publikuar')return [];
+    const key=cleanName(name);
+    const phrase=key.replace(/^(kisha e |manastiri i )/,'');
+    const terms=locations[key]||[phrase];
+    const links=[],seen=new Set();
+    const tagged=new Set((category==='figure'?V.visibleItems('figures').find(f=>f.name===name)?.photos||[]:[]).map(ph=>typeof ph==='string'?ph:ph.src));
+    for(const p of list){
+      if(!publicPost(p))continue;
+      const cap=String(p.caption||'').split('#')[0];
+      const pieces=cap.split(/(?:^|\n)\s*(?:foto\s*)?(\d{1,2})[.\-)]\s*/i);
+      const bySlide=pieces.length>=5&&/foto\s*1|afresk/i.test(cap);
+      const whole=cleanName([p.place,p.customTitle,pieces[0]].join(' '));
+      const matches=text=>terms.some(k=>k.length>=4&&(' '+text+' ').includes(' '+k+' '));
+      const explicit=cleanName(p.place)===key;
+      const direct=explicit||matches(whole);
+      if(!direct&&!bySlide&&!tagged.size)continue;
+      const slides=slidesOf(p);
+      slides.forEach((s,index)=>{
+        const n=pieces.indexOf(String(index+1));
+        const part=bySlide&&n>0?pieces[n+1]:'';
+        if(!explicit&&bySlide&&category!=='figure'&&!matches(cleanName(part)))return;
+        if(!direct&&!matches(cleanName(part))&&!tagged.has(s.s))return;
+        const src=s.v||s.s;if(!src||seen.has(src))return;
+        seen.add(src);
+        links.push({...s,post:p,index,caption:part?.trim().split('\n')[0]||p.title,version:versions[p.id]||''});
+      });
+    }
+    return links;
+  }
+  function fillAlbum(box){
+    const links=related(box.dataset.album,box.dataset.subject);
+    box.replaceChildren();box.hidden=!links.length;
+    for(const img of box.parentElement.querySelectorAll(':scope > .vk-place-gallery figure img')){
+      img.closest('figure').hidden=links.some(s=>s.s===img.getAttribute('src'));
+    }
+    if(!links.length)return;
+    const title=document.createElement('h3');
+    title.textContent='Nga arkivi · '+links.length;
+    const grid=document.createElement('div');grid.className='archive-photos';
+    const more=document.createElement('button');more.type='button';more.className='btn btn--ghost btn--sm';
+    box.append(title,grid,more);
+    let count=0;
+    function draw(){
+      for(const s of links.slice(count,count+6)){
+        const i=count++,button=document.createElement('button');
+        button.type='button';button.title=s.caption;
+        const image=document.createElement('img');image.loading='lazy';image.decoding='async';image.alt=s.caption;
+        image.src=s.index===0&&s.post.thumb?.startsWith('media/mini/')?s.post.thumb:s.s;
+        const label=document.createElement('span');label.textContent=(s.v?'▶ ':'')+(s.version||s.caption);
+        button.append(image,label);grid.append(button);
+        button.onclick=()=>{
+          const dlg=box.closest('dialog[open]');
+          if(dlg){
+            const top=dlg.querySelector('.vk-place-list').scrollTop;
+            dlg.dataset.albumOpen='1';dlg.close();
+            window.addEventListener('vk-album-close',()=>{
+              if(!dlg.isConnected)return;
+              dlg.showModal();dlg.querySelector('.vk-place-list').scrollTop=top;
+              button.focus({preventScroll:true});
+            },{once:true});
+          }
+          openCinema(s.post.id,i,null,links);
+        };
+      }
+      more.hidden=count===links.length;
+      more.textContent='Shiko më shumë · '+(links.length-count);
+    }
+    more.onclick=draw;draw();
+  }
+  function refreshAlbums(){document.querySelectorAll('[data-album][data-subject]').forEach(fillAlbum)}
+  window.VKFillAlbum=fillAlbum;
+  addEventListener('vk-archive',refreshAlbums);
+  refreshAlbums();
+
   function sharePost(button) {
     const cinema=button.id==='cinemaShare';
-    const p=cinema ? cin.pool[cin.postIdx] : list.find(item=>item.id===button.dataset.vkigShare);
+    const entry=cinema&&cin.album?.[cin.slideIdx];
+    const p=cinema ? entry?.post||cin.pool[cin.postIdx] : list.find(item=>item.id===button.dataset.vkigShare);
     if (!publicPost(p)) return;
     const album=button.closest('article')?.querySelector('.vkig-gal');
     const slides=slidesOf(p);
-    const index=cinema ? cin.slideIdx : album ? Math.round(album.scrollLeft/(album.clientWidth+8)) : 0;
+    const index=cinema ? entry?.index??cin.slideIdx : album ? Math.round(album.scrollLeft/(album.clientWidth+8)) : 0;
     const slide=slides[index] ? index : 0;
     if (!window.VKShare?.open) return V.toast('Shpërndarja nuk u ngarkua.');
     window.VKShare.open({kind:'post',id:p.id,title:p.title,image:slides[slide]?.s||'',video:slides[slide]?.v||'',slide,original:p.url});
@@ -436,6 +529,7 @@
     if(view?.querySelector('iframe'))stopCinemaMedia();
     else setTimeout(()=>{if(!cin.open&&view?.firstElementChild===shown)stopCinemaMedia()},320);
     cin.open = false;
+    if(cin.album){cin.album=null;window.dispatchEvent(new Event('vk-album-close'))}
     el.classList.remove('open'); el.setAttribute('aria-hidden', 'true');
     if (document.fullscreenElement) { try { document.exitFullscreen(); } catch {} }
     if (!$('#modal')?.classList.contains('open')) document.body.classList.remove('lock');
@@ -443,8 +537,8 @@
   window.vkCloseCinema = closeCinema;
 
   function renderCinema() {
-    const p = cin.pool[cin.postIdx]; if (!p) return;
-    const slides = slidesOf(p);
+    const p = cin.album?.[cin.slideIdx]?.post||cin.pool[cin.postIdx]; if (!p) return;
+    const slides = cin.album||slidesOf(p);
     if (!slides.length) return;
     const multi = slides.length > 1;
     cin.slideIdx = Math.max(0, Math.min(slides.length - 1, cin.slideIdx));
@@ -453,7 +547,7 @@
 
     stopCinemaMedia();
     $('#cinemaTag').textContent = `${p.category || 'Kronikë'}${p.date ? ' · ' + p.date : ''}`;
-    $('#cinemaTitle').textContent = p.title;
+    $('#cinemaTitle').textContent = cin.album?[sl.version,sl.caption].filter(Boolean).join(' · '):p.title;
     $('#cinemaShare').hidden=!publicPost(p);
     const cnt = $('#cinemaCount');
     cnt.hidden = !multi;
@@ -523,7 +617,7 @@
 
   function stepCinema(dir) {
     const p = cin.pool[cin.postIdx]; if (!p) return;
-    const slides = slidesOf(p);
+    const slides = cin.album||slidesOf(p);
     if (slides.length <= 1) return; // Nuk kalon në postim tjetër — lëviz vetëm brenda këtij postimi
     cin.slideIdx = (cin.slideIdx + dir + slides.length) % slides.length;
     renderCinema();
@@ -594,7 +688,7 @@
     const film = filteredList.find(p=>p.id==='DJWiQeWBVzn'&&p.is_video) || filteredList.find(p=>!p.manual&&p.is_video);
     if (film) openCinema(film.id,0,filteredList.filter(p=>!p.manual&&p.is_video));
   });
-  function openCinema(postId, slideIdx = 0, customPool = null) {
+  function openCinema(postId, slideIdx = 0, customPool = null, album=null) {
     wireCinema();
     const p = find(postId); if (!p) return;
     const pool = (customPool && customPool.length ? customPool : list.filter(x => slidesOf(x).length > 0));
@@ -602,7 +696,8 @@
     cin.pool = idx >= 0 ? pool : [p, ...pool];
     cin.postIdx = idx >= 0 ? idx : 0;
     cin.slideIdx = slideIdx || 0;
-    const source=slidesOf(p)[cin.slideIdx]?.v;
+    cin.album=album;
+    const source=(album||slidesOf(p))[cin.slideIdx]?.v;
     const players=$$('#modal video');
     underlying=players.find(v=>v.getAttribute('src')===source);
     players.forEach(v=>v.pause());

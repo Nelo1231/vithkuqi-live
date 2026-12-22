@@ -1,4 +1,11 @@
 /* Fletët e vendeve */
+[data-album][hidden]{display:none!important}
+[data-album]{margin:24px 0;min-width:0}
+.archive-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+[data-album] .archive-photos button{display:block;width:100%;min-width:0;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:16px;color:var(--text);background:var(--bg2);text-align:left;cursor:pointer}
+.archive-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.archive-photos span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:10px;font:600 13px/1.4 var(--sans);white-space:normal;overflow-wrap:anywhere}
+@media(max-width:580px){.archive-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 html:has(.vk-places[open]) { overflow:hidden }
 dialog.vk-places {
   position:fixed; inset:0; margin:auto; width:min(94vw,760px); max-width:none;

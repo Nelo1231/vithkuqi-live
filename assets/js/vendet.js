@@ -50,7 +50,7 @@
       const post=src.match(/(?:^|\/)foto\/([\w-]{11})(?:_slide_\d+)?\./);
       return !post || !blocked.has(post[1]);
     };
-    const docs=(db.materials||[]).filter(visible);
+    const docs=window.VK.visibleItems('materials').filter(visible);
     const list=[];
     for(const p of items.values()) {
       if(p.cat!==category || !visible(p))continue;
@@ -61,6 +61,7 @@
       if(church?.cover)p.images.push({src:church.cover,caption:p.name});
       p.images=p.images.filter(safePhoto);
       p.document=p.slug && ['poster-','broshure-'].map(prefix=>docs.find(m=>m.id===prefix+p.slug && m.tekst)).find(Boolean);
+      if(!p.document&&/Shën (Athanasit|Kostandinit|Nikodhimit|Parashqevisë|Pandeleimonit)|Profetit Ilia/i.test(p.name))p.document=docs.find(m=>m.id==='poster-kishat-e-tjera');
       p.text=[p.history,church?.description||church?.short,p.notes].filter(Boolean);
       p.label=p.name==='Nasto Kroi'?'Kroi i Nastos':p.name;
       list.push(p);
@@ -76,7 +77,7 @@
     for(const p of list) {
       if(!p.document)continue;
       const sections=docs.find(d=>d.id===p.document.tekst)?.tekst;
-      const i=sections?.sq?.findIndex(s=>s.h==='Historiku');
+      const i=sections?.sq?.findIndex(s=>s.h==='Historiku'||norm(s.h)===norm(p.name));
       if(i>=0) {
         const section=document.documentElement.lang==='en' && sections.en?.[i] || sections.sq[i];
         p.text.push(...section.p);
@@ -88,7 +89,7 @@
     const actions=tag(box,'nav','','vk-place-actions');
     tag(actions,'a','Shiko në hartë ↗').href=mapLink(p.cat,p.name);
     if(p.cat==='Lagje')tag(actions,'a','Pemët familjare ↗').href='fiset.html?lagjja='+encodeURIComponent(p.name);
-    if(p.document)tag(actions,'a','Lexo dokumentin ↗').href='index.html?faqja=materiale&id='+encodeURIComponent(p.document.id);
+    if(p.document)tag(actions,'a','Lexo dokumentin ↗').href='index.html?faqja=materiale&lloji=materials&id='+encodeURIComponent(p.document.id);
     if(p.xy?.every(Number.isFinite))tag(box,'small',p.xy[1].toFixed(5)+'° N · '+p.xy[0].toFixed(5)+'° E').translate=false;
     if(p.images.length) {
       const gallery=tag(box,'div','','vk-place-gallery');
@@ -101,6 +102,9 @@
         if(photo.caption && photo.caption!==p.label)tag(fig,'figcaption',photo.caption);
       }
     }
+    const album=tag(box,'div');
+    album.dataset.album=p.name;album.dataset.subject=p.cat;album.hidden=true;
+    window.VKFillAlbum?.(album);
     const story=tag(box,'div');
     const paint=()=>{
       story.replaceChildren();
@@ -173,7 +177,7 @@
     q.oninput=()=>search(true);
     if(era)era.onchange=()=>search(true);
     search(false);
-    dlg.onclose=()=>dlg.remove();
+    dlg.onclose=()=>{if(dlg.dataset.albumOpen){delete dlg.dataset.albumOpen;return}dlg.remove()};
     dlg.showModal();
     histories(list,db).then(()=>{
       if(!dlg.isConnected)return;

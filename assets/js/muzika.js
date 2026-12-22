@@ -137,7 +137,11 @@
   }
   function render(){
     const hasTracks=records().length>0;
-    if(!hasTracks){query='';more=false;}
+    if(!hasTracks){
+      query='';more=false;
+      if(root.dataset.emptyFor===String(admin())&&root.querySelector('.muz-empty'))return;
+    }
+    root.dataset.emptyFor=hasTracks?'':String(admin());
     root.setAttribute('aria-labelledby','musicTitle');
     root.innerHTML='<div class="sec__head sec__head--row"><h2 id="musicTitle" class="sec__title">Muzika e Vithkuqit</h2>'+
       (admin()?'<div class="admin-x"><button type="button" data-aedit="music">+ Shto këngë</button></div>':'')+

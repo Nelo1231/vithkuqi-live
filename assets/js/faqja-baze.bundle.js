@@ -799,6 +799,7 @@ function embed(src, poster) {
 const modal = $('#modal');
 function openModal(html, cls = '') {
   $('#modalBody').innerHTML = html;
+  $('#modalBody').querySelectorAll('[data-album][data-subject]').forEach(el=>window.VKFillAlbum?.(el));
   modal.classList.toggle('wide', cls === 'wide');
   modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('lock');
@@ -1010,11 +1011,12 @@ function churchDetail(c) {
   return `<div class="modal__hero"><img src="${img(c.cover, c.id, '')}" alt=""></div>
     <div class="meta">${c.year ? `<span data-bind="year">${esc(c.year)}</span>` : ''}</div>
     <h2 translate="no" data-bind="name">${esc(c.name)}</h2><div class="prose" data-bind="description">${paras(c.description || c.short)}</div>
+    <div data-album="${esc(c.name)}" data-subject="church" hidden></div>
     ${churchSrc(c) ? `<button class="btn btn--primary" data-viewer="${c.id}"><span>Hap prezantimin 3D</span><i>◉</i></button>` : '<p class="fine">Prezantimi do shtohet së shpejti.</p>'}`;
 }
 function openChurch(id) {
   const c = (DB.churches || []).find(x => x.id === id); if (!c) return;
-  if (churchSrc(c)) openViewer(c); else openModal(churchDetail(c));
+  openModal(churchDetail(c));
 }
 const TR_CSS = 'iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none!important}body{top:0!important}font{background:none!important;box-shadow:none!important}';
 const TR_SNIPPET_HTML = '<div id="gt" style="display:none"></div>';
@@ -1138,7 +1140,7 @@ async function pdfThumb(src, width = 900) {
 
 // Teksti i strukturuar (SQ + EN) dhe faqet si imazhe të lehta — krijohen nga _burime/ndert_materiale.py
 let matDataP;
-const matData = () => matDataP ||= window.vkLocalData ? Promise.resolve(window.vkLocalData.materiale) : fetch('data/materiale.json?v=' + (DB._published || 2)).then(r => r.ok ? r.json() : []).catch(() => []);
+const matData = () => matDataP ||= window.vkLocalData ? Promise.resolve(window.vkLocalData.materiale) : fetch('data/materiale.json?v=' + (DB._published || 2)+'-21').then(r => r.ok ? r.json() : []).catch(() => []);
 function readHTML(t, lang) {
   const secs = (t && t[lang]) || [];
   if (!secs.length) return '<div class="empty">Teksti nuk është i disponueshëm në këtë gjuhë.</div>';
@@ -1212,7 +1214,7 @@ async function openMaterialLight(m) {
     <div class="pdfv__tabs seg"><button class="on" data-pdftab="txt">📖 Lexo</button>${docs.map(x => `<button data-pdftab="${esc(x.id)}">🖼 ${x.kind === 'Poster' ? 'Posteri' : x.kind === 'Fletëpalosje' ? 'Broshura' : 'Dokumenti'}</button>`).join('')}</div>
     <p class="fine pdfv__hint" hidden>Prek faqen për ta zmadhuar · prek sërish për ta kthyer.</p>
     <div class="pdfv__pages notranslate" translate="no" id="pdfPages" hidden></div>
-    <div class="pdfv__text read" id="pdfText"><div class="pdfv__load"><span></span>Duke përgatitur tekstin…</div></div></div>`, 'wide');
+    <div class="pdfv__text read" id="pdfText"><div class="pdfv__load"><span></span>Duke përgatitur tekstin…</div></div><div data-album="${esc(m.title)}" data-subject="poster" hidden></div></div>`, 'wide');
   const box = $('#pdfPages'), tbox = $('#pdfText');
   const all = await matData();
   const dataOf = x => all.find(y => y.id === x.tekst) || {};
@@ -1333,15 +1335,19 @@ function renderFigures() {
 }
 function figureDetail(f) {
   const isNaum = f && (f.id === 'fg-naum' || /veqilharxhi/i.test(f.name || ''));
-  const matBtns = (f.materials || []).map(id => { const m = (DB.materials || []).find(x => x.id === id); return m ? `<button class="btn btn--ghost btn--sm" data-matview="${esc(m.id)}"><span>📖 Lexo ${matSibs(m).length > 1 ? 'posterin & broshurën' : m.kind === 'Poster' ? 'posterin' : 'broshurën'}</span></button>` : ''; }).join('');
+  const matBtns = [...new Set([...(f.materials||[]),...(isNaum?['poster-shoqata-naum-veqilharxhi']:[])])].map(id => { const m = visibleItems('materials').find(x => x.id === id); return m ? `<button class="btn btn--ghost btn--sm" data-matview="${esc(m.id)}"><span>📖 ${id==='poster-shoqata-naum-veqilharxhi'?'Posteri i shoqatës':matSibs(m).length > 1 ? 'posterin & broshurën' : m.kind === 'Poster' ? 'posterin' : 'broshurën'}</span></button>` : ''; }).join('');
   const evBtns = isNaum ? `<button type="button" class="btn btn--primary btn--sm" data-open-evetari="book"><span>📖 Shfleto Ëvetarin (1844)</span><i>→</i></button><button type="button" class="btn btn--ghost btn--sm" data-open-evetari="preface"><span>📜 Parathënia e Naumit</span></button>` : '';
-  const extraPhotos = Array.isArray(f.photos) && f.photos.length ? `<div class="figd__photos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:18px 0">${f.photos.map(ph => `<a href="${esc(typeof ph === 'string' ? ph : ph.src)}" target="_blank" rel="noopener" style="display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)"><img src="${esc(typeof ph === 'string' ? ph : ph.src)}" alt="${esc((typeof ph === 'object' && ph.caption) || f.name)}" loading="lazy" style="width:100%;height:140px;object-fit:cover;display:block">${typeof ph === 'object' && ph.caption ? `<small style="display:block;padding:6px 8px;font-size:11.5px;color:var(--mute)">${esc(ph.caption)}</small>` : ''}</a>`).join('')}</div>` : '';
-  return `<div class="figd">${f.portrait ? `<img class="figd__img" src="${esc(f.portrait)}" alt="${esc(f.name)}">` : ''}
+  const sourced=f.portraitSource&&/^https:\/\//.test(f.portraitSource)&&f.portrait===window.VK_DATA.figures.find(row=>row.id===f.id)?.portrait;
+  const extras=(f.photos||[]).filter(ph=>(typeof ph==='string'?ph:ph.src)!==f.portrait&&!/^media\/(foto|mini)\//.test(typeof ph==='string'?ph:ph.src));
+  const extraPhotos = extras.length ? `<div class="figd__photos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:18px 0">${extras.map(ph => `<a href="${esc(typeof ph === 'string' ? ph : ph.src)}" target="_blank" rel="noopener" style="display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)"><img src="${esc(typeof ph === 'string' ? ph : ph.src)}" alt="${esc((typeof ph === 'object' && ph.caption) || f.name)}" loading="lazy" style="width:100%;height:140px;object-fit:cover;display:block">${typeof ph === 'object' && ph.caption ? `<small style="display:block;padding:6px 8px;font-size:11.5px;color:var(--mute)">${esc(ph.caption)}</small>` : ''}</a>`).join('')}</div>` : '';
+  return `<div class="figd">${f.portrait ? `<img class="figd__img" style="object-fit:contain" src="${esc(f.portrait)}" alt="${esc(sourced?f.portraitCaption:f.name)}">` : ''}
     <div><span class="tag" data-bind="category">${esc(f.category || '')}</span>
     <h2 translate="no" data-bind="name">${esc(f.name)}</h2>
     <div class="meta"><span>${esc(f.activeYears?f.activeYears+(f.died?' · Vdiq më '+f.died:''):[f.born,f.died].filter(Boolean).join(' – '))}</span>${f.role ? `<span><span data-bind="role">${esc(f.role)}</span></span>` : ''}</div>
+    ${sourced?`<p class="figure-credit"><a href="${esc(f.portraitSource)}" target="_blank" rel="noopener noreferrer">${esc(f.portraitCaption)} ↗</a></p>`:""}
     ${f.quote ? `<blockquote class="figd__quote" data-bind="quote">“${esc(f.quote)}”</blockquote>` : ''}</div></div>
     <div class="prose" data-bind="bio">${paras(f.bio || f.short)}</div>
+    <div data-album="${esc(f.name)}" data-subject="figure" hidden></div>
     ${extraPhotos}
     ${f.credit?'<p class="figure-credit">'+esc(f.credit)+'</p>':''}
     ${f.sources?.length?`<div class="reference-list"><strong>Burime</strong>${f.sources.filter(x=>/^https:\/\//i.test(x.url)).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)} ↗</a>`).join('')}</div>`:''}
@@ -2415,6 +2421,7 @@ async function boot() {
         const w = freshById.get(f.id);
         if (!w) return f;
         const updated = {...w,...f};
+        if(w.portraitSource&&!f.portrait&&!f.portraitSource)updated.portrait=w.portrait;
         if(['fg-jakovi','fg-nikodhimi'].includes(f.id)&&f.portrait===w.photos?.[0]?.src)updated.portrait=w.portrait;
         if (retired[f.id] && f.portrait === retired[f.id]) {
           updated.portrait = w.portrait;
@@ -2815,7 +2822,11 @@ boot();
   }
   function render(){
     const hasTracks=records().length>0;
-    if(!hasTracks){query='';more=false;}
+    if(!hasTracks){
+      query='';more=false;
+      if(root.dataset.emptyFor===String(admin())&&root.querySelector('.muz-empty'))return;
+    }
+    root.dataset.emptyFor=hasTracks?'':String(admin());
     root.setAttribute('aria-labelledby','musicTitle');
     root.innerHTML='<div class="sec__head sec__head--row"><h2 id="musicTitle" class="sec__title">Muzika e Vithkuqit</h2>'+
       (admin()?'<div class="admin-x"><button type="button" data-aedit="music">+ Shto këngë</button></div>':'')+
