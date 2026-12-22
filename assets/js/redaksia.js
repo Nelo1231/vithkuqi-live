@@ -62,6 +62,8 @@
     return copy;
   }
 
+  // Ruaj kopjen fillestare të data.js para bashkimit lokal, që hyrja live admini ta krahasojë saktë me GitHub-in.
+  const rawData = JSON.stringify(window.VK_DATA);
   merge(window.VK_DATA);
-  window.VKEditorial = {merge,atlas,fingerprint};
+  window.VKEditorial = {merge,atlas,fingerprint,rawData};
 })();

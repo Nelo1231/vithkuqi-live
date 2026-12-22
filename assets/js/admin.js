@@ -1327,7 +1327,8 @@ async function liveBase() {
   const blob = await ghApi(`/git/blobs/${f.sha}`);
   const txt = fromB64(blob.content), at = txt.indexOf('window.VK_DATA =');
   const remote = JSON.parse(txt.slice(at + 16).trim().replace(/;\s*$/, ''));
-  if (JSON.stringify(remote) !== JSON.stringify(window.VK_DATA)) throw new Error('Faqja live ka ndryshime më të reja se kjo që ke hapur. Rifresko faqen dhe provo sërish.');
+  const base = window.VKEditorial?.rawData ?? JSON.stringify(window.VK_DATA);
+  if (JSON.stringify(remote) !== base) throw new Error('Faqja live ka ndryshime më të reja se kjo që ke hapur. Rifresko faqen dhe provo sërish.');
   liveSha = f.sha;
 }
 function liveLogin() {
