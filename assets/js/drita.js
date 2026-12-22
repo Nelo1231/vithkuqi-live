@@ -106,6 +106,48 @@
     g.restore();
     return c;
   }
+  // Vetëm qielli i lidhur me skajin e sipërm. Kjo mbron fasadat dhe borën.
+  function coverMask(img){
+    const canvas=document.createElement('canvas');
+    const w=canvas.width=Math.min(1600,img.naturalWidth);
+    const h=canvas.height=Math.max(1,Math.round(w*img.naturalHeight/img.naturalWidth));
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    if(!ctx||w<20||h<20)return null;
+    const limit=Math.ceil(h*.62);
+    ctx.drawImage(img,0,0,w,h);
+    let pixels;
+    try{pixels=ctx.getImageData(0,0,w,limit).data;}catch{return null;}
+    const matte=ctx.createImageData(w,limit);
+    const seen=new Uint8Array(w*limit),queue=new Uint32Array(w*limit);
+    let front=0,end=0;
+    function visit(i){
+      if(seen[i])return;
+      seen[i]=1;
+      const j=i*4,r=pixels[j],g=pixels[j+1],b=pixels[j+2];
+      const blue=b>110&&b-r>16&&b-g>3&&g>b*.47;
+      const cloud=i<w*h*.4&&Math.min(r,g,b)>164&&Math.max(r,g,b)-Math.min(r,g,b)<43;
+      if(pixels[j+3]<128||(!blue&&!cloud))return;
+      matte.data[j+3]=255;queue[end++]=i;
+    }
+    for(let x=0;x<w;x++)visit(x);
+    while(front<end){
+      const i=queue[front++];
+      if(i%w)visit(i-1);
+      if(i%w<w-1)visit(i+1);
+      if(i>=w)visit(i-w);
+      if(i+w<seen.length)visit(i+w);
+    }
+    ctx.clearRect(0,0,w,h);
+    // Pa horizont të dallueshëm ruaj foton, për shembull një ikonë ose një portret.
+    if(end<w*h*.008||end>seen.length*.93)return canvas;
+    ctx.putImageData(matte,0,0);
+    const soft=document.createElement('canvas');
+    soft.width=w;soft.height=h;
+    const out=soft.getContext('2d');
+    out.filter='blur('+Math.max(.7,w/1250)+'px)';
+    out.drawImage(canvas,0,0);
+    return soft;
+  }
   let ridge;
   function render(){
     frame=0;
@@ -120,7 +162,8 @@
     const W=photo.naturalWidth*ratio,H=photo.naturalHeight*ratio;
     const css=getComputedStyle(bg);
     const ox=(w-W)*parseFloat(css.backgroundPositionX)/100,oy=(h-H)*parseFloat(css.backgroundPositionY)/100;
-    if(ridge===undefined)ridge=skyline(photo);
+    if(!scene&&canopy===undefined)canopy=coverMask(photo);
+    if(!canopy&&ridge===undefined)ridge=skyline(photo);
     const night=state.phase==='night';
     const light=ctx.createLinearGradient(0,0,0,h*.38);
     light.addColorStop(0,night?'#01040c':'#253358');
@@ -128,7 +171,7 @@
     light.addColorStop(1,night?'#344963':'#ffd8ac');
     const outline=ctx.createLinearGradient(0,0,0,h*.22);
     outline.addColorStop(0,'#01040c');outline.addColorStop(1,'#01040c00');
-    const masked=mask?.complete&&mask.naturalWidth>0;
+    const masked=!!canopy||(mask?.complete&&mask.naturalWidth>0);
     if(ridge&&!masked){
       ctx.beginPath();ctx.moveTo(ox,oy);
       ridge.forEach((v,i)=>ctx.lineTo(ox+W*i/(ridge.length-1),oy+H*v/100));
@@ -156,11 +199,11 @@
     window.dispatchEvent(new CustomEvent('vk-light',{detail:next}));
   }
   window.VKLight={now,stars,cover(img){
-    photo=img;ridge=undefined;
+    photo=img;ridge=undefined;canopy=undefined;
     const name=decodeURIComponent(img.src.split(/[?#]/)[0].split('/').pop()||'');
     const next=SCENES[name]||null;
     if(next!==scene){
-      scene=next;mask=null;canopy=null;
+      scene=next;mask=null;
       if(scene?.mask){
         const m=window.VKCanopy||new Image();
         m.decoding='async';m.onload=queue;if(!m.src)m.src=scene.mask;mask=m;

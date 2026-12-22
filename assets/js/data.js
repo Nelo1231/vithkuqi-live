@@ -5,6 +5,8 @@ window.VK_DATA = {
     "heroSub": "Fshati që i dha shqipes një alfabet. Tani zëri i tij jeton edhe këtu — lajme, kujtesë, ide dhe investime për të nesërmen.",
     "footer": "Komuniteti online i Vithkuqit — kujtesë, lajme dhe ide për fshatin tonë.",
     "instagram": "https://www.instagram.com/vithkuqi___/",
+    "tiktok": "https://www.tiktok.com/@vithkuqi__",
+    "youtube": "https://youtube.com/@vithkuqi__",
     "logo": "assets/img/logo.webp",
     "heroImage": "assets/img/ballina.webp",
     "email": "",
@@ -971,6 +973,21 @@ window.VK_DATA = {
       "bio": "Stavri Duni (Steve C. Dune) lindi në Vithkuq të Korçës më 1931. I ati, Kostandin Duni, kishte emigruar në SHBA që më 1905 dhe më 1938 familja u bashkua në Amerikë.\n\nNë Shtetet e Bashkuara u bë jurist i njohur, ortak në firmën e njohur ligjore të Nju Jorkut “Cadwalader, Wickersham & Taft”, si dhe anëtar i bordit drejtues të Universitetit Clark.\n\nMe hapjen e Shqipërisë pas vitit 1990 u kthye disa herë në atdhe (1990, 1991, 1995), mbajti leksione juridike në Universitetin e Tiranës dhe ruajti lidhje të ngrohta me vendlindjen Vithkuq deri në ndarjen nga jeta më 27 shkurt 2018.\n\nBurimi: shtypi i diasporës shqiptaro-amerikane (mars 2018).",
       "quote": "",
       "legacy": "Shembull i vithkuqarëve të diasporës në SHBA që arritën majat profesionale pa e harruar vendlindjen.",
+      "credit": ""
+    },
+    {
+      "id": "fg-vaske-kolaci",
+      "name": "Vaskë Kolaci",
+      "born": "1934",
+      "died": "",
+      "year": 1934,
+      "category": "Artistë",
+      "role": "Violinist dhe mësues muzike",
+      "portrait": "",
+      "short": "Violinist dhe mësues muzike, i lindur më 1934. Mësimet e para të violinës i mori nga Iro Filipidhou (Cico).",
+      "bio": "Vaskë Kolaci lindi më 1934. Mësimet e para të violinës i mori nga Iro Filipidhou (Cico). Më pas vijoi studimet si nxënës i jashtëm në Liceun Artistik në Tiranë.\n\nSi violinist dhe mësues muzike, Kolaci përmendet në kujtimet e nxënësve të tij për mësimet e violinës.",
+      "quote": "",
+      "legacy": "",
       "credit": ""
     },
     {

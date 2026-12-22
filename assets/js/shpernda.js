@@ -8,27 +8,33 @@
     return '<button type="button" class="btn btn--ghost btn--sm vk-share" data-share="'+esc(title||'Vithkuqi___')+'" data-kind="'+esc(kind)+'" data-ref="'+esc(id)+'">'+send+'<span>Shpërndaje</span></button>';
   }
   function publicURL({kind,id,slide,original}){
+    let base=location.href;
+    try{
+      const site=new URL(window.VK?.DB?.settings?.publicSite);
+      if(site.protocol==='https:'&&!site.username&&!site.password)base=site.origin+'/';
+    }catch{}
+    const target=new URL(base);
     if(kind==='reference'){
       const el=document.getElementById(id);
       if(!el?.matches('#readingGrid .ref-card'))return '';
-      if(location.protocol==='https:'&&document.querySelector('meta[name="vk-public"]')){
-        const link=new URL('index.html?faqja=artikuj',location.href);
+      if(target.protocol==='https:'&&document.querySelector('meta[name="vk-public"]')){
+        const link=new URL('index.html?faqja=artikuj',base);
         link.hash=id;
         return link.href;
       }
       return el.querySelector('a[href^="https://"]')?.href||'';
     }
     // Mos dërgo skedarë lokalë, parametra të panelit apo adresën e serverit të provës.
-    const host=location.hostname;
-    if(location.protocol==='https:'&&!/^(localhost$|.*\.localhost$|.*\.local$|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[)/i.test(host)){
-      const u=new URL('index.html',location.href);
+    const host=target.hostname;
+    if(target.protocol==='https:'&&!/^(localhost$|.*\.localhost$|.*\.local$|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[)/i.test(host)){
+      const u=new URL('./',base);
       if(id&&(kind==='post'||groups.includes(kind))){
         u.searchParams.set('lloji',kind);u.searchParams.set('id',id);
         if(kind==='post'&&Number.isInteger(slide)&&slide>=0)u.searchParams.set('foto',slide);
       }
       return u.href;
     }
-    return instagramURL(original);
+    return '';
   }
   function instagramURL(original){
     try{

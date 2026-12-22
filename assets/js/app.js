@@ -137,10 +137,13 @@ function isSampleItem(x, col = '') {
 }
 const isScheduledFuture = x => !!(x && x.publishAt && new Date(x.publishAt).getTime() > Date.now());
 const fmtSched = s => { if (!s) return ''; const d = new Date(s); if (isNaN(d)) return esc(s); return `${d.getDate()} ${MONTHS[d.getMonth()]} · ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const sectionCollections = {lajme:['news','media'],artikuj:['books','articles'],kishat:['churches'],materiale:['materials'],alfabeti:[],figurat:['figures'],sot:['daily'],muzika:['music'],fjalori:['words'],diaspora:['diaspora'],investime:['investments','ledger'],promovim:['promos']};
 const sectionStatus = id => id==='muzeu' ? (DB.settings?.museumStatus || 'Publikuar') :
-  id==='forumi' ? (DB.settings?.forumStatus || 'Fshehur') : 'Publikuar';
+  id==='forumi' ? (DB.settings?.forumStatus || 'Fshehur') :
+  ['Publikuar','Fshehur','Së shpejti'].includes(DB.settings?.['section_'+id]) ? DB.settings['section_'+id] : 'Publikuar';
+const collectionSection = col => Object.keys(sectionCollections).find(id=>sectionCollections[id].includes(col));
 const isPublicItem = (x, col) => x && (!x.visibility || x.visibility==='Publikuar') &&
-  (col!=='forum'||sectionStatus('forumi')==='Publikuar') && !x.private && !x.draft && !isSampleItem(x, col) &&
+  (col!=='forum'||sectionStatus('forumi')==='Publikuar') && (!collectionSection(col)||sectionStatus(collectionSection(col))==='Publikuar') && !x.private && !x.draft && !isSampleItem(x, col) &&
   (!x.publishAt || new Date(x.publishAt).getTime() <= Date.now());
 const visibleItems = col => {
   const arr = DB[col] || [];
@@ -171,6 +174,18 @@ function renderSettings() {
   const c = [];
   if (s.email) c.push(`<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`);
   if (s.phone) c.push(`<a href="tel:${esc(s.phone.replace(/\s/g, ''))}">${esc(s.phone)}</a>`);
+  const networks=[
+    ['instagram','Instagram','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".65"/>'],
+    ['tiktok','TikTok','<path d="M14 3h3a5 5 0 0 0 5 5v3a8 8 0 0 1-5-1.8V16a6.5 6.5 0 1 1-7-6.5v3a3.5 3.5 0 1 0 4 3.5Z"/>'],
+    ['youtube','YouTube','<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3Z"/>']
+  ].map(([key,label,shape])=>{
+    try{
+      const url=new URL(s[key]);
+      if(url.protocol!=='https:'||!['www.'+key+'.com',key+'.com'].includes(url.hostname)||url.pathname==='/')return '';
+      return `<a href="${esc(url.href)}" aria-label="${label}" title="${label}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">${shape}</svg></a>`;
+    }catch{return ''}
+  }).join('');
+  if(networks)c.push('<nav class="foot-social" aria-label="Na ndiq"><span>Na ndiq</span>'+networks+'</nav>');
   $('#footContact').innerHTML = c.join('');
   const total = ['news', 'articles', 'media', 'books', 'forum', 'investments', 'promos', 'churches', 'figures'].reduce((n, k) => n + (DB[k] || []).filter(x => isPublicItem(x, k)).length, 0) + USER.forum.length;
   if (!$('#statPosts').dataset.vkigCount) $('#statPosts').dataset.count = total;
@@ -1113,7 +1128,18 @@ function renderAlpha() {
 /* ---------- Forumi ---------- */
 const COLORS = ['#ff6b3a', '#6aa84f', '#4f7ed8', '#c2569b', '#d4a017', '#2aa198'];
 const avatar = n => `<span class="avatar" style="background:${COLORS[hash(n) % COLORS.length]}">${esc((n || '?').trim()[0] || '?').toUpperCase()}</span>`;
-const allThreads = () => !isAdmin()&&sectionStatus('forumi')!=='Publikuar'?[]:[...visibleItems('forum').map(t => ({ ...t, _src: 'db' })), ...USER.forum.map(t => ({ ...t, _src: 'user' }))];
+let cloudThreads = [], cloudForumReady = false;
+const cloudForum = () => !!window.VKCloud && !!window.VKForumCloud;
+const allThreads = () => !isAdmin()&&sectionStatus('forumi')!=='Publikuar'?[]:[...visibleItems('forum').map(t => ({ ...t, _src: 'db' })), ...(cloudForum() ? cloudThreads.map(t => ({ ...t, _src: 'cloud' })) : USER.forum.map(t => ({ ...t, _src: 'user' })))];
+async function loadCloudForum() {
+  if (!cloudForum() || sectionStatus('forumi') !== 'Publikuar') return;
+  try {
+    const result = await window.VKForumCloud.load();
+    cloudForumReady = result.enabled === true && Array.isArray(result.threads);
+    cloudThreads = cloudForumReady ? result.threads : [];
+  } catch { cloudForumReady = false; cloudThreads = []; }
+  renderForum();
+}
 const repliesOf = t => [...(t.replies || []), ...(USER.replies[t.id] || [])];
 const votesOf = t => { const v = USER.votes[t.id]; return { yes: (t.yes || 0) + (v === 'yes'), no: (t.no || 0) + (v === 'no'), mine: v }; };
 
@@ -1125,7 +1151,8 @@ function voteHTML(t) {
 }
 
 // Vetëm admini shkruan (përveç nëse e lejon vetë te Cilësimet)
-const canPost = () => isAdmin() || (sectionStatus('forumi')==='Publikuar' && !!DB.settings.visitorPosts && forumTab!=='thirrje');
+const canPost = () => isAdmin() || (cloudForum() && cloudForumReady && sectionStatus('forumi')==='Publikuar' && !!DB.settings.visitorPosts && forumTab!=='thirrje');
+const canReply = t => t._src === 'cloud' ? cloudForumReady && !!DB.settings.visitorPosts && sectionStatus('forumi')==='Publikuar' : isAdmin();
 function renderForum() {
   const all = isAdmin() ? allThreads() : allThreads().filter(t => t._src === 'user' || !isSampleItem(t, 'forum'));
   const list = all.filter(t => t.type === forumTab).sort((a, b) => (Number(!!b.pinned) - Number(!!a.pinned)) || byDate(a, b));
@@ -1135,10 +1162,10 @@ function renderForum() {
   $('.forum').classList.toggle('forum--solo', !canPost());
   $('#forumList').innerHTML = list.length ? list.map((t, i) => `
     <article class="card thread${sampleCls(t, 'forum')}" ${t._src==='user'?'data-private':''} data-thread="${t.id}" data-reveal style="transition-delay:${i * 70}ms">
-      ${adminX(t._src === 'db' ? 'forum' : 'userforum', t.id)}
+      ${t._src === 'cloud' ? '' : adminX(t._src === 'db' ? 'forum' : 'userforum', t.id)}
       <div class="thread__top">${avatar(t.author)}<div style="flex:1;min-width:0">
         <h4>${isAdmin() && isSampleItem(t, 'forum') ? '<span class="sample-pill notranslate" translate="no" style="margin-right:6px">👁 Shembull</span>' : ''}${t.pinned ? '<span class="pin">📌 </span>' : ''}${esc(t.title)}</h4><p>${esc(t.body)}</p></div></div>
-      ${t.type === 'debat' ? voteHTML(t) : ''}
+      ${t.type === 'debat' && t._src !== 'cloud' ? voteHTML(t) : ''}
       <div class="thread__foot"><span>${esc(t.author)}</span><span>${ago(t.date)}</span><span>💬 ${repliesOf(t).length} ${t.type === 'pyetje' ? 'përgjigje' : 'komente'}</span></div>
     </article>`).join('') : '<div class="empty">Ende asgjë këtu — bëhu i pari!</div>';
   observe();
@@ -1150,10 +1177,10 @@ function openThread(id) {
   const reps = repliesOf(t);
   openModal(`<div data-private style="padding-top:64px"><div class="thread__top">${avatar(t.author)}<div><b>${esc(t.author)}</b><div class="meta">${fmtDate(t.date)} · ${{ forum: 'Forum', pyetje: 'Pyetje', debat: 'Debat' }[t.type]}</div></div></div>
     <h2>${esc(t.title)}</h2><div class="prose">${paras(t.body)}</div>
-    ${t.type === 'debat' ? voteHTML(t) : ''}
+    ${t.type === 'debat' && t._src !== 'cloud' ? voteHTML(t) : ''}
     <h3 style="font-family:var(--serif);font-size:24px;margin-top:30px">${reps.length} ${t.type === 'pyetje' ? 'përgjigje' : 'komente'}</h3>
     <div class="replies">${reps.map(r => `<div class="reply"><b>${esc(r.author)}</b> <span class="fine">· ${ago(r.date)}</span><p>${esc(r.body)}</p></div>`).join('')}</div>
-    ${canPost() ? `<form class="replyform" data-reply="${t.id}" style="display:grid;gap:10px">
+    ${canReply(t) ? `<form class="replyform" data-reply="${t.id}" style="display:grid;gap:10px">
       <input name="author" placeholder="Emri yt" maxlength="40" required value="${isAdmin() ? 'Admin' : ''}">
       <textarea name="body" rows="3" placeholder="${t.type === 'pyetje' ? 'Shkruaj përgjigjen…' : 'Shkruaj komentin…'}" maxlength="1500" required></textarea>
       <button class="btn btn--primary" style="justify-self:start"><span>Dërgo</span><i>↗</i></button>
@@ -1175,8 +1202,16 @@ $('#forumForm').addEventListener('submit', async e => {
   const f = new FormData(e.target);
   const t = { id: uid(), type: forumTab, title: f.get('title').trim(), author: f.get('author').trim(), body: f.get('body').trim(), date: new Date().toISOString().slice(0, 10), pinned: isAdmin() && f.has('pinned'), replies: [], yes: 0, no: 0 };
   if (!t.title || !t.body) return;
-  if (document.body.classList.contains('is-admin')) { DB.forum.push(t); try {await saveDB();}catch{DB.forum=DB.forum.filter(x=>x!==t);return;} }
-  else { USER.forum.push(t); await saveUser(); }
+  if (!isAdmin()) {
+    if (!cloudForum() || !cloudForumReady) return;
+    const button = e.target.querySelector('[type=submit], button:not([type])');
+    if (button) button.disabled = true;
+    try { await window.VKForumCloud.submit(t); e.target.reset(); toast('Tema u dërgua për miratim.'); }
+    catch { toast('Tema nuk u dërgua. Provo përsëri.'); }
+    finally { if (button) button.disabled = false; }
+    return;
+  }
+  DB.forum.push(t); try {await saveDB();}catch{DB.forum=DB.forum.filter(x=>x!==t);return;}
   e.target.reset(); renderForum(); toast(isAdmin()?'U ruajt. Publiko nga paneli.':'U ruajt në këtë pajisje.');
 });
 
@@ -1187,12 +1222,23 @@ document.addEventListener('submit', async e => {
   const id = f.dataset.reply, d = new FormData(f);
   const r = { author: d.get('author').trim(), body: d.get('body').trim(), date: new Date().toISOString() };
   if (!r.author || !r.body) return;
+  const cloudT = cloudThreads.find(x => x.id === id);
+  if (cloudForum() && cloudT) {
+    if (!canReply({ _src: 'cloud' })) return;
+    const button = f.querySelector('button');
+    if (button) button.disabled = true;
+    try { await window.VKForumCloud.reply(id, r); f.reset(); toast('Përgjigjja u dërgua për miratim.'); }
+    catch { toast('Përgjigjja nuk u dërgua. Provo përsëri.'); }
+    finally { if (button) button.disabled = false; }
+    return;
+  }
   const dbT = DB.forum.find(x => x.id === id);
   if (document.body.classList.contains('is-admin') && dbT) { (dbT.replies ||= []).push(r); try{await saveDB();}catch{dbT.replies=dbT.replies.filter(x=>x!==r);return;} }
   else { (USER.replies[id] ||= []).push(r); await saveUser(); }
   openThread(id); renderForum(); toast('Komenti u shtua');
 });
 
+window.addEventListener('vk-ready',loadCloudForum,{once:true});
 /* ---------- Investime ---------- */
 function renderInvest() {
   const L = visibleItems('investments');
@@ -1300,6 +1346,27 @@ function syncSectionVisibility() {
       }
     } else if (note) note.remove();
     $$(`#pillnav a[href="#${id}"], #menuLinks a[href="#${id}"], .hero__cta a[href="#${id}"]`).forEach(a => { a.hidden = !show; });
+  }
+  // Cilësimet e seksioneve zbatohen edhe te lidhjet dhe adresat e drejtpërdrejta.
+  for(const id of Object.keys(sectionCollections)){
+    const state=DB.settings?.['section_'+id];
+    if(!['Publikuar','Fshehur','Së shpejti'].includes(state)){
+      const previous=document.getElementById(id);
+      previous?.classList.remove('unavailable');
+      previous?.querySelector(':scope > .section-notice')?.remove();
+      continue;
+    }
+    const sec=document.getElementById(id); if(!sec)continue;
+    const show=adm||state!=='Fshehur';
+    sec.hidden=!show && window.VKPages.key!==id;
+    sec.classList.toggle('unavailable',!adm&&state!=='Publikuar');
+    const links=document.querySelectorAll('[data-destination="'+id+'"], #pillnav a[href="#'+id+'"], #menuLinks a[href="#'+id+'"], .hero__cta a[href="#'+id+'"]');
+    links.forEach(a=>{a.hidden=!show;a.classList.toggle('coming-link',!adm&&state==='Së shpejti');});
+    sec.querySelector(':scope > .section-notice')?.remove();
+    if(state==='Së shpejti' || state!=='Publikuar' && (adm||window.VKPages.key===id)){
+      const msg=document.createElement('p');msg.className='section-notice';
+      msg.textContent=state==='Fshehur'&&!adm?'I padisponueshëm':state;sec.prepend(msg);
+    }
   }
   // Rinumëro automatikisht seksionet e dukshme (01, 02, 03…) që të mos ketë kapërcime numrash
   let sn = 0;

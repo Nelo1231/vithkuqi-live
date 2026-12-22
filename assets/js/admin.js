@@ -42,12 +42,12 @@ const SCHEMA = {
     ['imageBack','Pamja nga pas · opsionale për muzeun 3D','image'],
     ['roomId','Dhoma e muzeut','room'],
     ['gallerySlot','Vendosja në muzeun 3D','gallerySlot'],['audio','Zëri i dëshmitarit · me pëlqimin e tij','audio'],SCHED_FIELD]},
-  words:{label:'Fjalori',icon:'Aa',title:'title',fields:[
+  words:{label:'Fjalori',icon:'Aa',title:'title',fields:[VISIBILITY_FIELD,
     ['title','Fjalë ose shprehje','text',1],['body','Kuptimi','textarea',1],['example','Shembulli në përdorim','text'],['origin','Prejardhja e dokumentuar','text'],['place','Vendi ose lagjja','place'],['source','Dëshmia','text'],['audio','Shqiptimi · me leje','audio']]},
-  diaspora:{label:'Diaspora',icon:'◎',title:'title',fields:[
+  diaspora:{label:'Diaspora',icon:'◎',title:'title',fields:[VISIBILITY_FIELD,
     ['title','Personi ose shoqata','text',1],['city','Qyteti','text',1],['country','Shteti','text',1],['lat','Gjerësia gjeografike e qytetit','coordinate',1],['lon','Gjatësia gjeografike e qytetit','coordinate',1],
     ['year','Viti ose periudha','text'],['body','Historia dhe kontributi','longtext'],['place','Lidhja me Vithkuqin','place'],['figure','Figura e lidhur','person'],['source','Burimi','text']]},
-  links:{label:'Lidhjet e arkivit',icon:'↗',title:'title',fields:[
+  links:{label:'Lidhjet e arkivit',icon:'↗',title:'title',fields:[VISIBILITY_FIELD,
     ['title','Përshkrimi i lidhjes','text',1],['place','Vendi ose lagjja','place',1],['subject','Materiali','subject',1],['year','Viti historik, nëse dihet','text'],['source','Burimi','text']]},
 
   news: { label: 'Lajme', icon: '📰', title: 'title', fields: [
@@ -59,11 +59,11 @@ const SCHEMA = {
     ['type', 'Lloji', 'select', 0, ['photo', 'video']], ['title', 'Titulli', 'text', 1], ['date', 'Data', 'date'], SCHED_FIELD,
     ['src', 'Foto / Video (ngarko, ose ngjit link YouTube / MP4)', 'media'], ['thumb', 'Kopertina e videos (opsionale)', 'image'],
     ['caption', 'Përshkrimi', 'textarea']] },
-  articles: { label: 'Artikuj', icon: '✍️', title: 'title', fields: [
+  articles: { label: 'Artikuj', icon: '✍️', title: 'title', fields: [VISIBILITY_FIELD,
     VISIBILITY_FIELD,
     ['title', 'Titulli', 'text', 1], ['author', 'Autori', 'text'], ['date', 'Data', 'date'], SCHED_FIELD, ['cover', 'Kopertina', 'image'],
     ['excerpt', 'Hyrja e shkurtër', 'textarea'], ['body', 'Teksti', 'longtext'], ['attachments','Foto dhe video · MP4, WebM ose YouTube','list'], ['tags', 'Etiketa (me presje)', 'text']] },
-  churches: { label: 'Kishat 3D', icon: '⛪', title: 'name', fields: [
+  churches: { label: 'Kishat 3D', icon: '⛪', title: 'name', fields: [VISIBILITY_FIELD,
     ['name', 'Emri i kishës / monumentit', 'text', 1], ['year', 'Viti / shekulli', 'text'], SCHED_FIELD, ['cover', 'Foto kopertine', 'image'],
     ['short', 'Përshkrim i shkurtër (në kartë)', 'textarea'], ['description', 'Historia', 'longtext'],
     ['html', 'Prezantimi 3D (skedari .html)', 'html'], ['link', 'ose link i prezantimit (nëse është i hostuar diku tjetër)', 'url']] },
@@ -72,7 +72,7 @@ const SCHEMA = {
     ['about', 'Për kë / çfarë (p.sh. Kisha e Shën Pjetrit, Shën Nikodhimi)', 'text'], ['date', 'Data', 'date'], SCHED_FIELD,
     ['pdf', 'Skedari PDF', 'pdf'], ['cover', 'Kopertina (krijohet vetë nga faqja e parë e PDF-së)', 'image'],
     ['description', 'Përshkrim i shkurtër', 'textarea']] },
-  figures: { label: 'Figurat e shquara', icon: '🕯️', title: 'name', fields: [
+  figures: { label: 'Figurat e shquara', icon: '🕯️', title: 'name', fields: [VISIBILITY_FIELD,
     ['name', 'Emri', 'text', 1], ['category', 'Kategoria', 'select', 0, ['Shenjtor', 'Rilindas', 'Klerik', 'Mësues', 'Artist', 'Art & Kulturë', 'Filantrop', 'Studiues', 'Diaspora', 'Arkitekt', 'Atdhetar', 'Dijetar', 'Tjetër']],
     ['born', 'Lindur (viti)', 'text'], ['died', 'Vdekur (viti)', 'text'], ['role', 'Roli / titulli', 'text'], SCHED_FIELD, ['portrait', 'Portreti', 'image'],
     ['short', 'Përshkrim i shkurtër', 'textarea'], ['bio', 'Biografia', 'longtext'], ['quote', 'Citim (opsional)', 'textarea'], ['legacy', 'Trashëgimia', 'textarea']] },
@@ -84,23 +84,32 @@ const SCHEMA = {
     VISIBILITY_FIELD, ['type', 'Lloji', 'select', 0, ['forum', 'pyetje', 'debat', 'thirrje']], ['title', 'Titulli', 'text', 1], ['author', 'Autori', 'text'],
     ['date', 'Data', 'date'], SCHED_FIELD, ['body', 'Teksti', 'longtext'], ['pinned', 'Ngjite lart (📌)', 'check'],
     ['yes', 'Vota PRO (debat)', 'number'], ['no', 'Vota KUNDËR (debat)', 'number']] },
-  investments: { label: 'Investime', icon: '📈', title: 'title', fields: [
+  investments: { label: 'Investime', icon: '📈', title: 'title', fields: [VISIBILITY_FIELD,
     ['title', 'Titulli i projektit', 'text', 1], ['category', 'Kategoria', 'text'], ['status', 'Statusi', 'select', 0, ['Aktive', 'Në pritje', 'Përfunduar']],
     SCHED_FIELD, ['description', 'Përshkrimi / thirrja', 'longtext'], ['goal', 'Objektivi (shuma)', 'number'], ['raised', 'Mbledhur deri tani', 'number'],
     ['image', 'Foto', 'image'], ['contact', 'Kontakti për kontribut (link ose email)', 'text']] },
-  ledger: { label: 'Pasqyra financiare', icon: '🧾', title: 'description', fields: [
+  ledger: { label: 'Pasqyra financiare', icon: '🧾', title: 'description', fields: [VISIBILITY_FIELD,
     ['date', 'Data', 'date'], ['project', 'Projekti', 'text', 1], ['description', 'Përshkrimi', 'text'],
     ['amount', 'Shuma (+ hyrje, − shpenzim)', 'number']] },
-  promos: { label: 'Promovime', icon: '⭐', title: 'name', fields: [
+  promos: { label: 'Promovime', icon: '⭐', title: 'name', fields: [VISIBILITY_FIELD,
     ['name', 'Emri', 'text', 1], ['category', 'Kategoria', 'text'], SCHED_FIELD, ['description', 'Përshkrimi', 'textarea'],
     ['image', 'Foto', 'image'], ['link', 'Link (Instagram, faqe…)', 'url'], ['phone', 'Telefoni', 'text']] }
 };
+const SECTION_SETTINGS = [
+  ['lajme','Arkivi · Lajme, foto dhe video'],['artikuj','Libra dhe artikuj'],
+  ['kishat','Kishat 3D'],['materiale','Postera dhe broshura'],['alfabeti','Alfabeti'],
+  ['figurat','Figurat e shquara'],['sot','Postimet e ditës'],['muzika','Muzika'],
+  ['fjalori','Fjalori'],['diaspora','Diaspora'],['investime','Investimet'],['promovim','Promovimet']
+];
 const SETTINGS = [
+  ...SECTION_SETTINGS.map(([id,label])=>['section_'+id,label,'select',0,['Automatik','Publikuar','Fshehur','Së shpejti']]),
   ['museumStatus','Muzeu digjital','select',0,VISIBLE], ['forumStatus','Forumi','select',0,['Fshehur','Publikuar','Së shpejti']],
   ['logo', 'Foto e profilit / logo (del lart majtas dhe në skedë)', 'image'],
   ['siteName', 'Emri i faqes', 'text'], ['heroSub', 'Teksti nën titullin kryesor', 'textarea'],
   ['hideHolidayIcons', 'Fshih simbolet automatike të festave në ballinë', 'check'],
   ['footer', 'Teksti në fund', 'textarea'], ['instagram', 'Linku i Instagramit', 'url'],
+  ['tiktok','Linku i TikTok','url'], ['youtube','Linku i YouTube','url'],
+  ['publicSite','Adresa publike për shpërndarje (Cloudflare, https://…)','url'],
   ['email', 'Email kontakti', 'text'], ['phone', 'Telefon kontakti', 'text'], ['followers', 'Numri i ndjekësve', 'number'], ['currency', 'Monedha', 'text'],
   ['visitorPosts', 'Lejo vizitorët të shkruajnë tema/komente në forum (si parazgjedhje: JO, vetëm admini)', 'check']
 ];
@@ -1122,9 +1131,9 @@ function setField(f, path, val) {
 function settings() {
   const S = V.DB.settings, main = $('#admMain');
   Object.keys(blobs).forEach(k => delete blobs[k]);
-  main.innerHTML = `<div class="adm-bar"><h2>⚙️ Cilësimet & Profili</h2></div>
+  main.innerHTML = `<div class="adm-bar"><h2>⚙️ Cilësimet & Profili</h2></div><p class="fine">Dukshmëria e seksioneve kontrollon ballinën dhe menutë. Automatik ruan sjelljen ekzistuese. Ruaj dhe publiko për vizitorët.</p>
     ${VISIBILITY_NOTE}
-    <form class="adm-form" id="admSet" style="max-width:820px">${SETTINGS.map(f => fieldHTML(f, S[f[0]])).join('')}
+    <form class="adm-form" id="admSet" style="max-width:820px">${SETTINGS.map(f => fieldHTML(f, S[f[0]] ?? (f[0].startsWith('section_')?'Automatik':undefined))).join('')}
       <div class="adm-actions"><button class="btn btn--primary"><span>Ruaj</span><i>✓</i></button></div></form>
     <form class="adm-card" id="admPass" style="margin-top:30px"><h3>Ndrysho fjalëkalimin</h3>
       <input type="password" name="o" placeholder="Fjalëkalimi aktual" required autocomplete="current-password">

@@ -601,47 +601,125 @@
       centerX=local?.61:.5;centerY=local?.478:.52;
       active=null;draw();
     }
-    function zoom(by){mag=clamp(mag*by,.65,11);draw();}
+    const maxTilt=76*Math.PI/180;
+    let turn=false,gestureFrame=0,lastPair=null,lastTap=null,touchInput=false;
+    const hands=new Map();
     function pan(x,y){
       const v=y/Math.cos(tilt);
       centerX=clamp(centerX-(x*Math.cos(az)-v*Math.sin(az))/size,0,1);
       centerY=clamp(centerY-(x*Math.sin(az)+v*Math.cos(az))/size,0,1);
     }
+    // Inverto perspektivën në planin e qendrës për të mbajtur pikën nën kursor.
+    function zoom(by,x,y){
+      const next=clamp(mag*by,.65,11);
+      if(next===mag)return;
+      if(Number.isFinite(x)&&Number.isFinite(y)){
+        const rect=canvas.getBoundingClientRect();
+        const dx=x-rect.left-rect.width/2,dy=y-rect.top-rect.height/2;
+        const depth=1+dy*.52*mag*Math.tan(tilt)/size;
+        const shift=(mag/next-1)/Math.max(.45,depth);
+        pan(dx*shift,dy*shift);
+      }
+      mag=next;
+      draw();
+    }
+    function orbit(dx,dy){
+      az-=dx*.008;
+      tilt=clamp(tilt+dy*.006,0,maxTilt);
+    }
     $('pitch3D').oninput=e=>{tilt=Number(e.target.value)*Math.PI/180;draw();};
-    let turn=false;
     $('orbit3D').onclick=()=>{
       turn=!turn;$('orbit3D').setAttribute('aria-pressed',String(turn));
       canvas.classList.toggle('orbit',turn);
     };
-    $('north3D').onclick=()=>{az=0;tilt=.78;draw();};
-    canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(-clamp(e.deltaY,-140,140)*.002));};
-    const hands=new Map();
-    canvas.onpointerdown=e=>{
-      if(e.button!==0)return;
-      canvas.setPointerCapture(e.pointerId);
-      hands.set(e.pointerId,[e.clientX,e.clientY]);
+    $('north3D').onclick=()=>{az=0;draw();};
+    canvas.onwheel=e=>{
+      e.preventDefault();
+      const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?panel.clientHeight:1);
+      zoom(Math.exp(-clamp(delta,-240,240)*(e.ctrlKey ? .008 : .0025)),e.clientX,e.clientY);
     };
-    canvas.onlostpointercapture=e=>hands.delete(e.pointerId);
-    canvas.onpointermove=e=>{
-      if(!hands.has(e.pointerId))return;
-      const [x,y]=hands.get(e.pointerId),dx=e.clientX-x,dy=e.clientY-y;
-      hands.set(e.pointerId,[e.clientX,e.clientY]);
+    canvas.oncontextmenu=e=>e.preventDefault();
+    canvas.ondblclick=e=>{
+      if(touchInput)return;
+      zoom(e.shiftKey ? .5 : 2,e.clientX,e.clientY);
+    };
+    function pair(){
+      const [a,b]=hands.values();
+      return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,
+        distance:Math.hypot(b.x-a.x,b.y-a.y),angle:Math.atan2(b.y-a.y,b.x-a.x)};
+    }
+    // Bashko lëvizjet e dy gishtave para se të llogaritet kthimi dhe pjerrësia.
+    function movePair(){
+      gestureFrame=0;
+      if(hands.size!==2||!lastPair)return;
+      const prev=lastPair,now=lastPair=pair();
+      if(Math.min(prev.distance,now.distance)<8)return;
+      const angle=now.angle-prev.angle;
+      az-=Math.atan2(Math.sin(angle),Math.cos(angle));
+      tilt=clamp(tilt+(now.y-prev.y)*.006,0,maxTilt);
+      pan(now.x-prev.x,0);
+      const oldMag=mag;
+      zoom(now.distance/prev.distance,now.x,now.y);
+      if(oldMag===mag)draw();
+    }
+    canvas.onpointerdown=e=>{
+      if(hands.size>=2||e.button>2)return;
+      e.preventDefault();
+      touchInput=e.pointerType==='touch';
+      canvas.focus({preventScroll:true});
+      canvas.setPointerCapture(e.pointerId);
+      hands.set(e.pointerId,{x:e.clientX,y:e.clientY,button:e.button,start:e.timeStamp,
+        tap:e.pointerType==='touch',travel:0});
       if(hands.size===2){
-        const [a,b]=Array.from(hands.entries()).find(([k])=>k!==e.pointerId)[1];
-        zoom(Math.hypot(e.clientX-a,e.clientY-b)/Math.max(1,Math.hypot(x-a,y-b)));
+        for(const hand of hands.values())hand.tap=false;
+        lastPair=pair();lastTap=null;
+      }
+    };
+    canvas.onpointermove=e=>{
+      const hand=hands.get(e.pointerId);
+      if(!hand)return;
+      const dx=e.clientX-hand.x,dy=e.clientY-hand.y;
+      hand.travel+=Math.hypot(dx,dy);
+      hand.x=e.clientX;hand.y=e.clientY;
+      if(hands.size===2){
+        if(!gestureFrame)gestureFrame=requestAnimationFrame(movePair);
         return;
       }
-      if(turn||e.shiftKey){az-=dx*.008;tilt=clamp(tilt+dy*.006,0,1.32645);}
+      if(hand.button===2){zoom(Math.exp(-dy*.009),hand.x,hand.y);return;}
+      if(turn||hand.button===1||e.shiftKey)orbit(dx,dy);
       else pan(dx,dy);
       draw();
     };
+    function release(e){
+      const hand=hands.get(e.pointerId);
+      if(!hand)return;
+      if(gestureFrame){cancelAnimationFrame(gestureFrame);movePair();}
+      hands.delete(e.pointerId);
+      lastPair=null;
+      if(e.type!=='pointerup'||!hand.tap||hand.travel>10||e.timeStamp-hand.start>300){
+        lastTap=null;return;
+      }
+      if(lastTap&&e.timeStamp-lastTap.time<330&&Math.hypot(hand.x-lastTap.x,hand.y-lastTap.y)<32){
+        lastTap=null;zoom(2,hand.x,hand.y);
+      }else lastTap={x:hand.x,y:hand.y,time:e.timeStamp};
+    }
+    canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=release;
     canvas.onkeydown=e=>{
-      if(!e.key.startsWith('Arrow'))return;
+      if(e.ctrlKey||e.metaKey||e.altKey)return;
+      const key=e.key.toLowerCase();
+      if(!['arrowleft','arrowright','arrowup','arrowdown','+','=','-','n','r','u','home'].includes(key))return;
       e.preventDefault();
-      const x=Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft');
-      const y=Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp');
-      if(turn||e.shiftKey){az+=x*.13;tilt=clamp(tilt+y*.1,0,1.32645);}
-      else pan(-x*40,-y*40);
+      if(key==='home')return home();
+      if(key==='+'||key==='=')return zoom(1.25);
+      if(key==='-')return zoom(.8);
+      if(key==='n'||key==='r')az=0;
+      if(key==='u'||key==='r')tilt=0;
+      if(key.startsWith('arrow')){
+        const x=Number(key==='arrowright')-Number(key==='arrowleft');
+        const y=Number(key==='arrowdown')-Number(key==='arrowup');
+        if(turn||e.shiftKey)orbit(-x*16,-y*16);
+        else pan(-x*40,-y*40);
+      }
       draw();
     };
     new ResizeObserver(draw).observe(panel);
@@ -656,7 +734,7 @@
         centerX=point.x;centerY=point.y;az=angle;tilt=pitch;mag=distance;
         draw();
       },
-      hide(){imagery.clear();panel.hidden=true;cancelAnimationFrame(frameId);hands.clear();},
+      hide(){imagery.clear();panel.hidden=true;cancelAnimationFrame(frameId);cancelAnimationFrame(gestureFrame);gestureFrame=0;hands.clear();lastPair=lastTap=null;},
       focus(p){
         active=p;
         const point=model.project(p);

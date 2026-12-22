@@ -278,27 +278,33 @@ window.VKWorld=[[[-59.57,-80.04],[-59.87,-80.55],[-60.16,-81.0],[-62.26,-80.86],
     return '<button type="button" class="btn btn--ghost btn--sm vk-share" data-share="'+esc(title||'Vithkuqi___')+'" data-kind="'+esc(kind)+'" data-ref="'+esc(id)+'">'+send+'<span>Shpërndaje</span></button>';
   }
   function publicURL({kind,id,slide,original}){
+    let base=location.href;
+    try{
+      const site=new URL(window.VK?.DB?.settings?.publicSite);
+      if(site.protocol==='https:'&&!site.username&&!site.password)base=site.origin+'/';
+    }catch{}
+    const target=new URL(base);
     if(kind==='reference'){
       const el=document.getElementById(id);
       if(!el?.matches('#readingGrid .ref-card'))return '';
-      if(location.protocol==='https:'&&document.querySelector('meta[name="vk-public"]')){
-        const link=new URL('index.html?faqja=artikuj',location.href);
+      if(target.protocol==='https:'&&document.querySelector('meta[name="vk-public"]')){
+        const link=new URL('index.html?faqja=artikuj',base);
         link.hash=id;
         return link.href;
       }
       return el.querySelector('a[href^="https://"]')?.href||'';
     }
     // Mos dërgo skedarë lokalë, parametra të panelit apo adresën e serverit të provës.
-    const host=location.hostname;
-    if(location.protocol==='https:'&&!/^(localhost$|.*\.localhost$|.*\.local$|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[)/i.test(host)){
-      const u=new URL('index.html',location.href);
+    const host=target.hostname;
+    if(target.protocol==='https:'&&!/^(localhost$|.*\.localhost$|.*\.local$|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[)/i.test(host)){
+      const u=new URL('./',base);
       if(id&&(kind==='post'||groups.includes(kind))){
         u.searchParams.set('lloji',kind);u.searchParams.set('id',id);
         if(kind==='post'&&Number.isInteger(slide)&&slide>=0)u.searchParams.set('foto',slide);
       }
       return u.href;
     }
-    return instagramURL(original);
+    return '';
   }
   function instagramURL(original){
     try{
@@ -832,10 +838,13 @@ function isSampleItem(x, col = '') {
 }
 const isScheduledFuture = x => !!(x && x.publishAt && new Date(x.publishAt).getTime() > Date.now());
 const fmtSched = s => { if (!s) return ''; const d = new Date(s); if (isNaN(d)) return esc(s); return `${d.getDate()} ${MONTHS[d.getMonth()]} · ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const sectionCollections = {lajme:['news','media'],artikuj:['books','articles'],kishat:['churches'],materiale:['materials'],alfabeti:[],figurat:['figures'],sot:['daily'],muzika:['music'],fjalori:['words'],diaspora:['diaspora'],investime:['investments','ledger'],promovim:['promos']};
 const sectionStatus = id => id==='muzeu' ? (DB.settings?.museumStatus || 'Publikuar') :
-  id==='forumi' ? (DB.settings?.forumStatus || 'Fshehur') : 'Publikuar';
+  id==='forumi' ? (DB.settings?.forumStatus || 'Fshehur') :
+  ['Publikuar','Fshehur','Së shpejti'].includes(DB.settings?.['section_'+id]) ? DB.settings['section_'+id] : 'Publikuar';
+const collectionSection = col => Object.keys(sectionCollections).find(id=>sectionCollections[id].includes(col));
 const isPublicItem = (x, col) => x && (!x.visibility || x.visibility==='Publikuar') &&
-  (col!=='forum'||sectionStatus('forumi')==='Publikuar') && !x.private && !x.draft && !isSampleItem(x, col) &&
+  (col!=='forum'||sectionStatus('forumi')==='Publikuar') && (!collectionSection(col)||sectionStatus(collectionSection(col))==='Publikuar') && !x.private && !x.draft && !isSampleItem(x, col) &&
   (!x.publishAt || new Date(x.publishAt).getTime() <= Date.now());
 const visibleItems = col => {
   const arr = DB[col] || [];
@@ -866,6 +875,18 @@ function renderSettings() {
   const c = [];
   if (s.email) c.push(`<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`);
   if (s.phone) c.push(`<a href="tel:${esc(s.phone.replace(/\s/g, ''))}">${esc(s.phone)}</a>`);
+  const networks=[
+    ['instagram','Instagram','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".65"/>'],
+    ['tiktok','TikTok','<path d="M14 3h3a5 5 0 0 0 5 5v3a8 8 0 0 1-5-1.8V16a6.5 6.5 0 1 1-7-6.5v3a3.5 3.5 0 1 0 4 3.5Z"/>'],
+    ['youtube','YouTube','<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3Z"/>']
+  ].map(([key,label,shape])=>{
+    try{
+      const url=new URL(s[key]);
+      if(url.protocol!=='https:'||!['www.'+key+'.com',key+'.com'].includes(url.hostname)||url.pathname==='/')return '';
+      return `<a href="${esc(url.href)}" aria-label="${label}" title="${label}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">${shape}</svg></a>`;
+    }catch{return ''}
+  }).join('');
+  if(networks)c.push('<nav class="foot-social" aria-label="Na ndiq"><span>Na ndiq</span>'+networks+'</nav>');
   $('#footContact').innerHTML = c.join('');
   const total = ['news', 'articles', 'media', 'books', 'forum', 'investments', 'promos', 'churches', 'figures'].reduce((n, k) => n + (DB[k] || []).filter(x => isPublicItem(x, k)).length, 0) + USER.forum.length;
   if (!$('#statPosts').dataset.vkigCount) $('#statPosts').dataset.count = total;
@@ -1808,7 +1829,18 @@ function renderAlpha() {
 /* ---------- Forumi ---------- */
 const COLORS = ['#ff6b3a', '#6aa84f', '#4f7ed8', '#c2569b', '#d4a017', '#2aa198'];
 const avatar = n => `<span class="avatar" style="background:${COLORS[hash(n) % COLORS.length]}">${esc((n || '?').trim()[0] || '?').toUpperCase()}</span>`;
-const allThreads = () => !isAdmin()&&sectionStatus('forumi')!=='Publikuar'?[]:[...visibleItems('forum').map(t => ({ ...t, _src: 'db' })), ...USER.forum.map(t => ({ ...t, _src: 'user' }))];
+let cloudThreads = [], cloudForumReady = false;
+const cloudForum = () => !!window.VKCloud && !!window.VKForumCloud;
+const allThreads = () => !isAdmin()&&sectionStatus('forumi')!=='Publikuar'?[]:[...visibleItems('forum').map(t => ({ ...t, _src: 'db' })), ...(cloudForum() ? cloudThreads.map(t => ({ ...t, _src: 'cloud' })) : USER.forum.map(t => ({ ...t, _src: 'user' })))];
+async function loadCloudForum() {
+  if (!cloudForum() || sectionStatus('forumi') !== 'Publikuar') return;
+  try {
+    const result = await window.VKForumCloud.load();
+    cloudForumReady = result.enabled === true && Array.isArray(result.threads);
+    cloudThreads = cloudForumReady ? result.threads : [];
+  } catch { cloudForumReady = false; cloudThreads = []; }
+  renderForum();
+}
 const repliesOf = t => [...(t.replies || []), ...(USER.replies[t.id] || [])];
 const votesOf = t => { const v = USER.votes[t.id]; return { yes: (t.yes || 0) + (v === 'yes'), no: (t.no || 0) + (v === 'no'), mine: v }; };
 
@@ -1820,7 +1852,8 @@ function voteHTML(t) {
 }
 
 // Vetëm admini shkruan (përveç nëse e lejon vetë te Cilësimet)
-const canPost = () => isAdmin() || (sectionStatus('forumi')==='Publikuar' && !!DB.settings.visitorPosts && forumTab!=='thirrje');
+const canPost = () => isAdmin() || (cloudForum() && cloudForumReady && sectionStatus('forumi')==='Publikuar' && !!DB.settings.visitorPosts && forumTab!=='thirrje');
+const canReply = t => t._src === 'cloud' ? cloudForumReady && !!DB.settings.visitorPosts && sectionStatus('forumi')==='Publikuar' : isAdmin();
 function renderForum() {
   const all = isAdmin() ? allThreads() : allThreads().filter(t => t._src === 'user' || !isSampleItem(t, 'forum'));
   const list = all.filter(t => t.type === forumTab).sort((a, b) => (Number(!!b.pinned) - Number(!!a.pinned)) || byDate(a, b));
@@ -1830,10 +1863,10 @@ function renderForum() {
   $('.forum').classList.toggle('forum--solo', !canPost());
   $('#forumList').innerHTML = list.length ? list.map((t, i) => `
     <article class="card thread${sampleCls(t, 'forum')}" ${t._src==='user'?'data-private':''} data-thread="${t.id}" data-reveal style="transition-delay:${i * 70}ms">
-      ${adminX(t._src === 'db' ? 'forum' : 'userforum', t.id)}
+      ${t._src === 'cloud' ? '' : adminX(t._src === 'db' ? 'forum' : 'userforum', t.id)}
       <div class="thread__top">${avatar(t.author)}<div style="flex:1;min-width:0">
         <h4>${isAdmin() && isSampleItem(t, 'forum') ? '<span class="sample-pill notranslate" translate="no" style="margin-right:6px">👁 Shembull</span>' : ''}${t.pinned ? '<span class="pin">📌 </span>' : ''}${esc(t.title)}</h4><p>${esc(t.body)}</p></div></div>
-      ${t.type === 'debat' ? voteHTML(t) : ''}
+      ${t.type === 'debat' && t._src !== 'cloud' ? voteHTML(t) : ''}
       <div class="thread__foot"><span>${esc(t.author)}</span><span>${ago(t.date)}</span><span>💬 ${repliesOf(t).length} ${t.type === 'pyetje' ? 'përgjigje' : 'komente'}</span></div>
     </article>`).join('') : '<div class="empty">Ende asgjë këtu — bëhu i pari!</div>';
   observe();
@@ -1845,10 +1878,10 @@ function openThread(id) {
   const reps = repliesOf(t);
   openModal(`<div data-private style="padding-top:64px"><div class="thread__top">${avatar(t.author)}<div><b>${esc(t.author)}</b><div class="meta">${fmtDate(t.date)} · ${{ forum: 'Forum', pyetje: 'Pyetje', debat: 'Debat' }[t.type]}</div></div></div>
     <h2>${esc(t.title)}</h2><div class="prose">${paras(t.body)}</div>
-    ${t.type === 'debat' ? voteHTML(t) : ''}
+    ${t.type === 'debat' && t._src !== 'cloud' ? voteHTML(t) : ''}
     <h3 style="font-family:var(--serif);font-size:24px;margin-top:30px">${reps.length} ${t.type === 'pyetje' ? 'përgjigje' : 'komente'}</h3>
     <div class="replies">${reps.map(r => `<div class="reply"><b>${esc(r.author)}</b> <span class="fine">· ${ago(r.date)}</span><p>${esc(r.body)}</p></div>`).join('')}</div>
-    ${canPost() ? `<form class="replyform" data-reply="${t.id}" style="display:grid;gap:10px">
+    ${canReply(t) ? `<form class="replyform" data-reply="${t.id}" style="display:grid;gap:10px">
       <input name="author" placeholder="Emri yt" maxlength="40" required value="${isAdmin() ? 'Admin' : ''}">
       <textarea name="body" rows="3" placeholder="${t.type === 'pyetje' ? 'Shkruaj përgjigjen…' : 'Shkruaj komentin…'}" maxlength="1500" required></textarea>
       <button class="btn btn--primary" style="justify-self:start"><span>Dërgo</span><i>↗</i></button>
@@ -1870,8 +1903,16 @@ $('#forumForm').addEventListener('submit', async e => {
   const f = new FormData(e.target);
   const t = { id: uid(), type: forumTab, title: f.get('title').trim(), author: f.get('author').trim(), body: f.get('body').trim(), date: new Date().toISOString().slice(0, 10), pinned: isAdmin() && f.has('pinned'), replies: [], yes: 0, no: 0 };
   if (!t.title || !t.body) return;
-  if (document.body.classList.contains('is-admin')) { DB.forum.push(t); try {await saveDB();}catch{DB.forum=DB.forum.filter(x=>x!==t);return;} }
-  else { USER.forum.push(t); await saveUser(); }
+  if (!isAdmin()) {
+    if (!cloudForum() || !cloudForumReady) return;
+    const button = e.target.querySelector('[type=submit], button:not([type])');
+    if (button) button.disabled = true;
+    try { await window.VKForumCloud.submit(t); e.target.reset(); toast('Tema u dërgua për miratim.'); }
+    catch { toast('Tema nuk u dërgua. Provo përsëri.'); }
+    finally { if (button) button.disabled = false; }
+    return;
+  }
+  DB.forum.push(t); try {await saveDB();}catch{DB.forum=DB.forum.filter(x=>x!==t);return;}
   e.target.reset(); renderForum(); toast(isAdmin()?'U ruajt. Publiko nga paneli.':'U ruajt në këtë pajisje.');
 });
 
@@ -1882,12 +1923,23 @@ document.addEventListener('submit', async e => {
   const id = f.dataset.reply, d = new FormData(f);
   const r = { author: d.get('author').trim(), body: d.get('body').trim(), date: new Date().toISOString() };
   if (!r.author || !r.body) return;
+  const cloudT = cloudThreads.find(x => x.id === id);
+  if (cloudForum() && cloudT) {
+    if (!canReply({ _src: 'cloud' })) return;
+    const button = f.querySelector('button');
+    if (button) button.disabled = true;
+    try { await window.VKForumCloud.reply(id, r); f.reset(); toast('Përgjigjja u dërgua për miratim.'); }
+    catch { toast('Përgjigjja nuk u dërgua. Provo përsëri.'); }
+    finally { if (button) button.disabled = false; }
+    return;
+  }
   const dbT = DB.forum.find(x => x.id === id);
   if (document.body.classList.contains('is-admin') && dbT) { (dbT.replies ||= []).push(r); try{await saveDB();}catch{dbT.replies=dbT.replies.filter(x=>x!==r);return;} }
   else { (USER.replies[id] ||= []).push(r); await saveUser(); }
   openThread(id); renderForum(); toast('Komenti u shtua');
 });
 
+window.addEventListener('vk-ready',loadCloudForum,{once:true});
 /* ---------- Investime ---------- */
 function renderInvest() {
   const L = visibleItems('investments');
@@ -1995,6 +2047,27 @@ function syncSectionVisibility() {
       }
     } else if (note) note.remove();
     $$(`#pillnav a[href="#${id}"], #menuLinks a[href="#${id}"], .hero__cta a[href="#${id}"]`).forEach(a => { a.hidden = !show; });
+  }
+  // Cilësimet e seksioneve zbatohen edhe te lidhjet dhe adresat e drejtpërdrejta.
+  for(const id of Object.keys(sectionCollections)){
+    const state=DB.settings?.['section_'+id];
+    if(!['Publikuar','Fshehur','Së shpejti'].includes(state)){
+      const previous=document.getElementById(id);
+      previous?.classList.remove('unavailable');
+      previous?.querySelector(':scope > .section-notice')?.remove();
+      continue;
+    }
+    const sec=document.getElementById(id); if(!sec)continue;
+    const show=adm||state!=='Fshehur';
+    sec.hidden=!show && window.VKPages.key!==id;
+    sec.classList.toggle('unavailable',!adm&&state!=='Publikuar');
+    const links=document.querySelectorAll('[data-destination="'+id+'"], #pillnav a[href="#'+id+'"], #menuLinks a[href="#'+id+'"], .hero__cta a[href="#'+id+'"]');
+    links.forEach(a=>{a.hidden=!show;a.classList.toggle('coming-link',!adm&&state==='Së shpejti');});
+    sec.querySelector(':scope > .section-notice')?.remove();
+    if(state==='Së shpejti' || state!=='Publikuar' && (adm||window.VKPages.key===id)){
+      const msg=document.createElement('p');msg.className='section-notice';
+      msg.textContent=state==='Fshehur'&&!adm?'I padisponueshëm':state;sec.prepend(msg);
+    }
   }
   // Rinumëro automatikisht seksionet e dukshme (01, 02, 03…) që të mos ketë kapërcime numrash
   let sn = 0;
@@ -2862,6 +2935,48 @@ boot();
     g.restore();
     return c;
   }
+  // Vetëm qielli i lidhur me skajin e sipërm. Kjo mbron fasadat dhe borën.
+  function coverMask(img){
+    const canvas=document.createElement('canvas');
+    const w=canvas.width=Math.min(1600,img.naturalWidth);
+    const h=canvas.height=Math.max(1,Math.round(w*img.naturalHeight/img.naturalWidth));
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    if(!ctx||w<20||h<20)return null;
+    const limit=Math.ceil(h*.62);
+    ctx.drawImage(img,0,0,w,h);
+    let pixels;
+    try{pixels=ctx.getImageData(0,0,w,limit).data;}catch{return null;}
+    const matte=ctx.createImageData(w,limit);
+    const seen=new Uint8Array(w*limit),queue=new Uint32Array(w*limit);
+    let front=0,end=0;
+    function visit(i){
+      if(seen[i])return;
+      seen[i]=1;
+      const j=i*4,r=pixels[j],g=pixels[j+1],b=pixels[j+2];
+      const blue=b>110&&b-r>16&&b-g>3&&g>b*.47;
+      const cloud=i<w*h*.4&&Math.min(r,g,b)>164&&Math.max(r,g,b)-Math.min(r,g,b)<43;
+      if(pixels[j+3]<128||(!blue&&!cloud))return;
+      matte.data[j+3]=255;queue[end++]=i;
+    }
+    for(let x=0;x<w;x++)visit(x);
+    while(front<end){
+      const i=queue[front++];
+      if(i%w)visit(i-1);
+      if(i%w<w-1)visit(i+1);
+      if(i>=w)visit(i-w);
+      if(i+w<seen.length)visit(i+w);
+    }
+    ctx.clearRect(0,0,w,h);
+    // Pa horizont të dallueshëm ruaj foton, për shembull një ikonë ose një portret.
+    if(end<w*h*.008||end>seen.length*.93)return canvas;
+    ctx.putImageData(matte,0,0);
+    const soft=document.createElement('canvas');
+    soft.width=w;soft.height=h;
+    const out=soft.getContext('2d');
+    out.filter='blur('+Math.max(.7,w/1250)+'px)';
+    out.drawImage(canvas,0,0);
+    return soft;
+  }
   let ridge;
   function render(){
     frame=0;
@@ -2876,7 +2991,8 @@ boot();
     const W=photo.naturalWidth*ratio,H=photo.naturalHeight*ratio;
     const css=getComputedStyle(bg);
     const ox=(w-W)*parseFloat(css.backgroundPositionX)/100,oy=(h-H)*parseFloat(css.backgroundPositionY)/100;
-    if(ridge===undefined)ridge=skyline(photo);
+    if(!scene&&canopy===undefined)canopy=coverMask(photo);
+    if(!canopy&&ridge===undefined)ridge=skyline(photo);
     const night=state.phase==='night';
     const light=ctx.createLinearGradient(0,0,0,h*.38);
     light.addColorStop(0,night?'#01040c':'#253358');
@@ -2884,7 +3000,7 @@ boot();
     light.addColorStop(1,night?'#344963':'#ffd8ac');
     const outline=ctx.createLinearGradient(0,0,0,h*.22);
     outline.addColorStop(0,'#01040c');outline.addColorStop(1,'#01040c00');
-    const masked=mask?.complete&&mask.naturalWidth>0;
+    const masked=!!canopy||(mask?.complete&&mask.naturalWidth>0);
     if(ridge&&!masked){
       ctx.beginPath();ctx.moveTo(ox,oy);
       ridge.forEach((v,i)=>ctx.lineTo(ox+W*i/(ridge.length-1),oy+H*v/100));
@@ -2912,11 +3028,11 @@ boot();
     window.dispatchEvent(new CustomEvent('vk-light',{detail:next}));
   }
   window.VKLight={now,stars,cover(img){
-    photo=img;ridge=undefined;
+    photo=img;ridge=undefined;canopy=undefined;
     const name=decodeURIComponent(img.src.split(/[?#]/)[0].split('/').pop()||'');
     const next=SCENES[name]||null;
     if(next!==scene){
-      scene=next;mask=null;canopy=null;
+      scene=next;mask=null;
       if(scene?.mask){
         const m=window.VKCanopy||new Image();
         m.decoding='async';m.onload=queue;if(!m.src)m.src=scene.mask;mask=m;
@@ -3883,11 +3999,17 @@ boot();
   function split(source, db, aux) {
     const withheld = {}, secret = {rows:{},aux:{postime:[],materiale:[]},ig:{custom:[],ov:{}}};
     const clean = {postime:[],materiale:[],evetari:aux.evetari || {}};
+    const sections = {news:'lajme',media:'lajme',books:'artikuj',articles:'artikuj',churches:'kishat',
+      materials:'materiale',figures:'figurat',daily:'sot',music:'muzika',words:'fjalori',diaspora:'diaspora',
+      investments:'investime',ledger:'investime',promos:'promovim'};
+    const restricted = id => ['Fshehur','Së shpejti'].includes(source.settings?.['section_'+id]);
     const closed = col => col==='forum' ? source.settings?.forumStatus!=='Publikuar' :
-      (col==='museum' || col==='museumRooms') && (source.settings?.museumStatus || 'Publikuar')!=='Publikuar';
+      (col==='museum' || col==='museumRooms') ? (source.settings?.museumStatus || 'Publikuar')!=='Publikuar' :
+      Object.hasOwn(sections,col) && restricted(sections[col]);
     for (const [col,rows] of Object.entries(source)) {
       if (!Array.isArray(rows) || (!Array.isArray(db[col]) && !closed(col)) || blocked(col)) continue;
-      if (closed(col)) db[col]=[];
+      if (closed(col) && Object.hasOwn(sections,col) && rows.some(o=>!o?.id || local(o)))
+        throw Error('Kontrollo skedat lokale ose pa identifikues përpara fshehjes së seksionit '+col);
       const remove = rows.filter(o=>o?.id && (hidden(o)||closed(col)));
       if (!remove.length) continue;
       const ids = new Set(remove.map(o=>o.id));
@@ -3919,7 +4041,7 @@ boot();
     for (const id of new Set([...raw.keys(), ...Object.keys(ig.ov || {})])) {
       if (!id || blocked(id) || removed.has(id)) continue;
       const p = raw.get(id), o = ig.ov?.[id], current = o?.visibility ? o : p;
-      if (!hidden(current) || (local(p)&&!hidden(p))) continue;
+      if ((!hidden(current) && !restricted('lajme')) || (local(p)&&!hidden(p))) continue;
       redacted.add(id);
       gone.add(id);
       if (o && (!local(o)||hidden(o))) secret.ig.ov[id] = archive(o);
@@ -3937,7 +4059,7 @@ boot();
       for (const id of redacted) {
         if (out.ov) delete out.ov[id];
         const p = raw.get(id), o = ig.ov?.[id];
-        if (p && !local(p) && !local(o) && !p.prit && soon(o?.visibility ? o : p)) {
+        if (!restricted('lajme') && p && !local(p) && !local(o) && !p.prit && soon(o?.visibility ? o : p)) {
           gone.delete(id);
           out.custom.push({id,imja:true,customTitle:o?.customTitle || p.customTitle || 'Kronikë',visibility:'Së shpejti'});
         }

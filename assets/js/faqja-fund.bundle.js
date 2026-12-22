@@ -127,7 +127,18 @@ background:#0d1f22f2;color:#fff;font:600 14px/1.2 system-ui,sans-serif;box-shado
     return 'vithkuqi-' + base.replace(/[^\w-]+/g, '-').slice(0, 60) + '.jpg';
   }
 
+  const admin=()=>document.body.classList.contains('is-admin');
+  const videoPath=src=>new URL(src,location.href).pathname.match(/\/media\/video\/([\w.-]+\.mp4)$/i)?.[1];
   async function download(src) {
+    const file=videoPath(src);
+    if(file||admin()){
+      const url=new URL(src,location.href);
+      if(url.origin!==location.origin && !src.startsWith('blob:'))return;
+      const a=document.createElement('a');
+      a.href=file&&!admin()?new URL('media/shkarko/'+file,location.href).href:src;
+      a.download=file||url.pathname.split('/').pop();
+      document.body.append(a);a.click();a.remove();return;
+    }
     try {
       const blob = await marked(src);
       const a = document.createElement('a');
@@ -142,6 +153,10 @@ background:#0d1f22f2;color:#fff;font:600 14px/1.2 system-ui,sans-serif;box-shado
   // Fotoja pas një elementi: <img> ose sfond me foto (p.sh. ballina).
   function photoOf(el) {
     if (!el || el.closest('#admin,.adm-login,[contenteditable],input,textarea')) return '';
+    if(el.tagName==='VIDEO'){
+      const src=el.currentSrc||el.src;
+      return src&&window.VKCloud&&videoPath(src)?src:'';
+    }
     if (el.tagName === 'IMG') {
       const src = el.currentSrc || el.src || '';
       return PHOTO.test(src) && !/^data:|^blob:/.test(src) ? src : '';
@@ -160,8 +175,8 @@ background:#0d1f22f2;color:#fff;font:600 14px/1.2 system-ui,sans-serif;box-shado
     close();
     menu = document.createElement('button');
     menu.type = 'button'; menu.className = 'vk-dl';
-    menu.textContent = '⬇ Shkarko foton';
-    document.body.append(menu);
+    menu.textContent = admin()?'↓ Shkarko pa logo':videoPath(src)?'↓ Shkarko videon me logo':'↓ Shkarko foton me logo';
+    (document.fullscreenElement || document.body).append(menu);
     const r = menu.getBoundingClientRect();
     menu.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';
     menu.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px';

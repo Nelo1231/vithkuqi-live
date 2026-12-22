@@ -41,11 +41,17 @@
   function split(source, db, aux) {
     const withheld = {}, secret = {rows:{},aux:{postime:[],materiale:[]},ig:{custom:[],ov:{}}};
     const clean = {postime:[],materiale:[],evetari:aux.evetari || {}};
+    const sections = {news:'lajme',media:'lajme',books:'artikuj',articles:'artikuj',churches:'kishat',
+      materials:'materiale',figures:'figurat',daily:'sot',music:'muzika',words:'fjalori',diaspora:'diaspora',
+      investments:'investime',ledger:'investime',promos:'promovim'};
+    const restricted = id => ['Fshehur','Së shpejti'].includes(source.settings?.['section_'+id]);
     const closed = col => col==='forum' ? source.settings?.forumStatus!=='Publikuar' :
-      (col==='museum' || col==='museumRooms') && (source.settings?.museumStatus || 'Publikuar')!=='Publikuar';
+      (col==='museum' || col==='museumRooms') ? (source.settings?.museumStatus || 'Publikuar')!=='Publikuar' :
+      Object.hasOwn(sections,col) && restricted(sections[col]);
     for (const [col,rows] of Object.entries(source)) {
       if (!Array.isArray(rows) || (!Array.isArray(db[col]) && !closed(col)) || blocked(col)) continue;
-      if (closed(col)) db[col]=[];
+      if (closed(col) && Object.hasOwn(sections,col) && rows.some(o=>!o?.id || local(o)))
+        throw Error('Kontrollo skedat lokale ose pa identifikues përpara fshehjes së seksionit '+col);
       const remove = rows.filter(o=>o?.id && (hidden(o)||closed(col)));
       if (!remove.length) continue;
       const ids = new Set(remove.map(o=>o.id));
@@ -77,7 +83,7 @@
     for (const id of new Set([...raw.keys(), ...Object.keys(ig.ov || {})])) {
       if (!id || blocked(id) || removed.has(id)) continue;
       const p = raw.get(id), o = ig.ov?.[id], current = o?.visibility ? o : p;
-      if (!hidden(current) || (local(p)&&!hidden(p))) continue;
+      if ((!hidden(current) && !restricted('lajme')) || (local(p)&&!hidden(p))) continue;
       redacted.add(id);
       gone.add(id);
       if (o && (!local(o)||hidden(o))) secret.ig.ov[id] = archive(o);
@@ -95,7 +101,7 @@
       for (const id of redacted) {
         if (out.ov) delete out.ov[id];
         const p = raw.get(id), o = ig.ov?.[id];
-        if (p && !local(p) && !local(o) && !p.prit && soon(o?.visibility ? o : p)) {
+        if (!restricted('lajme') && p && !local(p) && !local(o) && !p.prit && soon(o?.visibility ? o : p)) {
           gone.delete(id);
           out.custom.push({id,imja:true,customTitle:o?.customTitle || p.customTitle || 'Kronikë',visibility:'Së shpejti'});
         }

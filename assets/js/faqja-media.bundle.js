@@ -214,7 +214,8 @@
   function build() {
     const { ov, del, ok, custom } = ig();
     const gone = new Set(del), okSet = new Set(ok);
-    const combinedRaw = [...(custom || []), ...raw];
+    const unavailable=!isAdmin()&&V.sectionStatus('lajme')!=='Publikuar';
+    const combinedRaw = unavailable?[]:[...(custom || []), ...raw];
     const seen = new Set();
     const all = [];
 
@@ -276,6 +277,7 @@
         node.className='archive-preview';node.textContent='Së shpejti · '+p.title;$('#lajme').append(node);
       }
     }
+    live.sort((a,b)=>Number(b.pinned)-Number(a.pinned));
     const pinnedLead = live.find(p => p.pinned);
     mineList = live.filter(p => p.mine && !p.scheduled);
     const lead = pinnedLead || mineList.find(p => p.kind === 'ig') || mineList[0];
@@ -434,6 +436,7 @@
     const multi = slides.length > 1;
     cin.slideIdx = Math.max(0, Math.min(slides.length - 1, cin.slideIdx));
     const sl = slides[cin.slideIdx];
+    $('#cinema').dataset.readId=p.id;
 
     stopCinemaMedia();
     $('#cinemaTag').textContent = `${p.category || 'Kronikë'}${p.date ? ' · ' + p.date : ''}`;
@@ -442,7 +445,18 @@
     const cnt = $('#cinemaCount');
     cnt.hidden = !multi;
     cnt.textContent = multi ? `${cin.slideIdx + 1} / ${slides.length}` : '';
-    $('#cinemaCite').textContent = p.citimi || '';
+    const cite=$('#cinemaCite');
+    cite.textContent=p.citimi||'';
+    const file=sl.v||sl.s;
+    if(file && /^media\/(foto|video)\//.test(file) && (window.VKCloud||isAdmin())){
+      const save=document.createElement('button');
+      save.type='button';save.className='iconbtn';
+      save.textContent='↓';
+      save.title=isAdmin()?'Shkarko pa logo':'Shkarko me logon e Vithkuqit';
+      save.setAttribute('aria-label',save.title);
+      save.onclick=()=>window.VKMark.download(file);
+      cite.prepend(save);
+    }
 
     const hasText = !!(p.body && p.body.trim());
     const tBtn = $('#cinemaTextBtn');
@@ -637,7 +651,7 @@
   function openPost(id) {
     const p = find(id); if (!p) return;
     const slides = slidesOf(p);
-    V.openModal(`<article class="vkig-full">
+    V.openModal(`<article class="vkig-full" data-read-id="${esc(p.id)}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <p class="vk-kronike-tag" style="margin:0">${esc(p.category || 'Kronikë')}${p.date ? ' · ' + esc(p.date) : ''}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -706,7 +720,7 @@
         <label style="align-content:end">
           <span style="display:flex;align-items:center;gap:10px;padding:10px 0;font-weight:700;font-size:13.5px">
             <input type="checkbox" name="pin" ${p.pinned ? 'checked' : ''} style="width:20px;height:20px;accent-color:var(--ember)">
-            📌 Ngjite si Kryelajm (i pari)
+            📌 Mbaje në krye me postimet e fiksuara
           </span>
         </label>
       </div>
@@ -794,10 +808,6 @@
         full: (workSlides[0] && workSlides[0].s) || p.full || '',
         is_video: workSlides.some(x => x.t === 'vid')
       };
-      if (rec.pinned) {
-        Object.values(g.ov).forEach(x => { if (x) x.pinned = false; });
-        (g.custom || []).forEach(x => { if (x) x.pinned = false; });
-      }
       if (isNew) {
         g.custom.unshift({
           id: p.id, isCustom: true, imja: true, lloji: 'ig',
@@ -883,6 +893,7 @@
 
   /* ---------- Vendosja në seksionet e faqes ---------- */
   function archiveRows(){
+    if(!isAdmin()&&V.sectionStatus('lajme')!=='Publikuar')return [];
     const rows=[];
     for(const collection of ['news','media']){
       for(const item of V.visibleItems(collection)){
