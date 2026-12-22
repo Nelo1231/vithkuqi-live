@@ -3,6 +3,25 @@
   'use strict';
   const rad=Math.PI/180,clamp=n=>Math.max(0,Math.min(1,n));
   const demo=new URLSearchParams(location.search).get('moti');
+  // Faza mesatare hënore, pa kërkesa në rrjet. Vendndodhja në qiell është ilustrative.
+  function moon(ctx,w,h,clouds){
+    const age=(Date.now()/86400000+2440587.5-2451550.09765)/29.530588853;
+    const angle=(age-Math.floor(age))*2*Math.PI, k=Math.cos(angle);
+    if(k>.994||clouds>.94)return;
+    const r=Math.max(6,Math.min(w,h)*.022);
+    ctx.save();ctx.translate(w*.36,h*.115);
+    ctx.globalAlpha=.86*(1-clouds)**1.6;
+    const halo=ctx.createRadialGradient(0,0,r*.4,0,0,r*4);
+    halo.addColorStop(0,'rgba(196,224,255,'+(.095*(1-k))+')');halo.addColorStop(1,'rgba(154,191,250,0)');
+    ctx.fillStyle=halo;ctx.fillRect(-4*r,-4*r,8*r,8*r);
+    if(angle>Math.PI)ctx.scale(-1,1);
+    ctx.fillStyle='#fff8dc';ctx.beginPath();ctx.arc(0,0,r,-Math.PI/2,Math.PI/2);
+    for(let j=0;j<=60;j++){
+      const a=Math.PI*(.5-j/60);
+      ctx.lineTo(r*k*Math.cos(a),r*Math.sin(a));
+    }
+    ctx.fill();ctx.restore();
+  }
   function solar(date){
     const t=date.getTime()/86400000-10957.5;
     const anomaly=(357.529+.98560028*t)*rad;
@@ -178,7 +197,7 @@
       ctx.lineTo(ox+W,oy);ctx.closePath();ctx.clip();
     }
     ctx.fillStyle=ridge||masked?light:outline;ctx.globalAlpha=night?.97:.55;ctx.fillRect(0,0,w,h);
-    if(night)stars(ctx,w,ridge||masked?h*.57:h*.08,(1-clouds)**1.7);
+    if(night){stars(ctx,w,ridge||masked?h*.57:h*.08,(1-clouds)**1.7);moon(ctx,w,h,clouds)}
     ctx.globalAlpha=1;
     if(masked){
       // Maska ndjek çdo degë dhe majë mali; buza e saj është e zbutur që të mos duket prerja.

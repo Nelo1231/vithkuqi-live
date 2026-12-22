@@ -137,17 +137,17 @@
  let clouds=[];
  function makeClouds(){
    if(clouds.length)return;
-   const total=compact?9:16;
+   const total=compact?7:16,variants=reduced.matches?1:compact?2:3;
    const textures=[];
    // Ndaj gjenerimin në kuadro që klikimet dhe vizatimi i parë të mos presin.
    function fill(){
-     if(textures.length>=3)return;
+     if(textures.length>=variants)return;
      if(!enabled||!weather?.cloud_cover){if(!textures.length){bank.replaceChildren();clouds=[]}return}
      const index=textures.length;
      textures.push(texture());
-     for(let i=index;i<clouds.length;i+=3)clouds[i].node.style.backgroundImage='url("'+textures[index]+'")';
+     for(let i=index;i<clouds.length;i+=variants)clouds[i].node.style.backgroundImage='url("'+textures[index]+'")';
      if(index===0)for(let i=1;i<clouds.length;i++)clouds[i].node.style.backgroundImage=clouds[0].node.style.backgroundImage;
-     if(textures.length<3)requestAnimationFrame(fill);
+     if(textures.length<variants)requestAnimationFrame(fill);
    }
    for(let i=0;i<total;i++){
      const node=document.createElement('div');
@@ -252,10 +252,10 @@ function rims(now){
   job=0;
   if(!effect||document.hidden)return;
   const flake=effect==='snow',still=reduced.matches;
-  const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,1.6);
+  const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,compact?1.2:1.6);
   if(dirty||now>=nextCheck){
     if(rim.width!==Math.round(w*d)||rim.height!==Math.round(h*d)){rim.width=Math.round(w*d);rim.height=Math.round(h*d)}
-    inspect(w,h);dirty=false;nextCheck=now+550;
+    inspect(w,h);dirty=false;nextCheck=now+(compact?900:550);
   }
   pen.setTransform(d,0,0,d,0,0);pen.clearRect(0,0,w,h);
   const age=still?20:(now-since)/1000,level=Math.min(1,.12+age*power/15);
@@ -285,7 +285,7 @@ function rims(now){
     }
   }
   lastDraw=now;
-  job=setTimeout(()=>rims(performance.now()),still||flake&&level===1?530:flake?120:55);
+  job=setTimeout(()=>rims(performance.now()),still||flake&&level===1||!boxes.length?1100:flake?160:compact?88:55);
 }
 function refreshRims(){
   const code=weather?.weather_code;
@@ -304,12 +304,13 @@ function moved(){
 }
 addEventListener('scroll',moved,{passive:true,capture:true});
 addEventListener('resize',moved,{passive:true});
-document.addEventListener('visibilitychange',refreshRims);
 
  let emitted;
  function arrange(){
    power=weather?.power??strength(weather);
-   refreshRims();
+   if(!tracking||!enabled||!weather||weather!==lastRimWeather||reduced.matches!==lastReduced){
+     lastRimWeather=weather;lastReduced=reduced.matches;refreshRims();
+   }
    if(!page&&weather&&weather!==emitted){emitted=weather;window.dispatchEvent(new CustomEvent('vk-snow-data',{detail:{current:weather}}));}
    if(!weather||!enabled){
      sky.hidden=true;precipitation();return;
@@ -346,7 +347,7 @@ document.addEventListener('visibilitychange',refreshRims);
  }
  if(!family)new MutationObserver(mount).observe(map,{childList:true});
  new MutationObserver(mount).observe(mountains,{attributes:true,attributeFilter:['hidden']});
- let previousBearing='';
+ let previousBearing='',lastRimWeather,lastReduced;
  if(bearing)new MutationObserver(()=>{
    if(mountains.hidden||previousBearing===bearing.style.transform)return;
    previousBearing=bearing.style.transform;
@@ -388,7 +389,7 @@ document.addEventListener('visibilitychange',refreshRims);
  }
  function state(){
    sky.classList.toggle('vk-paused',document.hidden);
-   if(!enabled||document.hidden)precipitation();
+   if(document.hidden){refreshRims();precipitation();return}
    if(enabled&&!page)refresh();else arrange();
  }
  addEventListener('storage',e=>{

@@ -319,12 +319,12 @@
   const cleanName=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const locations={
     'grekasi':['grekas','grekasi','grekasit','krekas'],'saraqi':['saraq','saraqi','saraqit'],'dukasi':['dukas','dukasi','dukasit'],
-    'kisha e kryeengjejve mikael dhe gabriel':['kryeengjejve','kryeengjej','shen mehilli','kryeengjellit'],
+    'kisha e kryeengjejve mikael dhe gabriel':['kryeengjejve','kryeengjej','krye engjejve','shen mehilli','kryeengjellit','kryeengjejve mikael'],
     'kisha e shen marise':['shen marise','fjetjes se hyjlindeses','zonja e madhe'],
     'kisha e ungjillezimit':['ungjillezimit','ungjillizimit','vangjelizmoi'],
     'kisha e anargjendeve kozma dhe damian':['anargjendeve','kozma dhe damian'],
     'manastiri i apostujve pjeter dhe pavel':['pjeter dhe pavel','pjeter dhe pavli','pjetrit dhe pavlit','manastiri i shen pjetrit','apostujve pjeter'],
-    'manastiri i shen nikolles':['kisha e shen nikolles','manastiri i shen nikolles','manastirit te shen nikolles'],
+    'manastiri i shen nikolles':['kisha e shen nikolles','manastiri i shen nikolles','manastirit te shen nikolles','shen nikolles'],
     'kisha e shen nikodhimit':['shen nikodhimit','shen nikodhimi'],
     'kisha e shen parashqevise':['shen parashqevise','shen e premtja'],
     'vangjush mio':['vangjush mio','vangjush mios','vangjush mion'],
@@ -373,10 +373,40 @@
     title.textContent='Nga arkivi · '+links.length;
     const grid=document.createElement('div');grid.className='archive-photos';
     const more=document.createElement('button');more.type='button';more.className='btn btn--ghost btn--sm';
+    window.VKCompare?.attach(box,links);
     box.append(title,grid,more);
+    let rows=links;
+    if(['Kisha','Manastire','church'].includes(box.dataset.subject)){
+      const kind=s=>{
+        const title=cleanName(s.post.caption?.split('#')[0]||s.caption);
+        const key=s.post.id+':'+s.index;
+        if(['DaKHI8giEeV:3','DaKHI8giEeV:4','DaKHI8giEeV:5','DaKHI8giEeV:6','CncX6CPNZvv:2'].includes(key))return 'Ikonostase';
+        if(s.post.id==='DLdlKyvo762')return [0,1,3].includes(s.index)?'Nga jashtë':'Afreske';
+        if(s.post.id==='CncX6CPNZvv'&&s.index!==2||s.post.id==='DCEpGGToDeI'&&s.index===1)return 'Nga jashtë';
+        if(s.post.id==='C_zjJwLMZjA')return s.index===0?'Nga jashtë':'Afreske';
+        if(['CrWQbXyMmlM','CsigOQdMo8R','C7KDtpmMUfv','C3zRDUMM1tw','DaKHI8giEeV'].includes(s.post.id)&&s.index<({CrWQbXyMmlM:3,CsigOQdMo8R:4,C7KDtpmMUfv:7,C3zRDUMM1tw:2,DaKHI8giEeV:3})[s.post.id])return 'Nga jashtë';
+        if(/afresk/.test(title))return 'Afreske';
+        if(/ikonostas/.test(title)||s.post.id==='DL-vOO2okE1')return 'Ikonostase';
+        if(/panair|kremtu|mesho/.test(title))return 'Kremtime';
+        return 'Të tjera';
+      };
+      const kinds=new Map(links.map(s=>[s,kind(s)]));
+      const groups=[...new Set(kinds.values())];
+      if(groups.length>1){
+        const select=document.createElement('select');
+        select.className='album-kind';select.setAttribute('aria-label','Filtro albumin');
+        select.add(new Option('Të gjitha pamjet',''));
+        groups.forEach(k=>select.add(new Option(k,k)));
+        grid.before(select);
+        select.onchange=()=>{
+          rows=select.value?links.filter(s=>kinds.get(s)===select.value):links;
+          title.textContent='Nga arkivi · '+rows.length;grid.replaceChildren();count=0;draw();
+        };
+      }
+    }
     let count=0;
     function draw(){
-      for(const s of links.slice(count,count+6)){
+      for(const s of rows.slice(count,count+6)){
         const i=count++,button=document.createElement('button');
         button.type='button';button.title=s.caption;
         const image=document.createElement('img');image.loading='lazy';image.decoding='async';image.alt=s.caption;
@@ -394,11 +424,11 @@
               button.focus({preventScroll:true});
             },{once:true});
           }
-          openCinema(s.post.id,i,null,links);
+          openCinema(s.post.id,i,null,rows);
         };
       }
-      more.hidden=count===links.length;
-      more.textContent='Shiko më shumë · '+(links.length-count);
+      more.hidden=count===rows.length;
+      more.textContent='Shiko më shumë · '+(rows.length-count);
     }
     more.onclick=draw;draw();
   }
@@ -1136,6 +1166,17 @@
     scheduled: () => scheduled,
     pending: () => pending,
     live: () => list,
+    pictures(){
+      const map=new Map();
+      if(V.sectionStatus('lajme')!=='Publikuar')return map;
+      for(const p of list){
+        if(!publicPost(p)||p.private||p.draft||Date.parse(p.publishAt)>Date.now())continue;
+        slidesOf(p).forEach((s,i)=>{
+          if(s.s&&s.t==='img'&&!s.v&&!s.yt)map.set(p.id+':'+i,{src:s.s,title:[p.date,p.title,'Foto '+(i+1)].filter(Boolean).join(' · ')});
+        });
+      }
+      return map;
+    },
     edit: id => editPost(id),
     create: () => editPost(null),
     openCinema,openPost,

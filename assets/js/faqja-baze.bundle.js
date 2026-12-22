@@ -1899,7 +1899,7 @@ async function saveDB() {
   if(isAdmin()) await window.VK?.syncForum?.();
   const live=!!document.querySelector('meta[name=vk-public]');
   if(live&&!window.VK?.safeDraft)return;
-  if(!live)await window.VKCare?.beforeSave?.();
+  await window.VKCare?.beforeSave?.();
   await Store.set('vk_data', live ? window.VK.safeDraft() : DB);
 }
 
@@ -2853,6 +2853,25 @@ boot();
   'use strict';
   const rad=Math.PI/180,clamp=n=>Math.max(0,Math.min(1,n));
   const demo=new URLSearchParams(location.search).get('moti');
+  // Faza mesatare hënore, pa kërkesa në rrjet. Vendndodhja në qiell është ilustrative.
+  function moon(ctx,w,h,clouds){
+    const age=(Date.now()/86400000+2440587.5-2451550.09765)/29.530588853;
+    const angle=(age-Math.floor(age))*2*Math.PI, k=Math.cos(angle);
+    if(k>.994||clouds>.94)return;
+    const r=Math.max(6,Math.min(w,h)*.022);
+    ctx.save();ctx.translate(w*.36,h*.115);
+    ctx.globalAlpha=.86*(1-clouds)**1.6;
+    const halo=ctx.createRadialGradient(0,0,r*.4,0,0,r*4);
+    halo.addColorStop(0,'rgba(196,224,255,'+(.095*(1-k))+')');halo.addColorStop(1,'rgba(154,191,250,0)');
+    ctx.fillStyle=halo;ctx.fillRect(-4*r,-4*r,8*r,8*r);
+    if(angle>Math.PI)ctx.scale(-1,1);
+    ctx.fillStyle='#fff8dc';ctx.beginPath();ctx.arc(0,0,r,-Math.PI/2,Math.PI/2);
+    for(let j=0;j<=60;j++){
+      const a=Math.PI*(.5-j/60);
+      ctx.lineTo(r*k*Math.cos(a),r*Math.sin(a));
+    }
+    ctx.fill();ctx.restore();
+  }
   function solar(date){
     const t=date.getTime()/86400000-10957.5;
     const anomaly=(357.529+.98560028*t)*rad;
@@ -3028,7 +3047,7 @@ boot();
       ctx.lineTo(ox+W,oy);ctx.closePath();ctx.clip();
     }
     ctx.fillStyle=ridge||masked?light:outline;ctx.globalAlpha=night?.97:.55;ctx.fillRect(0,0,w,h);
-    if(night)stars(ctx,w,ridge||masked?h*.57:h*.08,(1-clouds)**1.7);
+    if(night){stars(ctx,w,ridge||masked?h*.57:h*.08,(1-clouds)**1.7);moon(ctx,w,h,clouds)}
     ctx.globalAlpha=1;
     if(masked){
       // Maska ndjek çdo degë dhe majë mali; buza e saj është e zbutur që të mos duket prerja.
@@ -3910,9 +3929,19 @@ boot();
   const ids=['ikonografia','libra','etnografia','dokumente','fotografi'];
   const kinds=['Ikona e afreske','Libra','Kostume','Dokumente historike','Fotografi'];
   const scans=new Set(['b1','b-fare-i-ri-1845','b-dine1908-1','b-grameno1909']);
+  const mio=new Set(['C-ktRGLsge9','C-ks6IBsz_e','C-qgf6aOwYR','DA8RyMqO8s3']);
+  const sacred=new Set(['DLdm7QLI_dM','DLdnVJZIcF3','DOJLsEYiB6z','DMDRi81oqhd','C89NbGluJzb','C87cklpM0yE','C8saOkHO9yZ','C8kc3UTO4n2','C7wzrL1MsnO','C7LoHbCulDn','DL-vOO2okE1']);
+  const themes=[
+    ['mio','Fototeka Mio','Fotografi','Pamje nga arkivi i Vangjush Mios dhe variante të ngjyrosura.','panorama'],
+    ['arsimi','Arsimi','Dokumente historike','Shkollat, mësuesit dhe dëftesat e Vithkuqit.','library'],
+    ['diaspora','Diaspora','Fotografi','Fotografi, letra dhe rrëfime nga mërgimi.','fan'],
+    ['muzika','Muzika','Objekte','Instrumente, partitura dhe kujtime muzikore.','octagon'],
+    ['arkeologjia','Arkeologjia','Objekte','Gjetje dhe gjurmë të vendbanimeve të hershme.','atrium']
+  ];
   const defaults=()=>[
     {id:'rilindas',name:'Dhoma e Rilindasve',kind:'Libra',description:'Botime të Rilindjes Kombëtare, sipas vitit të botimit.'},
-    ...wings.map(({title},i)=>({id:ids[i],name:title,kind:kinds[i],description:''}))
+    ...wings.map(({title},i)=>({id:ids[i],name:title,kind:kinds[i],description:''})),
+    ...themes.map(([id,name,kind,description])=>({id,name,kind,description}))
   ];
   const bookRoom=o=>o.roomId??(scans.has(o.id)?'rilindas':'');
   function seed(db){
@@ -3938,6 +3967,11 @@ boot();
   }
   function targetId({o,col,img,kind}){
     if(!img||o.private||o.draft||(o.visibility&&o.visibility!=='Publikuar'))return '';
+    if(col==='post'&&o.mine&&!o.scheduled&&!o.prit&&o.visibility==='Publikuar'&&
+      window.VK?.sectionStatus?.('lajme')==='Publikuar'){
+      if(mio.has(o.id))return 'mio';
+      if(sacred.has(o.id))return 'ikonografia';
+    }
     if(col==='books')return bookRoom(o);
     if(col!=='museum'||!/^([1-3]-[1-7]|auto(?:-[1-5])?)$/.test(o.gallerySlot))return '';
     return o.roomId||inheritedRoom({gallerySlot:o.gallerySlot,category:kind});
@@ -3981,11 +4015,11 @@ boot();
       return pages.map((page,i)=>{
         const visual=kind==='auto'?section(page.items.find(Boolean)?.kind):style;
         const {shapes}=wings[visual];
-        return {wing,roomId:id,style:visual,...page,part:i+1,parts:pages.length,shape:shapes[i%shapes.length]};
+        return {wing,roomId:id,style:visual,...page,part:i+1,parts:pages.length,shape:(!i&&themes.find(t=>t[0]===id)?.[4])||shapes[i%shapes.length]};
       });
     });
   }
-  window.VKRooms={defaults,seed,rooms,bookRoom,inheritedRoom};
+  window.VKRooms={defaults,seed,rooms,bookRoom,inheritedRoom,isSacred:id=>sacred.has(id)};
   window.VKFloorPlan={wings,build,isVolume};
 })();
 ;

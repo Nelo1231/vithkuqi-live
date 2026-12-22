@@ -68,7 +68,10 @@
  }
  const ready=document.body.classList.contains('ready')?Promise.resolve():new Promise(done=>addEventListener('vk-ready',done,{once:true}));
  function plan(){
-   const items=window.VKDiscover.items();
+   const items=window.VKDiscover.items().map(item=>{
+     if(item.col!=='post')return item;
+     return {...item,img:/^media\/foto\/[\w.-]+\.(webp|jpe?g|png)$/i.test(item.o.full)?item.o.full:item.img,kind:window.VKRooms.isSacred(item.o.id)?'Ikona e afreske':'Fotografi',caption:item.o.caption||item.caption};
+   });
    const defs=window.VKDiscover.available()?window.VKRooms.rooms(items):[];
    entry.hidden=tabs.hidden=!defs.length;
    if(JSON.stringify(defs)!==JSON.stringify(wings)){
@@ -85,6 +88,7 @@
    entry.querySelector('span').textContent='Tur virtual · '+rooms.length+(rooms.length===1?' sallë':' salla');
    return rooms;
  }
+ addEventListener('vk-archive',()=>{if(!document.querySelector('#vkTour'))plan()});
  addEventListener('vk-content',()=>{
    document.querySelector('#vkTour [data-do=close]')?.click();
    plan();
@@ -352,7 +356,7 @@
      }
    },{capture:true,signal});
    canvas.focus({preventScroll:true});
-   Promise.all([ready,load('assets/js/three.min.js'),load('assets/atlas/materiale-muze.js').catch(()=>{}),load('assets/js/galeria3d.js?v=5')]).then(()=>{
+   Promise.all([ready,load('assets/js/three.min.js'),load('assets/atlas/materiale-muze.js').catch(()=>{}),load('assets/js/galeria3d.js?v=7')]).then(()=>{
      if(signal.aborted)return;
      rooms=plan();
      if(!rooms.length)return close();

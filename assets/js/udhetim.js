@@ -39,8 +39,8 @@ window.VKJourney=(()=>{
     para.textContent=doc[1];
     if((doc[2]&&available(doc[2]))||doc[3]){
       const a=document.createElement('a');
-      a.textContent=doc[2]?'Fotografia nga arkiv ↗':'Posteri ↗';
-      a.href=doc[2]?pairPath(doc[2]):'materiale/posterat/'+doc[3]+'.pdf';
+      a.textContent=doc[2]?'Fotografia nga arkivi ↗':'Posteri ↗';
+      a.href=doc[2]?pairPath(doc[2]):'index.html?faqja=materiale&lloji=materials&id=poster-'+encodeURIComponent(doc[3]);
       a.target='_blank';a.rel='noopener';para.append(' ',a);
     }
     box.append(para);
@@ -100,12 +100,23 @@ window.VKJourney=(()=>{
     for(const el of document.querySelectorAll('[data-view]'))el.hidden=el.dataset.view!==key;
     for(const el of document.querySelectorAll('[data-mode]'))el.setAttribute('aria-pressed',String(el.dataset.mode===key));
     $('timeDock').hidden=false;$('exploreTime').setAttribute('aria-expanded','true');
-    if(key==='light')light();
+    if(key==='light'&&$('liveLight').getAttribute('aria-pressed')==='true')resetLight();
   }
   function close(){
     stop();$('timeDock').hidden=true;$('exploreTime').setAttribute('aria-expanded','false');
   }
+  function resetLight(){
+    const camera=api.camera3D();
+    if(!camera)return;
+    camera.liveLight();
+    $('liveLight').setAttribute('aria-pressed','true');
+    states(buttons('seasons'),-1);
+    const clock=new Intl.DateTimeFormat('sq-AL',{timeZone:'Europe/Tirane',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+    $('sunLabel').textContent=clock;
+    $('sunRange').value=parseInt(clock,10);
+  }
   function light(){
+    $('liveLight').setAttribute('aria-pressed','false');
     const hour=Number($('sunRange').value);
     $('sunLabel').textContent=String(hour).padStart(2,'0')+':00';
     states(buttons('seasons'),season);
@@ -117,6 +128,7 @@ window.VKJourney=(()=>{
     if(!trip)return;
     cancelAnimationFrame(animation);trip=null;
     $('tripPlayer').hidden=true;
+    $('tourProfile').hidden=true;
     $('tripTitle').textContent='Ndiq një tur 3D në relievin e Vithkuqit.';
     $('tripNote').textContent='';
     states(buttons('timeDock','[data-tour]'),-1);
@@ -129,6 +141,16 @@ window.VKJourney=(()=>{
     let i=1;while(i<dist.length-1&&dist[i]<d)i++;
     const t=Math.max(0,Math.min(1,(d-dist[i-1])/(dist[i]-dist[i-1])));
     return points[i].map((x,k)=>blend(points[i-1][k],x,t));
+  }
+  function profile({camera,points,dist}){
+    const total=dist.at(-1);
+    const samples=Array.from({length:81},(_,i)=>camera.altitudeAt(sample(points,dist,i*total/80)));
+    if(!samples.every(Number.isFinite))return '';
+    const low=Math.min(...samples),high=Math.max(...samples);
+    const curve=samples.map((v,i)=>i*4+','+(35-31*(v-low)/Math.max(1,high-low)).toFixed(1)).join(' L');
+    $('tourSlope').setAttribute('d','M'+curve+' V42 H0 Z');
+    $('tourProfile').hidden=false;
+    return 'Kuotat e modelit '+low+'–'+high+' m · Disniveli '+(high-low)+' m. ';
   }
   function travel(type){
     stop();
@@ -145,7 +167,8 @@ window.VKJourney=(()=>{
     trip={points,dist,stages,foot,camera,playing:false,length:foot?95000:42000,progress:0};
     $('stage').classList.add('touring');
     $('tripPlayer').hidden=false;
-    $('tripNote').textContent=foot?'Rreth 2,3 km sipas rrjetit OSM. Shëtitje virtuale, pa udhëzime për ecje në terren.':'Pamje e sotme mbi lagjet dhe monumentet e fshatit.';
+    trip.summary=foot?profile(trip)+'Rrugë virtuale sipas OSM, pa udhëzime për ecje në terren.':'Pamje nga lart mbi lagjet dhe monumentet e fshatit.';
+    $('tripNote').textContent=trip.summary;
     states(buttons('timeDock','[data-tour]'),foot?1:0);
     show(0);if(!reduced.matches)play();else $('tripPlay').textContent='Nisu';
   }
@@ -158,6 +181,12 @@ window.VKJourney=(()=>{
     const ease=frac*frac*(3-2*frac);
     const d=foot?dist.at(-1)*t:blend(dist[segment],dist[segment+1],ease);
     const xy=sample(points,dist,d);
+    if(foot&&!$('tourProfile').hidden){
+      const x=(320*t).toFixed(1);
+      $('tourHere').setAttribute('x1',x);$('tourHere').setAttribute('x2',x);
+      const info=Math.round(d)+' / '+Math.round(dist.at(-1))+' m · Lartësia ≈ '+camera.altitudeAt(xy)+' m';
+      if($('tourAltitude').textContent!==info)$('tourAltitude').textContent=info;
+    }
     const before=sample(points,dist,d-52),after=sample(points,dist,d+52);
     const heading=foot?Math.atan2((after[0]-before[0])*.76,before[1]-after[1]):-.39+1.22*t;
     const fov=foot?10.7:4.9-2.1*Math.sin(Math.PI*frac);
@@ -166,6 +195,7 @@ window.VKJourney=(()=>{
     const p=stages[index];
     if(p&&trip.prev!==p){
       trip.prev=p;inform(p);
+      $('tripNote').textContent=foot?trip.summary:lookup(p)?.[1]||trip.summary;
       $('tripTitle').textContent=(index+1)+' / '+stages.length+' · '+p.name;
     }
   }
@@ -195,7 +225,8 @@ window.VKJourney=(()=>{
     buttons('timeDock','[data-mode]').forEach(b=>b.onclick=()=>section(b.dataset.mode));
     buttons('timeDock','[data-tour]').forEach(b=>b.onclick=()=>travel(b.dataset.tour));
     $('tripPlay').onclick=play;$('tripStop').onclick=stop;
-    $('tripPos').oninput=e=>show(+e.target.value/1000);
+    $('tripPos').oninput=e=>{if(trip?.playing)play();show(+e.target.value/1000);};
+    reduced.addEventListener('change',()=>{if(reduced.matches&&trip?.playing)play();});
     $('compareStart').hidden=!pairs.length;
     $('compareStart').onclick=()=>compare();
     $('closeComparison').onclick=()=>$('comparison').close();
@@ -205,6 +236,7 @@ window.VKJourney=(()=>{
     pairs.forEach(([name],i)=>{
       const b=document.createElement('button');b.textContent=name;b.onclick=()=>selectPair(i);$('photoPairs').append(b);
     });
+    $('liveLight').onclick=resetLight;
     $('sunRange').oninput=light;
     buttons('seasons').forEach((b,i)=>b.onclick=()=>{season=i;light();});
     document.addEventListener('click',e=>{

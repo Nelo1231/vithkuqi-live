@@ -1198,7 +1198,7 @@ async function saveDB() {
   if(isAdmin()) await window.VK?.syncForum?.();
   const live=!!document.querySelector('meta[name=vk-public]');
   if(live&&!window.VK?.safeDraft)return;
-  if(!live)await window.VKCare?.beforeSave?.();
+  await window.VKCare?.beforeSave?.();
   await Store.set('vk_data', live ? window.VK.safeDraft() : DB);
 }
 

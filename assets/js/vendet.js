@@ -88,8 +88,31 @@
   function details(box,p) {
     const actions=tag(box,'nav','','vk-place-actions');
     tag(actions,'a','Shiko në hartë ↗').href=mapLink(p.cat,p.name);
+    if(window.VK.sectionStatus('muzeu')==='Publikuar'&&['Kisha','Manastire','Lagje'].includes(p.cat))tag(actions,'a','Në muze ↗').href='index.html?faqja=muzeu&vendi='+encodeURIComponent(p.name);
     if(p.cat==='Lagje')tag(actions,'a','Pemët familjare ↗').href='fiset.html?lagjja='+encodeURIComponent(p.name);
     if(p.document)tag(actions,'a','Lexo dokumentin ↗').href='index.html?faqja=materiale&lloji=materials&id='+encodeURIComponent(p.document.id);
+    const extraChurch=/Shën (Athanasit|Kostandinit|Nikodhimit|Parashqevisë|Pandeleimonit)|Profetit Ilia/i.test(p.name);
+    const extra=extraChurch&&window.VK.visibleItems('materials').find(m=>m.id==='poster-kishat-e-tjera');
+    if(extra&&p.document?.id!==extra.id)tag(actions,'a','Kishat e tjera ↗').href='index.html?faqja=materiale&lloji=materials&id='+extra.id;
+    const terms=[p.name,p.alias,p.alias?.split(' (')[0]].filter(x=>x?.length>=4).map(norm);
+    const hasName=value=>{
+      const text=' '+norm(value).replace(/[^a-z0-9]+/g,' ')+' ';
+      return terms.some(t=>['','i','it','t','s'].some(end=>text.includes(' '+t+end+' ')));
+    };
+    const refs=[];
+    for(const [key,route] of [['figures','figurat'],['articles','artikuj'],['books','artikuj']]){
+      for(const row of window.VK.visibleItems(key)){
+        if(!visible(row)||window.VK.isSampleItem(row,key))continue;
+        const explicit=p.document&&p.document.id!=='poster-kishat-e-tjera'&&row.materials?.some(id=>id===p.document.id||p.slug&&id.endsWith('-'+p.slug));
+        if(!explicit&&!hasName([row.name,row.title,row.short,row.bio,row.body,row.tags,row.excerpt].filter(Boolean).join(' ')))continue;
+        refs.push([row.name||row.title,'index.html?faqja='+route+'&lloji='+key+'&id='+encodeURIComponent(row.id)]);
+      }
+    }
+    if(refs.length){
+      tag(box,'h3','Figura dhe botime të lidhura');
+      const links=tag(box,'nav','','vk-place-actions');
+      for(const [label,url] of refs)tag(links,'a',label+' ↗').href=url;
+    }
     if(p.xy?.every(Number.isFinite))tag(box,'small',p.xy[1].toFixed(5)+'° N · '+p.xy[0].toFixed(5)+'° E').translate=false;
     if(p.images.length) {
       const gallery=tag(box,'div','','vk-place-gallery');

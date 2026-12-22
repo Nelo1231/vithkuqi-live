@@ -23,9 +23,19 @@
   const ids=['ikonografia','libra','etnografia','dokumente','fotografi'];
   const kinds=['Ikona e afreske','Libra','Kostume','Dokumente historike','Fotografi'];
   const scans=new Set(['b1','b-fare-i-ri-1845','b-dine1908-1','b-grameno1909']);
+  const mio=new Set(['C-ktRGLsge9','C-ks6IBsz_e','C-qgf6aOwYR','DA8RyMqO8s3']);
+  const sacred=new Set(['DLdm7QLI_dM','DLdnVJZIcF3','DOJLsEYiB6z','DMDRi81oqhd','C89NbGluJzb','C87cklpM0yE','C8saOkHO9yZ','C8kc3UTO4n2','C7wzrL1MsnO','C7LoHbCulDn','DL-vOO2okE1']);
+  const themes=[
+    ['mio','Fototeka Mio','Fotografi','Pamje nga arkivi i Vangjush Mios dhe variante të ngjyrosura.','panorama'],
+    ['arsimi','Arsimi','Dokumente historike','Shkollat, mësuesit dhe dëftesat e Vithkuqit.','library'],
+    ['diaspora','Diaspora','Fotografi','Fotografi, letra dhe rrëfime nga mërgimi.','fan'],
+    ['muzika','Muzika','Objekte','Instrumente, partitura dhe kujtime muzikore.','octagon'],
+    ['arkeologjia','Arkeologjia','Objekte','Gjetje dhe gjurmë të vendbanimeve të hershme.','atrium']
+  ];
   const defaults=()=>[
     {id:'rilindas',name:'Dhoma e Rilindasve',kind:'Libra',description:'Botime të Rilindjes Kombëtare, sipas vitit të botimit.'},
-    ...wings.map(({title},i)=>({id:ids[i],name:title,kind:kinds[i],description:''}))
+    ...wings.map(({title},i)=>({id:ids[i],name:title,kind:kinds[i],description:''})),
+    ...themes.map(([id,name,kind,description])=>({id,name,kind,description}))
   ];
   const bookRoom=o=>o.roomId??(scans.has(o.id)?'rilindas':'');
   function seed(db){
@@ -51,6 +61,11 @@
   }
   function targetId({o,col,img,kind}){
     if(!img||o.private||o.draft||(o.visibility&&o.visibility!=='Publikuar'))return '';
+    if(col==='post'&&o.mine&&!o.scheduled&&!o.prit&&o.visibility==='Publikuar'&&
+      window.VK?.sectionStatus?.('lajme')==='Publikuar'){
+      if(mio.has(o.id))return 'mio';
+      if(sacred.has(o.id))return 'ikonografia';
+    }
     if(col==='books')return bookRoom(o);
     if(col!=='museum'||!/^([1-3]-[1-7]|auto(?:-[1-5])?)$/.test(o.gallerySlot))return '';
     return o.roomId||inheritedRoom({gallerySlot:o.gallerySlot,category:kind});
@@ -94,10 +109,10 @@
       return pages.map((page,i)=>{
         const visual=kind==='auto'?section(page.items.find(Boolean)?.kind):style;
         const {shapes}=wings[visual];
-        return {wing,roomId:id,style:visual,...page,part:i+1,parts:pages.length,shape:shapes[i%shapes.length]};
+        return {wing,roomId:id,style:visual,...page,part:i+1,parts:pages.length,shape:(!i&&themes.find(t=>t[0]===id)?.[4])||shapes[i%shapes.length]};
       });
     });
   }
-  window.VKRooms={defaults,seed,rooms,bookRoom,inheritedRoom};
+  window.VKRooms={defaults,seed,rooms,bookRoom,inheritedRoom,isSacred:id=>sacred.has(id)};
   window.VKFloorPlan={wings,build,isVolume};
 })();

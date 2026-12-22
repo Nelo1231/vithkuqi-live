@@ -1,6 +1,6 @@
 /* Vetëm kartat jashtë ekranit mund ta shtyjnë vizatimin e brendshëm. */
 @supports(content-visibility:auto){
- #kreu #newsGrid>.vk-kronike-card,#kreu #sotGrid>.sot-card,#kreu #readingGrid>article,#kreu #museumList>article{
+ #kreu #newsGrid>.vk-kronike-card,#kreu #sotGrid>.sot-card,#kreu #readingGrid>article,#kreu #museumList>article,#kreu #koha .koh-list>article:nth-child(n+4),#kreu .archive-photos>button:nth-child(n+7){
    content-visibility:auto;contain-intrinsic-block-size:auto 440px
  }
 }
@@ -13,3 +13,11 @@ html[data-compact] #top :is(.brand,#burger,#weatherButton,#langBtn){
  backdrop-filter:blur(9px) saturate(1.12);-webkit-backdrop-filter:blur(9px) saturate(1.12)
 }
 .sound-settings:has(#installSite[hidden]){display:none}
+html[data-season=winter]:not([data-palette]){--season:#93d2fa}
+html[data-season=spring]:not([data-palette]){--season:#97e4b5}
+html[data-season=summer]:not([data-palette]){--season:#e8ed88}
+html[data-season=autumn]:not([data-palette]){--season:#ffb777}
+html[data-season]:not([data-palette]) :is(#koha,#krahaso,.discover,.vk-places,.tour-tabs){
+ --vk-pane:linear-gradient(130deg,color-mix(in srgb,var(--season) 10%,transparent),transparent 74%),color-mix(in srgb,var(--bg2) 65%,transparent);
+ --vk-rim:color-mix(in srgb,var(--season) 22%,var(--line))
+}

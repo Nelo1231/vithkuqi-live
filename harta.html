@@ -10,7 +10,7 @@
 <title>Atlasi i Vithkuqit · Harta interaktive · Vithkuqi___</title>
 <link rel="stylesheet" href="assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/css/harta.css">
+<link rel="stylesheet" href="assets/css/harta.css?v=c82a16899f70">
 <link rel="stylesheet" href="assets/css/gjuha.css">
 <link rel="stylesheet" href="assets/css/fluid.css?v=17074558469b">
 <link rel="stylesheet" href="assets/css/rete.css?v=40fc947a6784">
@@ -74,10 +74,15 @@
         <div class="tourChoices"><button data-tour="fly">Fluturim mbi fshat</button><button data-tour="walk">Shëtitje në lagje</button></div>
         <p id="tripTitle">Ndiq një tur 3D në relievin e Vithkuqit.</p>
         <div id="tripPlayer" hidden><button id="tripPlay">Pauzë</button><input id="tripPos" type="range" value="0" min="0" max="1000" aria-label="Pozicioni i turit"><button id="tripStop">Ndalo</button></div>
+        <div id="tourProfile" hidden>
+          <svg viewBox="0 0 320 38" preserveAspectRatio="none" aria-hidden="true"><path id="tourSlope"/><line id="tourHere" y1="0" y2="38"/></svg>
+          <output id="tourAltitude" aria-live="off"></output>
+        </div>
         <small id="tripNote"></small>
       </div>
       <div data-view="light" hidden>
         <label>Ora <input id="sunRange" type="range" min="0" max="23" step="1" value="14"><output id="sunLabel" for="sunRange">14:00</output></label>
+        <button id="liveLight" aria-pressed="true">Drita e tanishme</button>
         <div id="seasons"><button>Pranverë</button><button>Verë</button><button>Vjeshtë</button><button>Dimër</button></div>
         <p>Simulim i dritës dhe i stinëve në relievin 3D.</p>
       </div>
@@ -113,7 +118,7 @@
 <script src="assets/atlas/atlas.js"></script>
 <script src="assets/js/emertimet.js"></script>
 <script src="assets/js/gjuha.js"></script>
-<script src="assets/js/data.js?v=bbd8b7c9cf6d"></script>
+<script src="assets/js/data.js?v=f889fac52907"></script>
 <script src="data/redaksia/lagjet.js?v=20261219a"></script>
 <script src="data/redaksia/figurat.js?v=20261219a"></script>
 <script src="assets/js/redaksia.js"></script>
@@ -124,14 +129,14 @@
 <script src="assets/atlas/pyjet.js"></script>
 <script src="assets/js/objekte3d.js"></script>
 <script src="assets/js/satelit3d.js"></script>
-<script src="assets/js/drita.js"></script>
-<script src="assets/js/terreni.js?v=b3ef3d820f5e"></script>
+<script src="assets/js/drita.js?v=3a31df2ecccf"></script>
+<script src="assets/js/terreni.js?v=1422e2cd0c74"></script>
 <script src="assets/js/harta-admin.js"></script>
-<script src="assets/js/udhetim.js?v=e7cf710d701d"></script>
+<script src="assets/js/udhetim.js?v=7190bee98ca5"></script>
 <script src="data/redaksia/krojet.js?v=2"></script>
 <script src="data/redaksia/toponimet.js?v=1"></script>
 <script src="assets/js/harta.js?v=6b27301cc5ce"></script>
-<script src="assets/js/rete.js?v=6465e31f2289"></script>
+<script src="assets/js/rete.js?v=f9018dd8da5c"></script>
 <script src="assets/js/instalo.js"></script>
 <script src="assets/js/lundrimi.js"></script>
 <script src="assets/js/shenja.js"></script>

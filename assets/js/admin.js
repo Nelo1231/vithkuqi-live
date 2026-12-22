@@ -96,6 +96,7 @@ const SCHEMA = {
     ['image', 'Foto', 'image'], ['link', 'Link (Instagram, faqe…)', 'url'], ['phone', 'Telefoni', 'text']] }
 };
 const SECTION_SETTINGS = [
+  ['koha','Koha dhe kujtesa'],['krahaso','Krahasimi i fotografive'],
   ['lajme','Arkivi · Lajme, foto dhe video'],['artikuj','Libra dhe artikuj'],
   ['kishat','Kishat 3D'],['materiale','Postera dhe broshura'],['alfabeti','Alfabeti'],
   ['figurat','Figurat e shquara'],['sot','Postimet e ditës'],['muzika','Muzika'],

@@ -660,8 +660,17 @@ window.VKGallery=function(canvas,ui){
  const pool=plane(rotunda,0,.007,0,12.6,12.6,halo,-half);
  pool.renderOrder=-1;
  const domeLight=put(scene,new T.PointLight(0xfff2cf,0,11,2),0,4.42,0);
- function arrange({shape,style,wing:legacy}){
+ const lightByWing=[
+   [0xffdeb0,0x91664a,1.28],[0xffedd2,0xbe9878,1.5],[0xffe6cc,0xb18369,1.44],
+   [0xfff3df,0xbaab97,1.55],[0xecf6ff,0xa2a9ac,1.65]
+ ];
+ function arrange({shape,style,wing:legacy,roomId}){
    const wing=style??legacy;
+   const [sky,ground,strength]=lightByWing[wing]||lightByWing[1];
+   skylight.color.setHex(sky);
+   skylight.groundColor.setHex(ground);
+   skylight.intensity=strength;
+   domeLight.color.setHex(roomId==='arkeologjia'?0xffd4a1:0xfff2cf);
    const [a,b,d,f,r,cx,cz,angle]=layouts[shape];
    depth=d;
    const width=Math.max(a,b);

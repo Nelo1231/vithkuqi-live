@@ -321,11 +321,26 @@
      draw();
      async function save(files){
        guard();const additions=[];
+       const hashes=new Set(library.map(f=>f.digest).filter(Boolean));
+       const fingerprint=async blob=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('');
+       let skipped=0;
+       if(crypto.subtle){
+         for(const f of library){
+           if(f.digest||!f.src?.startsWith('idb:'))continue;
+           const blob=await V.Store.getFile(f.src.slice(4));
+           if(blob&&files.some(x=>x.size===blob.size))hashes.add(await fingerprint(blob));
+         }
+       }
        for(const file of files){
          if(!mediaType.test(file.type)||file.size>25e6||!file.size)continue;
+         const digest=crypto.subtle?await fingerprint(file):'';
+         if(digest&&hashes.has(digest)){skipped++;continue}
+         if(digest)hashes.add(digest);
          const key='lib-'+id();
-         additions.push({file,key,entry:{name:file.name,type:file.type,src:'idb:'+key}});
+         additions.push({file,key,entry:{name:file.name,type:file.type,src:'idb:'+key,digest}});
        }
+       if(!additions.length&&skipped)throw Error('Skedarët janë tashmë në bibliotekë.');
+       guard();
        if(!additions.length)throw Error('Zgjidh foto ose video të vlefshme deri në 25 MB.');
        const entries=additions.map(a=>a.entry);
        await transaction((kv,bin)=>{
@@ -343,7 +358,55 @@
      drop.ondragleave=()=>drop.classList.remove('over');
      drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');save([...e.dataTransfer.files]).catch(err=>V.toast(err.message));};
    }
-   for(const [title,run] of [['Biblioteka mediatike',media],['Kopjet dhe historiku',versions]]){
+   function comparisonEditor(){
+     revoke();panel.replaceChildren();
+     const api=window.VKCompare,pics=api.pictures(),rows=api.pairs().slice();
+     el(panel,'h3','Dikur / Sot');
+     el(panel,'p','Zgjidh dy pamje të të njëjtit vend nga fotot publike. Pas ruajtjes përdor Publikimi për t’i nxjerrë në faqe.');
+     const title=el(panel,'input');title.placeholder='Vendi dhe këndvështrimi';title.maxLength=100;title.setAttribute('aria-label',title.placeholder);
+     const fields=el(panel,'div','','care-grid');
+     const options=['Dikur','Sot'].map(label=>{
+       const side=el(fields,'div');el(side,'b',label);
+       const search=el(side,'input');search.type='search';search.placeholder='Kërko foto';search.setAttribute('aria-label',search.placeholder+' · '+label);
+       const choose=el(side,'select');choose.setAttribute('aria-label',label);
+       const img=el(side,'img');img.alt='';img.hidden=true;img.style.cssText='width:100%;height:150px;object-fit:contain';
+       choose.onchange=()=>{img.hidden=!choose.value;if(choose.value)img.src=pics.get(choose.value).src;else img.removeAttribute('src')};
+       search.oninput=()=>{
+         choose.replaceChildren(new Option('Zgjidh fotografinë',''));
+         for(const [key,row] of pics)if(norm(row.title).includes(norm(search.value)))choose.add(new Option(row.title,key));
+         choose.onchange();
+       };
+       search.oninput();return choose;
+     });
+     const bar=el(panel,'div','','care-bar');
+     const result=el(panel,'div');
+     function drawRows(){
+       result.replaceChildren();
+       rows.forEach((r,i)=>{
+         const line=el(result,'div','','care-bar');
+         el(line,'span',r.title+(pics.has(r.a)&&pics.has(r.b)?'':' · Fotografi e padisponueshme'));
+         button(line,'Hiq',()=>{rows.splice(i,1);drawRows()});
+       });
+     }
+     button(bar,'Shto çiftin',()=>{
+       const [a,b]=options.map(x=>x.value);
+       if(!a||!b||pics.get(a).src===pics.get(b).src||!title.value.trim())throw Error('Vendos titullin dhe dy fotografi të ndryshme.');
+       if(rows.some(x=>x.a===a&&x.b===b))throw Error('Ky çift ekziston.');
+       rows.unshift({a,b,title:title.value.trim()});drawRows();title.value='';
+     });
+     button(bar,'Rikthe shembujt e arkivit',()=>{
+       for(const row of api.seed)if(!rows.some(x=>x.a===row.a&&x.b===row.b))rows.push(row);
+       drawRows();
+     });
+     button(bar,'Ruaj krahasimet',async()=>{
+       const old=V.DB.settings.photoPairs;
+       V.DB.settings.photoPairs=rows.slice();
+       try{await V.saveDB()}catch(e){V.DB.settings.photoPairs=old;throw e}
+       api.render();V.toast('U ruajtën krahasimet në këtë pajisje.');
+     });
+     drawRows();
+   }
+   for(const [title,run] of [['Biblioteka mediatike',media],['Dikur / Sot',comparisonEditor],['Kopjet dhe historiku',versions]]){
      const b=button(nav,title,()=>{
        for(const child of nav.children)child.setAttribute('aria-pressed',String(child===b));
        return run();

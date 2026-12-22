@@ -314,12 +314,14 @@
           float phase=tick*.44;
           float swell=sin(p.y*1.63+p.x*.32+phase+sin(.28*p.x-phase*.4)*1.6);
           float ripple=cos(p.x*1.13-p.y*2.61+phase*1.3+.8*swell);
-          float crest=.56*swell+.44*ripple;
+          float crossWave=sin(p.x*.41+p.y*.85-phase*.63+.36*ripple);
+          float crest=.49*swell+.36*ripple+.15*crossWave;
           float glint=pow(max(0.,.85*crest+.15*pulse),7.);
           float reflection=.12+.34*angle.w*angle.w+.11*crest;
           float shoal=river?.22+.08*pulse:.15+.12*sin(p.x*.08+p.y*.12);
           ink=mix(vec3(.022,.22,.29),vec3(.18,.55,.50),shoal+.4*(1.-way.a));
-          ink=mix(ink,vec3(.47,.72,.78),reflection)+vec3(.62,.72,.76)*glint;
+          ink=mix(ink,vec3(.47,.72,.78),reflection)+vec3(.62,.72,.76)*glint*(.24+.76*sunlight.r);
+          ink+=vec3(.05,.075,.085)*max(0.,crossWave)*(1.-way.a);
           ink=mix(ink,vec3(.62,.76,.81),haze)*sunlight;
           opacity*=1.-(river?.43:.58)*cover;
         }else{
@@ -510,7 +512,8 @@
       if(manualLight)return;
       const now=window.VKLight?.now();
       if(!now?.enabled){light(14,1);return;}
-      const direct=now.phase==='night'?0:now.phase==='dusk'?.44:Math.max(.78,Math.cos((now.hour-12)*Math.PI/12));
+      const t=Math.max(0,Math.min(1,(now.altitude+6)/28));
+      const direct=t*t*(3-2*t);
       light(now.hour,1,direct);
     }
     addEventListener('vk-light',daylight);
@@ -727,6 +730,8 @@
     document.addEventListener('visibilitychange',draw);
     canvas.addEventListener('webglcontextlost',close);
     return {
+      altitudeAt(xy){return model.project({xy}).h;},
+      liveLight(){manualLight=false;daylight();},
       home,zoom,light(hour,season){manualLight=true;light(hour,season);},
       scene(xy,angle,pitch,distance){
         const point=model.project({xy});

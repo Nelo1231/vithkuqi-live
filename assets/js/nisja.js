@@ -6,11 +6,13 @@
     if(theme==='light'||(theme==='auto'&&matchMedia('(prefers-color-scheme:light)').matches))root.dataset.theme='light';
     if(['river','iris','rose','amber','mint'].includes(palette))root.dataset.palette=palette;
   }catch{}
+  const month=Number(new Intl.DateTimeFormat('en',{month:'numeric',timeZone:'Europe/Tirane'}).format(new Date()));
+  root.dataset.season=['winter','spring','summer','autumn'][Math.floor(month%12/3)];
   const saved=navigator.connection?.saveData;
   if(saved||/2g|3g/.test(navigator.connection?.effectiveType)||navigator.deviceMemory<=4||
     navigator.hardwareConcurrency<=4||matchMedia('(pointer:coarse)').matches)root.dataset.compact='1';
   const params=new URLSearchParams(location.search);
-  if(!params.has('faqja')&&!params.has('lloji')&&!['#muzeu','#fjalori','#diaspora'].includes(location.hash)){
+  if(!saved&&!params.has('faqja')&&!params.has('lloji')&&!['#muzeu','#fjalori','#diaspora'].includes(location.hash)){
     const mask=new Image();
     mask.decoding='async';mask.src='assets/img/qielli-ballina.png';
     window.VKCanopy=mask;
@@ -20,9 +22,12 @@
   }
   // Një kërkesë për vizitë. Moti dhe fotografia përgatiten paralelisht.
   const forecast='https://api.open-meteo.com/v1/forecast?latitude=40.52458&longitude=20.58279&current=temperature_2m,weather_code,rain,showers,snowfall,cloud_cover,wind_speed_10m,wind_direction_10m,is_day&timezone=Europe%2FTirane&hourly=snow_depth,snowfall,rain,showers&forecast_days=1';
+  let pending;
   window.VKForecast=()=>{
+    if(pending)return pending;
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
-    return fetch(forecast,{signal:controller.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(timer));
+    pending=fetch(forecast,{signal:controller.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>{clearTimeout(timer);pending=null});
+    return pending;
   };
   window.VKFreshWeather=()=>{
     try{
