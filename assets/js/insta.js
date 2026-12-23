@@ -588,13 +588,17 @@
     cnt.hidden = !multi;
     cnt.textContent = multi ? `${cin.slideIdx + 1} / ${slides.length}` : '';
     const cite=$('#cinemaCite');
-    cite.textContent=p.citimi||'';
+    cite.textContent=isAdmin()?(p.citimi||''):'';
+    if(!isAdmin()){
+      const attribution=publicCredit(p);
+      if(attribution){const d=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Kreditë';d.append(summary,document.createTextNode(attribution));cite.append(d);}
+    }
     const file=sl.v||sl.s;
     if(file && /^media\/(foto|video)\//.test(file) && (window.VKCloud||isAdmin())){
       const save=document.createElement('button');
       save.type='button';save.className='iconbtn';
       save.textContent='↓';
-      save.title=isAdmin()?'Shkarko pa logo':'Shkarko me logon e Vithkuqit';
+      save.title='Shkarko videon';
       save.setAttribute('aria-label',save.title);
       save.onclick=()=>window.VKMark.download(file);
       cite.prepend(save);
@@ -770,8 +774,16 @@
     return `<div class="vk-admin-tools notranslate" translate="no">${schedBadge}${pinBadge}<button type="button" class="vk-adm-btn vk-adm-btn--edit" data-vkig-edit="${esc(id)}">✎${lbl ? ' Edito' : ''}</button><button type="button" class="vk-adm-btn vk-adm-btn--del" data-vkig-del="${esc(id)}">✕${lbl ? ' Hiqe' : ''}</button></div>`;
   };
 
-  function citation(p) {
-    return '<span translate="no">'+esc(p.citimi||'Arkivi Vithkuqi')+'</span>';
+  function publicCredit(p){
+    const value=String(p.citimi||'').trim();
+    if(!value||/^(?:YouTube|TikTok) · Arkivi Vithkuqi$|^Arkivi · Komuniteti$/i.test(value))return '';
+    const credit=value.replace(/\s*·\s*(?:Redaksia(?: & Arkivi)?|Arkivi)(?: e)? Vithkuqi(?:t)?$/i,'').trim();
+    return /^(?:(?:Foto|Video|Burimi)\s*:\s*)?(?:Redaksia(?: & Arkivi)?|Arkivi)(?:(?: e)? Vithkuqi(?:t)?)?$/i.test(credit)?'':credit;
+  }
+  function citation(p){
+    if(isAdmin())return '<span translate="no">'+esc(p.citimi||'Arkivi Vithkuqi')+'</span>';
+    const value=publicCredit(p);
+    return value?'<details><summary>Kreditë</summary><span translate="no">'+esc(value)+'</span></details>':'';
   }
   function card(p) {
     const slides = slidesOf(p);
@@ -786,7 +798,7 @@
           <h3 class="vk-kronike-title">${esc(p.title)}</h3>
           ${p.body ? `<p class="vk-kronike-text">${esc(cut(p.body, 220))}</p>` : ''}
         </div>
-        <div class="vk-kronike-foot"><span>${citation(p)}</span><span class="vk-lexo-btn">Lexo & shiko →</span></div>
+        <div class="vk-kronike-foot">${isAdmin()?'<span>'+citation(p)+'</span>':'<span></span>'}<span class="vk-lexo-btn">Lexo & shiko →</span></div>
       </div>
     </article>`;
   }
@@ -806,7 +818,7 @@
       <h2>${esc(p.title)}</h2>
       ${renderSlides(p, 'vkig-full__media', false)}
       ${p.body ? `<div class="vkig-full__text prose">${esc(p.body).split(/\n+/).filter(Boolean).map(line=>'<p>'+line+'</p>').join('')}</div>` : ''}
-      <div class="vkig-full__foot">${citation(p)}</div>
+      ${citation(p)?'<div class="vkig-full__foot">'+citation(p)+'</div>':''}
     </article>`, 'wide');
   }
 
@@ -1044,7 +1056,7 @@
       for(const item of V.visibleItems(collection)){
         if(V.isSampleItem(item,collection) || (!isAdmin() && V.isScheduledFuture(item)))continue;
         const is_video=item.type==='video';
-        rows.push({manual:collection,id:item.id,title:item.title,category:item.category||'Redaksia',date:item.date,body:item.summary||item.caption,full:item.image||(is_video?item.thumb:item.src),is_video,mine:true});
+        rows.push({manual:collection,id:item.id,title:item.title,category:/^Redaksia/i.test(item.category||'')?'Kronikë':item.category||'Kronikë',date:item.date,body:item.summary||item.caption,full:item.image||(is_video?item.thumb:item.src),is_video,mine:true});
       }
     }
     const daily=window.VKDaily?.archive()||[];

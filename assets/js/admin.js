@@ -8,6 +8,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const V = window.VK; const esc = V.esc;
 const root = $('#admin');
+const ADMIN_NAME='Minuel Çollaku';
 
 /* ---------- Skemat ---------- */
 const SCHED_FIELD = ['publishAt', '🗓️ Skedulo publikimin për më vonë (opsionale — lëre bosh për publikim të menjëhershëm)', 'datetime-local'];
@@ -135,6 +136,13 @@ const css = document.createElement('style');
 css.textContent = `
 .admin{position:fixed;inset:0;z-index:400;background:var(--bg);display:none;font-size:15px}
 .admin.open{display:flex;animation:admIn .5s var(--ease)}
+body:not(.is-admin) #adminEntry{display:none!important}
+#vkAdminBar[hidden]{display:none!important}
+#vkAdminBar{position:fixed;z-index:370;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 22px);display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:8px;border:1px solid #a3b99066;border-radius:22px;background:#112320ed;box-shadow:0 12px 40px #0006;backdrop-filter:blur(16px);color:#f5f8ed}
+#vkAdminBar strong{padding:0 7px;font-size:12px;color:#d7f5b1}
+#vkAdminBar button{font:600 12px/1.25 var(--sans);border:1px solid #ffffff28;border-radius:14px;padding:9px 10px;background:#ffffff10;color:inherit;white-space:nowrap}
+#vkAdminBar button[data-act="pub"]{background:#c8ed85;color:#133020;border-color:transparent}
+@media(max-width:570px){#vkAdminBar{justify-content:center;bottom:max(9px,env(safe-area-inset-bottom))}#vkAdminBar strong{flex-basis:100%;text-align:center}#vkAdminBar button{padding:7px 9px}}
 @keyframes admIn{from{opacity:0;transform:scale(.98)}}
 .adm-login{margin:auto;width:min(400px,calc(100% - 32px));display:grid;gap:14px;text-align:center}
 .adm-login h2{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1}
@@ -244,11 +252,7 @@ css.textContent = `
 document.head.append(css);
 
 /* ---------- Hyrja e fshehur ---------- */
-let taps = [];
-$('#secretMark').addEventListener('click', () => {
-  const now = Date.now(); taps = taps.filter(t => now - t < 3000); taps.push(now);
-  if (taps.length >= 5) { taps = []; open(); }
-});
+$('#secretMark').addEventListener('click', () => {entry='care';open();});
 addEventListener('keydown', e => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') { e.preventDefault(); open(); } });
 let entry='care';
 $('#adminEntry')?.addEventListener('click',()=>{
@@ -261,9 +265,39 @@ if (PUBLIC) {
   try { sessionStorage.removeItem('vk_admin'); localStorage.removeItem(TOK_KEY); } catch {}
 } else if (isIn()) document.body.classList.add('is-admin');
 
-function show() { root.classList.add('open'); root.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock'); }
-function hide() { root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock'); root.innerHTML = ''; }
-function open() { isIn() ? panel(entry) : login(); }
+function show() { root.classList.add('open'); root.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock'); syncAdminBar(); }
+function hide() { root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock'); root.innerHTML = ''; syncAdminBar(); }
+function open() { if(isIn()){if(!document.body.classList.contains('is-admin')){document.body.classList.add('is-admin');V.renderAll();}panel(entry);}else login(); }
+function logout(){
+  clearTimeout(autoT);activeToken='';liveSha='';depot=null;
+  if(PUBLIC){sessionStorage.removeItem('vk_admin');hide();location.reload();return;}
+  setIn(false);hide();V.toast('Dole nga paneli');
+}
+function syncAdminBar(){
+  let bar=$('#vkAdminBar');
+  if(!PUBLIC||!isIn()){if(bar)bar.hidden=true;return;}
+  if(!bar){
+    bar=document.createElement('nav');bar.id='vkAdminBar';bar.setAttribute('aria-label','Mjetet e administratorit');
+    bar.innerHTML='<strong>'+ADMIN_NAME+'</strong><button data-act="panel">Paneli</button><button data-act="preview">Preview</button><button data-act="pub">Ruaj &amp; Publiko</button><button data-act="logout">Dil nga admini</button>';
+    document.body.append(bar);
+    bar.onclick=e=>{
+      const action=e.target.closest('button')?.dataset.act;
+      if(!action||!isIn())return;
+      if(action==='preview'){document.body.classList.toggle('is-admin');V.renderAll();syncAdminBar();}
+      if(action==='panel'){if(!document.body.classList.contains('is-admin')){document.body.classList.add('is-admin');V.renderAll();}panel('care');}
+      if(action==='pub')quickPublish();
+      if(action==='logout')logout();
+    };
+  }
+  bar.hidden=root.classList.contains('open');
+  const preview=$('[data-act="preview"]',bar);
+  preview.textContent=document.body.classList.contains('is-admin')?'Preview':'Redakto';
+  preview.setAttribute('aria-pressed',String(!document.body.classList.contains('is-admin')));
+}
+function finishLiveLogin(){
+  fails=0;setIn(true);V.toast('Mirë se erdhe, '+ADMIN_NAME+'!');
+  if(entry!=='care')panel(entry);else hide();
+}
 
 /* Kodi rezervë: krijon fjalëkalimin herën e parë dhe e rivendos nëse harrohet */
 const recHash = async code => { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('vk::rec::' + code)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch { return ''; } };
@@ -536,11 +570,7 @@ function panel(tab = curTab) {
     if (b.dataset.tab) return panel(b.dataset.tab);
     if (b.dataset.act === 'pub') return quickPublish();
     if (b.dataset.act === 'site') return hide();
-    if (b.dataset.act === 'logout') {
-      clearTimeout(autoT);activeToken='';liveSha='';depot=null;
-      if(PUBLIC){sessionStorage.removeItem('vk_admin');hide();location.reload();return;}
-      setIn(false);hide();V.toast('Dole nga paneli');
-    }
+    if (b.dataset.act === 'logout') logout();
   };
   if (tab === 'care') window.VKCare($('#admMain')); else if(tab==='agjent') window.VKAgentPanel($('#admMain'),V,isIn); else if (tab === 'atlas') mapPanel(); else if (tab === 'titles') window.VKTextAdmin($('#admMain')); else if (tab === 'editorial') editorialPanel(); else if (tab === 'auto') autoHub(); else if (SCHEMA[tab]) list(tab); else if (tab === 'settings') settings(); else if (tab === 'publish') publish(); else moderim();
 }
@@ -1326,52 +1356,89 @@ async function connectPrivate(head,single=false){
 const fromB64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
 /* Versioni live i data.js. Nëse dikush tjetër (telefoni, kompjuteri ose një agjent) ka publikuar
    pasi u hap kjo faqe, publikimi ndalet që të mos fshihen ndryshimet e tij. */
-async function liveBase() {
+async function liveBase(refresh=false) {
   const f = await ghApi(`/contents/assets/js/data.js?ref=${encodeURIComponent(gh().branch || 'main')}`);
   if (!f?.sha) throw new Error('data.js nuk u gjet te depoja live.');
   const blob = await ghApi(`/git/blobs/${f.sha}`);
   const txt = fromB64(blob.content), at = txt.indexOf('window.VK_DATA =');
   const remote = JSON.parse(txt.slice(at + 16).trim().replace(/;\s*$/, ''));
   const base = window.VKEditorial?.rawData ?? JSON.stringify(window.VK_DATA);
-  if (JSON.stringify(remote) !== base) throw new Error('Faqja live ka ndryshime më të reja se kjo që ke hapur. Rifresko faqen dhe provo sërish.');
+  if (JSON.stringify(remote) !== base) {
+    // Vetëm hyrja fillestare e autorizuar, përpara çdo redaktimi, merr versionin autentik të depos.
+    if(!refresh || !PUBLIC || isIn())throw new Error('Faqja live ka ndryshime më të reja se kjo që ke hapur. Rifresko faqen dhe provo sërish.');
+    if(!remote || typeof remote.settings!=='object' || !Array.isArray(remote.news) || !Array.isArray(remote.figures) || !Array.isArray(remote.books))throw Error('Të dhënat e depos nuk janë të vlefshme.');
+    const fresh=V.clone(remote);
+    window.VKEditorial?.merge(fresh);
+    prepareCollections(fresh);
+    V.DB=fresh;window.VK_DATA=V.clone(fresh);
+    if(window.VKEditorial)window.VKEditorial.rawData=JSON.stringify(remote);
+  }
   liveSha = f.sha;
 }
-function liveLogin() {
+async function liveLogin(forceSetup=false) {
+  let saved=false;
+  try{saved=!forceSetup&&!!await window.VKAdminVault?.exists()}catch{}
   root.innerHTML = `<form class="adm-login" id="admLogin">
     <div style="font-family:var(--vith);font-size:64px;color:var(--ember)">𐕰</div>
-    <h2>Hyrje admini</h2>
-    <p>Përdor një token GitHub vetëm për <b>vithkuqi-live</b> me lejen “Contents · Read and write”.</p>
-    <label class="fine"><input type="checkbox" name="vault" style="width:auto" ${V.DB._vault?'checked disabled':''}> Lidh edhe arkivin privat për materialet e fshehura dhe forumin</label>
+    <h2>Administrimi</h2>
+    <p>${saved?'Hyr në faqen tënde.':'Lidh GitHub një herë dhe krijo kodin e hyrjes në këtë pajisje.'}</p>
+    <label>Emri<input type="text" name="first" placeholder="Emri" required autocomplete="given-name"></label>
+    <label>Mbiemri<input type="text" name="last" placeholder="Mbiemri" required autocomplete="family-name"></label>
+    <label>${saved?'Kodi':'Kodi i ri'}<input type="password" name="pin" placeholder="6 shifra" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="${saved?'current-password':'new-password'}"></label>
+    ${saved?'':'<label>Përsërit kodin<input type="password" name="repeatPin" placeholder="6 shifra" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="new-password"></label><label>Token GitHub<input type="password" name="t" placeholder="Token GitHub" required autocomplete="off"></label><p class="fine">Leja Contents: Read and write për vithkuqi-live.</p>'}
+    ${saved?'':'<details><summary>Arkivi privat</summary><label class="fine"><input type="checkbox" name="vault" style="width:auto" '+(V.DB._vault?'checked disabled':'')+'> Lidh arkivin privat për materialet e fshehura dhe forumin</label></details>'}
     <p role="alert" hidden></p>
-    <input type="text" name="u" value="${esc(LIVE.owner)}" autocomplete="username" hidden>
-    <input type="password" name="t" placeholder="github_pat_…" required autocomplete="current-password">
-    <p class="fine">Çelësi mbahet në memorie vetëm për këtë seancë.</p>
-    <button class="btn btn--primary" style="justify-self:center"><span>Hyr</span><i>→</i></button>
+    <button class="btn btn--primary" style="justify-self:center"><span>${saved?'Hyr':'Lidh dhe hyr'}</span><i>→</i></button>
+    ${saved?'<button type="button" data-setup class="fine">Përdor token tjetër</button>':''}
     <button type="button" class="fine" data-x style="justify-self:center">Anulo</button>
   </form>`;
   show();
-  const f = $('#admLogin'); f.t.focus();
-  $('[data-x]', f).onclick = hide;
-  f.onsubmit = async e => {
+  const f=$('#admLogin');f.first.focus();
+  $('[data-x]',f).onclick=hide;
+  if(saved)$('[data-setup]',f).onclick=()=>liveLogin(true);
+  f.onsubmit=async e=>{
     e.preventDefault();
-    if (Date.now() < lockUntil) return V.toast(`Shumë tentativa. Provo pas ${Math.ceil((lockUntil - Date.now()) / 1000)} sekondash.`);
-    const btn = $('button.btn', f); btn.disabled = true; $('[role=alert]',f).hidden=true;
-    activeToken = f.t.value.trim();
-    lsSet('vk_gh', { ...LIVE, token: '', auto: false });
+    const lock=Number(localStorage.getItem('vk_admin_rate_until')||0);
+    if(Date.now()<Math.max(lockUntil,lock))return V.toast('Prit një minutë para se të provosh përsëri.');
+    const btn=$('button.btn',f),msg=$('[role=alert]',f);
+    btn.disabled=true;msg.hidden=true;
+    const first=f.first.value.trim().normalize('NFC'),last=f.last.value.trim().normalize('NFC'),pin=f.pin.value;
+    let privateArchive=false,localFailure=false;
     try {
-      const r = await ghApi('');
-      if (!r) throw new Error('Tokeni nuk pranohet ose nuk ka qasje te ' + LIVE.repo + '.');
-      if (!r.permissions?.push) throw new Error('Tokeni nuk ka leje shkrimi te ' + LIVE.repo + '.');
-      await liveBase();
-      await connectPrivate('main',!f.vault.checked);
-    } catch (err) {
-      activeToken = ''; btn.disabled = false;
-      const msg=$('[role=alert]',f);msg.hidden=false;msg.textContent=err.message;
-      if (++fails >= 5) { lockUntil = Date.now() + 60000; fails = 0; }
-      shake(f); return V.toast(err.message);
+      if(first!=='Minuel'||last!=='Çollaku') {localFailure=true;throw Error('Emri, mbiemri ose kodi nuk përputhen.');}
+      if(saved){
+        localFailure=true;
+        const p=await window.VKAdminVault.unlock(first,last,pin);
+        localFailure=false;activeToken=p.token;privateArchive=!!p.privateArchive;
+      }else{
+        if(pin!==f.repeatPin.value){localFailure=true;throw Error('Kodet nuk përputhen.');}
+        activeToken=f.t.value.trim();privateArchive=!!f.vault.checked;
+      }
+      lsSet('vk_gh',{...LIVE,token:'',auto:false});
+      const r=await ghApi('');
+      if(!r)throw Error('Tokeni nuk ka qasje te vithkuqi-live. Kontrollo repository-n e zgjedhur.');
+      if(!r.permissions?.push)throw Error('Tokeni nuk ka lejen Contents: Read and write te vithkuqi-live.');
+      await liveBase(true);
+      await connectPrivate('main',!(privateArchive||V.DB._vault));
+      if(!saved)try{
+        if(!window.VKAdminVault)throw Error();
+        await window.VKAdminVault.save({token:activeToken,first,last,pin,privateArchive});
+      }catch{V.toast('Hyrja u hap, por ky shfletues nuk ruajti tokenin e enkriptuar.');}
+      localStorage.removeItem('vk_admin_rate_until');localStorage.removeItem('vk_admin_rate_fails');
+    }catch(err){
+      activeToken='';liveSha='';btn.disabled=false;msg.hidden=false;
+      let explanation=err.message||'Hyrja nuk u krye.';
+      if(/^GitHub 401:/i.test(explanation))explanation='Tokeni GitHub është i pavlefshëm ose ka skaduar. Zgjidh «Përdor token tjetër».';
+      if(/^GitHub 403:/i.test(explanation))explanation='GitHub e refuzoi qasjen. Kontrollo lejet dhe vlefshmërinë e tokenit.';
+      msg.textContent=explanation;V.toast(explanation);
+      if(localFailure){
+        const n=Number(localStorage.getItem('vk_admin_rate_fails')||0)+1;
+        if(n>=5){lockUntil=Date.now()+60000;localStorage.setItem('vk_admin_rate_until',String(lockUntil));localStorage.removeItem('vk_admin_rate_fails');}
+        else localStorage.setItem('vk_admin_rate_fails',String(n));
+      }
+      shake(f);return;
     }
-
-    fails = 0; setIn(true); V.toast('Mirë se erdhe, admin!'); panel(entry);
+    finishLiveLogin();
   };
 }
 const gh = () => {
@@ -1537,7 +1604,7 @@ async function publishGH(status) {
     say('✕ ' + err.message); V.toast('Publikimi dështoi: ' + err.message); return false;
   } finally { pubBusy = false; refreshPubBtn(); }
 }
-function refreshPubBtn() { const b = $('.adm-pub', root); if (b) { b.classList.toggle('busy', pubBusy); b.textContent = pubBusy ? '☁️ Duke publikuar…' : '☁️ Ruaj & Publiko'; } }
+function refreshPubBtn() { for(const b of [$('.adm-pub',root),$('#vkAdminBar [data-act="pub"]')])if(b){b.disabled=pubBusy;b.classList.toggle('busy',pubBusy);b.textContent=pubBusy?'Duke publikuar…':'Ruaj & Publiko';} }
 async function quickPublish() {
   const g = gh();
   if (!g.token) { V.toast('Lidh GitHub në këtë sesion për të publikuar'); return panel('publish'); }

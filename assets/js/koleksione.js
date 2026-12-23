@@ -80,7 +80,7 @@
        (meta?'<dl class="museum-record">'+meta+'</dl>':'')+
        (safe(o.image)?'<img src="'+safe(o.image)+'" alt="'+E(o.title)+'">':'')+audio(o.audio)+
        (o.body?'<h3>Historiku</h3><p>'+E(o.body)+'</p>':'')+
-       (o.source?'<small>'+E(o.source)+'</small>':'')+placeLink(o.place)+'</div>');
+       (document.body.classList.contains('is-admin')&&o.source?'<small>'+E(o.source)+'</small>':'')+placeLink(o.place)+'</div>');
      if(o.gallerySlot && safe(o.image)) window.VKObjectView?.(o,safe(o.imageBack)?o.imageBack:'');
    }else V.readItem(col,o.id);
  }
@@ -224,7 +224,7 @@
    if(place)where.value=place;
    function define(){
      const filtered=list.filter(x=>(!where.value||x.place===where.value)&&norm([x.title,x.body,x.origin,x.example].join(' ')).includes(norm(q.value))).sort((a,b)=>a.title.localeCompare(b.title,'sq'));
-     $('wordCards').innerHTML=filtered.map(x=>'<details class="word-card"><summary><b>'+E(x.title)+'</b><span>'+E(x.body)+'</span></summary><div><p>'+E(x.example)+'</p>'+audio(x.audio)+'<p>'+E(x.origin)+'</p><small>'+E(x.source)+'</small>'+placeLink(x.place)+'</div></details>').join('')||'<p>Nuk u gjet asnjë fjalë.</p>';
+     $('wordCards').innerHTML=filtered.map(x=>'<details class="word-card"><summary><b>'+E(x.title)+'</b><span>'+E(x.body)+'</span></summary><div><p>'+E(x.example)+'</p>'+audio(x.audio)+'<p>'+E(x.origin)+'</p>'+(document.body.classList.contains('is-admin')&&x.source?'<small>'+E(x.source)+'</small>':'')+placeLink(x.place)+'</div></details>').join('')||'<p>Nuk u gjet asnjë fjalë.</p>';
    }
    where.onchange=q.oninput=define;define();
  }
@@ -247,7 +247,7 @@
      }).join('')+'<circle cx="'+a+'" cy="'+b+'" r="4"/>';
      $('citylist').innerHTML=rows.map((o,i)=>'<button data-city="'+i+'" aria-pressed="'+(o===selected)+'"><span>'+E(o.year)+'</span><b>'+E(o.city)+'</b><span>'+E(o.title)+'</span></button>').join('');
      const o=selected;
-     $('biopic').innerHTML=o?'<small>'+E(o.city)+' · '+E(o.country)+' · '+E(o.year)+'</small><h3>'+E(o.title)+'</h3><p>'+E(o.body)+'</p><small>'+E(o.source)+'</small><div>'+(listed('figures').some(x=>x.id===o.figure)?'<button class="vk-tie" data-figure="'+E(o.figure)+'">Biografia ↗</button>':'')+placeLink(o.place)+'</div>':'Nuk ka rezultate.';
+     $('biopic').innerHTML=o?'<small>'+E(o.city)+' · '+E(o.country)+' · '+E(o.year)+'</small><h3>'+E(o.title)+'</h3><p>'+E(o.body)+'</p>'+(document.body.classList.contains('is-admin')&&o.source?'<small>'+E(o.source)+'</small>':'')+'<div>'+(listed('figures').some(x=>x.id===o.figure)?'<button class="vk-tie" data-figure="'+E(o.figure)+'">Biografia ↗</button>':'')+placeLink(o.place)+'</div>':'Nuk ka rezultate.';
      for(const el of box.querySelectorAll('[data-city]'))el.onclick=()=>{selected=rows[+el.dataset.city];draw();};
    }
    q.oninput=draw;draw();

@@ -263,7 +263,7 @@ function renderArticles() {
       ${samplePill(a, 'articles')}${adminX('articles', a.id)}
       ${articleCover(a)}
       <div class="acard__body">
-        <div class="meta"><span>${esc(a.author)}</span><span>·</span><span>${fmtDate(a.date)}</span><span>·</span><span>${Math.max(1, Math.round(String(a.body || '').split(/\s+/).length / 200))} min lexim</span></div>
+        <div class="meta">${a.author&&(isAdmin()||!/^(?:Redaksia|Arkivi)(?:\s|$)/i.test(a.author))?'<span>'+esc(isAdmin()?a.author:a.author.replace(/\s*·\s*(?:Redaksia|Arkivi)(?:\s+.*)?$/i,''))+'</span><span>·</span>':''}<span>${fmtDate(a.date)}</span><span>·</span><span>${Math.max(1, Math.round(String(a.body || '').split(/\s+/).length / 200))} min lexim</span></div>
         <h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p>
         <span class="acard__more">Lexo artikullin</span>
       </div>
@@ -286,7 +286,7 @@ function articleDetail(a) {
   const isEv = a && (a.id === 'a1' || /[eë]vetar/i.test(a.title || ''));
   const evBtns = isEv ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button type="button" class="btn btn--primary btn--sm" data-open-evetari="book"><span>📖 Shfleto Ëvetarin origjinal (1844)</span><i>→</i></button><button type="button" class="btn btn--ghost btn--sm" data-open-evetari="preface"><span>📜 Lexo Parathënien e plotë</span></button></div>` : '';
   return `${a.cover?`<div class="modal__hero">${articleMedia({image:a.cover})}</div>`:''}
-    <div class="meta"><span data-bind="author">${esc(a.author)}</span><span>·</span><span>${fmtDate(a.date)}</span></div>
+    <div class="meta">${a.author&&(isAdmin()||!/^(?:Redaksia|Arkivi)(?:\s|$)/i.test(a.author))?'<span data-bind="author">'+esc(isAdmin()?a.author:a.author.replace(/\s*·\s*(?:Redaksia|Arkivi)(?:\s+.*)?$/i,''))+'</span><span>·</span>':''}<span>${fmtDate(a.date)}</span></div>
     <h2 data-bind="title">${esc(a.title)}</h2><div class="prose" data-bind="body">${paras(a.body)}</div>${articleAlbum(a)}<div style="display:flex;gap:6px;flex-wrap:wrap">${tags}</div>${evBtns}${studyLink(a)}${shareBtns('articles',a)}`;
 }
 function openArticle(id) { const a = DB.articles.find(x => x.id === id); if (a) openModal(articleDetail(a)); }
@@ -643,13 +643,13 @@ function figureDetail(f) {
     <div><span class="tag" data-bind="category">${esc(f.category || '')}</span>
     <h2 translate="no" data-bind="name">${esc(f.name)}</h2>
     <div class="meta"><span>${esc(f.activeYears?f.activeYears+(f.died?' · Vdiq më '+f.died:''):[f.born,f.died].filter(Boolean).join(' – '))}</span>${f.role ? `<span><span data-bind="role">${esc(f.role)}</span></span>` : ''}</div>
-    ${sourced?`<p class="figure-credit"><a href="${esc(f.portraitSource)}" target="_blank" rel="noopener noreferrer">${esc(f.portraitCaption)} ↗</a></p>`:""}
+    ${sourced?`<details class="figure-credit"><summary>Kreditë</summary><a href="${esc(f.portraitSource)}" target="_blank" rel="noopener noreferrer">${esc(f.portraitCaption)} ↗</a></details>`:""}
     ${f.quote ? `<blockquote class="figd__quote" data-bind="quote">“${esc(f.quote)}”</blockquote>` : ''}</div></div>
     <div class="prose" data-bind="bio">${paras(f.bio || f.short)}</div>
     <div data-album="${esc(f.name)}" data-subject="figure" hidden></div>
     ${extraPhotos}
-    ${f.credit?'<p class="figure-credit">'+esc(f.credit)+'</p>':''}
-    ${f.sources?.length?`<div class="reference-list"><strong>Burime</strong>${f.sources.filter(x=>/^https:\/\//i.test(x.url)).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)} ↗</a>`).join('')}</div>`:''}
+    ${f.credit&&(isAdmin()||/copyright|creative commons|cc[\s-]by|licen[cs]|foto\s*:|photo\s*:|©/i.test(f.credit))?'<details class="figure-credit"'+(isAdmin()?' open':'')+'><summary>Kreditë</summary>'+esc(f.credit)+'</details>':''}
+    ${isAdmin()&&f.sources?.length?`<div class="reference-list"><strong>Burime</strong>${f.sources.filter(x=>/^https:\/\//i.test(x.url)).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)} ↗</a>`).join('')}</div>`:''}
 
     ${f.legacy ? `<div class="figd__legacy"><b>Trashëgimia</b><p data-bind="legacy">${esc(f.legacy)}</p></div>` : ''}
     ${(matBtns || evBtns) ? `<div class="figd__mats">${evBtns}${matBtns}</div>` : ''}${shareBtns('figures',f)}`;

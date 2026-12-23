@@ -61,7 +61,7 @@ background:#0d1f22f2;color:#fff;font:600 14px/1.2 system-ui,sans-serif;box-shado
       const url=new URL(src,location.href);
       if(url.origin!==location.origin && !src.startsWith('blob:'))return;
       const a=document.createElement('a');
-      a.href=file&&!admin()?new URL('media/shkarko/'+file,location.href).href:src;
+      a.href=src;
       a.download=file||url.pathname.split('/').pop();
       document.body.append(a);a.click();a.remove();return;
     }
@@ -101,7 +101,7 @@ background:#0d1f22f2;color:#fff;font:600 14px/1.2 system-ui,sans-serif;box-shado
     close();
     menu = document.createElement('button');
     menu.type = 'button'; menu.className = 'vk-dl';
-    menu.textContent = admin()?'↓ Shkarko pa logo':videoPath(src)?'↓ Shkarko videon me logo':'↓ Shkarko foton me logo';
+    menu.textContent = admin()?'↓ Shkarko pa logo':videoPath(src)?'↓ Shkarko videon':'↓ Shkarko foton me logo';
     (document.fullscreenElement || document.body).append(menu);
     const r = menu.getBoundingClientRect();
     menu.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';

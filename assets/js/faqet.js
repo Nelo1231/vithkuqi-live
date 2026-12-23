@@ -63,7 +63,7 @@
    return rows;
  }
  if(key){
-   document.querySelector('.family-link').hidden=true;
+   const family=document.querySelector('.room-family');if(family)family.hidden=true;
    for(const el of document.querySelectorAll('#kreu>section'))if(el!==current)el.classList.add('other-page');
    current.classList.add('current-page');
    const heading=current.querySelector('h2');
