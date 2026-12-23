@@ -125,7 +125,7 @@
     dlg.replaceChildren();
     const close=addText(dlg,'button','×','q-close');
     close.setAttribute('aria-label','Mbyll');close.onclick=()=>dlg.close();
-    addText(dlg,'small',p.period==='current'?'Lagje aktuale':'Lagje e vjetër');
+    addText(dlg,'small',p.cat==='Toponime'?'Toponim':p.period==='current'?'Lagje aktuale':'Lagje e vjetër');
     addText(dlg,'h2',p.name).translate=false;
     related(dlg,p);
     addText(dlg,'h3','Historiku');
@@ -160,13 +160,13 @@
     const cat=toponyms.has(p.name)?'Toponime':historicalNames[p.name]?'Lagje':/^HEC\b/i.test(p.name)?'HEC':p.cat;
     const name=currentNames[p.name]||historicalNames[p.name]||p.name;
     return {...p,...window.VK_DATA.quarters?.[p.name],cat,name,alias:p.name,
-      period:cat==='Lagje'?(currentNames[p.name]?'current':'old'):knownPeriods.get(p.name)||'unknown',id:'p-'+p.u+'-'+p.v};
+      period:cat==='Lagje'?(currentNames[p.name]?'current':'old'):knownPeriods.get(p.name)||'unknown',id:p.id||'p-'+p.u+'-'+p.v};
   });
   // Vendosje orientuese nga përshkrimet e historikut të vitit 1981.
-  originals.push(
+  for(const row of [
     {id:'lagje-qyran',name:'Qyran',cat:'Lagje',period:'old',xy:[20.5971,40.5280],history:'Lagjja shtrihej në perëndim të Urës së Zotos, rrëzë kodrës së Shën Pjetrit. Pozicioni në hartë është orientues.'},
     {id:'lagje-palaja',name:'Palaja',cat:'Lagje',period:'old',xy:[20.5963,40.5204],history:'Lagjja shtrihej në lindje të Saraqit, pranë Bregut të Çupave dhe poshtë pyllit të Shën Kollit. Pozicioni në hartë është orientues.'}
-  );
+  ])if(!originals.some(p=>p.id===row.id)) originals.push(row);
   let period=params.get('kategoria')==='Lagje'&&params.get('periudha')==='current'?'current':'',editor;
   const baseVillages=atlas.villages.slice();
   function applyEdits(edits=[]){
@@ -175,7 +175,10 @@
       if(!row?.id || !Object.hasOwn(colors,row.cat) || !row.name || !Array.isArray(row.xy) || row.xy.length!==2 || !row.xy.every(Number.isFinite))continue;
       const previous=byId.get(row.id);
       const point={...previous,id:row.id,name:row.name,cat:row.cat,xy:row.xy,period:row.period,notes:row.notes,edited:true};
-      if(previous && toponyms.has(previous.alias) && point.cat==='Lagje')point.cat='Toponime';
+      if(previous?.cat==='Lagje')point.cat='Lagje';
+      else if(point.cat==='Lagje')point.cat='Toponime';
+      if(typeof row.history==='string')point.history=row.history;
+      if(Array.isArray(row.photos))point.photos=row.photos;
       if(point.cat==='Lagje'){
         point.history=row.history??previous?.history??'';
         point.photos=row.photos??previous?.photos??[];
@@ -489,7 +492,7 @@
         link.target='_blank';link.rel='noopener';
       }
     }
-    if(p.cat==='Lagje'){
+    if(p.cat==='Lagje'||p.cat==='Toponime'&&(p.history||p.photos?.length)){
       if(p.photos?.length){
         const photo=addText(box,'img','');photo.src=p.photos[0].src;photo.alt=p.photos[0].caption||p.name;
         photo.onclick=()=>quarterView(p);

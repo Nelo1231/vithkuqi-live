@@ -12,8 +12,9 @@ const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().t
 const keys=['full','group','era','born','died','parent1','parent2','book','page','notes'];
 const parents=p=>[p.parent1,p.parent2].filter(Boolean);
 const date=p=>[p.born,p.died&&'† '+p.died].filter(Boolean).join(' – ');
-const byQuarter={'Saraq':'Saraqi','Dukas':'Dukasi','Grekas (Krekas)':'Grekasi'};
-const quarters=(window.VK_HISTORY||[]).map(({name})=>byQuarter[name]||name).sort((a,b)=>a.localeCompare(b,'sq'));
+const byQuarter={'Saraq':'Saraqi','Dukas':'Dukasi','Grekas (Krekas)':'Grekasi','Kallogjerkas':'Koligjergjas (Kallogjerkas)','Cilia':'Prençka (Cilia)'};
+const allQuarters=[...new Set((window.VK_HISTORY||[]).flatMap(({name})=>[name,byQuarter[name]||name]))];
+const quarters=(window.VK_HISTORY||[]).filter(row=>row.cat==='Lagje').map(({name})=>byQuarter[name]||name).sort((a,b)=>a.localeCompare(b,'sq'));
 const incoming=new URLSearchParams(location.search).get('lagjja')||'';
 const selected=quarters.find(q=>clean(q)===clean(byQuarter[incoming]||incoming));
 const filters=['clan','period','quarter','generation','search','bornFrom','bornTo'];
@@ -41,7 +42,7 @@ function checkFiles(file){
 }
 function privacy(p){
   if(typeof p.surname!=='string'||p.surname.length>90||typeof p.partner!=='string'||
-     (p.lagjja&&!quarters.includes(p.lagjja))||!['unknown','living','deceased'].includes(p.life)||
+     (p.lagjja&&!allQuarters.includes(p.lagjja))||!['unknown','living','deceased'].includes(p.life)||
      (p.died&&p.life!=='deceased')||p.files.length>12)throw Error('Kontrollo lagjen, gjendjen e personit dhe skedarët.');
   p.files.forEach(checkFiles);
 }
@@ -416,7 +417,7 @@ function edit(p){
   for(const field of [fields.parent1,fields.parent2,fields.partner]){
     field.replaceChildren(new Option('Pa zgjedhur',''),...people.filter(x=>x!==p&&(field!==fields.partner||!x.partner||x.partner===editId)).map(x=>new Option([x.full,x.group,date(x)].filter(Boolean).join(' · '),x.id)));
   }
-  fields.lagjja.replaceChildren(new Option('Pa përcaktuar',''),...quarters.map(n=>new Option(n,n)));
+  fields.lagjja.replaceChildren(new Option('Pa përcaktuar',''),...[...new Set([...quarters,...(p?.lagjja?[p.lagjja]:[])])].map(n=>new Option(n,n)));
   if(p){
     for(const k of [...keys,'surname','lagjja','partner','life'])fields[k].value=p[k];
     fields.public.checked=p.public;

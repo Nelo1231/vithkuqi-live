@@ -1658,6 +1658,7 @@ window.VKObjectView = async function (o, reverse) {
   'use strict';
   const names = {Lagje:'Lagjet',Kisha:'Kishat',Manastire:'Manastiret',Kroje:'Krojet',Ura:'Urat',Toponime:'Toponimet'};
   const current = new Map([['Saraq','Saraqi'],['Dukas','Dukasi'],['Grekas (Krekas)','Grekasi']]);
+  const historical = new Map([['Cilia','Prençka (Cilia)'],['Kallogjerkas','Koligjergjas (Kallogjerkas)']]);
   const period = {current:'Aktuale',old:'E vjetër',both:'Historike dhe aktuale'};
   // Lidhjet e dokumentuara në harta.js dhe udhetim.js.
   const photos = new Map([
@@ -1681,17 +1682,18 @@ window.VKObjectView = async function (o, reverse) {
     const items=new Map();
     for(const p of window.VITHKUQ.points) {
       const q=p.cat==='Lagje';
-      const id='p-'+p.u+'-'+p.v;
+      const id=p.id||'p-'+p.u+'-'+p.v;
       const era=q?(current.has(p.name)?'current':'old'):p.name==='Ura e Liasit'?'old':p.name==='Ura e Zotos'?'both':'';
-      items.set(id,{...p,...(q?db.quarters?.[p.name]:{}),alias:p.name,
-        name:current.get(p.name)||p.name,period:era,cat:/^HEC\b/i.test(p.name)?'HEC':p.cat});
+      items.set(id,{...p,...db.quarters?.[p.name],alias:p.name,
+        name:current.get(p.name)||historical.get(p.name)||p.name,period:era,cat:/^HEC\b/i.test(p.name)?'HEC':p.cat});
     }
     for(const edit of db.atlasEdits||[]) {
       if(!edit?.id || !edit.name || !Array.isArray(edit.xy) || edit.xy.length!==2 || !edit.xy.every(Number.isFinite))continue;
       const old=items.get(edit.id);
-      const base=old?.cat===edit.cat?old:{};
-      const row={...base,...edit};
-      if(edit.cat==='Lagje') {
+      const cat=old?.cat==='Lagje'?'Lagje':edit.cat==='Lagje'?'Toponime':edit.cat;
+      const base=old?.cat===cat?old:{};
+      const row={...base,...edit,cat};
+      if(cat==='Lagje') {
         row.period=base.period||'old';
         if(edit.name===base.alias)row.name=base.name;
       }
