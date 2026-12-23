@@ -1,5 +1,5 @@
 {
-  "name": "vithkuqi",
+  "name": "www",
   "main": "cloudflare/worker.mjs",
   "compatibility_date": "2025-09-01",
   "assets": {
@@ -11,9 +11,9 @@
     "FORUM_ENABLED": "false"
   },
   "triggers": {
-    "crons": [
-      "*/5 * * * *"
-    ]
+    "crons": []
   },
-  "keep_vars": true
+  "keep_vars": true,
+  "workers_dev": true,
+  "preview_urls": false
 }
