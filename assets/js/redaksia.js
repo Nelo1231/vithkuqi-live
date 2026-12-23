@@ -31,7 +31,7 @@
     const changed = [];
     // Datat dhe klasifikimi: përditëso vetëm fushat që përputhen me bazën e audituar.
     // Një redaktim i mëvonshëm i administratorit ka përparësi.
-    const allowedMeta=new Set(['born','died','year','activeYears','role','category']);
+    const allowedMeta=new Set(['born','died','year','activeYears','role','category','legacy']);
     for(const item of window.VK_BIO||[]){
       const obj=data.figures?.find(f=>f.id===item.id);
       if(!obj||!item.meta?.values||!item.meta?.base)continue;
