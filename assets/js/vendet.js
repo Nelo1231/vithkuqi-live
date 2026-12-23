@@ -170,10 +170,6 @@
     const entries=list.map(p=>{
       const item=tag(rows,'details');
       const summary=tag(item,'summary');
-      if(p.images.length) {
-        const img=tag(summary,'img');
-        img.alt='';img.loading='lazy';img.onerror=()=>img.remove();img.src=p.images[0].src;
-      }
       tag(summary,'strong',p.label).translate=false;
       if(filters && period[p.period])tag(summary,'small',period[p.period]);
       const entry={item,p};
