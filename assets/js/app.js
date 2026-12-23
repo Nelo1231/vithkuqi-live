@@ -1375,7 +1375,7 @@ function syncSectionVisibility() {
     }
   }
   // Koleksionet në përgatitje nuk hapen nga kartelat/menyja publike; administrimi ruhet.
-  for (const id of ['muzeu','fjalori','diaspora','fiset']) {
+  for (const id of ['muzeu','fjalori','diaspora','fiset','muzika']) {
     const locked = !adm && (id === 'fiset' || sectionStatus(id) !== 'Publikuar');
     for (const a of document.querySelectorAll('a[data-destination="'+id+'"]')) {
       if (id === 'fiset') a.classList.toggle('coming-link',locked && !a.classList.contains('family-link'));

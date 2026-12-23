@@ -19,7 +19,8 @@ window.VK_DATA = {
   "publicSite": "https://www.vithkuqi.workers.dev/",
   "museumStatus": "Së shpejti",
   "section_fjalori": "Së shpejti",
-  "section_diaspora": "Fshehur"
+  "section_diaspora": "Fshehur",
+  "section_muzika": "Së shpejti"
  },
  "news": [
   {

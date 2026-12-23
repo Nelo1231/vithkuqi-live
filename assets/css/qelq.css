@@ -226,3 +226,7 @@ body #floatTools #searchBtn{color:#f1ffd6}
 a[aria-disabled="true"].coming-link{cursor:default}
 
 body.front #kreu #collections:has(.room[hidden]){grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+
+/* Muzika, kartela e koleksionit; pa seksion të dyfishtë deri në botim. */
+body:not(.is-admin) #kreu #muzika.unavailable{display:none!important}
+#kreu .room-music{--room-accent:#d4a6d8}
