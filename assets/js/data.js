@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 23.12.2026, 4:14:26 m.d. */
+/* Vithkuqi___ — publikuar 23.12.2026, 4:21:31 m.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -348,38 +348,6 @@ window.VK_DATA = {
    "credit": "Ikonë e Shën Jakovit nga Vithkuqi"
   },
   {
-   "id": "fg-koci",
-   "name": "Koçi Prifti nga Vithkuqi",
-   "born": "shek. XVII",
-   "died": "pas 1686",
-   "year": 1650,
-   "category": "Art & Kulturë",
-   "role": "Ikonograf vithkuqar · Mjeshtër i ikonostasit (1686)",
-   "portrait": "",
-   "short": "Më 1686, poshtë figurës së Shën Joan Pagëzorit, prift Koçi shënoi emrin e vet dhe vendlindjen, Vithkuqin.",
-   "bio": "Në ikonostasin e kishës së Shën Marisë në Kovaças, një mbishkrim i vogël ruajti emrin e piktorit. Poshtë figurës së Shën Joan Pagëzorit, mjeshtri u prezantua si prift Koçi nga Vithkuqi dhe shënoi vitin 1686. Në kujtesën vendase njihet edhe si Papa Koçi.\n\nShën Joani bënte pjesë në brezin e Deisisit. Në këtë kompozim Krishti zë vendin qendror, ndërsa Hyjlindësja dhe Joan Pagëzori i drejtohen në lutje. Këto figura, të vendosura pranë njëra-tjetrës, formonin një tërësi që besimtarët e shihnin nga hapësira e kishës.\n\nPër historinë e artit në Vithkuq, nënshkrimi ka një vlerë të veçantë. Ai lidh një vepër të datuar të shekullit XVII me një ikonograf të vetë vendit. Ikonat e tij përmenden në materialet e arkivit të Vithkuqit për koleksionin e Muzeut Kombëtar të Artit Mesjetar në Korçë.",
-   "quote": "Viti i Zotit 1686 · Nga Vithkuqi, Prift Koçi (mbishkrimi në ikonostasin e Shën Marisë).",
-   "legacy": "Dëshmia më e hershme e nënshkruar e një ikonografi vendas vithkuqar të shekullit XVII.",
-   "photos": [
-    {
-     "src": "media/foto/DA-6BDFuhwE_slide_1.webp",
-     "caption": "Shën Joan Pagëzori (1686) me mbishkrimin e Koçi Priftit"
-    },
-    {
-     "src": "media/foto/DA-6BDFuhwE_slide_2.webp",
-     "caption": "Detaj nga mbishkrimi “Nga Vithkuqi, Papa Koçi”"
-    },
-    {
-     "src": "media/foto/DA-6BDFuhwE_slide_3.webp",
-     "caption": "Detaj i ikonostasit të Shën Marisë (1686)"
-    }
-   ],
-   "materials": [
-    "poster-shen-maria"
-   ],
-   "credit": ""
-  },
-  {
    "id": "fg-nikodhimi",
    "name": "Shën Nikodhimi nga Vithkuqi",
    "born": "fundi i shek. XVII",
@@ -425,41 +393,8 @@ window.VK_DATA = {
    "bio": "Në kodikun e manastirit, fillimet e ndërtimit lidhen me një dhurues nga lagjja Borisht. Në vitin 1709, pasi u sigurua leja për ndërtimin, Haxhi Athanasi vuri në dispozicion të mjeshtërve fondet për të nisur punën në kodrën pranë lagjes së vet.\n\nArkivi vendas e njeh si Haxhi Athanas Bimara dhe e lidh veprimtarinë e tij me doganat e Venedikut. Në përshkrimin e botuar nga «Religious Routes», mbështetur në kodikun e manastirit, mbiemri jepet në trajtën Rimaraj.\n\nKisha e kësaj faze të parë u përurua më 1710. Gati gjysmë shekulli më pas, në kohën e igumenit Tarasi, nisi ndërtimi i kishës së madhe që i jep sot emrin kompleksit."
   },
   {
-   "born": "shek. XVIII",
-   "died": "",
-   "year": 1730,
-   "portrait": "",
-   "photos": [],
-   "credit": "",
-   "materials": [
-    "poster-apostujt-pjeter-pavel"
-   ],
-   "id": "fg-tarasi",
-   "name": "Igumeni Tarasi",
-   "alias": "Jeromonak Tarasi",
-   "category": "Klerik",
-   "role": "Igumen i Manastirit të Apostujve Pjetër dhe Pavël",
-   "short": "Në kohën e igumenit Tarasi nisi ndërtimi i kishës qendrore të Manastirit të Apostujve në Vithkuq.",
-   "bio": "Në vitin 1759 manastiri pranë Borishtit kishte rreth gjysmë shekulli që ishte themeluar. Nën kujdesin e igumenit Niko Tarasi filloi një etapë e re. Mjeshtrit ngritën katolikonin, siç quhet kisha kryesore e një manastiri, kushtuar apostujve Pjetër dhe Pavël.\n\nSipas historikut vendas, Tarasi solli nga Hungaria fondet për ndërtimin. Pas punimeve në gur erdhi radha e piktorëve. Ikonostasi u pikturua më 1761 dhe dy vjet më pas vëllezërit korçarë Kostandin dhe Athanas Zografi pikturuan kishën.\n\nKëto data, të përmbledhura edhe në udhërrëfyesin «Religious Routes», ndihmojnë të dallohet puna e Tarasit nga ajo e dhuruesve dhe e mjeshtërve të fillimit të shekullit XVIII."
-  },
-  {
-   "id": "fg-save",
-   "name": "Savë Jeromonaku",
-   "born": "shek. XVIII",
-   "died": "fundi i shek. XVIII",
-   "year": 1740,
-   "category": "Studiues",
-   "role": "Klerik dhe ndër mësuesit e parë të shkollës së Vithkuqit",
-   "portrait": "",
-   "short": "Mësuesi vithkuqar që mësoi nga Theodhor Kavaljoti në Voskopojë dhe i dha mësim Dhaskal Kostë Cepit në Vithkuq.",
-   "bio": "Emri i Savës na ka ardhur bashkë me titullin e tij kishtar. Jeromonak quhet murgu që është shuguruar prift. Në «Historikun e Vithkuqit», Petraq Pepo dhe Vangjel Prifti e përmendin edhe si një nga mësuesit e hershëm të vendlindjes.\n\nSava studioi në Voskopojë, ku mori mësime nga Theodhor Kavaljoti, dijetar dhe hartues i një fjalori në tri gjuhë. Kur u kthye në Vithkuq, dha mësim në shkollën e qytetit.\n\nMes nxënësve të tij ishte Kostë Cepi. Edhe ai ndoqi rrugën për në Voskopojë dhe më pas shkroi tekste për shkollën, pjesë të doktrinës kishtare dhe kronika. Përmes emrave të mësuesit e të nxënësit mund të ndiqet udha që bënin dijet mes dy qendrave të afërta në shekullin XVIII.",
-   "quote": "",
-   "legacy": "Hallkë thelbësore mes Akademisë së Voskopojës dhe traditës arsimore të Vithkuqit që parapriu Naum Veqilharxhin.",
-   "credit": ""
-  },
-  {
    "id": "fg-evstrat",
-   "name": "Jani Strati (Jan Evstrat Vithkuqari)",
+   "name": "Jani Strati (Evstrat Vithkuqari)",
    "born": "rreth 1755",
    "died": "1822",
    "year": 1755,
@@ -470,51 +405,9 @@ window.VK_DATA = {
    "bio": "Në «Historikun e Vithkuqit» emri i tij del edhe si Jano Strati. Në shkrimet për gjuhën shqipe njihet si Jan Evstrat Vithkuqari. Lindi në Vithkuq rreth vitit 1755. Gojëdhëna vendase e lidh shtëpinë e tij të lindjes me lagjen Stratanj. Studioi në Voskopojë dhe dha mësim në vendlindje. Sipas historianëve Petraq Pepo dhe Vangjel Prifti, pas vdekjes së Theodhor Kavaljotit drejtoi shkollën e Voskopojës.\n\nPuna si mësues e çoi në Përmet, Gjirokastër, Artë dhe Janinë. Atje njohu udhëtarin dhe studiuesin anglez William Martin Leake. Në mësimet me të, Strati i shpjegoi fjalët dhe ndërtimin e shqipes. Të dy bashkëpunuan për një fjalor shqip, anglisht e greqisht, duke u mbështetur edhe te puna e Dhanil Voskopojarit.\n\nMë 1814 Leake botoi në Londër «Researches in Greece». Lexuesit mund të gjenin në të një përshkrim të gramatikës shqipe dhe një fjalor me rreth dy mijë fjalë.\n\nVitet e fundit Strati i kaloi në Konstandinopojë. Ndër punët që la në dorëshkrim përmendet edhe një analizë e papërfunduar e gjuhës së «Iliadës» së Homerit.",
    "quote": "",
    "legacy": "Pionier i gramatikës shqipe dhe i leksikografisë shumëgjuhëshe që e prezantoi shqipen në qarqet shkencore evropiane.",
-   "credit": ""
-  },
-  {
-   "id": "fg-than-lena",
-   "name": "Than Lena",
-   "year": 1764,
-   "born": "Shek. XVIII",
-   "died": "",
-   "role": "Mjeshtër ndërtimi",
-   "category": "Arkitekt",
-   "portrait": "",
-   "photos": [],
-   "alias": "",
-   "short": "Mjeshtër nga Borishti, Than Lena lidhet me fillimet e ndërtimit të manastirit pranë lagjes së tij.",
-   "bio": "Në historinë e Manastirit të Apostujve dalin dy emra nga e njëjta lagje e Vithkuqit. Haxhi Athanasi siguroi mjetet për nisjen e punimeve, ndërsa Than Lena mori përsipër drejtimin e mjeshtërve.\n\nPërshkrimi i «Religious Routes» e jep emrin e tij në trajtën Thana Lenas. Ndërtimi nisi më 1709 dhe një vit më pas u përurua kisha e parë. Kompleksi u zgjerua në disa etapa gjatë shekullit XVIII.\n\nUdhërrëfyesi «Roots Albania» e lidh projektin me dy breza të familjes Lena, Thanin dhe të birin, Gjikën. Në të përmenden edhe mjeshtër vithkuqarë që e kishin ushtruar zanatin në Venedik.",
-   "sources": [
-    {
-     "title": "Roots Albania · Manastiri i Shën Pjetrit",
-     "url": "https://rootsalbania.com/sq/activities/culture-and-crafts/korca/manastiri-i-shen-pjetrit-vithkuq"
-    }
-   ]
-  },
-  {
-   "id": "fg-gjike-lena",
-   "name": "Gjikë Lena",
-   "year": 1765,
-   "born": "Shek. XVIII",
-   "died": "",
-   "role": "Kryemjeshtër",
-   "category": "Arkitekt",
-   "portrait": "",
-   "photos": [],
-   "alias": "Thana-Lena",
-   "short": "Kryemjeshtër i kishës së Apostujve Pjetër dhe Pavël, Gjikë Lena hyri edhe në letërsi përmes një drame të Viktor Eftimiut.",
-   "bio": "Gjikë Lena, i biri i Than Lenës, i përkiste një familjeje ndërtuesish nga Vithkuqi. Në historinë e manastirit ai përmendet si kryemjeshtër i kishës së Apostujve Pjetër dhe Pavël, bazilikës me kupolë në qendër të kompleksit.\n\nKrahas emrit të tij, studiuesi Andrea Llukani ka ruajtur edhe emrat e disa prej njerëzve që punuan me të. Mes tyre ishin Dhimo Dukasi, Hari Venetiku dhe Dine Krekasi. Kështu, pas mureve dhe harqeve të kishës mund të dallojmë sot një grup mjeshtërish me emra të njohur.\n\nRrëfimi për kryemjeshtrin kaloi edhe në teatër. Shkrimtari Viktor Eftimiu u frymëzua prej tij për një nga dramat e veta.",
-   "sources": [
-    {
-     "title": "Andrea Llukani · Mitropolia e Korçës",
-     "url": "https://albanianorthodox.com/wp-content/uploads/MITROPOLIA_E_KORCES.pdf"
-    },
-    {
-     "title": "Roots Albania · Manastiri i Shën Pjetrit",
-     "url": "https://rootsalbania.com/sq/activities/culture-and-crafts/korca/manastiri-i-shen-pjetrit-vithkuq"
-    }
-   ]
+   "credit": "",
+   "visibility": "Publikuar",
+   "publishAt": ""
   },
   {
    "id": "fg-cepi",
@@ -768,7 +661,7 @@ window.VK_DATA = {
    "year": 1878,
    "category": "Studiues",
    "role": "Publicist dhe bibliotekar · Tasi Pika",
-   "portrait": "",
+   "portrait": "assets/uploads/6dzzgvwtv.jpg",
    "short": "Me emrin Tasi Pika shkroi për gjuhën shqipe. Pas kthimit nga Rumania drejtoi bibliotekën «Thoma Turtulli» në Korçë.",
    "bio": "Anastasi ishte më i madhi i tre vëllezërve Mio. Familja e tyre ishte shpërngulur nga Vithkuqi në Korçë. Vetëm trembëdhjetë vjeç, ai shkoi te të afërmit në Rumani. Në Bukuresht, krahas punës në tregti, mori pjesë në jetën e kolonisë shqiptare dhe nisi të shkruante.\n\nLexuesit e shtypit e njihnin me pseudonimin Tasi Pika. Pas kthimit në Shqipëri më 1929, ai i mblodhi vërejtjet e veta për përdorimin e shqipes në librin «Shënime kritike përmbi gjuhën», botuar në Korçë më 1930.\n\nNga viti 1937 deri më 1941 drejtoi bibliotekën «Thoma Turtulli». Në të njëjtin qytet ku Anastasi punoi për lexuesit e librave, dy vëllezërit e tij më të vegjël, Vangjushi dhe Sokrati, do të punonin më vonë së bashku për spektatorët e teatrit.",
    "sources": [
@@ -801,7 +694,9 @@ window.VK_DATA = {
     }
    ],
    "quote": "",
-   "legacy": ""
+   "legacy": "",
+   "visibility": "Publikuar",
+   "publishAt": ""
   },
   {
    "id": "fg-vangjush-mio",
@@ -971,98 +866,21 @@ window.VK_DATA = {
    ]
   },
   {
-   "id": "fg-jorgji-kroi",
-   "name": "Jorgji Kroi",
-   "born": "",
-   "died": "1945",
-   "year": 1922,
-   "category": "Art & Kulturë",
-   "role": "Violinist, kompozitor dhe drejtues kori",
-   "portrait": "",
-   "short": "Violinist me prejardhje nga Vithkuqi, Jorgji Kroi drejtoi korin e Mitropolisë së Korçës dhe kompozoi këngën «Burimi i Çardhakut».",
-   "bio": "Jorgji Kroi u rrit me violinën, instrument që e shoqëroi edhe gjatë viteve të punës si mësues e drejtues kori. Më 1896 studioi në Universitetin e Athinës. Pas studimeve punoi për tetëmbëdhjetë vjet në shkollën e Mitropolisë së Korçës.\n\nNë historikun e jetës muzikore të qytetit, Andrea Llukani e përmend si drejtues të korit të Mitropolisë në vitet 1922–1923. Në kishë punoi me zërat e korit, ndërsa përtej saj shkroi melodi për këngën qytetare korçare.\n\nNjëra nga këto melodi, «Burimi i Çardhakut», e ruan emrin e muzikantit vithkuqar në repertorin e këngës korçare. Jorgji Kroi u nda nga jeta më 25 janar 1945.",
-   "sources": [
-    {
-     "title": "Andrea Llukani · Mitropolia e Korçës, f. 144",
-     "url": "https://albanianorthodox.com/wp-content/uploads/MITROPOLIA_E_KORCES.pdf#page=144"
-    }
-   ],
-   "credit": "",
-   "photos": [],
-   "quote": "",
-   "legacy": "",
-   "activeYears": "Veprimtaria në kor, 1922–1923"
-  },
-  {
-   "id": "fg-dune",
-   "name": "Steve Dune (Stavri Duni)",
-   "born": "1931",
-   "died": "27 shkurt 2018",
-   "year": 1931,
-   "category": "Diaspora",
-   "role": "Jurist në Nju Jork dhe përkrahës i arsimit shqiptar",
-   "portrait": "",
-   "short": "Stavri Duni u largua nga Vithkuqi shtatëvjeçar. Pas vitit 1990 u kthye në Shqipëri si jurist dhe mbajti leksione në Universitetin e Tiranës.",
-   "bio": "Në njoftimet e bashkësisë shqiptare të Amerikës emri i tij del si Steve C. Dune. Në Vithkuq, ku lindi më 1931, e njihnin si Stavri Duni. I ati, Kostandini, kishte emigruar në Shtetet e Bashkuara që më 1905. Familja u bashkua atje në vitin 1938.\n\nStavri studioi drejtësi dhe ushtroi profesionin e juristit në Nju Jork. U bë ortak në zyrën ligjore «Cadwalader, Wickersham & Taft» dhe shërbeu në bordin drejtues të Universitetit Clark.\n\nPas më shumë se gjysmë shekulli larg vendlindjes, udhëtoi në Shqipëri më 1990, 1991 dhe 1995. Në Universitetin e Tiranës ndau me studentët përvojën e tij në fushën e së drejtës.\n\nNë mars 2018, shtypi shqiptaro-amerikan kujtoi edhe lidhjen e tij të gjatë me Vithkuqin. Stavri Duni ishte ndarë nga jeta më 27 shkurt të atij viti.",
-   "quote": "",
-   "legacy": "Shembull i vithkuqarëve të diasporës në SHBA që arritën majat profesionale pa e harruar vendlindjen.",
-   "credit": ""
-  },
-  {
    "id": "fg-vaske-kolaci",
    "name": "Vaskë Kolaci",
    "born": "1934",
    "died": "",
    "year": 1934,
-   "category": "Artistë",
+   "category": "Shenjtor",
    "role": "Violinist dhe mësues muzike",
-   "portrait": "",
+   "portrait": "assets/uploads/1woamc24ljz.jpg",
    "short": "Violinist dhe mësues muzike, i lindur më 1934. Mësimet e para të violinës i mori nga Iro Filipidhou (Cico).",
    "bio": "Vaskë Kolaci lindi më 1934. Mësimet e para të violinës i mori nga Iro Filipidhou (Cico). Më pas vijoi studimet si nxënës i jashtëm në Liceun Artistik në Tiranë.\n\nSi violinist dhe mësues muzike, Kolaci përmendet në kujtimet e nxënësve të tij për mësimet e violinës.",
    "quote": "",
    "legacy": "",
-   "credit": ""
-  },
-  {
-   "id": "fg-emil-lafe",
-   "name": "Emil Lafe",
-   "born": "1938",
-   "died": "",
-   "year": 1938,
-   "category": "Studiues",
-   "role": "Gjuhëtar dhe studiues i shqipes",
-   "portrait": "assets/img/figurat/emil-lafe.jpg",
-   "portraitCaption": "Caushi dhe Emil Lafe, 1981. Foto nga Heinz Bothien · CC BY-SA 4.0 · Wikimedia Commons.",
-   "portraitSource": "https://commons.wikimedia.org/wiki/File:Albanien_1981_e_HBth_17.jpg",
-   "short": "Gjuhëtari vithkuqar Emil Lafe punoi për rregullat e drejtshkrimit të shqipes dhe për fjalorin që i solli ato te lexuesit.",
-   "bio": "Emil Lafe lindi më 1938 në Vithkuq. Në vitin 1959 përfundoi studimet për gjuhë dhe letërsi shqipe në Universitetin e Tiranës. Punën shkencore e nisi në katedrën e gjuhës shqipe dhe e vijoi në Institutin e Gjuhësisë dhe të Letërsisë.\n\nNë Kongresin e Drejtshkrimit të vitit 1972 mori pjesë si delegat dhe si sekretar i këshillit organizues. Pas kongresit punoi me kolegët për dy botime që plotësojnë njëri-tjetrin.\n\nTe «Drejtshkrimi i gjuhës shqipe» i vitit 1973, mësuesit dhe nxënësit gjenin rregullat e shkrimit. Te «Fjalori drejtshkrimor i gjuhës shqipe», botuar më 1976, mund të kërkonin drejtpërdrejt trajtën e një fjale. Lafe është bashkautor i të dyja veprave. Akademia e Shkencave e ka nderuar me diplomën «Nderi i Akademisë».",
-   "sources": [
-    {
-     "title": "Revista informuese · Emil Lafe",
-     "url": "https://fliphtml5.com/mhxxc/zgay/Revista_Informuese/65/"
-    },
-    {
-     "title": "Akademia e Shkencave · Nderi i Akademisë",
-     "url": "https://akad.gov.al/personalitete-te-nderuara-me-diplomen-e-mirenjohjes-nderi-i-akademise/"
-    },
-    {
-     "title": "Heinz Bothien · Caushi dhe Lafe",
-     "url": "https://commons.wikimedia.org/wiki/File:Albanien_1981_e_HBth_17.jpg"
-    },
-    {
-     "title": "Licenca e fotografisë · CC BY-SA 4.0",
-     "url": "https://creativecommons.org/licenses/by-sa/4.0/"
-    }
-   ],
    "credit": "",
-   "photos": [
-    {
-     "src": "assets/img/figurat/emil-lafe.jpg",
-     "caption": "Caushi dhe Lafe, Shqipëri, 1981. Fotografi nga Heinz Bothien · CC BY-SA 4.0."
-    }
-   ],
-   "quote": "",
-   "legacy": ""
+   "visibility": "Publikuar",
+   "publishAt": ""
   },
   {
    "id": "fg-gjike-kurtiqi",
@@ -1072,7 +890,7 @@ window.VK_DATA = {
    "died": "",
    "role": "Fabulist dhe gazetar",
    "category": "Art & Kulturë",
-   "portrait": "assets/img/figurat/gjike-tatjana-kurtiqi.jpg",
+   "portrait": "assets/uploads/49krrjw2f.jpg",
    "portraitCaption": "Gjikë dhe Tatjana Kurtiqi · Orakujt e Tomorrit.",
    "portraitSource": "https://orakujtetomorrit.al/cifti-vithkuqar-tatiana-dhe-gjike-kurtiqi-na-ndante-mali-por-jo-zemra-dhe-halli/",
    "photos": [],
@@ -1092,7 +910,11 @@ window.VK_DATA = {
      "title": "Profili i shkrimtarit",
      "url": "https://sq.wikibooks.org/wiki/Gjik%C3%AB_Kurtiqi%2C_shkrimtari_vizionar_q%C3%AB_ka_l%C3%ABn%C3%AB_gjurm%C3%AB_befasuese_n%C3%AB_dy_koh%C3%AB"
     }
-   ]
+   ],
+   "visibility": "Publikuar",
+   "publishAt": "",
+   "quote": "",
+   "legacy": ""
   },
   {
    "id": "fg-zhani-ciko",
@@ -1146,7 +968,7 @@ window.VK_DATA = {
    "died": "",
    "role": "Shkrimtare dhe gazetare",
    "category": "Art & Kulturë",
-   "portrait": "assets/img/figurat/gjike-tatjana-kurtiqi.jpg",
+   "portrait": "assets/uploads/2c74yl4yo3.jpg",
    "portraitCaption": "Gjikë dhe Tatjana Kurtiqi · Orakujt e Tomorrit.",
    "portraitSource": "https://orakujtetomorrit.al/cifti-vithkuqar-tatiana-dhe-gjike-kurtiqi-na-ndante-mali-por-jo-zemra-dhe-halli/",
    "photos": [],
@@ -1171,7 +993,11 @@ window.VK_DATA = {
      "url": "https://www.bksh.al/uploads/_/originals/75db1862-83f1-431f-a18a-370c02b2aa3c.pdf#page=37"
     }
    ],
-   "activeYears": "Botimi i «Një tufë manushaqe», 1988"
+   "activeYears": "Botimi i «Një tufë manushaqe», 1988",
+   "visibility": "Publikuar",
+   "publishAt": "",
+   "quote": "",
+   "legacy": ""
   }
  ],
  "media": [
@@ -1638,7 +1464,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798038866188,
+ "_published": 1798039291551,
  "_withheld": {},
  "words": [
   {
