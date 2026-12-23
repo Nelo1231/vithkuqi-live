@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 23.12.2026, 4:21:31 m.d. */
+/* Vithkuqi___ — publikuar 23.12.2026, 4:24:13 m.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -949,8 +949,8 @@ window.VK_DATA = {
   {
    "id": "fg-koco-qirjo",
    "name": "Koço Qirjo",
-   "born": "shek. XX",
-   "died": "2026",
+   "born": "16.10.1943",
+   "died": "18.08.2026",
    "year": 1950,
    "category": "Art & Kulturë",
    "role": "“Bilbili i Vithkuqit” · Këngëtar popullor, kronikan dhe veprimtar i komunitetit",
@@ -958,13 +958,15 @@ window.VK_DATA = {
    "short": "Vithkuqarët e kujtojnë si «bilbili i Vithkuqit». Me zërin dhe me kamerën e tij, Koço Qirjo ruajti këngët, vendet dhe njerëzit e fshatit.",
    "bio": "Në festat e Vithkuqit, Koço Qirjon mund ta gjeje mes këngëtarëve ose pas kamerës. Ai këndonte këngët që njihnin bashkëfshatarët e tij dhe merrte pjesë në takimet e festivalet e Vithkuqit e të Korçës.\n\nNë regjistrimet e tij gjetën vend edhe ditët e zakonshme. Koçoja filmonte të njëjtat vise në stinë të ndryshme, ndalej te një çezmë, te një kishë a në një lagje të vjetër. Për këdo që sot kërkon një vend të përmendur nga prindërit a gjyshërit, këto pamje i japin emrit një vend të dallueshëm në peizazh.\n\nNë përkujtimin që botoi «Së bashku për Vithkuqin», miqtë e tij sollën ndër mend pikërisht këto dy gjëra që u mungonin në takimet e fshatit, zërin e këngëtarit dhe dorën që regjistronte çastet e përbashkëta.",
    "quote": "Bilbil i këngës, jehonë e trojeve vithkuqare — u le brezave përkëdheljet në fytyrën e bukur të Vithkuqit tonë.",
-   "legacy": "Zëri i këngës së Vithkuqit dhe qindra kronika pamore që ruajnë kujtesën e gjallë të fshatit."
+   "legacy": "Zëri i këngës së Vithkuqit dhe qindra kronika pamore që ruajnë kujtesën e gjallë të fshatit.",
+   "visibility": "Publikuar",
+   "publishAt": ""
   },
   {
    "id": "fg-tatjana-kurtiqi",
    "name": "Tatjana Prifti Kurtiqi",
    "year": 1988,
-   "born": "",
+   "born": "09.10.1950",
    "died": "",
    "role": "Shkrimtare dhe gazetare",
    "category": "Art & Kulturë",
@@ -1464,7 +1466,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798039291551,
+ "_published": 1798039453141,
  "_withheld": {},
  "words": [
   {
