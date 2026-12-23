@@ -3154,3 +3154,7 @@ body.front #kreu #collections,body.front #kreu #collections:has(.room[hidden]){g
 
 body:not(.is-admin).front #kreu #forumi.unavailable{display:none!important}
 @media(min-width:1021px){body.front #kreu #collections,body.front #kreu #collections:has(.room[hidden]){grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Titujt e jetëshkrimeve dhe rrëfimet historike. */
+.prose .prose__heading{font-family:var(--serif);font-size:1.25em;line-height:1.35;margin:1.65em 0 .7em;text-align:start;text-indent:0;color:var(--text);font-weight:600}
+body :is(.figd__legacy,.place-detail,.map-related-history) p:not(.meta,.fine,.eyebrow),#quarter>p:not(.q-empty){text-align:justify;text-align-last:start;hyphens:auto;overflow-wrap:break-word}

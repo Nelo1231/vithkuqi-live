@@ -61,7 +61,7 @@ const MONTHS = ['janar', 'shkurt', 'mars', 'prill', 'maj', 'qershor', 'korrik', 
 const fmtDate = d => { if (!d) return ''; const x = new Date(d); if (isNaN(x)) return esc(d); return `${x.getDate()} ${MONTHS[x.getMonth()]} ${x.getFullYear()}`; };
 const ago = d => { const diff = (Date.now() - new Date(d)) / 864e5; if (diff < 1) return 'sot'; if (diff < 2) return 'dje'; if (diff < 30) return `${Math.floor(diff)} ditë më parë`; return fmtDate(d); };
 const money = n => (DB.settings.currency || '€') + ' ' + Number(n || 0).toLocaleString('sq-AL');
-const paras = t => esc(t).split(/\n{2,}|\n/).filter(Boolean).map(p => `<p>${p}</p>`).join('');
+const paras = t => String(t||'').split(/\n{2,}|\n/).filter(p=>p.trim()).map(p => p.startsWith('## ') ? `<h3 class="prose__heading">${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join('');
 const hash = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
 
 // Imazh i gjeneruar (male) kur mungon foto
@@ -670,7 +670,7 @@ function renderBooks() {
     shelf.innerHTML = `<article class="book-showcase" data-reveal>
       ${adminX('books', b.id)}
       <div class="book book--real" data-book="${b.id}" style="margin:0">
-        <div class="book__cover"><span class="book__badge">✦ Shfleto 3D · 18 f.</span><img loading="lazy" src="${img(bookCoverOf(b), b.id, b.title)}" alt="${esc(b.title)}"></div>
+        <div class="book__cover"><span class="book__badge">✦ Shfleto 3D · 8 f.</span><img loading="lazy" src="${img(bookCoverOf(b), b.id, b.title)}" alt="${esc(b.title)}"></div>
       </div>
       <div class="book-showcase__body">
         <div class="meta"><span class="tag tag--hot">Botimi origjinal · ${esc(b.year || '1844')}</span><span>${esc(b.author)}</span></div>

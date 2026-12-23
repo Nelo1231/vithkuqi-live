@@ -33,12 +33,8 @@
         if(match)annual(row,+match[1],months.indexOf(match[2].toLowerCase())+1,(key==='born'?'Lindja · ':'Ndarja nga jeta · ')+match[3],+match[3]);
       }
       // Datat e mëposhtme ruhen vetëm kur përmenden në biografinë përkatëse.
-      if(f.id==='fg-nikodhimi'&&/çdo 10 korrik kremtohet panairi/i.test(f.bio))
+      if(f.id==='fg-nikodhimi'&&/(?:çdo 10 korrik kremtohet panairi|festa në Vithkuq kremtohet çdo 10 korrik)/i.test(f.bio))
         annual({...row,title:'Panairi i Shën Nikodhimit',detail:'Festa e fshatit në kishën e Shën Nikodhimit.'},10,7,'Festë e Vithkuqit');
-      if(!/\d+\s+\S+\s+\d{4}/.test(f.born||'')){
-        const birth={'fg-vangjush-mio':[5,3,1891],'fg-zhani-ciko':[8,12,1945]}[f.id];
-        if(birth&&norm(f.bio).includes(dateText(...birth)+' '+birth[2]))annual(row,birth[0],birth[1],'Lindja · '+birth[2],birth[2]);
-      }
       if(f.id==='fg-jorgji-kroi'&&/25 janar 1945/i.test(f.bio)&&f.died==='1945')annual(row,25,1,'Ndarja nga jeta · 1945',1945);
     }
     for(const b of records('books')){

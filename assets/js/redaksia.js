@@ -1,4 +1,4 @@
-/* Shkruan vetëm fushat e tekstit. Emrat, datat, mediat dhe koordinatat mbeten siç janë. */
+/* Bashkon tekste dhe metadata të verifikuara. Nuk prek mediat ose koordinatat. */
 (() => {
   'use strict';
   // Firma e një versioni për krahasim lokal, pa rol në autentikim.
@@ -29,6 +29,23 @@
 
   function merge(data) {
     const changed = [];
+    // Datat dhe klasifikimi: përditëso vetëm fushat që përputhen me bazën e audituar.
+    // Një redaktim i mëvonshëm i administratorit ka përparësi.
+    const allowedMeta=new Set(['born','died','year','activeYears','role','category']);
+    for(const item of window.VK_BIO||[]){
+      const obj=data.figures?.find(f=>f.id===item.id);
+      if(!obj||!item.meta?.values||!item.meta?.base)continue;
+      for(const [k,v] of Object.entries(item.meta.values)){
+        if(!allowedMeta.has(k)||!(k in item.meta.base))continue;
+        if(k==='year'?!Number.isInteger(v):typeof v!=='string')continue;
+        if((obj[k]??null)===item.meta.base[k])obj[k]=v;
+      }
+    }
+    for(const fix of window.VK_RECORD_AUDIT||[]){
+      if(!['articles','books'].includes(fix.col)||!['body','description','title','excerpt'].includes(fix.field))continue;
+      const obj=data[fix.col]?.find(item=>item.id===fix.id);
+      if(obj&&typeof fix.after==='string'&&obj[fix.field]===fix.before)obj[fix.field]=fix.after;
+    }
     for (const row of incoming) {
       const {item,key,k,stamp} = row, obj = target(data, row);
       if (!obj) continue;
