@@ -210,6 +210,21 @@
 
   /* ---------- Ndërtimi i listës (me postime të reja web, redaktime dhe skedulim) ---------- */
   const isFuture = tsStr => !!(tsStr && new Date(tsStr).getTime() > Date.now());
+  // Keep our own captions, including geographic hashtags. Exclude Visit Vithkuqi
+  // creator/credit/collaboration records before deriving any public gallery or share route.
+  const excludedVisitIds=new Set(['DfP4B0kDXKA']);
+  const identity=value=>String(typeof value==='object'&&value!==null?(value.username||value.name||value.handle||''):value||'')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const visitIdentity=value=>/^visitvithkuqi?$/.test(identity(value));
+  const creditedVisit=value=>String(value||'').split(/\r?\n/).some(line=>
+    /^(?:\s*(?:📷|📸|🎥|📹|©)\s*|\s*(?:foto(?:\s+nga)?|photo(?:\s*by)?|video(?:\s+nga)?|burimi|autor[ëi]sia|credit(?:s)?)\s*[:\-–—]?\s*)@?visit[\s._-]*vithkuqi?\b/i.test(line));
+  function externalVisit(p,o={}){
+    return excludedVisitIds.has(String(p.id))||
+      [p.burimi,p.source,p.author,p.username,p.owner,p.creator,o.citimi].some(visitIdentity)||
+      [...(Array.isArray(p.coauthors)?p.coauthors:[]),...(Array.isArray(o.coauthors)?o.coauthors:[])].some(visitIdentity)||
+      [p.tekst,p.caption,o.caption,o.citimi].some(creditedVisit)||
+      /^https?:\/\/(?:www\.)?instagram\.com\/visit[._-]*vithkuqi?\//i.test(p.url||'');
+  }
 
   function build() {
     const { ov, del, ok, custom } = ig();
@@ -223,7 +238,7 @@
       if (!p || !p.id || p.imja===false || gone.has(p.id) || seen.has(p.id)) continue;
       seen.add(p.id);
       const o = ov[p.id] || {};
-      if (p.draft || p.private || o.draft || o.private) continue;
+      if (p.draft || p.private || o.draft || o.private || externalVisit(p,o)) continue;
       const mine = p.imja !== undefined ? !!p.imja : true;
       const mediaArr = Array.isArray(o.media) ? o.media : (Array.isArray(p.m) ? p.m.filter(x => x && (x.s || x.v)) : []);
       const galArr = Array.isArray(o.gallery) ? o.gallery : (Array.isArray(p.galeri) ? p.galeri : []);
@@ -1216,7 +1231,7 @@
     ? Promise.resolve(window.vkLocalData.postime)
     : fetch('data/postime.json', {cache:'no-cache',priority:!window.VKPages.key||window.VKPages.key==='lajme'?'auto':'low'})
         .then(r => r.ok ? r.json() : []).catch(() => []);
-  const allowed=p=>p.lloji==='ig' && ((p.imja===true && p.burimi==='@vithkuqi___')||p.coauthors?.some?.(name=>name==='vithkuqi___'));
+  const allowed=p=>p.lloji==='ig' && p.imja===true && p.burimi==='@vithkuqi___' && !externalVisit(p);
   function openSharedPost() {
     const query=new URLSearchParams(location.search);
     if (query.get('lloji')!=='post') return;

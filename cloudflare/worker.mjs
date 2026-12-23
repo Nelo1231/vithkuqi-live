@@ -1,5 +1,5 @@
 import {sharePage} from './share.mjs';
-import { posts } from './instagram.mjs';
+import { posts, excludedVisitIds } from './instagram.mjs';
 import { stats } from './stats.mjs';
 import { forum } from './forum.mjs';
 import videos from './videos.json' with {type:'json'};
@@ -87,7 +87,7 @@ export default {
     try { path=decodeURIComponent(raw); } catch { return new Response(null,{status:400}); }
     const missing=()=>new Response(null,{status:404,headers:{'Cache-Control':'no-store'}});
     if (/[%\\]|\/\/|(?:^|\/)\.{1,2}(?:\/|$)/.test(path) || /^\/parts(?:\/|$)/i.test(path)) return missing();
-    const hidden=String(env.IG_HIDDEN||'').split(',').map(id=>id.trim()).filter(Boolean);
+    const hidden=[...excludedVisitIds,...String(env.IG_HIDDEN||'').split(',').map(id=>id.trim()).filter(Boolean)];
     if (/^\/(media|assets\/atlas)\//i.test(path) && hidden.some(id=>path.includes(id))) return missing();
     if (path==='/data/postime.json' && request.method!=='GET') return missing();
     if(path==='/api/stats')return stats(request,env);

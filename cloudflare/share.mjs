@@ -1,4 +1,4 @@
-import {posts} from './instagram.mjs';
+import {posts,externalVisit,excludedVisitIds} from './instagram.mjs';
 const sections={daily:'sot',music:'muzika',articles:'artikuj',books:'artikuj',news:'lajme',materials:'materiale',figures:'figurat',media:'lajme',post:'lajme'};
 const visible=p=>p&&!p.private&&!p.draft&&!p.prit&&(!p.visibility||p.visibility==='Publikuar')&&(!p.publishAt||Date.parse(p.publishAt)<=Date.now());
 const clean=(s,n)=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
@@ -13,11 +13,13 @@ export async function preview(request,env,ctx){
   let row,photo;
   if(kind==='post'){
     const ig=db.ig||{};
-    if((ig.del||[]).includes(id)||String(env.IG_HIDDEN||'').split(',').some(x=>x.trim()===id))return missing();
+    if(excludedVisitIds.has(id)||(ig.del||[]).includes(id)||String(env.IG_HIDDEN||'').split(',').some(x=>x.trim()===id))return missing();
     const results=await posts(request,env,await asset('/data/postime.json'),ctx);
     const source=[...(ig.custom||[]),...await results.json()].find(p=>p.id===id);
     if(!source)return missing();
-    row={...source,...(Object.hasOwn(ig.ov||{},id)?ig.ov[id]:{})};
+    const override=Object.hasOwn(ig.ov||{},id)?ig.ov[id]:{};
+    if(externalVisit(source,override))return missing();
+    row={...source,...override};
     const i=Number(q.get('foto'))||0;
     photo=row.slides?.[i]?.s||row.gallery?.[i]||row.m?.[i]?.s||row.foto;
   }else row=db[kind]?.find(p=>String(p.id)===id);

@@ -1,4 +1,20 @@
 const USER = 'vithkuqi___';
+// Keep our own captions, including geographic hashtags. Exclude Visit Vithkuqi
+// creator/credit/collaboration records before deriving any public gallery or share route.
+export const excludedVisitIds=new Set(['DfP4B0kDXKA']);
+const identity=value=>String(typeof value==='object'&&value!==null?(value.username||value.name||value.handle||''):value||'')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const visitIdentity=value=>/^visitvithkuqi?$/.test(identity(value));
+const creditedVisit=value=>String(value||'').split(/\r?\n/).some(line=>
+  /^(?:\s*(?:📷|📸|🎥|📹|©)\s*|\s*(?:foto(?:\s+nga)?|photo(?:\s*by)?|video(?:\s+nga)?|burimi|autor[ëi]sia|credit(?:s)?)\s*[:\-–—]?\s*)@?visit[\s._-]*vithkuqi?\b/i.test(line));
+export function externalVisit(p,o={}){
+  return excludedVisitIds.has(String(p.id))||
+    [p.burimi,p.source,p.author,p.username,p.owner,p.creator,o.citimi].some(visitIdentity)||
+    [...(Array.isArray(p.coauthors)?p.coauthors:[]),...(Array.isArray(o.coauthors)?o.coauthors:[])].some(visitIdentity)||
+    [p.tekst,p.caption,o.caption,o.citimi].some(creditedVisit)||
+    /^https?:\/\/(?:www\.)?instagram\.com\/visit[._-]*vithkuqi?\//i.test(p.url||'');
+}
+const ownPost=p=>p?.lloji==='ig'&&p.imja===true&&p.burimi==='@'+USER&&!externalVisit(p);
 const FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,username,children.limit(20){id,media_type,media_url,thumbnail_url}';
 
 function httpsUrl(value) {
@@ -15,7 +31,7 @@ export function normalizePost(p) {
   if (link.protocol !== 'https:' || !['instagram.com', 'www.instagram.com'].includes(link.hostname)) return null;
   const match = link.pathname.match(/^\/(?:vithkuqi___\/)?(?:p|reel|reels|tv)\/([\w-]+)\/?$/i);
   const ms = Date.parse(p.timestamp);
-  if (!match || !Number.isFinite(ms)) return null;
+  if (!match || !Number.isFinite(ms) || externalVisit({...p,id:match[1]})) return null;
   const children = p.media_type === 'CAROUSEL_ALBUM' ? p.children?.data : [p];
   if (!Array.isArray(children) || !children.length || p.children?.paging?.next) return null;
   const media = children.map(c => {
@@ -56,7 +72,7 @@ export async function posts(request, env, baseResponse, ctx, refresh=false) {
     base = await baseResponse.clone().json();
     if (!Array.isArray(base)) throw new Error();
   } catch { return baseResponse; }
-  base = base.filter(p => p && !hidden.has(p.id));
+  base = base.filter(p => p && !hidden.has(p.id) && ownPost(p));
   const since = Date.parse(env.IG_SINCE || '');
   if (!env.IG_TOKEN || !Number.isFinite(since)) return json(base);
   try {
@@ -105,7 +121,7 @@ export async function posts(request, env, baseResponse, ctx, refresh=false) {
     }
     const seen = new Set(base.map(p => p.id));
     const additions = fresh.filter(p => {
-      if (hidden.has(p.id) || seen.has(p.id)) return false;
+      if (!ownPost(p) || hidden.has(p.id) || seen.has(p.id)) return false;
       seen.add(p.id);
       return true;
     });
