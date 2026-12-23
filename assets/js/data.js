@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 23.12.2026, 4:24:27 m.d. */
+/* Vithkuqi___ — publikuar 23.12.2026, 4:24:58 m.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -886,7 +886,7 @@ window.VK_DATA = {
    "id": "fg-gjike-kurtiqi",
    "name": "Gjikë Kurtiqi",
    "year": 1943,
-   "born": "1943",
+   "born": "03.06.1943",
    "died": "",
    "role": "Fabulist dhe gazetar",
    "category": "Art & Kulturë",
@@ -1466,7 +1466,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798039467564,
+ "_published": 1798039498555,
  "_withheld": {},
  "words": [
   {
