@@ -1,8 +1,12 @@
-(() => {
+(async () => {
 'use strict';
-let authorized=false;
-try{authorized=sessionStorage.getItem('vk_admin')==='1';}catch{}
+const authorized=await window.VKAdminVault?.sessionAuthorized();
 if(!authorized)return;
+window.VKAdminVault.watchSession(async()=>{if(!await window.VKAdminVault.sessionAuthorized())location.reload()});
+const bar=document.createElement('nav');bar.className='row';bar.setAttribute('aria-label','Administrimi');
+bar.innerHTML='<a href="index.html#admin">Paneli</a><button type="button">Dil nga admini</button>';
+bar.querySelector('button').onclick=async()=>{await window.VKAdminVault.endSession();location.reload()};
+document.querySelector('header').append(bar);
 document.getElementById('familySoon').hidden=true;
 document.getElementById('familyPrivate').hidden=false;
 document.getElementById('familyStatus').textContent='Arkiv privat · Në këtë pajisje';
@@ -526,4 +530,4 @@ async function boot(){
   if(selected){$('quarter').value=selected;render();}
 }
 boot().catch(()=>{ready=false;$('add').disabled=$('restore').disabled=true;warn('Nuk u lexua regjistri lokal. Kontrollo ruajtjen në shfletues. Të dhënat e mëparshme mbeten të paprekura.');});
-})();
+})().catch(()=>{});

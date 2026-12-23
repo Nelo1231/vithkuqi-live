@@ -6,7 +6,13 @@ window.bindAtlasEditor = api => {
     link.href='index.html#admin-harta';link.textContent='Redakto hartën · Admin';
     link.style.cssText='display:block;padding:7px 6px 0;color:#b9c7c2';
     document.querySelector('aside footer').append(link);
-    try{
+    (async()=>{
+      if(!await window.VKAdminVault?.sessionAuthorized())return;
+      const exit=document.createElement('button');exit.type='button';exit.textContent='Dil nga admini';
+      exit.onclick=async()=>{await window.VKAdminVault.endSession();location.reload()};
+      document.querySelector('aside footer').append(exit);
+      window.VKAdminVault.watchSession(async()=>{if(!await window.VKAdminVault.sessionAuthorized())location.reload()});
+      try{
       const req=indexedDB.open('vithkuqi');
       req.onupgradeneeded=()=>req.transaction.abort();
       req.onsuccess=()=>{
@@ -22,7 +28,8 @@ window.bindAtlasEditor = api => {
         }
         db.close();
       };
-    }catch{}
+      }catch{}
+    })().catch(()=>{});
     return;
   }
   addEventListener('message',function init(e){

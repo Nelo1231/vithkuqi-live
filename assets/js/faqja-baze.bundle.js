@@ -793,8 +793,9 @@ function embed(src, poster) {
 
 /* ---------- Modal ---------- */
 const modal = $('#modal');
-function openModal(html, cls = '') {
-  $('#modalBody').innerHTML = html;
+const editAction=(col,id)=>isAdmin()&&id?'<div class="admin-x" style="position:static;display:flex;justify-content:flex-end;margin:0 0 12px"><button type="button" data-aedit="'+esc(col)+'" data-id="'+esc(id)+'" title="Redakto përmbajtjen" style="width:auto;padding:0 10px">✎ Edito</button></div>':'';
+function openModal(html, cls = '', record = null) {
+  $('#modalBody').innerHTML = (record?editAction(record[0],record[1]):'')+html;
   $('#modalBody').querySelectorAll('[data-album][data-subject]').forEach(el=>window.VKFillAlbum?.(el));
   modal.classList.toggle('wide', cls === 'wide');
   modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
@@ -922,7 +923,7 @@ function renderNews() {
 const newsDetail = n => `<div class="modal__hero"><img src="${img(n.image, n.id, '')}" alt=""></div>
     <div class="meta">${n.category ? `<span class="tag" data-bind="category">${esc(n.category)}</span>` : ''}<span>${fmtDate(n.date)}</span></div>
     <h2 data-bind="title">${esc(n.title)}</h2><div class="prose" data-bind="body">${paras(n.body || n.summary)}</div>${shareBtns('news',n)}`;
-function openNews(id) { const n = DB.news.find(x => x.id === id); if (n) openModal(newsDetail(n)); }
+function openNews(id) { const n = DB.news.find(x => x.id === id); if (n) openModal(newsDetail(n),'',['news',n.id]); }
 
 function shareBtns(kind,item) {
   return window.VKShare.button(kind,item.id,item.title||item.name);
@@ -935,7 +936,7 @@ function mediaDetail(m, autoplay = true) {
   if (!autoplay) hero = hero.replace('autoplay=1', 'autoplay=0').replace(' autoplay ', ' ');
   return `<div class="modal__hero ${isIg ? 'ig' : ''}">${hero}</div><div class="meta"><span>${fmtDate(m.date)}</span></div><h2 data-bind="title">${esc(m.title)}</h2><div class="prose" data-bind="caption"><p>${esc(m.caption || '')}</p></div>${shareBtns('media',m)}`;
 }
-function openMedia(id) { const m = DB.media.find(x => x.id === id); if (m) openModal(mediaDetail(m)); }
+function openMedia(id) { const m = DB.media.find(x => x.id === id); if (m) openModal(mediaDetail(m),'',['media',m.id]); }
 
 function articleMedia(row, preview=false) {
   const src=String(row.image||'').trim();
@@ -986,7 +987,7 @@ function articleDetail(a) {
     <div class="meta">${a.author&&(isAdmin()||!/^(?:Redaksia|Arkivi)(?:\s|$)/i.test(a.author))?'<span data-bind="author">'+esc(isAdmin()?a.author:a.author.replace(/\s*·\s*(?:Redaksia|Arkivi)(?:\s+.*)?$/i,''))+'</span><span>·</span>':''}<span>${fmtDate(a.date)}</span></div>
     <h2 data-bind="title">${esc(a.title)}</h2><div class="prose" data-bind="body">${paras(a.body)}</div>${articleAlbum(a)}<div style="display:flex;gap:6px;flex-wrap:wrap">${tags}</div>${evBtns}${studyLink(a)}${shareBtns('articles',a)}`;
 }
-function openArticle(id) { const a = DB.articles.find(x => x.id === id); if (a) openModal(articleDetail(a)); }
+function openArticle(id) { const a = DB.articles.find(x => x.id === id); if (a) openModal(articleDetail(a),'',['articles',a.id]); }
 
 /* ---------- Kishat & monumentet (prezantime HTML / 3D) ---------- */
 function renderChurches() {
@@ -1012,7 +1013,7 @@ function churchDetail(c) {
 }
 function openChurch(id) {
   const c = (DB.churches || []).find(x => x.id === id); if (!c) return;
-  openModal(churchDetail(c));
+  openModal(churchDetail(c),'',['churches',c.id]);
 }
 const TR_CSS = 'iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none!important}body{top:0!important}font{background:none!important;box-shadow:none!important}';
 const TR_SNIPPET_HTML = '<div id="gt" style="display:none"></div>';
@@ -1045,7 +1046,7 @@ function openViewer(c) {
   }
   $('#viewerTitle').textContent = c.name || '';
   $('#viewerFrame').replaceChildren(fr);
-  $('#viewerInfo').onclick = () => openModal(churchDetail({ ...c, html: '', file: '', link: '' }));
+  $('#viewerInfo').onclick = () => openModal(churchDetail({ ...c, html: '', file: '', link: '' }),'',['churches',c.id]);
   $('#viewerNew').onclick = () => {
     if (s.src) return open(s.src, '_blank', 'noopener');
     const u = URL.createObjectURL(new Blob([s.srcdoc], { type: 'text/html' })); open(u, '_blank', 'noopener,noreferrer'); setTimeout(() => URL.revokeObjectURL(u), 60000);
@@ -1156,7 +1157,7 @@ async function openMaterial(id) {
     <div class="pdfv__tabs seg"><button class="on" data-pdftab="doc">📄 Dokumenti</button><button data-pdftab="txt">📝 Teksti${curLang() !== 'sq' ? ' (i përkthyer)' : ''}</button></div>
     <p class="fine pdfv__hint">Prek faqen për ta zmadhuar (1× → 2× → 4×). Postera të mëdhenj A0/A1 shfaqen me cilësi të plotë kur zmadhon.</p>
     <div class="pdfv__pages notranslate" translate="no" id="pdfPages"><div class="pdfv__load"><span></span>Duke hapur dokumentin…</div></div>
-    <div class="pdfv__text" id="pdfText" hidden><div class="pdfv__load"><span></span>Duke nxjerrë tekstin…</div></div></div>`, 'wide');
+    <div class="pdfv__text" id="pdfText" hidden><div class="pdfv__load"><span></span>Duke nxjerrë tekstin…</div></div></div>`, 'wide',['materials',m.id]);
   const box = $('#pdfPages'), tbox = $('#pdfText');
   $$('[data-pdftab]').forEach(b => b.onclick = () => {
     $$('[data-pdftab]').forEach(x => x.classList.toggle('on', x === b));
@@ -1210,7 +1211,7 @@ async function openMaterialLight(m) {
     <div class="pdfv__tabs seg"><button class="on" data-pdftab="txt">📖 Lexo</button>${docs.map(x => `<button data-pdftab="${esc(x.id)}">🖼 ${x.kind === 'Poster' ? 'Posteri' : x.kind === 'Fletëpalosje' ? 'Broshura' : 'Dokumenti'}</button>`).join('')}</div>
     <p class="fine pdfv__hint" hidden>Prek faqen për ta zmadhuar · prek sërish për ta kthyer.</p>
     <div class="pdfv__pages notranslate" translate="no" id="pdfPages" hidden></div>
-    <div class="pdfv__text read" id="pdfText"><div class="pdfv__load"><span></span>Duke përgatitur tekstin…</div></div><div data-album="${esc(m.title)}" data-subject="poster" hidden></div></div>`, 'wide');
+    <div class="pdfv__text read" id="pdfText"><div class="pdfv__load"><span></span>Duke përgatitur tekstin…</div></div><div data-album="${esc(m.title)}" data-subject="poster" hidden></div></div>`, 'wide',['materials',m.id]);
   const box = $('#pdfPages'), tbox = $('#pdfText');
   const all = await matData();
   const dataOf = x => all.find(y => y.id === x.tekst) || {};
@@ -1351,7 +1352,7 @@ function figureDetail(f) {
     ${f.legacy ? `<div class="figd__legacy"><b>Trashëgimia</b><p data-bind="legacy">${esc(f.legacy)}</p></div>` : ''}
     ${(matBtns || evBtns) ? `<div class="figd__mats">${evBtns}${matBtns}</div>` : ''}${shareBtns('figures',f)}`;
 }
-function openFigure(id) { const f = (DB.figures || []).find(x => x.id === id); if (f) openModal(figureDetail(f)); }
+function openFigure(id) { const f = (DB.figures || []).find(x => x.id === id); if (f) openModal(figureDetail(f),'',['figures',f.id]); }
 
 const isEvetari = b => b && (b.flipbook === 'evetari-1844' || b.id === 'b1' || /[eë]vetar/i.test(b.title || ''));
 const bookCoverOf = b => (isEvetari(b) && !b.cover) ? 'materiale/kopertina/evetari-1844.webp' : b.cover;
@@ -1408,7 +1409,7 @@ function openBook(id) {
   const b = visibleItems('books').find(x => x.id === id); if (!b) return;
   if(b.pdf) return VKScans.open(b,{rb,pdfDoc,wireRealBook,rbSetTab,rbBuildBook,closeModal,toast});
   if (isEvetari(b)) return openRealBook('book');
-  openModal(bookDetail(b));
+  openModal(bookDetail(b),'',['books',b.id]);
 }
 
 /* ---------- Shfletuesi 3D i Librit Real (Ëvetari 1844 & Parathënia) ---------- */
@@ -1897,6 +1898,7 @@ async function saveDB() {
   if(live&&!window.VK?.safeDraft)return;
   await window.VKCare?.beforeSave?.();
   await Store.set('vk_data', live ? window.VK.safeDraft() : DB);
+  if(live){await window.VK?.saveSessionDraft?.();window.VK?.queueAutoPublish?.();}
 }
 
 $('#forumForm').addEventListener('submit', async e => {
@@ -2484,7 +2486,7 @@ window.VK = {
     ({artikuj:renderArticles,kishat:renderChurches,materiale:renderMaterials,biblioteka:renderBooks,figurat:renderFigures,forumi:renderForum,investime:renderInvest,promovim:renderPromo})[key]?.();
     observe();
   },
-  Store, saveDB, saveUser, renderAll, visibleItems, toast, openModal, closeModal, uid, esc, clone, ph, openViewer, openRealBook, isSampleItem, isScheduledFuture, fmtSched, pdfThumb, fileBlob,
+  Store, saveDB, saveUser, renderAll, visibleItems, toast, openModal, closeModal, editAction, uid, esc, clone, ph, openViewer, openRealBook, isSampleItem, isScheduledFuture, fmtSched, pdfThumb, fileBlob,
   detail: { materials: matCard, news: newsDetail, articles: articleDetail, books: bookDetail, media: m => mediaDetail(m, false), churches: churchDetail, figures: figureDetail, investments: investCard, promos: promoCard }
 };
 
@@ -2504,11 +2506,30 @@ boot();
   const fmt=new Intl.DateTimeFormat('sq-AL',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
   const coming=p=>p.visibility==='Së shpejti';
   const hidden=p=>p.visibility==='Fshehur'||p.private||p.draft;
-  const scheduled=p=>p.publishAt&&!(Date.parse(p.publishAt)<=Date.now());
+  const DAY_MS=86400000;
+  const clock=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Tirane',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  function timestamp(value){
+    const str=String(value||'');
+    if(!str)return NaN;
+    // datetime-local from admin is a Tirana wall-clock time, unlike ISO with offset.
+    if(/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?)?$/.test(str)){
+      const utc=Date.parse(str.length===10?str+'T00:00:00Z':str+'Z');
+      let t=utc;
+      for(let n=0;n<3;n++){
+        const shown=Date.parse(clock.format(t).replace(' ','T')+'Z');
+        t+=utc-shown;
+      }
+      return t;
+    }
+    return Date.parse(str);
+  }
+  const starts=p=>timestamp(p.publishAt||p.publishedAt||p.date);
+  const scheduled=p=>starts(p)>Date.now()||!Number.isFinite(starts(p));
+  const current=p=>!hidden(p)&&!coming(p)&&!scheduled(p)&&Date.now()<starts(p)+DAY_MS;
+  const expired=p=>!hidden(p)&&!coming(p)&&!scheduled(p)&&Date.now()>=starts(p)+DAY_MS;
   function rows(){
     if(!Array.isArray(window.VK.DB.daily))return [];
-    const now=today();
-    return window.VK.visibleItems('daily').filter(p=>p&&p.id&&(admin()||(!hidden(p)&&!scheduled(p)&&day(p)<=now)))
+    return window.VK.visibleItems('daily').filter(p=>p&&p.id&&(admin()||(!hidden(p)&&!scheduled(p))))
       .reverse().sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||day(b).localeCompare(day(a))||
         String(b.publishAt||'').localeCompare(String(a.publishAt||'')));
   }
@@ -2519,7 +2540,7 @@ boot();
   function meta(p){
     const date=day(p), stamp=Date.parse(date+'T00:00:00Z');
     const when=Number.isFinite(stamp)?'<time datetime="'+window.VK.esc(date)+'">'+fmt.format(stamp)+'</time>':'';
-    const state=hidden(p)?'Fshehur':scheduled(p)||day(p)>today()?'Planifikuar':coming(p)?'Së shpejti':'';
+    const state=hidden(p)?'Fshehur':scheduled(p)?'Planifikuar':coming(p)?'Së shpejti':'';
     return '<div class="sot-meta">'+(p.pinned?'<span class="sot-pin">'+pin+' Fiksuar</span>':'')+
       '<span>'+window.VK.esc(p.kind||'Lajm')+'</span>'+when+(state?'<strong>'+state+'</strong>':'')+'</div>';
   }
@@ -2544,8 +2565,7 @@ boot();
     return {source,ig,pdf,image,video:/^(?:(?:https:\/\/|(?:assets|materiale)\/)[^<>"']+\.mp4(?:[?#].*)?$|data:video\/mp4;base64,|media\/[\w./-]+\.(?:mp4|webm)$|blob:)/i.test(video)?video:''};
   }
   function archive(){
-    const cutoff=today();
-    return rows().filter(p=>!hidden(p)&&!coming(p)&&!scheduled(p)&&day(p)&&day(p)<cutoff).map(p=>{
+    return rows().filter(expired).map(p=>{
       const {image,video,source,ig,pdf}=media(p);
       const reel=p.format==='Reel'||(!['Video','Foto'].includes(p.format)&&ig?.reel);
       const isVideo=!!(video||reel||p.format==='Video'||(!p.image&&source?.is_video));
@@ -2554,6 +2574,7 @@ boot();
         media:!p.image&&!p.video?source?.media:undefined,topics:[...new Set([p.kind||'Lajm',...(source?.topics||[])])]};
     });
   }
+  function activeLinks(){return rows().filter(current).map(p=>media(p).source?.id).filter(Boolean);}
   function preview(p){
     const {image,video,ig,pdf}=media(p);
     const label=p.format==='Reel'||(ig?.reel&&p.format!=='Video')?'Reel':video?'Video':pdf?'PDF':'';
@@ -2572,14 +2593,14 @@ boot();
     const p=rows().find(row=>String(row.id)===String(id));
     if(!p||(!admin()&&coming(p)))return;
     const V=window.VK;
-    const share=!hidden(p)&&!scheduled(p)&&day(p)<=today()&&!coming(p)&&window.VKShare?window.VKShare.button('daily',p.id,p.title):'';
+    const share=!hidden(p)&&!scheduled(p)&&!coming(p)&&window.VKShare?window.VKShare.button('daily',p.id,p.title):'';
     const {source,ig,pdf,image,video}=media(p);
     const player=video?'<video class="sot-photo" controls controlslist="nodownload" playsinline preload="metadata" src="'+V.esc(video)+'"></video>':picture({image});
-    const extra=(source?'<button type="button" class="chip" data-album>Hap postimin në arkiv</button>':
+    const extra=(source?'<button type="button" class="chip" data-album>Hap postimin e plotë</button>':
       ig?'<a class="chip" target="_blank" rel="noopener noreferrer" href="'+V.esc(ig.url)+'">Hap në Instagram ↗</a>':'')+
       (pdf?'<button type="button" class="chip" data-doc>Lexo dokumentin · PDF</button>':'');
     V.openModal('<article class="sot-detail">'+meta(p)+'<h2>'+V.esc(p.title)+'</h2>'+player+
-      '<div class="prose"><p>'+V.esc(p.body||'').replace(/\n+/g,'</p><p>')+'</p></div><div class="sot-actions">'+extra+share+'</div></article>');
+      '<div class="prose"><p>'+V.esc(p.body||'').replace(/\n+/g,'</p><p>')+'</p></div><div class="sot-actions">'+extra+share+'</div></article>','',['daily',p.id]);
     const panel=document.querySelector('.sot-detail');
     panel.querySelector('[data-doc]')?.addEventListener('click',()=>openDocument(pdf));
     panel.querySelector('[data-album]')?.addEventListener('click',()=>{
@@ -2607,14 +2628,13 @@ boot();
         '" aria-label="Lexo postimin '+esc(p.title)+'">Lexo postimin '+arrow+'</button>')+edit+'</div></article>';
   }
   let kind='',date='',expanded=false,history=false;
-  const current=p=>p.pinned||!day(p)||day(p)===today()||coming(p);
   const historyMode=()=>history||!!date||!!kind;
   function showResults(){
     const list=root.querySelector('.sot-grid');
     if(!list)return;
-    const posts=rows().filter(p=>(historyMode()||current(p))&&(!kind||p.kind===kind)&&(!date||day(p)===date));
-    const preview=narrow.matches?2:3;
-    const shown=expanded?posts:posts.slice(0,preview);
+    const posts=rows().filter(p=>((admin()&&historyMode())||current(p))&&(!kind||p.kind===kind)&&(!date||day(p)===date));
+    const preview=posts.length;
+    const shown=posts;
     list.innerHTML=shown.map(card).join('');
     list.dataset.count=String(shown.length);
     for(const b of root.querySelectorAll('[data-sot-filter]'))b.setAttribute('aria-pressed',String(kind===b.dataset.sotFilter));
@@ -2631,8 +2651,11 @@ boot();
     more.textContent=expanded?'Shfaq më pak':'Shiko më shumë';
   }
   function render(){
-    next=Math.min(Infinity,...(window.VK.DB.daily||[]).map(p=>Date.parse(p.publishAt)).filter(t=>t>Date.now()));
-    const list=rows(), hasPosts=list.length>0;
+    const now=Date.now();
+    next=Math.min(Infinity,...(window.VK.DB.daily||[]).flatMap(p=>[starts(p),starts(p)+DAY_MS]).filter(t=>t>now));
+    clearTimeout(boundaryTimer);
+    if(Number.isFinite(next))boundaryTimer=setTimeout(refresh,Math.min(2147483647,Math.max(1,next-now+10)));
+    const list=admin()?rows():rows().filter(current), hasPosts=list.length>0;
     root.hidden=!hasPosts&&!admin();
     for(const link of document.querySelectorAll('a[href="#sot"],a[href="index.html#sot"],a[data-destination="sot"]')){
       link.hidden=root.hidden;
@@ -2654,6 +2677,7 @@ boot();
       '<div class="sot-status" role="status"></div><div class="sot-grid" id="sotGrid"></div>'+
       '<button type="button" class="sot-more" aria-controls="sotGrid" hidden></button>');
     root.querySelector('input').value=date;
+    if(!admin())root.querySelector('.sot-filters').hidden=true;
     showResults();
   }
   root.addEventListener('click',event=>{
@@ -2680,8 +2704,8 @@ boot();
     const button=e.target.closest('[data-daily]');
     if(button)open(button.dataset.daily,true);
   });
-  window.VKDaily={open,search,render,archive};
-  let lastDay=today(),next=Infinity;
+  window.VKDaily={open,search,render,archive,activeLinks};
+  let lastDay=today(),next=Infinity,boundaryTimer;
   function refresh(){
     if(document.hidden||!window.VK?.DB)return;
     if(lastDay===today()&&Date.now()<next)return;
@@ -2740,7 +2764,7 @@ boot();
       (video?'<div class="muz-tabs" role="group" aria-label="Mënyra e dëgjimit"><button type="button" data-mode="audio">Audio</button><button type="button" data-mode="video">Video</button></div>':'')+
       '<div class="muz-controls"><button type="button" class="muz-play"></button><input type="range" min="0" max="0" step="0.1" value="0" aria-label="Pozicioni i këngës" disabled>'+
       '<output aria-live="off">0:00</output><button class="muz-mute" type="button"></button><button class="muz-full" aria-label="Ekran i plotë" type="button" hidden>'+icon('full')+'</button></div>'+
-      '<p class="muz-message" role="status"></p><p class="muz-copy">'+esc(p.description)+'</p></article>');
+      '<p class="muz-message" role="status"></p><p class="muz-copy">'+esc(p.description)+'</p></article>','',['music',p.id]);
     const panel=document.querySelector('#modalBody .muz-player');
     const $=sel=>panel.querySelector(sel);
     const stage=$('.muz-stage'),seek=$('input'),toggle=$('.muz-play'),sound=$('.muz-mute'),full=$('.muz-full'),message=$('.muz-message');

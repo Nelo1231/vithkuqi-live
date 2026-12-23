@@ -1060,8 +1060,9 @@
       }
     }
     const daily=window.VKDaily?.archive()||[];
-    const linked=new Set(daily.map(p=>p.linked).filter(Boolean));
-    return [...daily,...rows,...list.filter(p=>!linked.has(p.id))].sort((a,b)=>
+    const linked=new Set([...daily.map(p=>p.linked),...(window.VKDaily?.activeLinks?.()||[])].filter(Boolean));
+    const dailyIds=new Set(daily.map(p=>String(p.id)));
+    return [...daily,...rows.filter(p=>!dailyIds.has(String(p.id))),...list.filter(p=>!linked.has(p.id)&&!dailyIds.has(String(p.id)))].sort((a,b)=>
       Number(!!b.pinned)-Number(!!a.pinned)||window.VKPages.dateKey(b.date).localeCompare(window.VKPages.dateKey(a.date)));
   }
   function isReel(p){
@@ -1071,13 +1072,13 @@
     if(!p.manual)return card(p);
     if(p.manual==='daily'){
       const tag=(p.reel?'Reel':p.is_video?'Video':p.full?'Foto':p.category)+(p.attachment?' · PDF':'');
-      return `<article class="vk-kronike-card daily-archive">
+      return `<article class="vk-kronike-card daily-archive">${V.editAction("daily",p.id)}
         ${p.full?imgTag(p.full,'vk-kronike-media',p.title,'loading="lazy" decoding="async"'):''}
         <div class="vk-kronike-body"><span class="vk-kronike-tag">${esc(tag)} · ${esc(p.date)}</span>
         <h3 class="vk-kronike-title"><button type="button" data-daily="${esc(p.id)}">${esc(p.title)}</button></h3>
         <p class="vk-kronike-text">${esc(cut(p.body||'',220))}</p></div></article>`;
     }
-    return `<article class="vk-kronike-card" data-${p.manual}="${esc(p.id)}">
+    return `<article class="vk-kronike-card" data-${p.manual}="${esc(p.id)}">${V.editAction(p.manual,p.id)}
       ${p.full?imgTag(p.full,'vk-kronike-media',p.title,'loading="lazy"'):''}
       <div class="vk-kronike-body"><span class="vk-kronike-tag">${esc(p.category)} · ${esc(p.date)}</span>
       <h3 class="vk-kronike-title">${esc(p.title)}</h3><p class="vk-kronike-text">${esc(cut(p.body||'',220))}</p></div></article>`;

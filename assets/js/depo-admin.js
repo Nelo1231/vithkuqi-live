@@ -3,10 +3,11 @@
   'use strict';
   const endpoint = 'https://api.github.com/repos/Nelo1231/vithkuqi-privat';
   const clone = value => JSON.parse(JSON.stringify(value));
-  function create(token, publicApi, toB64, fromB64) {
+  function create(token, publicApi, toB64, fromB64, canWrite=async()=>true) {
     let single=false, state, aux, forumSha, saved, pending = Promise.resolve();
     const previous = new Map();
     const request = async (path, payload, method='POST') => {
+      if(payload&&!(await canWrite()))throw Error('Sesioni i administratorit është mbyllur.');
       const r=await fetch(endpoint+path,{
         method:payload?method:'GET',cache:'no-store',credentials:'omit',redirect:'error',
         headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',

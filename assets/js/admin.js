@@ -121,15 +121,16 @@ async function sha(s) {
   try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('vk::' + s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
   catch { let h = 5381; for (const c of 'vk::' + s) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return 'f' + h.toString(16); }
 }
-const isIn = () => { try { return sessionStorage.getItem('vk_admin') === '1'; } catch { return false; } };
-const setIn = v => { try { v ? sessionStorage.setItem('vk_admin', '1') : sessionStorage.removeItem('vk_admin'); } catch {} document.body.classList.toggle('is-admin', v); V.renderAll(); };
+let liveVerified=false,activeSessionId='',resumeTask=null,resumeProblem='';
+const isIn = () => { if(PUBLIC)return liveVerified;try { return sessionStorage.getItem('vk_admin') === '1'; } catch { return false; } };
+const setIn = v => { if(PUBLIC)liveVerified=!!v;try { v ? sessionStorage.setItem('vk_admin', '1') : sessionStorage.removeItem('vk_admin'); } catch {} document.body.classList.toggle('is-admin', v); V.renderAll(); };
 const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 /* Faqja live (GitHub Pages): hyrja bëhet me tokenin e GitHub-it për depon live, jo me fjalëkalimin lokal. */
 const PUBLIC = !!document.querySelector('meta[name="vk-public"][content="yes"]');
 const LIVE = { owner: 'Nelo1231', repo: 'vithkuqi-live', branch: 'main' };
 const TOK_KEY = 'vk_live_token';
-let liveSha = '', depot = null;
+let liveSha = '',liveStamp='', depot = null;
 
 /* ---------- Stilet ---------- */
 const css = document.createElement('style');
@@ -262,15 +263,38 @@ $('#adminEntry')?.addEventListener('click',()=>{
 const checkHash = () => { if (['#admin','#admin-harta','#admin-muzeu','#admin-kopertina'].includes(location.hash)) { entry=location.hash==='#admin-kopertina'?'covers':location.hash==='#admin-harta'?'atlas':location.hash==='#admin-muzeu'?'museum':'care'; history.replaceState(null, '', location.pathname + location.search); open(); } };
 addEventListener('hashchange', checkHash); setTimeout(checkHash, 300);
 if (PUBLIC) {
+  // Markimi i vjetër nuk jep qasje: qasja kthehet vetëm pas hapjes së sesionit të enkriptuar dhe verifikimit në GitHub.
   try { sessionStorage.removeItem('vk_admin'); localStorage.removeItem(TOK_KEY); } catch {}
 } else if (isIn()) document.body.classList.add('is-admin');
 
 function show() { root.classList.add('open'); root.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock'); syncAdminBar(); }
 function hide() { root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock'); root.innerHTML = ''; syncAdminBar(); }
-function open() { if(isIn()){if(!document.body.classList.contains('is-admin')){document.body.classList.add('is-admin');V.renderAll();}panel(entry);}else login(); }
-function logout(){
+async function open() {
+  if(PUBLIC&&!isIn()) await restoreLiveSession();
+  if(isIn()){
+    if(!document.body.classList.contains('is-admin')){document.body.classList.add('is-admin');V.renderAll();}
+    panel(entry);
+  }else if(PUBLIC&&resumeProblem){
+    root.innerHTML='<div class="adm-login"><h2>Administrimi</h2><p>Sesioni yt është ruajtur, por verifikimi nuk u krye.</p><p role="alert"></p><button type="button" data-retry>Provo përsëri</button><button type="button" data-new>Rilidh GitHub</button><button type="button" data-out>Dil nga admini</button><button type="button" data-x>Anulo</button></div>';
+    root.querySelector('[role=alert]').textContent=resumeProblem;
+    root.querySelector('[data-retry]').onclick=()=>open();
+    root.querySelector('[data-new]').onclick=()=>liveLogin(true);
+    root.querySelector('[data-out]').onclick=()=>logout();
+    root.querySelector('[data-x]').onclick=hide;show();
+  }else login();
+}
+function resetLiveState(){
+  clearTimeout(autoT);autoPending=false;liveVerified=false;activeSessionId='';activeToken='';liveSha='';liveStamp='';depot=null;
+  try{sessionStorage.removeItem('vk_admin')}catch{}
+  document.body.classList.remove('is-admin');syncAdminBar();
+}
+async function logout(){
+  if(pubBusy){V.toast('Prit derisa të mbarojë publikimi.');return;}
+  if(PUBLIC){
+    try{await window.VKAdminVault?.endSession();}catch(e){V.toast('Sesioni nuk u mbyll. Provo përsëri.');return;}
+    resetLiveState();hide();location.reload();return;
+  }
   clearTimeout(autoT);activeToken='';liveSha='';depot=null;
-  if(PUBLIC){sessionStorage.removeItem('vk_admin');hide();location.reload();return;}
   setIn(false);hide();V.toast('Dole nga paneli');
 }
 function syncAdminBar(){
@@ -345,11 +369,22 @@ function login(mode) {
 }
 
 /* Ruajtje lokale + publikim automatik (nëse është aktivizuar) */
-let autoT;
+let autoT,autoPending=false;
+function queueAutoPublish(){
+  const g=gh();
+  if(!isIn()||!g.auto||!g.token){autoPending=false;clearTimeout(autoT);return;}
+  autoPending=true;clearTimeout(autoT);
+  autoT=setTimeout(()=>{
+    if(pubBusy)return; // publikimi në proces do të nisë radhën pas përfundimit
+    if(!autoPending)return;
+    autoPending=false;
+    publishGH();
+  },1500);
+}
+V.queueAutoPublish=queueAutoPublish;
 async function commit() {
   V.DB._v = Date.now(); await V.saveDB(); V.renderAll();
-  const g = gh();
-  if (g.auto && g.token) { clearTimeout(autoT); autoT = setTimeout(() => publishGH(), 1500); }
+  if(!PUBLIC)queueAutoPublish();
 }
 
 V.commit = commit;
@@ -1122,6 +1157,7 @@ function edit(col, id, draft) {
     if(col==='daily'){
       const problem=dailyProblem(out);
       if(problem){V.toast(problem);return false;}
+      if((out.visibility||'Publikuar')==='Publikuar'&&!out.publishAt&&(!it||it.visibility==='Fshehur'||it.visibility==='Së shpejti'))out.publishedAt=new Date().toISOString();
     }
     if (col==='museum' && out.roomId) out.gallerySlot='auto';
     if (col === 'museum' && out.gallerySlot) {
@@ -1339,6 +1375,44 @@ function moderim() {
    Tokeni ruhet VETËM në këtë shfletues, kurrë në data.js.
    ========================================================= */
 let activeToken = '';
+async function readyForAdmin(){
+  if(document.body.classList.contains('ready'))return;
+  await new Promise(resolve=>addEventListener('vk-ready',resolve,{once:true}));
+}
+async function restoreLiveSession(){
+  if(!PUBLIC||isIn())return isIn();
+  if(resumeTask)return resumeTask;
+  resumeTask=(async()=>{
+    resumeProblem='';
+    try{
+      await readyForAdmin();
+      const value=await window.VKAdminVault?.resumeSession();
+      if(!value)return false;
+      activeToken=value.token;
+      {const cfg=lsGet('vk_gh',{});lsSet('vk_gh',{...LIVE,token:'',auto:cfg.autoPref==='v2'?!!cfg.auto:true,autoPref:cfg.autoPref||'v2'});}
+      const r=await ghApi('');
+      if(!r||!r.permissions?.push)throw Error('Tokeni i ruajtur nuk ka qasje shkrimi te vithkuqi-live.');
+      const head=await liveVersion(true);
+      await connectPrivate(head,!(value.privateArchive||V.DB._vault));
+      if(!await window.VKAdminVault.isCurrent(value.sid)){resetLiveState();return false;}
+      activeSessionId=value.sid;
+      await resumeDraft();
+      setIn(true);syncAdminBar();return true;
+    }catch(err){resetLiveState();resumeProblem=err.message||'Kontrollo lidhjen me GitHub.';return false;}
+  })();
+  try{return await resumeTask;}finally{resumeTask=null;}
+}
+if(PUBLIC){
+  window.VKAdminVault?.watchSession(async()=>{
+    if(activeSessionId&&!(await window.VKAdminVault.isCurrent(activeSessionId).catch(()=>false))){
+      resetLiveState();hide();location.reload();return;
+    }
+    if(!isIn())await restoreLiveSession();
+  });
+  // Të gjithë hash/faqja=... hyjnë në të njëjtin sesion të pajisjes.
+  if(document.body.classList.contains('ready'))setTimeout(()=>restoreLiveSession(),0);
+  else addEventListener('vk-ready',()=>restoreLiveSession(),{once:true});
+}
 V.syncForum=async()=>{
   if(!isIn()||!depot)return;
   try{await depot.saveForum(V.DB.forum);}
@@ -1346,7 +1420,7 @@ V.syncForum=async()=>{
 };
 V.safeDraft=()=>publicCopy(V.DB);
 async function connectPrivate(head,single=false){
-  const next=window.VKDepot.create(activeToken,ghApi,b64Text,fromB64);
+  const next=window.VKDepot.create(activeToken,ghApi,b64Text,fromB64,async()=>!PUBLIC||(isIn()&&(!activeSessionId||await window.VKAdminVault.isCurrent(activeSessionId))));
   const copy=V.clone(V.DB);
   const posts=await next.load(copy,head,!PUBLIC,single);
   V.DB=copy;depot=next;
@@ -1356,8 +1430,8 @@ async function connectPrivate(head,single=false){
 const fromB64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
 /* Versioni live i data.js. Nëse dikush tjetër (telefoni, kompjuteri ose një agjent) ka publikuar
    pasi u hap kjo faqe, publikimi ndalet që të mos fshihen ndryshimet e tij. */
-async function liveBase(refresh=false) {
-  const f = await ghApi(`/contents/assets/js/data.js?ref=${encodeURIComponent(gh().branch || 'main')}`);
+async function liveBase(refresh=false,ref=gh().branch||'main') {
+  const f = await ghApi(`/contents/assets/js/data.js?ref=${encodeURIComponent(ref)}`);
   if (!f?.sha) throw new Error('data.js nuk u gjet te depoja live.');
   const blob = await ghApi(`/git/blobs/${f.sha}`);
   const txt = fromB64(blob.content), at = txt.indexOf('window.VK_DATA =');
@@ -1374,6 +1448,41 @@ async function liveBase(refresh=false) {
     if(window.VKEditorial)window.VKEditorial.rawData=JSON.stringify(remote);
   }
   liveSha = f.sha;
+}
+// Draftet e pajisjes janë të enkriptuara. Nuk zëvendësojnë versionin e ri të serverit.
+const DRAFT_PATHS=['assets/js/data.js','data/postime.json','data/materiale.json','data/evetari.json'];
+async function versionStamp(head,known){
+ const hashes=await Promise.all(DRAFT_PATHS.map((path,i)=>i===0&&known?known:
+  ghApi('/contents/'+path+'?ref='+encodeURIComponent(head)).then(f=>f?.sha)));
+ if(hashes.some(x=>!/^([a-f0-9]{40})$/.test(x||'')))throw Error('Versioni i koleksioneve nuk u lexua.');
+ return hashes.join(':');
+}
+async function liveVersion(refresh){
+ const r=await ghApi('/git/ref/heads/main'),head=r?.object?.sha;
+ if(!head)throw Error('Versioni i depos nuk u gjet.');
+ await liveBase(refresh,head);liveStamp=await versionStamp(head,liveSha);return head;
+}
+function sessionDraftData(){
+ // Forumi privat ka kontrollin e vet dhe ngarkohet gjithmonë nga serveri.
+ const d=V.clone(V.DB);delete d.forum;
+ return JSON.parse(JSON.stringify(d,(key,value)=>/^(?:password|token|accessToken|apiKey|privateKey|adminHash|recoveryHash|__proto__|constructor|prototype)$/i.test(key)?undefined:value));
+}
+V.saveSessionDraft=async()=>{
+ if(!PUBLIC||!isIn()||!activeSessionId||!liveStamp)return;
+ try{await window.VKAdminVault.saveDraft(activeSessionId,liveStamp,sessionDraftData());return true;}
+ catch{V.toast('Drafti i enkriptuar nuk u ruajt. Mos e mbyll faqen para publikimit.');return false;}
+};
+async function resumeDraft(){
+ if(!activeSessionId||!liveStamp)return;
+ try{
+  const draft=await window.VKAdminVault.readDraft(activeSessionId,liveStamp);
+  if(draft&&draft.settings&&Array.isArray(draft.news)&&Array.isArray(draft.figures)&&Array.isArray(draft.books)&&(draft._vault||'')===(V.DB._vault||'')){
+   V.DB={...draft,forum:V.DB.forum};
+   V.toast('Drafti i paruajtur live u rikthye në këtë version.');
+  }else if(draft||await window.VKAdminVault.otherDrafts(activeSessionId,liveStamp)){
+   V.toast('Ka një draft më të vjetër në pajisje; nuk u përzie me versionin e ri të serverit.');
+  }
+ }catch{V.toast('Drafti i enkriptuar nuk u hap. Versioni i serverit mbeti i paprekur.');}
 }
 async function liveLogin(forceSetup=false) {
   let saved=false;
@@ -1414,16 +1523,19 @@ async function liveLogin(forceSetup=false) {
         if(pin!==f.repeatPin.value){localFailure=true;throw Error('Kodet nuk përputhen.');}
         activeToken=f.t.value.trim();privateArchive=!!f.vault.checked;
       }
-      lsSet('vk_gh',{...LIVE,token:'',auto:false});
+      lsSet('vk_gh',{...LIVE,token:'',auto:true,autoPref:'v2'});
       const r=await ghApi('');
       if(!r)throw Error('Tokeni nuk ka qasje te vithkuqi-live. Kontrollo repository-n e zgjedhur.');
       if(!r.permissions?.push)throw Error('Tokeni nuk ka lejen Contents: Read and write te vithkuqi-live.');
-      await liveBase(true);
-      await connectPrivate('main',!(privateArchive||V.DB._vault));
+      const head=await liveVersion(true);
+      await connectPrivate(head,!(privateArchive||V.DB._vault));
       if(!saved)try{
         if(!window.VKAdminVault)throw Error();
         await window.VKAdminVault.save({token:activeToken,first,last,pin,privateArchive});
       }catch{V.toast('Hyrja u hap, por ky shfletues nuk ruajti tokenin e enkriptuar.');}
+      try{activeSessionId=await window.VKAdminVault.beginSession({token:activeToken,privateArchive:privateArchive||!!V.DB._vault});}
+      catch{V.toast('Sesioni i enkriptuar nuk u ruajt; hyrja mbetet vetëm në këtë faqe.');}
+      resumeProblem='';await resumeDraft();
       localStorage.removeItem('vk_admin_rate_until');localStorage.removeItem('vk_admin_rate_fails');
     }catch(err){
       activeToken='';liveSha='';btn.disabled=false;msg.hidden=false;
@@ -1454,6 +1566,7 @@ const extOf = mime => ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 
 const slug = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
 
 async function ghApi(path, opts = {}) {
+  if(PUBLIC&&opts.method&&opts.method!=='GET'&&(!isIn()||(activeSessionId&&!await window.VKAdminVault.isCurrent(activeSessionId))))throw Error('Sesioni i administratorit është mbyllur.');
   const g = gh();
   const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}${path}`, {
     cache:'no-store', redirect:'error', credentials:'omit', ...opts, headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${g.token}`, ...(opts.body ? { 'Content-Type': 'application/json' } : {}) }
@@ -1525,6 +1638,8 @@ async function publishGH(status) {
   const g = gh();
   if (!g.token || !g.owner || !g.repo) { V.toast('Lidh fillimisht GitHub te “Publikimi”'); panel('publish'); return false; }
   if (pubBusy) return false;
+  autoPending=false;clearTimeout(autoT);
+  let publishedOK=false;
   pubBusy = true; refreshPubBtn();
   const say = t => { if (status) status.textContent = t; };
   try {
@@ -1536,11 +1651,11 @@ async function publishGH(status) {
     if (!ref) throw new Error(`Branch “${g.branch}” nuk u gjet. Ngarko fillimisht faqen në repository.`);
     const headSha = ref.object.sha, head = await ghApi(`/git/commits/${headSha}`);
     if (PUBLIC) {
-      if (!liveSha) await liveBase();
-      const now = await ghApi(`/contents/assets/js/data.js?ref=${headSha}`);
-      if (now?.sha !== liveSha) throw new Error('Dikush tjetër publikoi ndërkohë. Ruaj tekstin diku, rifresko faqen dhe bëje sërish ndryshimin.');
+      if (!liveSha||!liveStamp) await liveVersion(false);
+      if(await versionStamp(headSha)!==liveStamp)throw Error('Dikush tjetër publikoi ndërkohë. Drafti mbetet në pajisje; rifresko faqen para se të vazhdosh.');
     }
     if(!depot)await connectPrivate(headSha);
+    const beforeStamp=liveStamp,beforeDraft=PUBLIC?JSON.stringify(sessionDraftData()):'';
     const source=V.clone(V.DB), DB=publicCopy(source);
     const blob = async (content, encoding) => (await ghApi('/git/blobs', { method: 'POST', body: JSON.stringify({ content, encoding }) })).sha;
     const seen = new Map();
@@ -1594,15 +1709,25 @@ async function publishGH(status) {
     const commit = await ghApi('/git/commits', { method: 'POST', body: JSON.stringify({ message: `Përditësim i faqes (${files.length} skedarë)`, tree: tree.sha, parents: [headSha] }) });
     await ghApi(`/git/refs/heads/${branch}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) });
     finish();
-    if (PUBLIC) liveSha = seen.get('assets/js/data.js') || '';
+    if(PUBLIC){
+      const changed=beforeDraft!==JSON.stringify(sessionDraftData()),oldHashes=beforeStamp.split(':');
+      liveSha=seen.get('assets/js/data.js')||'';
+      liveStamp=DRAFT_PATHS.map((path,i)=>seen.get(path)||oldHashes[i]).join(':');
+      V.DB._published=published;
+      if(DB._vault)V.DB._vault=DB._vault;else delete V.DB._vault;
+      if(activeSessionId&&beforeStamp)try{
+        if(changed){if(await V.saveSessionDraft())await window.VKAdminVault.clearDraft(activeSessionId,beforeStamp);autoPending=true;}
+        else await window.VKAdminVault.clearDraft(activeSessionId,beforeStamp);
+      }catch{V.toast('Publikimi u krye; kontrollo draftin lokal.');}
+    }
 
     lsSet('vk_gh_last', { at: published, uploads: files.length });
     say('✓ U publikua! Faqja përditësohet për rreth 1 minutë.');
     V.toast('☁️ U publikua! Pas ~1 minute e shohin të gjithë.');
-    return true;
+    publishedOK=true;return true;
   } catch (err) {
     say('✕ ' + err.message); V.toast('Publikimi dështoi: ' + err.message); return false;
-  } finally { pubBusy = false; refreshPubBtn(); }
+  } finally { pubBusy = false; refreshPubBtn(); if(autoPending&&publishedOK)queueAutoPublish(); else if(!publishedOK){autoPending=false;clearTimeout(autoT);} }
 }
 function refreshPubBtn() { for(const b of [$('.adm-pub',root),$('#vkAdminBar [data-act="pub"]')])if(b){b.disabled=pubBusy;b.classList.toggle('busy',pubBusy);b.textContent=pubBusy?'Duke publikuar…':'Ruaj & Publiko';} }
 async function quickPublish() {
@@ -1642,7 +1767,7 @@ function publish() {
       <label class="btn btn--ghost btn--sm" style="cursor:pointer"><span>📂 Rikthe nga kopja</span><input type="file" accept=".json,.js" hidden data-imp></label>
       <button class="btn btn--ghost btn--sm" data-reset><span>Rivendos</span></button></div></div>`;
   const f = $('#ghForm'), st = $('#ghStatus');
-  const saveCfg = () => { const c = { owner: f.owner.value.trim(), repo: f.repo.value.trim(), branch: f.branch.value.trim() || 'main', token: f.token.value.trim()||activeToken, auto: f.auto.checked }; if(activeToken!==c.token)depot=null; activeToken = c.token; lsSet('vk_gh', { ...c, token: '' }); return c; };
+  const saveCfg = () => { const c = { owner: f.owner.value.trim(), repo: f.repo.value.trim(), branch: f.branch.value.trim() || 'main', token: f.token.value.trim()||activeToken, auto: f.auto.checked, autoPref:'v2' }; if(activeToken!==c.token)depot=null; activeToken = c.token; lsSet('vk_gh', { ...c, token: '' }); return c; };
   f.onsubmit = e => { e.preventDefault(); saveCfg(); V.toast('Lidhja u ruajt ✓'); };
   f.auto.onchange = saveCfg;
   main.onclick = async e => {
@@ -1694,6 +1819,7 @@ document.addEventListener('click', async e => {
     return;
   }
   if (b.dataset.adel) return remove(col, id);
+  if(b.closest('#modal'))V.closeModal();
   panel(col); edit(col, id);
 }, true);
 })();

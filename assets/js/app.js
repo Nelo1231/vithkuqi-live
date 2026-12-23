@@ -96,8 +96,9 @@ function embed(src, poster) {
 
 /* ---------- Modal ---------- */
 const modal = $('#modal');
-function openModal(html, cls = '') {
-  $('#modalBody').innerHTML = html;
+const editAction=(col,id)=>isAdmin()&&id?'<div class="admin-x" style="position:static;display:flex;justify-content:flex-end;margin:0 0 12px"><button type="button" data-aedit="'+esc(col)+'" data-id="'+esc(id)+'" title="Redakto përmbajtjen" style="width:auto;padding:0 10px">✎ Edito</button></div>':'';
+function openModal(html, cls = '', record = null) {
+  $('#modalBody').innerHTML = (record?editAction(record[0],record[1]):'')+html;
   $('#modalBody').querySelectorAll('[data-album][data-subject]').forEach(el=>window.VKFillAlbum?.(el));
   modal.classList.toggle('wide', cls === 'wide');
   modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
@@ -225,7 +226,7 @@ function renderNews() {
 const newsDetail = n => `<div class="modal__hero"><img src="${img(n.image, n.id, '')}" alt=""></div>
     <div class="meta">${n.category ? `<span class="tag" data-bind="category">${esc(n.category)}</span>` : ''}<span>${fmtDate(n.date)}</span></div>
     <h2 data-bind="title">${esc(n.title)}</h2><div class="prose" data-bind="body">${paras(n.body || n.summary)}</div>${shareBtns('news',n)}`;
-function openNews(id) { const n = DB.news.find(x => x.id === id); if (n) openModal(newsDetail(n)); }
+function openNews(id) { const n = DB.news.find(x => x.id === id); if (n) openModal(newsDetail(n),'',['news',n.id]); }
 
 function shareBtns(kind,item) {
   return window.VKShare.button(kind,item.id,item.title||item.name);
@@ -238,7 +239,7 @@ function mediaDetail(m, autoplay = true) {
   if (!autoplay) hero = hero.replace('autoplay=1', 'autoplay=0').replace(' autoplay ', ' ');
   return `<div class="modal__hero ${isIg ? 'ig' : ''}">${hero}</div><div class="meta"><span>${fmtDate(m.date)}</span></div><h2 data-bind="title">${esc(m.title)}</h2><div class="prose" data-bind="caption"><p>${esc(m.caption || '')}</p></div>${shareBtns('media',m)}`;
 }
-function openMedia(id) { const m = DB.media.find(x => x.id === id); if (m) openModal(mediaDetail(m)); }
+function openMedia(id) { const m = DB.media.find(x => x.id === id); if (m) openModal(mediaDetail(m),'',['media',m.id]); }
 
 function articleMedia(row, preview=false) {
   const src=String(row.image||'').trim();
@@ -289,7 +290,7 @@ function articleDetail(a) {
     <div class="meta">${a.author&&(isAdmin()||!/^(?:Redaksia|Arkivi)(?:\s|$)/i.test(a.author))?'<span data-bind="author">'+esc(isAdmin()?a.author:a.author.replace(/\s*·\s*(?:Redaksia|Arkivi)(?:\s+.*)?$/i,''))+'</span><span>·</span>':''}<span>${fmtDate(a.date)}</span></div>
     <h2 data-bind="title">${esc(a.title)}</h2><div class="prose" data-bind="body">${paras(a.body)}</div>${articleAlbum(a)}<div style="display:flex;gap:6px;flex-wrap:wrap">${tags}</div>${evBtns}${studyLink(a)}${shareBtns('articles',a)}`;
 }
-function openArticle(id) { const a = DB.articles.find(x => x.id === id); if (a) openModal(articleDetail(a)); }
+function openArticle(id) { const a = DB.articles.find(x => x.id === id); if (a) openModal(articleDetail(a),'',['articles',a.id]); }
 
 /* ---------- Kishat & monumentet (prezantime HTML / 3D) ---------- */
 function renderChurches() {
@@ -315,7 +316,7 @@ function churchDetail(c) {
 }
 function openChurch(id) {
   const c = (DB.churches || []).find(x => x.id === id); if (!c) return;
-  openModal(churchDetail(c));
+  openModal(churchDetail(c),'',['churches',c.id]);
 }
 const TR_CSS = 'iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none!important}body{top:0!important}font{background:none!important;box-shadow:none!important}';
 const TR_SNIPPET_HTML = '<div id="gt" style="display:none"></div>';
@@ -348,7 +349,7 @@ function openViewer(c) {
   }
   $('#viewerTitle').textContent = c.name || '';
   $('#viewerFrame').replaceChildren(fr);
-  $('#viewerInfo').onclick = () => openModal(churchDetail({ ...c, html: '', file: '', link: '' }));
+  $('#viewerInfo').onclick = () => openModal(churchDetail({ ...c, html: '', file: '', link: '' }),'',['churches',c.id]);
   $('#viewerNew').onclick = () => {
     if (s.src) return open(s.src, '_blank', 'noopener');
     const u = URL.createObjectURL(new Blob([s.srcdoc], { type: 'text/html' })); open(u, '_blank', 'noopener,noreferrer'); setTimeout(() => URL.revokeObjectURL(u), 60000);
@@ -459,7 +460,7 @@ async function openMaterial(id) {
     <div class="pdfv__tabs seg"><button class="on" data-pdftab="doc">📄 Dokumenti</button><button data-pdftab="txt">📝 Teksti${curLang() !== 'sq' ? ' (i përkthyer)' : ''}</button></div>
     <p class="fine pdfv__hint">Prek faqen për ta zmadhuar (1× → 2× → 4×). Postera të mëdhenj A0/A1 shfaqen me cilësi të plotë kur zmadhon.</p>
     <div class="pdfv__pages notranslate" translate="no" id="pdfPages"><div class="pdfv__load"><span></span>Duke hapur dokumentin…</div></div>
-    <div class="pdfv__text" id="pdfText" hidden><div class="pdfv__load"><span></span>Duke nxjerrë tekstin…</div></div></div>`, 'wide');
+    <div class="pdfv__text" id="pdfText" hidden><div class="pdfv__load"><span></span>Duke nxjerrë tekstin…</div></div></div>`, 'wide',['materials',m.id]);
   const box = $('#pdfPages'), tbox = $('#pdfText');
   $$('[data-pdftab]').forEach(b => b.onclick = () => {
     $$('[data-pdftab]').forEach(x => x.classList.toggle('on', x === b));
@@ -513,7 +514,7 @@ async function openMaterialLight(m) {
     <div class="pdfv__tabs seg"><button class="on" data-pdftab="txt">📖 Lexo</button>${docs.map(x => `<button data-pdftab="${esc(x.id)}">🖼 ${x.kind === 'Poster' ? 'Posteri' : x.kind === 'Fletëpalosje' ? 'Broshura' : 'Dokumenti'}</button>`).join('')}</div>
     <p class="fine pdfv__hint" hidden>Prek faqen për ta zmadhuar · prek sërish për ta kthyer.</p>
     <div class="pdfv__pages notranslate" translate="no" id="pdfPages" hidden></div>
-    <div class="pdfv__text read" id="pdfText"><div class="pdfv__load"><span></span>Duke përgatitur tekstin…</div></div><div data-album="${esc(m.title)}" data-subject="poster" hidden></div></div>`, 'wide');
+    <div class="pdfv__text read" id="pdfText"><div class="pdfv__load"><span></span>Duke përgatitur tekstin…</div></div><div data-album="${esc(m.title)}" data-subject="poster" hidden></div></div>`, 'wide',['materials',m.id]);
   const box = $('#pdfPages'), tbox = $('#pdfText');
   const all = await matData();
   const dataOf = x => all.find(y => y.id === x.tekst) || {};
@@ -654,7 +655,7 @@ function figureDetail(f) {
     ${f.legacy ? `<div class="figd__legacy"><b>Trashëgimia</b><p data-bind="legacy">${esc(f.legacy)}</p></div>` : ''}
     ${(matBtns || evBtns) ? `<div class="figd__mats">${evBtns}${matBtns}</div>` : ''}${shareBtns('figures',f)}`;
 }
-function openFigure(id) { const f = (DB.figures || []).find(x => x.id === id); if (f) openModal(figureDetail(f)); }
+function openFigure(id) { const f = (DB.figures || []).find(x => x.id === id); if (f) openModal(figureDetail(f),'',['figures',f.id]); }
 
 const isEvetari = b => b && (b.flipbook === 'evetari-1844' || b.id === 'b1' || /[eë]vetar/i.test(b.title || ''));
 const bookCoverOf = b => (isEvetari(b) && !b.cover) ? 'materiale/kopertina/evetari-1844.webp' : b.cover;
@@ -711,7 +712,7 @@ function openBook(id) {
   const b = visibleItems('books').find(x => x.id === id); if (!b) return;
   if(b.pdf) return VKScans.open(b,{rb,pdfDoc,wireRealBook,rbSetTab,rbBuildBook,closeModal,toast});
   if (isEvetari(b)) return openRealBook('book');
-  openModal(bookDetail(b));
+  openModal(bookDetail(b),'',['books',b.id]);
 }
 
 /* ---------- Shfletuesi 3D i Librit Real (Ëvetari 1844 & Parathënia) ---------- */
@@ -1200,6 +1201,7 @@ async function saveDB() {
   if(live&&!window.VK?.safeDraft)return;
   await window.VKCare?.beforeSave?.();
   await Store.set('vk_data', live ? window.VK.safeDraft() : DB);
+  if(live){await window.VK?.saveSessionDraft?.();window.VK?.queueAutoPublish?.();}
 }
 
 $('#forumForm').addEventListener('submit', async e => {
@@ -1787,7 +1789,7 @@ window.VK = {
     ({artikuj:renderArticles,kishat:renderChurches,materiale:renderMaterials,biblioteka:renderBooks,figurat:renderFigures,forumi:renderForum,investime:renderInvest,promovim:renderPromo})[key]?.();
     observe();
   },
-  Store, saveDB, saveUser, renderAll, visibleItems, toast, openModal, closeModal, uid, esc, clone, ph, openViewer, openRealBook, isSampleItem, isScheduledFuture, fmtSched, pdfThumb, fileBlob,
+  Store, saveDB, saveUser, renderAll, visibleItems, toast, openModal, closeModal, editAction, uid, esc, clone, ph, openViewer, openRealBook, isSampleItem, isScheduledFuture, fmtSched, pdfThumb, fileBlob,
   detail: { materials: matCard, news: newsDetail, articles: articleDetail, books: bookDetail, media: m => mediaDetail(m, false), churches: churchDetail, figures: figureDetail, investments: investCard, promos: promoCard }
 };
 

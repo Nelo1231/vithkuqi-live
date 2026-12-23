@@ -48,8 +48,89 @@
   const pinKey=await derive(pin,record.salt), text=await crypto.subtle.decrypt({name:'AES-GCM',iv:record.iv,additionalData},pinKey,inner);
   return JSON.parse(dec.decode(text));
  }
+ const SESSION='active-session', DRAFT='draft-v1:';
+ const draftKey=stamp=>{if(!/^[0-9a-f]{40}(?::[0-9a-f]{40}){3}$/.test(stamp))throw Error('Version i pavlefshëm i draftit.');return DRAFT+stamp};
+ const draftAAD=stamp=>enc.encode('Vithkuqi-admin:draft:'+location.origin+':'+stamp);
+ async function draftWrite(sid,key,value){
+  const d=await db();
+  return new Promise((resolve,reject)=>{
+   const tx=d.transaction(STORE,'readwrite'),s=tx.objectStore(STORE),r=s.get(SESSION);
+   r.onsuccess=()=>{if(r.result?.sid!==sid){tx.abort();return;}if(value===null)s.delete(key);else s.put(value,key)};
+   tx.oncomplete=()=>{d.close();resolve()};
+   tx.onerror=tx.onabort=()=>{d.close();reject(Error('Sesioni ose ruajtja e draftit nuk është e vlefshme.'))};
+  });
+ }
+ const sessionAAD=()=>enc.encode('Vithkuqi-admin:active-session:'+location.origin);
+ const signalKey='vk_admin_session_event';
+ const events=typeof BroadcastChannel==='function'?new BroadcastChannel('vk-admin-session'):null;
+ function notify(){
+  events?.postMessage('change');
+  try{localStorage.setItem(signalKey,crypto.randomUUID())}catch{}
+ }
+ async function readSession(){
+  const record=await use('get',SESSION);
+  if(!record)return null;
+  try{
+   const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:record.iv,additionalData:sessionAAD()},await device(),record.blob);
+   const value=JSON.parse(dec.decode(raw));
+   if(!value.token||!value.sid||value.sid!==record.sid)throw Error();
+   return value;
+  }catch{return null;}
+ }
+ async function beginSession({token,privateArchive}){
+  if(!token)throw Error('Mungon çelësi i publikimit.');
+  const sid=crypto.randomUUID(),iv=bytes(12);
+  const blob=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:sessionAAD()},await device(true),
+   enc.encode(JSON.stringify({sid,token,privateArchive:!!privateArchive})));
+  await use('put',SESSION,{v:1,sid,iv,blob});notify();return sid;
+ }
  const identity=s=>String(s||'').trim().normalize('NFC');
  window.VKAdminVault={
+  beginSession,
+  resumeSession:readSession,
+  async isCurrent(sid){return !!sid&&(await use('get',SESSION))?.sid===sid;},
+  async endSession(){await use('delete',SESSION);notify();},
+  async sessionAuthorized(){
+   const value=await readSession();
+   if(!value)return false;
+   try{
+    const response=await fetch('https://api.github.com/repos/Nelo1231/vithkuqi-live',{
+      cache:'no-store',credentials:'omit',redirect:'error',
+      headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+value.token}});
+    if(!response.ok)return false;
+    const repo=await response.json();
+    return !!(repo.permissions?.push&&repo.full_name?.toLowerCase()==='nelo1231/vithkuqi-live'&&(await use('get',SESSION))?.sid===value.sid);
+   }catch{return false;}
+  },
+  watchSession(callback){
+   const changed=()=>callback();
+   const storage=e=>{if(e.key===signalKey)changed()};
+   events?.addEventListener('message',changed);
+   addEventListener('storage',storage);
+   addEventListener('pageshow',changed);
+   return ()=>{events?.removeEventListener('message',changed);removeEventListener('storage',storage);removeEventListener('pageshow',changed);};
+  },
+  async saveDraft(sid,stamp,value){
+   const key=draftKey(stamp),iv=bytes(12);
+   const blob=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:draftAAD(stamp)},await device(),enc.encode(JSON.stringify(value)));
+   await draftWrite(sid,key,{v:1,iv,blob});
+  },
+  async readDraft(sid,stamp){
+   if(!await this.isCurrent(sid))return null;
+   const value=await use('get',draftKey(stamp));if(!value)return null;
+   const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:value.iv,additionalData:draftAAD(stamp)},await device(),value.blob);
+   return await this.isCurrent(sid)?JSON.parse(dec.decode(raw)):null;
+  },
+  async clearDraft(sid,stamp){await draftWrite(sid,draftKey(stamp),null);},
+  async otherDrafts(sid,stamp){
+   if(!await this.isCurrent(sid))return false;
+   const d=await db(),keys=await new Promise((resolve,reject)=>{
+    const tx=d.transaction(STORE,'readonly'),r=tx.objectStore(STORE).getAllKeys();
+    tx.oncomplete=()=>{d.close();resolve(r.result)};
+    tx.onerror=tx.onabort=()=>{d.close();reject(tx.error)};
+   });
+   return keys.some(key=>typeof key==='string'&&key.startsWith(DRAFT)&&key!==draftKey(stamp));
+  },
   async exists(){return !!await use('get',RECORD)},
   async save({token,first,last,pin,privateArchive}){
    if(!token||identity(first)!=='Minuel'||identity(last)!=='Çollaku')throw Error('Emri ose mbiemri nuk përputhen.');

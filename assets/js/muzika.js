@@ -41,7 +41,7 @@
       (video?'<div class="muz-tabs" role="group" aria-label="Mënyra e dëgjimit"><button type="button" data-mode="audio">Audio</button><button type="button" data-mode="video">Video</button></div>':'')+
       '<div class="muz-controls"><button type="button" class="muz-play"></button><input type="range" min="0" max="0" step="0.1" value="0" aria-label="Pozicioni i këngës" disabled>'+
       '<output aria-live="off">0:00</output><button class="muz-mute" type="button"></button><button class="muz-full" aria-label="Ekran i plotë" type="button" hidden>'+icon('full')+'</button></div>'+
-      '<p class="muz-message" role="status"></p><p class="muz-copy">'+esc(p.description)+'</p></article>');
+      '<p class="muz-message" role="status"></p><p class="muz-copy">'+esc(p.description)+'</p></article>','',['music',p.id]);
     const panel=document.querySelector('#modalBody .muz-player');
     const $=sel=>panel.querySelector(sel);
     const stage=$('.muz-stage'),seek=$('input'),toggle=$('.muz-play'),sound=$('.muz-mute'),full=$('.muz-full'),message=$('.muz-message');

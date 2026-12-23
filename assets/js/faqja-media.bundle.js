@@ -1061,8 +1061,9 @@
       }
     }
     const daily=window.VKDaily?.archive()||[];
-    const linked=new Set(daily.map(p=>p.linked).filter(Boolean));
-    return [...daily,...rows,...list.filter(p=>!linked.has(p.id))].sort((a,b)=>
+    const linked=new Set([...daily.map(p=>p.linked),...(window.VKDaily?.activeLinks?.()||[])].filter(Boolean));
+    const dailyIds=new Set(daily.map(p=>String(p.id)));
+    return [...daily,...rows.filter(p=>!dailyIds.has(String(p.id))),...list.filter(p=>!linked.has(p.id)&&!dailyIds.has(String(p.id)))].sort((a,b)=>
       Number(!!b.pinned)-Number(!!a.pinned)||window.VKPages.dateKey(b.date).localeCompare(window.VKPages.dateKey(a.date)));
   }
   function isReel(p){
@@ -1072,13 +1073,13 @@
     if(!p.manual)return card(p);
     if(p.manual==='daily'){
       const tag=(p.reel?'Reel':p.is_video?'Video':p.full?'Foto':p.category)+(p.attachment?' · PDF':'');
-      return `<article class="vk-kronike-card daily-archive">
+      return `<article class="vk-kronike-card daily-archive">${V.editAction("daily",p.id)}
         ${p.full?imgTag(p.full,'vk-kronike-media',p.title,'loading="lazy" decoding="async"'):''}
         <div class="vk-kronike-body"><span class="vk-kronike-tag">${esc(tag)} · ${esc(p.date)}</span>
         <h3 class="vk-kronike-title"><button type="button" data-daily="${esc(p.id)}">${esc(p.title)}</button></h3>
         <p class="vk-kronike-text">${esc(cut(p.body||'',220))}</p></div></article>`;
     }
-    return `<article class="vk-kronike-card" data-${p.manual}="${esc(p.id)}">
+    return `<article class="vk-kronike-card" data-${p.manual}="${esc(p.id)}">${V.editAction(p.manual,p.id)}
       ${p.full?imgTag(p.full,'vk-kronike-media',p.title,'loading="lazy"'):''}
       <div class="vk-kronike-body"><span class="vk-kronike-tag">${esc(p.category)} · ${esc(p.date)}</span>
       <h3 class="vk-kronike-title">${esc(p.title)}</h3><p class="vk-kronike-text">${esc(cut(p.body||'',220))}</p></div></article>`;
@@ -1475,7 +1476,7 @@ window.VKObjectView = async function (o, reverse) {
        (meta?'<dl class="museum-record">'+meta+'</dl>':'')+
        (safe(o.image)?'<img src="'+safe(o.image)+'" alt="'+E(o.title)+'">':'')+audio(o.audio)+
        (o.body?'<h3>Historiku</h3><p>'+E(o.body)+'</p>':'')+
-       (document.body.classList.contains('is-admin')&&o.source?'<small>'+E(o.source)+'</small>':'')+placeLink(o.place)+'</div>');
+       (document.body.classList.contains('is-admin')&&o.source?'<small>'+E(o.source)+'</small>':'')+placeLink(o.place)+'</div>','',['museum',o.id]);
      if(o.gallerySlot && safe(o.image)) window.VKObjectView?.(o,safe(o.imageBack)?o.imageBack:'');
    }else V.readItem(col,o.id);
  }
@@ -1619,7 +1620,7 @@ window.VKObjectView = async function (o, reverse) {
    if(place)where.value=place;
    function define(){
      const filtered=list.filter(x=>(!where.value||x.place===where.value)&&norm([x.title,x.body,x.origin,x.example].join(' ')).includes(norm(q.value))).sort((a,b)=>a.title.localeCompare(b.title,'sq'));
-     $('wordCards').innerHTML=filtered.map(x=>'<details class="word-card"><summary><b>'+E(x.title)+'</b><span>'+E(x.body)+'</span></summary><div><p>'+E(x.example)+'</p>'+audio(x.audio)+'<p>'+E(x.origin)+'</p>'+(document.body.classList.contains('is-admin')&&x.source?'<small>'+E(x.source)+'</small>':'')+placeLink(x.place)+'</div></details>').join('')||'<p>Nuk u gjet asnjë fjalë.</p>';
+     $('wordCards').innerHTML=filtered.map(x=>'<details class="word-card"><summary><b>'+E(x.title)+'</b><span>'+E(x.body)+'</span></summary><div><p>'+E(x.example)+'</p>'+audio(x.audio)+'<p>'+E(x.origin)+'</p>'+(document.body.classList.contains('is-admin')&&x.source?'<small>'+E(x.source)+'</small>':'')+placeLink(x.place)+V.editAction('words',x.id)+'</div></details>').join('')||'<p>Nuk u gjet asnjë fjalë.</p>';
    }
    where.onchange=q.oninput=define;define();
  }
@@ -1642,7 +1643,7 @@ window.VKObjectView = async function (o, reverse) {
      }).join('')+'<circle cx="'+a+'" cy="'+b+'" r="4"/>';
      $('citylist').innerHTML=rows.map((o,i)=>'<button data-city="'+i+'" aria-pressed="'+(o===selected)+'"><span>'+E(o.year)+'</span><b>'+E(o.city)+'</b><span>'+E(o.title)+'</span></button>').join('');
      const o=selected;
-     $('biopic').innerHTML=o?'<small>'+E(o.city)+' · '+E(o.country)+' · '+E(o.year)+'</small><h3>'+E(o.title)+'</h3><p>'+E(o.body)+'</p>'+(document.body.classList.contains('is-admin')&&o.source?'<small>'+E(o.source)+'</small>':'')+'<div>'+(listed('figures').some(x=>x.id===o.figure)?'<button class="vk-tie" data-figure="'+E(o.figure)+'">Biografia ↗</button>':'')+placeLink(o.place)+'</div>':'Nuk ka rezultate.';
+     $('biopic').innerHTML=o?'<small>'+E(o.city)+' · '+E(o.country)+' · '+E(o.year)+'</small><h3>'+E(o.title)+'</h3><p>'+E(o.body)+'</p>'+(document.body.classList.contains('is-admin')&&o.source?'<small>'+E(o.source)+'</small>':'')+'<div>'+(listed('figures').some(x=>x.id===o.figure)?'<button class="vk-tie" data-figure="'+E(o.figure)+'">Biografia ↗</button>':'')+placeLink(o.place)+V.editAction('diaspora',o.id)+'</div>':'Nuk ka rezultate.';
      for(const el of box.querySelectorAll('[data-city]'))el.onclick=()=>{selected=rows[+el.dataset.city];draw();};
    }
    q.oninput=draw;draw();
