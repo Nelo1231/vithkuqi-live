@@ -50,6 +50,34 @@
     });
   }
   let waters=waterPlaces();
+  const routeKinds={road:'Rrugë',alley:'Rrugicë',trail:'Shteg natyror'};
+  const routeBase=atlas.roads.flatMap(([kind,points],i)=>{
+    if(kind!==1&&kind!==2)return [];
+    let hash=2166136261;for(const c of JSON.stringify(points))hash=Math.imul(hash^c.charCodeAt(0),16777619);
+    return [{id:'road-'+i+'-'+(hash>>>0).toString(16),kind:kind===1?'road':'trail',points,name:'',base:true}];
+  });
+  let routeEdits=window.VK_DATA?.routeEdits||[],routeLayer,allRoutes=false;
+  function routeRows(){
+    const base=new Map(routeBase.map(r=>[r.id,r]));
+    for(const row of Array.isArray(routeEdits)?routeEdits:[]){
+      if(!row||!Object.hasOwn(routeKinds,row.kind)||typeof row.name!=='string')continue;
+      const prior=base.get(row.id);
+      if(prior){base.set(row.id,{...prior,kind:row.kind,name:row.name});continue;}
+      if(!/^route-new-[a-f0-9-]+$/i.test(row.id)||!Array.isArray(row.points)||row.points.length<2||
+        !row.points.every(pt=>Array.isArray(pt)&&pt.length===2&&pt.every(Number.isFinite)))continue;
+      base.set(row.id,{...row,base:false});
+    }
+    return [...base.values()];
+  }
+  window.VKRoutes={rows:routeRows};
+  function paintRoutes(){
+    routeLayer?.remove();routeLayer=L.layerGroup().addTo(map);
+    for(const r of routeRows()){
+      if(!allRoutes&&!r.name)continue;
+      const line=L.polyline(r.points,{color:r.kind==='trail'?'#d0e487':r.kind==='alley'?'#e4c1a6':'#f1d1a5',weight:allRoutes?3:2.5,opacity:allRoutes?.85:.72,dashArray:r.kind==='trail'?'7 5':null,interactive:!allRoutes}).addTo(routeLayer);
+      if(r.name&&!allRoutes){const label=document.createElement('span');label.textContent=r.name;line.bindTooltip(label,{sticky:true});}
+    }
+  }
   function waterMeasure(row){
     const shape=hydro[row.kind].polygon;
     const points=row.points.map(([y,x])=>transform.forward([x,y]));
@@ -169,9 +197,18 @@
   ])if(!originals.some(p=>p.id===row.id)) originals.push(row);
   let period=params.get('kategoria')==='Lagje'&&params.get('periudha')==='current'?'current':'',editor;
   const baseVillages=atlas.villages.slice();
+  let removedToponyms=[];
   function applyEdits(edits=[]){
+    removedToponyms=[];
     const byId=new Map(originals.map(p=>[p.id,p]));
     for(const row of edits){
+      if(row?.deleted===true&&row.cat==='Toponime'){
+        const old=byId.get(row.id);
+        if(!old||old.cat==='Toponime'){
+          removedToponyms.push(...[row.name,row.alias,old?.name,old?.alias].filter(Boolean));byId.delete(row.id);
+        }
+        continue;
+      }
       if(!row?.id || !Object.hasOwn(colors,row.cat) || !row.name || !Array.isArray(row.xy) || row.xy.length!==2 || !row.xy.every(Number.isFinite))continue;
       const previous=byId.get(row.id);
       const point={...previous,id:row.id,name:row.name,cat:row.cat,xy:row.xy,period:row.period,notes:row.notes,edited:true};
@@ -203,7 +240,8 @@
   }
   function unlocatedToponyms(points,names){
     const mapped=new Set(points.flatMap(p=>[p.name,p.alias].filter(Boolean).map(springKey)));
-    return names.filter(name=>!mapped.has(springKey(name))).map((name,i)=>({id:'toponim-liste-'+i,name,cat:'Toponime',listOnly:true}));
+    const removed=new Set(removedToponyms.map(springKey));
+    return names.filter(name=>!mapped.has(springKey(name))&&!removed.has(springKey(name))).map(name=>({id:'toponim-liste-'+encodeURIComponent(name),name,cat:'Toponime',listOnly:true}));
   }
   const lookup = params.get('vendi');
   const initialPlace = atlas.points.concat(waters).find(p => lookup && (p.slug===lookup || norm(p.name).startsWith(norm(lookup))));
@@ -359,6 +397,7 @@
         L.polygon(paths[3],{...style,color:'#fff3d3',weight:.5,fillOpacity:.6}).addTo(dense);
       }
       window.waterLayer(map);
+      paintRoutes();
       L.control.scale({imperial:false,maxWidth:85}).addTo(map);
       $('credit').textContent=(sat?'RGB 2026 · ASIG':'Reliev · Mapzen')+'  /  ASIG · © OpenStreetMap · Përrenjtë ≈ M. Çollaku';
     }
@@ -528,7 +567,7 @@
     const q=norm($('query').value);
     const villages=[...atlas.villages].sort((a,b)=>a.name==='Vithkuq'?-1:b.name==='Vithkuq'?1:a.name.localeCompare(b.name,'sq'));
     const listSprings=(category==='Kroje'||q)&&!panelOnly?unlocatedSprings(atlas.points,window.VK_KROJET||[]):[];
-    const listToponyms=(category==='Toponime'||q)&&!panelOnly?unlocatedToponyms(atlas.points.concat(atlas.villages,waters),window.VK_TOPONIMET||[]):[];
+    const listToponyms=(category==='Toponime'||q)&&(!panelOnly||editor)?unlocatedToponyms(atlas.points.concat(atlas.villages,waters),window.VK_TOPONIMET||[]):[];
     const localPlaces=atlas.points.concat(area===unit?waters:waters.filter(p=>!p.water.regional),listSprings,listToponyms);
     const entries=area===unit?(q?[...villages,...localPlaces]:villages):localPlaces;
     for(const btn of $('categories').querySelectorAll('[data-water]')){
@@ -566,7 +605,8 @@
       if(p.cat==='Kroje'||p.cat==='Toponime')text.translate=false;
       if(p.listOnly){
         addText(text,'small','Në listë · pa koordinata');
-        row.disabled=true;
+        if(editor&&p.cat==='Toponime'){addText(text,'small','Fshi toponimin');row.onclick=()=>editor.deleteToponym(p);}
+        else row.disabled=true;
         continue;
       }
       addText(text,'small',p.water?hydro[p.water.kind].label:dated(p.cat)?p.cat+' · '+(periods[p.period]||periods.unknown):labels[p.cat]||p.cat||(p.name==='Vithkuq'?'Hyr në fshat':'Fshat'));
@@ -696,14 +736,16 @@
   window.bindAtlasEditor?.({
     get map(){return map;},colors,labels,periods,dated,bounds,
     points:()=>atlas.points.concat(atlas.villages),
-    waterRows:()=>window.VKHydro.rows(),
+    waterRows:()=>window.VKHydro.rows(),routeRows,
+    setRoutes(edits){routeEdits=edits||[];paintRoutes();draw3D();},
+    showRoutes(on){allRoutes=!!on;paintRoutes();},
     setWater(edits){
       window.VKHydro.set(edits);waters=waterPlaces();
       if(selected?.water){selected=null;map.closePopup();}
       if(waterCats.includes(category)&&!localWaterCategory(category))category='';
       update();
     },
-    enable(api){editor=api;},
+    enable(api){editor=api;update();},
     setBoundary(geo){
       villageOutline=geo||null;
       showBoundary();outlineGroup.mode=area;
@@ -716,7 +758,7 @@
       if(item){area=item.cat==='Fshat'?unit:village;category=period='';$('query').value='';}
       update();
       if(item)pick(item);
-      else if(selected){const fresh=atlas.points.concat(atlas.villages).find(p=>p.id===selected.id);if(fresh)pick(fresh);}
+      else if(selected){const fresh=atlas.points.concat(atlas.villages).find(p=>p.id===selected.id);if(fresh)pick(fresh);else if(!selected.water){map.closePopup();selected=null;layout();}}
     }
   });
 })();

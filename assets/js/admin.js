@@ -409,6 +409,34 @@ function mapPanel(){
     const {port1,port2}=new MessageChannel();
     port1.onmessage=async({data:p})=>{
       if(!frame.isConnected || !isIn() || curTab!=='atlas')return;
+      if(p?.type==='water-split'){
+        const before=V.DB.waterEdits||[],previous=V.DB._v;
+        try{
+          const {id,kind,points,regional}=p.row||{},at=p.at;
+          const old=before.find(x=>x.id===id);
+          if(typeof id!=='string'||!/^(?:new-[a-z0-9-]{1,80}|(?:stream|river)-\d+)$/i.test(id)||
+             !['stream','river'].includes(kind)||!Array.isArray(points)||points.length<3||points.length>10000||
+             !points.every(pt=>Array.isArray(pt)&&pt.length===2&&pt.every(Number.isFinite)&&pt[0]>40.25&&pt[0]<40.8&&pt[1]>20.1&&pt[1]<20.95)||
+             !Number.isInteger(at)||at<=0||at>=points.length-1||
+             old&&(old.deleted||old.kind!==kind||JSON.stringify(old.points)!==JSON.stringify(points))||
+             id.startsWith('new-')&&!old||
+             ![p.first,p.second].every(name=>typeof name==='string'&&name.trim()&&name.trim().length<=120))throw Error();
+          const a=points.slice(0,at+1),b=points.slice(at);
+          if(new Set(a.map(pt=>pt.join())).size<2||new Set(b.map(pt=>pt.join())).size<2)throw Error();
+          const next=before.filter(x=>x.id!==id);
+          next.push({id,kind,name:p.first.trim(),points:a,regional:!!regional},
+                    {id:'new-'+crypto.randomUUID(),kind,name:p.second.trim(),points:b,regional:!!regional});
+          V.DB.waterEdits=next;
+          await commit();
+          const stored=await V.Store.get('vk_data');
+          if(JSON.stringify(stored?.waterEdits)!==JSON.stringify(next))throw Error();
+          port1.postMessage({type:'water',waterEdits:next});
+        }catch{
+          V.DB.waterEdits=before;V.DB._v=previous;
+          port1.postMessage({type:'water',error:'Ndarja nuk u ruajt. Kontrollo pikën e ndarjes ose rihap rrjedhën.'});
+        }
+        return;
+      }
       if(p?.type==='water'){
         const before=V.DB.waterEdits||[];
         try{
@@ -422,10 +450,10 @@ function mapPanel(){
             const area=['lake','reservoir'].includes(kind);
             if((!area&&!['stream','river'].includes(kind))||
                typeof name!=='string'||!name.trim()||name.length>120||
-               !Array.isArray(points)||points.length>(added?500:10000)||
+               !Array.isArray(points)||points.length>(added?Math.max(500,before.find(x=>x.id===id)?.points?.length||0):10000)||
                !points.every(pt=>Array.isArray(pt)&&pt.length===2&&pt.every(Number.isFinite)&&pt[0]>40.25&&pt[0]<40.8&&pt[1]>20.1&&pt[1]<20.95)||
                new Set(points.map(pt=>pt.join())).size<(area?3:2))throw Error();
-            next.push({id,kind,name:name.trim(),points});
+            next.push({id,kind,name:name.trim(),points,regional:!!(p.row.regional??before.find(x=>x.id===id)?.regional)});
           }
           V.DB.waterEdits=next;
           await commit();
@@ -435,6 +463,52 @@ function mapPanel(){
         }catch{
           V.DB.waterEdits=before;
           port1.postMessage({type:'water',error:'Nuk u ruajt. Kontrollo emrin, pikat e ndryshme dhe hapësirën e shfletuesit.'});
+        }
+        return;
+      }
+      if(p?.type==='delete-toponym'){
+        const before=V.DB.atlasEdits||[],previous=V.DB._v;
+        try{
+          const {id,name,alias,listOnly}=p.row||{};
+          const old=before.find(x=>x.id===id);
+          const original=window.VITHKUQ?.points?.find(x=>(x.id||'p-'+x.u+'-'+x.v)===id);
+          const named=value=>typeof value==='string'&&value.length<=120;
+          if(!named(name)||!name.trim()||!named(alias)||typeof id!=='string'||id.length>1000)throw Error();
+          if(listOnly){
+            if(id!=='toponim-liste-'+encodeURIComponent(name)||original||old&&!old.deleted)throw Error();
+          }else if((old&&!old.deleted?old.cat:original?.cat)!=='Toponime')throw Error();
+          const next=before.filter(x=>x.id!==id);
+          next.push({...old,id,cat:'Toponime',name:name.trim(),alias:alias.trim()||original?.name||'',deleted:true});
+          V.DB.atlasEdits=next;
+          await commit();
+          const stored=await V.Store.get('vk_data');
+          if(JSON.stringify(stored?.atlasEdits)!==JSON.stringify(next))throw Error();
+          port1.postMessage({type:'toponym',edits:next});
+        }catch{
+          V.DB.atlasEdits=before;V.DB._v=previous;
+          port1.postMessage({type:'toponym',error:'Toponimi nuk u fshi. Rifresko hartën dhe provo përsëri.'});
+        }
+        return;
+      }
+      if(p?.type==='route'){
+        const before=V.DB.routeEdits||[],previous=V.DB._v;
+        try{
+          const {id,name,kind,points}=p.row||{};
+          if(typeof id!=='string'||!['road','alley','trail'].includes(kind)||typeof name!=='string'||!name.trim()||name.trim().length>120)throw Error();
+          const base=/^road-\d+-[a-f0-9]{1,8}$/.test(id);
+          if(!base&&(!/^route-new-[a-f0-9-]{36}$/i.test(id)||!Array.isArray(points)||points.length<2||points.length>500||
+             !points.every(pt=>Array.isArray(pt)&&pt.length===2&&pt.every(Number.isFinite)&&pt[0]>40.25&&pt[0]<40.8&&pt[1]>20.1&&pt[1]<20.95)||
+             new Set(points.map(pt=>pt.join())).size<2))throw Error();
+          const next=before.filter(x=>x.id!==id);
+          next.push({id,name:name.trim(),kind,...(base?{}:{points})});
+          V.DB.routeEdits=next;
+          await commit();
+          const stored=await V.Store.get('vk_data');
+          if(JSON.stringify(stored?.routeEdits)!==JSON.stringify(next))throw Error();
+          port1.postMessage({type:'route',routeEdits:next});
+        }catch{
+          V.DB.routeEdits=before;V.DB._v=previous;
+          port1.postMessage({type:'route',error:'Rruga nuk u ruajt. Kontrollo emrin dhe pikat.'});
         }
         return;
       }
@@ -468,7 +542,7 @@ function mapPanel(){
         }
         return;
       }
-      if(!p || !/^(p-\d+-\d+|new-[a-f0-9-]+)$/.test(p.id) ||
+      if(!p || (!/^new-[a-f0-9-]+$/.test(p.id)&&!window.VITHKUQ?.points?.some(x=>(x.id||'p-'+x.u+'-'+x.v)===p.id)&&!V.DB.atlasEdits?.some(x=>x.id===p.id&&!x.deleted)) ||
         !['Lagje','Kisha','Manastire','Kroje','Ura','Toponime','Objekte','HEC','Fshat'].includes(p.cat) ||
         !['unknown','current','old','both'].includes(p.period) ||
         !Array.isArray(p.xy) || p.xy.length!==2 || !p.xy.every(Number.isFinite) ||
@@ -497,7 +571,7 @@ function mapPanel(){
         port1.postMessage({error:'Ruajtja nuk u krye. Kontrollo hapësirën e shfletuesit.'});
       }
     };
-    frame.contentWindow.postMessage({type:'vk-atlas',waterEdits:V.DB.waterEdits||[],quarters:V.DB.quarters,textChoices:V.DB.textChoices,textVersions:V.DB.textVersions,outline:V.DB.villageOutline,edits:V.DB.atlasEdits||[]},location.protocol==='file:'?'*':location.origin,[port2]);
+    frame.contentWindow.postMessage({type:'vk-atlas',routeEdits:V.DB.routeEdits||[],waterEdits:V.DB.waterEdits||[],quarters:V.DB.quarters,textChoices:V.DB.textChoices,textVersions:V.DB.textVersions,outline:V.DB.villageOutline,edits:V.DB.atlasEdits||[]},location.protocol==='file:'?'*':location.origin,[port2]);
   };
   frame.src='harta.html?niveli=fshat&panel=1';
 }
@@ -571,6 +645,7 @@ function editorialPanel(){
 
 function prepareCollections(D) {
   D.daily ??= [];
+  D.routeEdits ??= [];
   D.music ??= [];
   D.forum ??= [];
   D.settings.forumStatus ??= 'Fshehur';
@@ -1396,8 +1471,8 @@ async function restoreLiveSession(){
       await connectPrivate(head,!(value.privateArchive||V.DB._vault));
       if(!await window.VKAdminVault.isCurrent(value.sid)){resetLiveState();return false;}
       activeSessionId=value.sid;
-      await resumeDraft();
-      setIn(true);syncAdminBar();return true;
+      const restored=await resumeDraft();
+      setIn(true);syncAdminBar();if(restored)queueAutoPublish();return true;
     }catch(err){resetLiveState();resumeProblem=err.message||'Kontrollo lidhjen me GitHub.';return false;}
   })();
   try{return await resumeTask;}finally{resumeTask=null;}
@@ -1478,7 +1553,7 @@ async function resumeDraft(){
   const draft=await window.VKAdminVault.readDraft(activeSessionId,liveStamp);
   if(draft&&draft.settings&&Array.isArray(draft.news)&&Array.isArray(draft.figures)&&Array.isArray(draft.books)&&(draft._vault||'')===(V.DB._vault||'')){
    V.DB={...draft,forum:V.DB.forum};
-   V.toast('Drafti i paruajtur live u rikthye në këtë version.');
+   V.toast('Drafti i paruajtur live u rikthye në këtë version.');return true;
   }else if(draft||await window.VKAdminVault.otherDrafts(activeSessionId,liveStamp)){
    V.toast('Ka një draft më të vjetër në pajisje; nuk u përzie me versionin e ri të serverit.');
   }
@@ -1512,7 +1587,7 @@ async function liveLogin(forceSetup=false) {
     const btn=$('button.btn',f),msg=$('[role=alert]',f);
     btn.disabled=true;msg.hidden=true;
     const first=f.first.value.trim().normalize('NFC'),last=f.last.value.trim().normalize('NFC'),pin=f.pin.value;
-    let privateArchive=false,localFailure=false;
+    let privateArchive=false,localFailure=false,restoredDraft=false;
     try {
       if(first!=='Minuel'||last!=='Çollaku') {localFailure=true;throw Error('Emri, mbiemri ose kodi nuk përputhen.');}
       if(saved){
@@ -1535,7 +1610,7 @@ async function liveLogin(forceSetup=false) {
       }catch{V.toast('Hyrja u hap, por ky shfletues nuk ruajti tokenin e enkriptuar.');}
       try{activeSessionId=await window.VKAdminVault.beginSession({token:activeToken,privateArchive:privateArchive||!!V.DB._vault});}
       catch{V.toast('Sesioni i enkriptuar nuk u ruajt; hyrja mbetet vetëm në këtë faqe.');}
-      resumeProblem='';await resumeDraft();
+      resumeProblem='';restoredDraft=await resumeDraft();
       localStorage.removeItem('vk_admin_rate_until');localStorage.removeItem('vk_admin_rate_fails');
     }catch(err){
       activeToken='';liveSha='';btn.disabled=false;msg.hidden=false;
@@ -1550,7 +1625,7 @@ async function liveLogin(forceSetup=false) {
       }
       shake(f);return;
     }
-    finishLiveLogin();
+    finishLiveLogin();if(restoredDraft)queueAutoPublish();
   };
 }
 const gh = () => {

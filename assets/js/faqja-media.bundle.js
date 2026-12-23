@@ -1701,6 +1701,9 @@ window.VKObjectView = async function (o, reverse) {
         name:current.get(p.name)||historical.get(p.name)||p.name,period:era,cat:/^HEC\b/i.test(p.name)?'HEC':p.cat});
     }
     for(const edit of db.atlasEdits||[]) {
+      if(edit?.deleted===true&&edit.cat==='Toponime'){
+        const old=items.get(edit.id);if(old?.cat==='Toponime')items.delete(edit.id);continue;
+      }
       if(!edit?.id || !edit.name || !Array.isArray(edit.xy) || edit.xy.length!==2 || !edit.xy.every(Number.isFinite))continue;
       const old=items.get(edit.id);
       const cat=old?.cat==='Lagje'?'Lagje':edit.cat==='Lagje'?'Toponime':edit.cat;
