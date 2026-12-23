@@ -1137,7 +1137,7 @@ async function pdfThumb(src, width = 900) {
 
 // Teksti i strukturuar (SQ + EN) dhe faqet si imazhe të lehta — krijohen nga _burime/ndert_materiale.py
 let matDataP;
-const matData = () => matDataP ||= window.vkLocalData ? Promise.resolve(window.vkLocalData.materiale) : fetch('data/materiale.json?v=' + (DB._published || 2)+'-21').then(r => r.ok ? r.json() : []).catch(() => []);
+const matData = () => matDataP ||= window.vkLocalData ? Promise.resolve(window.vkLocalData.materiale) : fetch('data/materiale.json?v=' + (DB._published || 2)+'-22-audit').then(r => r.ok ? r.json() : []).catch(() => []);
 function readHTML(t, lang) {
   const secs = (t && t[lang]) || [];
   if (!secs.length) return '<div class="empty">Teksti nuk është i disponueshëm në këtë gjuhë.</div>';
