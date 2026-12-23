@@ -1374,6 +1374,24 @@ function syncSectionVisibility() {
       msg.textContent=state==='Fshehur'&&!adm?'I padisponueshëm':state;sec.prepend(msg);
     }
   }
+  // Koleksionet në përgatitje nuk hapen nga kartelat/menyja publike; administrimi ruhet.
+  for (const id of ['muzeu','fjalori','diaspora','fiset']) {
+    const locked = !adm && (id === 'fiset' || sectionStatus(id) !== 'Publikuar');
+    for (const a of document.querySelectorAll('a[data-destination="'+id+'"]')) {
+      if (id === 'fiset') a.classList.toggle('coming-link',locked && !a.classList.contains('family-link'));
+      if (locked) {
+        if (a.hasAttribute('href')) a.dataset.roomHref = a.getAttribute('href');
+        a.removeAttribute('href');
+        a.setAttribute('aria-disabled','true');
+        a.setAttribute('tabindex','-1');
+      } else if (a.dataset.roomHref) {
+        a.setAttribute('href',a.dataset.roomHref);
+        delete a.dataset.roomHref;
+        a.removeAttribute('aria-disabled');
+        a.removeAttribute('tabindex');
+      }
+    }
+  }
   // Rinumëro automatikisht seksionet e dukshme (01, 02, 03…) që të mos ketë kapërcime numrash
   let sn = 0;
   $$('main > section:not([hidden])').forEach(sec => {

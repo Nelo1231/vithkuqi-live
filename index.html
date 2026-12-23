@@ -11,7 +11,7 @@
 <meta name="description" content="Vithkuqi___ — lajme, artikuj, foto, video, libra, forum, debate, investime dhe promovim për Vithkuqin.">
 <meta property="og:title" content="Vithkuqi___">
 <meta property="og:description" content="Lajme, artikuj, foto dhe video nga Vithkuqi.">
-<meta property="og:image" content="assets/img/share.jpg">
+<meta property="og:image" content="https://www.vithkuqi.workers.dev/assets/img/share.jpg">
 <meta property="og:type" content="website">
 <link rel="apple-touch-icon" href="assets/img/logo.webp">
 <meta name="theme-color" content="#0d0e0b">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link media="print" id="vkFonts" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300..800&family=Noto+Sans+Vithkuqi:wght@400..700&display=swap" rel="stylesheet">
 <script src="assets/js/nisja.js?v=c3a20579bdf9"></script>
-<link rel="stylesheet" href="assets/css/faqja.bundle.css?v=64f881f3ec6a">
+<link rel="stylesheet" href="assets/css/faqja.bundle.css?v=20261223-soon">
 <link rel="stylesheet" href="assets/css/kujdes-admin.css">
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -95,7 +95,7 @@
       <a href="#artikuj"><small>02</small>Libra dhe artikuj</a>
       <a href="#kishat"><small>03</small>Kishat 3D</a>
       <a href="#materiale"><small>04</small>Postera &amp; broshura</a>
-      <a href="fiset.html"><small>⌘</small>Pemët familjare</a>
+      <a href="fiset.html" data-destination="fiset"><small>⌘</small>Fiset Vithkuqare</a>
       <a href="#alfabeti"><small>05</small>Alfabeti i Vithkuqit</a>
       <a href="#figurat"><small>06</small>Figurat e shquara</a>
       <a href="#forumi" hidden><small>07</small>Forumi</a>
@@ -159,9 +159,9 @@
   <div hidden><b id="statFollowers"></b><b id="statPosts"></b></div>
 
   <section id="collections" aria-label="Koleksionet e Vithkuqit">
-    <a href="index.html?faqja=muzeu" class="room room-art"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><path d="m86 58 78-39 78 39zm18-5 60-29 60 29ZM90 63h148M91 109h147m-151 6h155m-160 6h164"/><circle cx="164" cy="42" r="8"/><path d="M97 67h14m-12 0v37m10-37v37m-12 0h14m-7-33v29"/><path d="M127 67h14m-12 0v37m10-37v37m-12 0h14m-7-33v29"/><path d="M157 67h14m-12 0v37m10-37v37m-12 0h14m-7-33v29"/><path d="M187 67h14m-12 0v37m10-37v37m-12 0h14m-7-33v29"/><path d="M217 67h14m-12 0v37m10-37v37m-12 0h14m-7-33v29"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8 12 3l10 5H2ZM5 11v7m5-7v7m4-7v7m5-7v7M3 18h18M2 21h20"/></svg><strong>Muzeu digjital</strong></a>
-    <a href="index.html?faqja=fjalori" class="room room-word"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><path d="M79 44q39-10 81 13 34-20 79-14v65q-41-5-79 14-46-22-81-12zM160 57v65M86 40v61q35-4 67 14m79-75v61q-31-4-66 14M72 51v67q43-5 88 9 43-14 87-11V49m-69 19q22-11 43-11m-43 20q22-11 43-11m-43 20q22-11 43-11m-43 20q18-10 33-10M119 87q-24-6-14-26 9-11 15 1 9 23 18 16 10-12-10-15M160 44V19m-13 20-9-12m34 12 9-12"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M5 14l2-5 2 5m-3.4-1.5h2.8M15 9h4m-4 3h3m-3 3h2"/></svg><strong>Fjalori</strong></a>
-    <a href="index.html?faqja=diaspora" class="room room-world"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><circle cx="165" cy="79" r="60"/><g transform="rotate(-24 165 79)"><ellipse cx="165" cy="79" rx="32" ry="60"/><ellipse cx="165" cy="79" rx="60" ry="21"/><path d="M165 19v120m-50-94q49 23 100 0m-100 68q49-23 100 0"/></g><path d="M122 105Q153 4 207 54Q263 5 233 73T96 118 122 50" stroke-dasharray="3 4"/><circle cx="207" cy="54" r="4"/><circle cx="122" cy="105" r="3"/><circle cx="122" cy="50" r="3"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M5 6q7 3 14 0M5 18q7-3 14 0"/></svg><strong>Diaspora</strong></a>
+    <a href="index.html?faqja=muzeu" data-destination="muzeu" class="room room-art"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><path d="m86 58 78-39 78 39zm18-5 60-29 60 29ZM90 63h148M91 109h147m-151 6h155m-160 6h164"/><circle cx="164" cy="42" r="8"/><path d="M97 67h14m-12 0v37m10-37v37m-12 0h14m-7-33v29"/><path d="M127 67h14m-12 0v37m10-37v37m-12 0h14m-7-33v29"/><path d="M157 67h14m-12 0v37m10-37v37m-12 0h14m-7-33v29"/><path d="M187 67h14m-12 0v37m10-37v37m-12 0h14m-7-33v29"/><path d="M217 67h14m-12 0v37m10-37v37m-12 0h14m-7-33v29"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8 12 3l10 5H2ZM5 11v7m5-7v7m4-7v7m5-7v7M3 18h18M2 21h20"/></svg><strong>Muzeu digjital</strong></a>
+    <a href="index.html?faqja=fjalori" data-destination="fjalori" class="room room-word"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><path d="M79 44q39-10 81 13 34-20 79-14v65q-41-5-79 14-46-22-81-12zM160 57v65M86 40v61q35-4 67 14m79-75v61q-31-4-66 14M72 51v67q43-5 88 9 43-14 87-11V49m-69 19q22-11 43-11m-43 20q22-11 43-11m-43 20q22-11 43-11m-43 20q18-10 33-10M119 87q-24-6-14-26 9-11 15 1 9 23 18 16 10-12-10-15M160 44V19m-13 20-9-12m34 12 9-12"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M5 14l2-5 2 5m-3.4-1.5h2.8M15 9h4m-4 3h3m-3 3h2"/></svg><strong>Fjalori</strong></a>
+    <a href="index.html?faqja=diaspora" data-destination="diaspora" class="room room-world"><div class="ilustrim" aria-hidden="true"><svg viewBox="0 0 260 150" preserveAspectRatio="xMaxYMid meet"><g opacity=".24"><circle cx="167" cy="77" r="73"/><circle cx="167" cy="77" r="84"/><circle cx="167" cy="77" r="98"/><path d="M0 95Q62 67 125 84T280 70M0 101Q62 73 125 90T280 76"/></g><circle cx="165" cy="79" r="60"/><g transform="rotate(-24 165 79)"><ellipse cx="165" cy="79" rx="32" ry="60"/><ellipse cx="165" cy="79" rx="60" ry="21"/><path d="M165 19v120m-50-94q49 23 100 0m-100 68q49-23 100 0"/></g><path d="M122 105Q153 4 207 54Q263 5 233 73T96 118 122 50" stroke-dasharray="3 4"/><circle cx="207" cy="54" r="4"/><circle cx="122" cy="105" r="3"/><circle cx="122" cy="50" r="3"/></svg></div><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M5 6q7 3 14 0M5 18q7-3 14 0"/></svg><strong>Diaspora</strong></a>
   </section>
   <section id="muzeu" class="sec room-page"><h2>Muzeu digjital</h2><div id="museumRoom"></div></section>
   <section id="fjalori" class="sec room-page"><h2>Fjalori i Vithkuqit</h2><div id="wordRoom"></div></section>
@@ -226,7 +226,7 @@
     <div class="mats" id="matGrid"></div>
   </section>
 
-  <a href="fiset.html" class="family-link"><b>Pemët familjare të Vithkuqit</b><span>Eksploro fiset dhe brezat →</span></a>
+  <a href="fiset.html" class="family-link" data-destination="fiset"><b>Fiset Vithkuqare</b><span>Së shpejti</span></a>
 
   <!-- ALPHABET -->
   <section class="sec alpha" id="alfabeti">
@@ -460,14 +460,14 @@
 <div id="gt" hidden></div>
 
 <script src="assets/js/faqja-hyrje.bundle.js?v=8f7ea334"></script>
-<script src="assets/js/data.js?v=f889fac52907"></script>
+<script src="assets/js/data.js?v=20261223-soon"></script>
 <script src="data/redaksia/lagjet.js?v=20261219a"></script>
 <script src="data/redaksia/figurat.js?v=20261219a"></script>
 <script src="assets/js/redaksia.js?v=738dea7083cf"></script>
 <script src="assets/js/lokal.js"></script>
 <div id="pageWeather" aria-hidden="true"></div>
 <script src="assets/js/rete.js?v=585d17421341"></script>
-<script src="assets/js/faqja-baze.bundle.js?v=3793fc9db333"></script>
+<script src="assets/js/faqja-baze.bundle.js?v=20261223-soon"></script>
 <script src="assets/js/depo-admin.js?v=1346a15d427e"></script>
 <script src="assets/js/zgjedhja.js?v=1"></script>
 <script src="assets/js/admin.js?v=31e2fdd2a75c"></script>

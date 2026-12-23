@@ -8,11 +8,7 @@
     return '<button type="button" class="btn btn--ghost btn--sm vk-share" data-share="'+esc(title||'Vithkuqi___')+'" data-kind="'+esc(kind)+'" data-ref="'+esc(id)+'">'+send+'<span>Shpërndaje</span></button>';
   }
   function publicURL({kind,id,slide,original}){
-    let base=location.href;
-    try{
-      const site=new URL(window.VK?.DB?.settings?.publicSite);
-      if(site.protocol==='https:'&&!site.username&&!site.password)base=site.origin+'/';
-    }catch{}
+    const base='https://www.vithkuqi.workers.dev/'; // Adresa publike kanonike, edhe kur faqja hapet nga GitHub Pages
     const target=new URL(base);
     if(kind==='reference'){
       const el=document.getElementById(id);

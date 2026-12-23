@@ -16,7 +16,10 @@ window.VK_DATA = {
   "currency": "€",
   "visitorPosts": false,
   "forumStatus": "Fshehur",
-  "museumStatus": "Publikuar"
+  "publicSite": "https://www.vithkuqi.workers.dev/",
+  "museumStatus": "Së shpejti",
+  "section_fjalori": "Së shpejti",
+  "section_diaspora": "Fshehur"
  },
  "news": [
   {

@@ -278,11 +278,7 @@ window.VKWorld=[[[-59.57,-80.04],[-59.87,-80.55],[-60.16,-81.0],[-62.26,-80.86],
     return '<button type="button" class="btn btn--ghost btn--sm vk-share" data-share="'+esc(title||'Vithkuqi___')+'" data-kind="'+esc(kind)+'" data-ref="'+esc(id)+'">'+send+'<span>Shpërndaje</span></button>';
   }
   function publicURL({kind,id,slide,original}){
-    let base=location.href;
-    try{
-      const site=new URL(window.VK?.DB?.settings?.publicSite);
-      if(site.protocol==='https:'&&!site.username&&!site.password)base=site.origin+'/';
-    }catch{}
+    const base='https://www.vithkuqi.workers.dev/'; // Adresa publike kanonike, edhe kur faqja hapet nga GitHub Pages
     const target=new URL(base);
     if(kind==='reference'){
       const el=document.getElementById(id);
@@ -2073,6 +2069,24 @@ function syncSectionVisibility() {
     if(state==='Së shpejti' || state!=='Publikuar' && (adm||window.VKPages.key===id)){
       const msg=document.createElement('p');msg.className='section-notice';
       msg.textContent=state==='Fshehur'&&!adm?'I padisponueshëm':state;sec.prepend(msg);
+    }
+  }
+  // Koleksionet në përgatitje nuk hapen nga kartelat/menyja publike; administrimi ruhet.
+  for (const id of ['muzeu','fjalori','diaspora','fiset']) {
+    const locked = !adm && (id === 'fiset' || sectionStatus(id) !== 'Publikuar');
+    for (const a of document.querySelectorAll('a[data-destination="'+id+'"]')) {
+      if (id === 'fiset') a.classList.toggle('coming-link',locked && !a.classList.contains('family-link'));
+      if (locked) {
+        if (a.hasAttribute('href')) a.dataset.roomHref = a.getAttribute('href');
+        a.removeAttribute('href');
+        a.setAttribute('aria-disabled','true');
+        a.setAttribute('tabindex','-1');
+      } else if (a.dataset.roomHref) {
+        a.setAttribute('href',a.dataset.roomHref);
+        delete a.dataset.roomHref;
+        a.removeAttribute('aria-disabled');
+        a.removeAttribute('tabindex');
+      }
     }
   }
   // Rinumëro automatikisht seksionet e dukshme (01, 02, 03…) që të mos ketë kapërcime numrash

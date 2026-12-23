@@ -1900,7 +1900,7 @@ body :is(.vk-kronike-text,.vkig-full__text,.muz-description,.museum-history) {
 }
 #readingGrid [hidden],#menuLinks a[hidden],#collections .room[hidden],#kreu>section[hidden],
 #forumPin[hidden],#kreu .unavailable>:not(.section-notice){display:none!important}
-body.front #kreu #collections:has(.room-art[hidden]){grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+body.front #kreu #collections:has(.room[hidden]){grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 #kreu .section-notice,#kreu .item-preview,#kreu .archive-preview{
   margin-block:1rem;padding:1.1rem 1.4rem;border:1px solid color-mix(in srgb,currentColor 18%,transparent);
   border-radius:1.25rem;background:color-mix(in srgb,currentColor 4%,transparent);font-weight:600
@@ -3137,3 +3137,7 @@ html[data-season]:not([data-palette]) :is(#koha,#krahaso,.discover,.vk-places,.t
  --vk-pane:linear-gradient(130deg,color-mix(in srgb,var(--season) 10%,transparent),transparent 74%),color-mix(in srgb,var(--bg2) 65%,transparent);
  --vk-rim:color-mix(in srgb,var(--season) 22%,var(--line))
 }
+
+/* Kartelat e koleksioneve në përgatitje */
+#kreu .room.coming-link::after{position:absolute;right:14px;top:14px;padding:5px 9px;border:1px solid var(--vk-rim);border-radius:20px;background:#10221fbb;color:#d3efad;font-size:11px;line-height:1.2;white-space:nowrap}
+a[aria-disabled="true"].coming-link{cursor:default}

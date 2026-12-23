@@ -1,5 +1,11 @@
 (() => {
 'use strict';
+let authorized=false;
+try{authorized=sessionStorage.getItem('vk_admin')==='1';}catch{}
+if(!authorized)return;
+document.getElementById('familySoon').hidden=true;
+document.getElementById('familyPrivate').hidden=false;
+document.getElementById('familyStatus').textContent='Arkiv privat · Në këtë pajisje';
 const $=id=>document.getElementById(id), form=document.querySelector('form'), fields=form.elements;
 const key='vk_fiset_v1', tree=$('tree'), editor=$('editor');
 const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
