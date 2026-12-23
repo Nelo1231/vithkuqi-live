@@ -3151,3 +3151,6 @@ body.front #kreu #collections,body.front #kreu #collections:has(.room[hidden]){g
 @media(max-width:1020px){body.front #kreu #collections,body.front #kreu #collections:has(.room[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){body.front #kreu #collections,body.front #kreu #collections:has(.room[hidden]){grid-template-columns:minmax(0,1fr)}}
 #kreu .room-family{--room-accent:#d2e6b3}
+
+body:not(.is-admin).front #kreu #forumi.unavailable{display:none!important}
+@media(min-width:1021px){body.front #kreu #collections,body.front #kreu #collections:has(.room[hidden]){grid-template-columns:repeat(5,minmax(0,1fr))}}

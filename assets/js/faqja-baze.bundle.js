@@ -510,7 +510,7 @@ window.VKWorld=[[[-59.57,-80.04],[-59.87,-80.55],[-60.16,-81.0],[-62.26,-80.86],
 (() => {
  'use strict';
  const get=id=>document.getElementById(id);
- const pages={muzeu:'Muzeu digjital',fjalori:'Fjalori',diaspora:'Diaspora',lajme:'Arkivi',foto:'Foto',video:'Video dhe Reels',artikuj:'Libra dhe artikuj',kishat:'Kishat 3D',materiale:'Postera & broshura',alfabeti:'Alfabeti i Vithkuqit',figurat:'Figurat e shquara',forumi:'Forumi',investime:'Investime',promovim:'Promovim'};
+ const pages={muzeu:'Muzeu digjital',fjalori:'Fjalori',diaspora:'Diaspora',lajme:'Arkivi',foto:'Foto',video:'Video dhe Reels',artikuj:'Libra dhe artikuj',kishat:'Kishat 3D',materiale:'Postera & broshura',alfabeti:'Alfabeti i Vithkuqit',figurat:'Figurat e shquara',forumi:'Agoraja e Vithkuqit',investime:'Investime',promovim:'Promovim'};
  const params=new URLSearchParams(location.search);
  const rooms=['muzeu','fjalori','diaspora'];
  const hashRoom=!params.has('faqja')&&rooms.includes(location.hash.slice(1));
@@ -2007,7 +2007,7 @@ function syncSectionVisibility() {
     if(locked||adm&&state!=='Publikuar'){
       const msg=document.createElement('p');
       msg.className='section-notice';
-      msg.textContent=(id==='muzeu'?'Muzeu digjital':'Forumi')+' · '+(state==='Fshehur'&&!adm?'I padisponueshëm':state);
+      msg.textContent=(id==='muzeu'?'Muzeu digjital':'Agoraja e Vithkuqit')+' · '+(state==='Fshehur'&&!adm?'I padisponueshëm':state);
       sec.prepend(msg);
     }
   }
@@ -2072,7 +2072,7 @@ function syncSectionVisibility() {
     }
   }
   // Koleksionet në përgatitje nuk hapen nga kartelat/menyja publike; administrimi ruhet.
-  for (const id of ['muzeu','fjalori','diaspora','fiset','muzika']) {
+  for (const id of ['muzeu','fjalori','diaspora','fiset','muzika','forumi']) {
     const locked = !adm && (id === 'fiset' || sectionStatus(id) !== 'Publikuar');
     for (const a of document.querySelectorAll('a[data-destination="'+id+'"]')) {
       if (id === 'fiset') a.classList.toggle('coming-link',locked && !a.classList.contains('family-link'));
