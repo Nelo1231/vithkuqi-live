@@ -56,18 +56,18 @@ async function sky() {
 /* ---------- Fotot në disa madhësi ---------- */
 const table = {};
 const name = path => path.split('/').pop().replace(/\.\w+$/, '').replace(/[^\w-]+/g, '-').toLowerCase() + '-' + createHash('sha256').update(path).digest('hex').slice(0, 4);
-async function photo(path, widths) {
+async function photo(path, widths, quality = 78) {
   const file = find(path); if (!file) return console.warn('Mungon', path);
   const source = sharp(file, {failOn:'none'}).rotate(), {width, height} = (await source.clone().toBuffer({resolveWithObject:true})).info, made = [];
   const original = readFileSync(file).length;
   for (const w of widths) {
-    if (w >= width * .92) continue;
-    const target = `assets/foto/${name(path)}-${w}.webp`, data = await source.clone().resize({width:w}).webp({quality:78, effort:5, smartSubsample:true}).toBuffer();
+    if (w > width || (w >= width * .92 && quality === 78)) continue;
+    const target = `assets/foto/${name(path)}-${w}.webp`, data = await source.clone().resize({width:w}).webp({quality, effort:5, smartSubsample:true}).toBuffer();
     if (data.length > original * .8) continue;
     writeFileSync(join(root, target), data); made.push(w);
   }
   // Kur origjinali është i rëndë për përmasat e veta, një kopje WebP me të njëjtat përmasa e zëvendëson në ekran.
-  if (width <= 1600 && original > 90000) {
+  if (width <= 1600 && original > 90000 && !made.includes(width)) {
     const data = await source.clone().webp({quality:82, effort:5, smartSubsample:true}).toBuffer();
     if (data.length < original * .7) { writeFileSync(join(root, `assets/foto/${name(path)}-${width}.webp`), data); made.push(width); }
   }
@@ -76,12 +76,14 @@ async function photo(path, widths) {
   table[path] = [width, height, made.length ? name(path) : 0, made, solid ? Buffer.from(rgbaToThumbHash(small.info.width, small.info.height, small.data)).toString('base64').replace(/=+$/, '') : 0];
 }
 const data = JSON.parse(readFileSync(join(root, 'assets/js/data.js'), 'utf8').replace(/^[\s\S]*?window\.VK_DATA\s*=/, '').trim().replace(/;$/, ''));
-const jobs = [['media/foto/DLdlKyvo762_slide_1.webp', [960, 1440]], ['assets/img/ballina.webp', [960]]];
+const jobs = [['media/foto/DLdlKyvo762_slide_1.webp', [960, 1200, 1440], 70], ['assets/img/ballina.webp', [960]]];
 const local = src => typeof src === 'string' && /^(?:assets|media|materiale)\/[^?#]+\.(?:webp|png|jpe?g|avif)$/i.test(src);
 const add = (src, widths) => { if (local(src) && !jobs.some(job => job[0] === src)) jobs.push([src, widths]); };
 for (const f of data.figures || []) { add(f.portrait, [360, 720]); for (const p of f.photos || []) add(p.src, [360, 720]); }
 for (const m of [...(data.materials || []), ...(data.books || []), ...(data.articles || [])]) add(m.cover || m.image, [360, 720]);
 for (const m of data.music || []) add(m.cover, [360]);
+// Çiftet bardhezi / me ngjyra që krahasohen në ballinë.
+for (const post of ['C-ktRGLsge9', 'C-ks6IBsz_e']) for (let i = 1; i <= 4; i++) add(`media/foto/${post}_slide_${i}.webp`, [720]);
 const posts = JSON.parse(readFileSync(join(root, 'data/postime.json'), 'utf8'));
 for (const p of posts) add(p.mini, [360]);
 

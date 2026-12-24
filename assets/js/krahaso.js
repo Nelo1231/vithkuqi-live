@@ -32,7 +32,8 @@
      const names=['Bardhezi','Me ngjyra'];
      [r.a,r.b].forEach((key,i)=>{
        tags[i].textContent=names[i];imgs[i].alt=r.title+' · '+names[i];
-       imgs[i].src=pics.get(key).src;
+       const photo=pics.get(key).src,pick=window.VKFoto?.best(photo,Math.min(1100,(host.clientWidth||innerWidth)*Math.min(devicePixelRatio||1,2)))||photo;
+       imgs[i].src=pick;
      });
      $('h3').textContent=r.title;
      $('small').textContent=r.label||'VITHKUQI · BARDHEZI / ME NGJYRA';

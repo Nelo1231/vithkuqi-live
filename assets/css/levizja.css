@@ -37,11 +37,11 @@
  #cinema.open #cinemaView>img,.vk-object canvas{animation:vkPhoto .34s var(--flow)}
  #weatherDetails:not([hidden]){animation:vkTag .26s var(--arrive)}
  #searchResults>:nth-child(-n+8){animation:vkShift .22s var(--arrive)}
- body.ready.front #hero .hero__content,body.ready.collection .trail{animation:vkRise .62s var(--arrive) backwards}
- body.ready.front #heroSub{animation:vkRise .6s var(--arrive) 70ms backwards}
- body.ready.front #hero .hero__cta,body.ready.front #hero .story-foot{animation:vkRise .62s var(--arrive) 135ms backwards}
+ body.front #hero .hero__content,body.ready.collection .trail{animation:vkRise .62s var(--arrive) backwards}
+ body.front #heroSub{animation:vkRise .6s var(--arrive) 70ms backwards}
+ body.front #hero .hero__cta,body.front #hero .story-foot{animation:vkRise .62s var(--arrive) 135ms backwards}
 
- body.ready.front #heroTitle .ink-tail{animation:vkSignature .64s var(--arrive) .22s backwards}
+ body.front #heroTitle .ink-tail{animation:vkSignature .64s var(--arrive) .22s backwards}
  #coverMark:not([hidden]){animation:vkTag .45s var(--arrive)}
  .current-page .collection-controls,.current-page .tour-invite,.current-page .exhibits,.current-page .archive-links{animation:vkSurface .44s var(--arrive) backwards}
  #kreu [data-reveal][data-reveal]{

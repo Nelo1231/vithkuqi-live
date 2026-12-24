@@ -14,6 +14,8 @@ for (let i = 0; i < 40; i++) { try { if ((await fetch(`http://127.0.0.1:${port}/
 const rows = [];
 try {
   for (const path of pages) {
+    // Hapja e parë përgatit kartën grafike në profilin bosh. Lighthouse e pastron vetë cache-in e rrjetit para matjes.
+    const tab = await (await fetch(`http://127.0.0.1:${port}/json/new?${encodeURIComponent(base + path)}`, {method:'PUT'})).json(); await new Promise(r => setTimeout(r, 4000)); await fetch(`http://127.0.0.1:${port}/json/close/${tab.id}`);
     const {lhr} = await lighthouse(base + path, {port, output:'json', logLevel:'error', formFactor:'mobile', maxWaitForLoad:30000});
     const a = lhr.audits, n = id => a[id]?.numericValue, pct = id => Math.round((lhr.categories[id]?.score ?? 0) * 100);
     const row = {path, performance:pct('performance'), accessibility:pct('accessibility'), practices:pct('best-practices'), seo:pct('seo'),

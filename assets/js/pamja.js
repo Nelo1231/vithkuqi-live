@@ -12,7 +12,6 @@
     if(d==='01-06')return 'Theofania';
     return ''
   }
-  const compact=!!document.documentElement.dataset.compact;
   let day='',serial=0;
   const previewTheme=new Map([
     ['krishtlindje','Krishtlindje'],['viti-ri','Viti i Ri'],
@@ -26,9 +25,8 @@
     const photo=new Image();
     photo.fetchPriority='high';
     // Në telefon mjafton kopja që mbush lartësinë e ekranit.
-    const need=Math.max(innerWidth,innerHeight*.9*1.4)*Math.min(devicePixelRatio||1,compact?1.5:2);
     const chosen=item.image||(usable(s.heroImage)&&s.heroImage!=='assets/img/ballina.webp'?s.heroImage:fallback);
-    photo.src=window.VKFoto.best(chosen,need);
+    photo.src=window.VKFoto.best(chosen,window.VKHeroWidth());
     let failed=false;
     try{await photo.decode()}catch{
       if(id!==serial)return;
@@ -36,7 +34,8 @@
       try{await photo.decode()}catch{return}
     }
     if(id!==serial)return;
-    const waits=[window.VKWeatherReady];
+    // Qielli i natës vizatohet menjëherë. Retë e motit shtohen sapo vjen matja.
+    const waits=[];
     if(window.VKLight.now().phase!=='day'&&window.VKCanopy&&/\/dldlkyvo762_slide_1/i.test(photo.src)){
       waits.push(Promise.race([window.VKCanopy.decode().catch(()=>{}),new Promise(done=>setTimeout(done,350))]));
     }
@@ -56,6 +55,8 @@
     }else delete hero.dataset.fit;
     const main=chosen===fallback||failed;
     bg.dataset.custom=String(!main);
+    // Hapja tjetër e nis kreun direkt me kopertinën që ka zgjedhur redaksia.
+    try{if(main||fit||photo.src.length>300)localStorage.removeItem('vk_ballina');else localStorage.setItem('vk_ballina',window.VKFoto.best(chosen,window.VKHeroWidth()))}catch{}
     bg.style.backgroundImage='url("'+photo.src+'")';
     bg.style.backgroundPosition=fit?'center':({'Majtas':'0% 50%','Djathtas':'100% 50%','Lart':'50% 0%','Poshtë':'50% 100%','Qendër':'50% 50%'})[item.focus]||'';
     bg.setAttribute('role','img');

@@ -1,8 +1,7 @@
 // Pozicioni i diellit në Vithkuq nga koha UTC, edhe pa lidhje me shërbimin e motit.
 (() => {
   'use strict';
-  const rad=Math.PI/180,clamp=n=>Math.max(0,Math.min(1,n));
-  const demo=new URLSearchParams(location.search).get('moti');
+  const clamp=n=>Math.max(0,Math.min(1,n));
   // Faza mesatare hënore, pa kërkesa në rrjet. Vendndodhja në qiell është ilustrative.
   function moon(ctx,w,h,clouds){
     const age=(Date.now()/86400000+2440587.5-2451550.09765)/29.530588853;
@@ -22,19 +21,6 @@
     }
     ctx.fill();ctx.restore();
   }
-  function solar(date){
-    const t=date.getTime()/86400000-10957.5;
-    const anomaly=(357.529+.98560028*t)*rad;
-    const mean=280.459+.98564736*t;
-    const longitude=(mean+1.915*Math.sin(anomaly)+.02*Math.sin(2*anomaly))*rad;
-    const tilt=(23.439-.00000036*t)*rad;
-    const dec=Math.asin(Math.sin(tilt)*Math.sin(longitude));
-    const asc=Math.atan2(Math.cos(tilt)*Math.sin(longitude),Math.cos(longitude))/rad;
-    const hour=(date.getUTCHours()+date.getUTCMinutes()/60+(20.58279+mean-asc)/15+24)%24;
-    const lat=40.52458*rad;
-    const altitude=Math.asin(Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos((hour-12)*15*rad))/rad;
-    return {hour,altitude};
-  }
   // Fotot e ballinës me maskë qielli të përgatitur (_burime/maska_qiellit.py).
   // Degët e pemëve janë tashmë në maskë: e përgatit prova/fotot.mjs, që telefoni të mos lexojë çdo piksel.
   const SCENE={mask:'assets/img/qielli-ballina-dege.webp'};
@@ -45,8 +31,8 @@
   layer.className='vk-horizon';layer.setAttribute('aria-hidden','true');
   bg?.append(layer);
   function now(){
-    const {hour,altitude}=demo==='nate'?{hour:23,altitude:-30}:demo==='diell'?{hour:12,altitude:45}:solar(new Date());
-    return {hour,altitude,enabled,phase:!enabled?'day':altitude< -6?'night':altitude<4?'dusk':'day'};
+    const sun=window.VKSun();
+    return {...sun,enabled,phase:enabled?sun.phase:'day'};
   }
   // Gjenero yje të qëndrueshme për të njëjtin horizont, pa animacion të vazhdueshëm.
   function stars(ctx,w,h,visibility){

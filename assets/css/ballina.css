@@ -47,6 +47,10 @@ body.front #kreu #zbulo{padding-top:clamp(16px,2.5vw,40px)}
 #hero:not([data-fit=icon]) .atlas-launch svg{color:#d2ff87}
 #kreu #hero:not([data-fit=icon]) .atlas-launch:hover{background-color:#133433b8}
 #heroImg .vk-horizon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){#heroImg .vk-horizon{animation:vkDusk .7s ease backwards}@keyframes vkDusk{from{opacity:0}}}
+/* Kreu nuk pret skriptet: ekrani i ngarkimit mbetet vetëm për faqet e tjera. */
+html[data-front] .loader{display:none}
+html[data-front] body:not(.ready) :is(#kreu>section:not(#hero,#zbulo,#collections),footer){display:none}
 #kreu #hero[data-phase=night]:not([data-fit=icon]) #heroImg{
  background-color:#495e87;background-blend-mode:multiply;filter:saturate(.8) brightness(1.28)
 }
@@ -81,3 +85,5 @@ body.front #kreu{padding:0}
  #kreu #hero:not([data-fit=icon]) #heroSub{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){#kreu #hero:not([data-fit=icon]) #heroImg{transition:none}}
+/* Seksionet poshtë ekranit vizatohen kur vizitori u afrohet. */
+body.front #kreu>section:not(#hero,#zbulo,.room-page){content-visibility:auto;contain-intrinsic-size:auto 760px}
