@@ -50,6 +50,7 @@ body.front #kreu #zbulo{padding-top:clamp(16px,2.5vw,40px)}
 @media(prefers-reduced-motion:no-preference){#heroImg .vk-horizon{animation:vkDusk .7s ease backwards}@keyframes vkDusk{from{opacity:0}}}
 /* Kreu nuk pret skriptet: ekrani i ngarkimit mbetet vetëm për faqet e tjera. */
 html[data-front] .loader{display:none}
+html[data-faqe] body:not(.ready)>:is(main,footer){display:none}
 html[data-front] body:not(.ready) :is(#kreu>section:not(#hero,#zbulo,#collections),footer){display:none}
 #kreu #hero[data-phase=night]:not([data-fit=icon]) #heroImg{
  background-color:#495e87;background-blend-mode:multiply;filter:saturate(.8) brightness(1.28)

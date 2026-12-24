@@ -1486,6 +1486,12 @@ function observe() {
     $$('.meter i').forEach(m => m.style.transform = `scaleX(${m.dataset.pct / 100})`);
     return;
   }
+  // Titulli i ekranit të parë shfaqet menjëherë. Zbulimi gradual vlen për ç'vjen më poshtë.
+  if (!io) {
+    const seen = $$('.sec__head [data-reveal]:not(.in),.sec__head [data-split]:not(.in)').filter(el => { const b = el.getBoundingClientRect(); return b.width && b.top < innerHeight; });
+    seen.forEach(el => { el.style.transition = 'none'; el.classList.add('in'); });
+    if (seen.length) requestAnimationFrame(() => requestAnimationFrame(() => seen.forEach(el => el.style.removeProperty('transition'))));
+  }
   io ||= new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
     const el = en.target; el.classList.add('in'); io.unobserve(el);

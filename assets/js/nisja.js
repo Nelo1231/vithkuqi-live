@@ -6,7 +6,8 @@
     if(theme==='light'||(theme==='auto'&&matchMedia('(prefers-color-scheme:light)').matches))root.dataset.theme='light';
     if(['river','iris','rose','amber','mint'].includes(palette))root.dataset.palette=palette;
   }catch{}
-  const month=Number(new Intl.DateTimeFormat('en',{month:'numeric',timeZone:'Europe/Tirane'}).format(new Date()));
+  // Ora dimërore e Tiranës mjafton për stinën, pa ngarkuar të dhënat e kalendarit.
+  const month=new Date(Date.now()+3600000).getUTCMonth()+1;
   root.dataset.season=['winter','spring','summer','autumn'][Math.floor(month%12/3)];
   const saved=navigator.connection?.saveData;
   if(saved||/2g|3g/.test(navigator.connection?.effectiveType)||navigator.deviceMemory<=4||
@@ -40,7 +41,7 @@
       if(hero){hero.dataset.phase=effects?window.VKSun().phase:'day';early.disconnect()}
     });
     early.observe(root,{childList:true,subtree:true});
-  }
+  }else root.dataset.faqe='1';
   // Një kërkesë për vizitë. Moti dhe fotografia përgatiten paralelisht.
   const forecast='https://api.open-meteo.com/v1/forecast?latitude=40.52458&longitude=20.58279&current=temperature_2m,weather_code,rain,showers,snowfall,cloud_cover,wind_speed_10m,wind_direction_10m,is_day&timezone=Europe%2FTirane&hourly=snow_depth,snowfall,rain,showers&forecast_days=1';
   let pending;
