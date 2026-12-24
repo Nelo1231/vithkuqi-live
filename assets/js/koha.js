@@ -2,7 +2,27 @@
 (() => {
   'use strict';
   const root=document.getElementById('koha');
-  if(!root || !window.VK || window.VKPages?.key)return;
+  if(!root || !window.VK)return;
+  if(window.VKPages?.key==='koha'){
+    // Faqja e plotë, me hartën dhe boshtin kohor, ngarkohet vetëm te /koha.
+    const files=(root.dataset.skedare||'').split(/\s+/).filter(Boolean),done=new Map();
+    const add=src=>{
+      if(!done.has(src))done.set(src,new Promise((ok,fail)=>{
+        const style=/\.css(?:\?|$)/.test(src),el=document.createElement(style?'link':'script');
+        if(style){el.rel='stylesheet';el.href=src}else{el.async=false;el.src=src}
+        el.onload=ok;el.onerror=()=>{el.remove();done.delete(src);fail(Error(src))};
+        document.head.append(el);
+      }));
+      return done.get(src);
+    };
+    const pick=(...names)=>names.map(name=>files.find(src=>src.split('?')[0].endsWith('/'+name))).filter(Boolean);
+    window.VKKohaFiles={pick,load:(...names)=>Promise.all(pick(...names).map(add))};
+    window.VKKohaFiles.load('koha-harta.css','koha.js','gjeo.js','koha-harta.js').catch(()=>{
+      root.innerHTML='<h2 class="sec__title">Vithkuqi në kohë</h2><p class="koh-empty">Kronologjia nuk u ngarkua. Kontrollo lidhjen dhe rifresko faqen.</p>';
+    });
+    return;
+  }
+  if(window.VKPages?.key)return;
   const V=window.VK, esc=x=>V.esc(String(x??''));
   const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const months='janar shkurt mars prill maj qershor korrik gusht shtator tetor nëntor dhjetor'.split(' ');
@@ -76,7 +96,7 @@
   function render(){
     const state=V.sectionStatus('koha');
     root.hidden=!admin()&&state==='Fshehur';
-    const link=document.querySelector('a[href$="#koha"]');
+    const link=document.querySelector('#menu a[href*="koha"]');
     if(link)link.hidden=root.hidden;
     if(!admin()&&state==='Së shpejti'){
       root.innerHTML='<h2 class="sec__title">Koha dhe kujtesa</h2><p class="koh-empty">Së shpejti</p>';return;
@@ -99,6 +119,7 @@
       (choices.length>1?'<select aria-label="Filtro sipas '+['periudhës','muajit','temës'][tab]+'"><option value="">'+['Të gjitha periudhat','Të gjithë muajt','Të gjitha temat'][tab]+'</option>'+choices.map(k=>'<option value="'+esc(k)+'" '+(filter===k?'selected':'')+'>'+esc(caption(k))+'</option>').join('')+'</select>':'')+'</div>'+
       (cards?'<div class="koh-list">'+cards+'</div>':'<p class="koh-empty">'+(tab===2?'Këtu do të mblidhen zërat e Vithkuqit, kujtimet e familjeve, gojëdhënat dhe recetat e trashëguara.':'Ende nuk ka materiale.')+'</p>')+
       (filtered.length>3?'<button type="button" class="koh-more">'+(filtered.length>limit?'Shiko më shumë':'Shfaq më pak')+'</button>':'')+
+      (tab===0?'<a class="koh-page" href="'+esc(window.VKAdresa.page('koha'))+'">Vithkuqi në kohë, në hartë 3D <span aria-hidden="true">→</span></a>':'')+
       (admin()?'<details><summary>Shto në arkiv</summary><p>Vendos si datë të artikullit datën e ngjarjes. Etiketa “ngjarje” e shton në kronologji dhe në përvjetorë. “Festë” dhe “përvjetor” përsëriten çdo vit. “Kalendar” shfaq aktivitetin vetëm në datën e caktuar.</p><p>Për kujtesën gojore përdor etiketën “kujtesë”, “intervistë”, “tradita”, “legjenda”, “kujtime”, “receta” ose “e folmja”. Për audio, nis përshkrimin me #kujtesë. Merre pëlqimin përpara publikimit të rrëfimeve.</p><div class="admin-x"><button type="button" data-aedit="articles">+ Artikull</button><button type="button" data-aedit="music">+ Regjistrim</button></div></details>':'');
   }
   root.addEventListener('click',e=>{

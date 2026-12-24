@@ -64,7 +64,9 @@
  const marker=(depth=0,shown)=>({kind:'base',doc,key:here.key,level:here.level,chain,guard,depth,...(shown?{shown}:{})});
  try{write('replaceState',marker());}catch{}
  // Një zë i hapur mbi faqe (figurë, postim, poster) merr adresën dhe titullin e vet sa kohë që është i hapur.
- const homeURL=here.url,homeTitle=document.title;
+ let homeURL=here.url;const homeTitle=document.title;
+ // Një faqe që ndryshon vetë adresën (p.sh. ngjarja te /koha) e ruan atë edhe pasi mbyllet një dritare sipër saj.
+ addEventListener('vk-adresa',e=>{const next=new URL(e.detail,base);if(next.origin===base.origin&&next.pathname===new URL(homeURL).pathname)homeURL=next.href;});
  const face=(items)=>{for(let n=items.length-1;n>=0;n--){const d=items[n].el.dataset;if(d.adresa)return {url:new URL(d.adresa,base).href,title:d.titull};}return null;};
  function showAddress(items){
    const all=routeOverlay?.isConnected?[{el:routeOverlay},...items]:items,now=face(all),s=read();

@@ -12,4 +12,4 @@ export const test = base.extend({
   }
 });
 export {expect};
-export const ready = page => page.waitForFunction(() => document.body.classList.contains('ready') || !document.getElementById('loader'), null, {timeout: 15000});
+export const ready = page => page.waitForFunction(() => document.body?.classList.contains('ready') || !document.getElementById('loader'), null, {timeout: 15000});

@@ -17,11 +17,21 @@ export const LIBS = {
   pastro:["export {default as DOMPurify} from 'dompurify'", ['dompurify'], 'VKPurify'],
   gjeo:["export {length, along, lineString, point, distance, bbox, featureCollection, nearestPointOnLine, bearing} from '@turf/turf'", ['@turf/turf'], 'VKTurf']
 };
+// Nga TimelineJS merret vetëm boshti kohor. Pjesët për Twitter, YouTube, Google etj. nuk hyjnë fare në faqe.
+const TIMELINE = '@knight-lab/timelinejs/src/js/';
+const only_axis = {name:'vetem-boshti', setup(build) {
+  const parts = {media:'export const lookupMediaType = () => null', net:'export const fetchJSON = () => Promise.reject(Error("pa rrjet"))', purify:'export default globalThis.VKPurify.DOMPurify(globalThis)'};
+  for (const [name, filter] of [['media', /media\/MediaType$/], ['net', /net\/Net$/], ['purify', /^dompurify$/]]) build.onResolve({filter}, () => ({path:name, namespace:'bosh'}));
+  build.onLoad({filter:/.*/, namespace:'bosh'}, ({path}) => ({contents:parts[path]}));
+}};
+LIBS.boshti = [`export {TimeNav} from '${TIMELINE}timenav/TimeNav.js'; export {TimelineConfig} from '${TIMELINE}core/TimelineConfig.js'; export {Language} from '${TIMELINE}language/Language.js'`, ['@knight-lab/timelinejs'], 'VKBoshti', [only_axis]];
+LIBS.harta3d = ["import 'maplibre-gl/dist/maplibre-gl.css'; export {Map, Marker, NavigationControl, AttributionControl, LngLatBounds, setWorkerUrl} from 'maplibre-gl'", ['maplibre-gl'], 'VKHarta3D'];
+LIBS['harta3d-punetori'] = [readFileSync(join(here, 'node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs'), 'utf8'), ['maplibre-gl'], 'VKHarta3DPunetori'];
 const licence = names => names.map(name => { const p = pkg(name); return `${name} ${p.version} (${p.license}) ${typeof p.homepage === 'string' ? p.homepage : ''}`.trim(); }).join(' · ');
 const only = process.argv[2], rows = [];
-for (const [name, [entry, packages, globalName]] of Object.entries(LIBS)) {
+for (const [name, [entry, packages, globalName, plugins = []]] of Object.entries(LIBS)) {
   if (only && only !== name) continue;
-  const result = await esbuild.build({stdin:{contents:entry, resolveDir:here}, bundle:true, minify:true, format:'iife', globalName, target:'es2022', charset:'utf8', legalComments:'none', treeShaking:true,
+  const result = await esbuild.build({stdin:{contents:entry, resolveDir:here}, bundle:true, minify:true, format:'iife', globalName, plugins, logOverride:{'empty-import-meta':'silent'}, target:'es2022', charset:'utf8', legalComments:'none', treeShaking:true,
     outdir:out, entryNames:name, write:false, loader:{'.svg':'dataurl', '.png':'dataurl'}, banner:{js:`/*! ${licence(packages)} */`, css:`/*! ${licence(packages)} */`}});
   for (const file of result.outputFiles) {
     const css = file.path.endsWith('.css'), path = join(out, name + (css ? '.css' : '.js')), text = css ? file.text : file.text.replace(/^((?:\/\*!.*?\*\/\s*)?)(?:"use strict";)?var /, `$1"use strict";var `);

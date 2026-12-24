@@ -48,6 +48,10 @@ const SCHEMA = {
   diaspora:{label:'Diaspora',icon:'◎',title:'title',fields:[VISIBILITY_FIELD,
     ['title','Personi ose shoqata','text',1],['city','Qyteti','text',1],['country','Shteti','text',1],['lat','Gjerësia gjeografike e qytetit','coordinate',1],['lon','Gjatësia gjeografike e qytetit','coordinate',1],
     ['year','Viti ose periudha','text'],['body','Historia dhe kontributi','longtext'],['place','Lidhja me Vithkuqin','place'],['figure','Figura e lidhur','person'],['source','Burimi','text']]},
+  events:{label:'Vithkuqi në kohë',icon:'◷',title:'title',fields:[VISIBILITY_FIELD,
+    ['title','Ngjarja','text',1],['year','Viti · me minus për vitet para erës sonë','number',1],['endYear','Viti i fundit, kur është periudhë','number'],['period','Data siç shfaqet, p.sh. 13 korrik 1828','text',1],
+    ['kind','Lloji','select',0,['Kisha dhe manastire','Figura','Shkrimi dhe librat','Fshati']],['quote','Citimi, fjalë për fjalë nga burimi','textarea',1],['source','Burimi','record',1],['note','Shënim i shkurtër','text'],
+    ['place','Vendi në hartë · vetëm kur e thotë burimi','place'],['figure','Figura e lidhur','person'],['book','Libri i lidhur','bookref'],['image','Foto','image'],['imageNote','Përshkrimi i fotos','text'],SCHED_FIELD]},
   links:{label:'Lidhjet e arkivit',icon:'↗',title:'title',fields:[VISIBILITY_FIELD,
     ['title','Përshkrimi i lidhjes','text',1],['place','Vendi ose lagjja','place',1],['subject','Materiali','subject',1],['year','Viti historik, nëse dihet','text'],['source','Burimi','text']]},
 
@@ -652,6 +656,7 @@ function prepareCollections(D) {
   D.settings.forumStatus ??= 'Fshehur';
   D.settings.museumStatus ??= 'Publikuar';
   window.VKRooms?.seed(D);
+  window.VKKohaSeed?.(D);
 }
 function panel(tab = curTab) {
   curTab = tab;
@@ -877,10 +882,17 @@ function fieldHTML([k, label, type, req, opts], val, ownerId) {
         <small class="fine">Muzeu hap salla të reja kur mbushen ato ekzistuese. Me vendosje automatike sipas koleksionit, materialet pa foto mbeten në arkiv. Për veshjet mund të ngarkosh PNG me sfond transparent.</small></label>`;
     }
     case 'coordinate': {const n=k==='lat'?90:180;return `<label>${label}<input type="number" step="any" min="-${n}" max="${n}" name="${k}" value="${esc(v)}" ${r}></label>`;}
+    case 'record': {
+      const groups=[['materials','Postera dhe fletëpalosje','title'],['figures','Biografi','name'],['articles','Artikuj','title'],['books','Libra','title']].map(([col,name,key])=>[name,(V.DB[col]||[]).filter(x=>x.id).map(x=>[col+'/'+x.id,(x.kind?x.kind+' · ':'')+x[key]])]);
+      groups.push(['Historikët e vendeve',window.VKDiscover.places().map(p=>['places/'+p,p])]);
+      if(v&&!groups.some(([,rows])=>rows.some(([id])=>id===v)))groups.unshift(['Burimi i tanishëm',[[v,v]]]);
+      return `<label>${label}<select name="${k}" ${r}><option value="">Zgjidh…</option>${groups.map(([name,rows])=>`<optgroup label="${esc(name)}">${rows.map(([id,text])=>`<option value="${esc(id)}" ${id===v?'selected':''}>${esc(text)}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
+    }
+    case 'bookref':
     case 'place':
     case 'person':
     case 'subject': {
-      const entries=type==='place'?window.VKDiscover.places().map(p=>[p,p]):type==='person'?V.DB.figures.map(p=>[p.id,p.name]):window.VKDiscover.items().map(p=>[p.id,p.kind+' · '+p.title.slice(0,85)]);
+      const entries=type==='place'?window.VKDiscover.places().map(p=>[p,p]):type==='person'?V.DB.figures.map(p=>[p.id,p.name]):type==='bookref'?V.DB.books.map(p=>[p.id,p.title]):window.VKDiscover.items().map(p=>[p.id,p.kind+' · '+p.title.slice(0,85)]);
       if(v&&!entries.some(([id])=>id===v))entries.unshift([v,v]);
       return `<label>${label}<select name="${k}" ${r}><option value="">Zgjidh…</option>${entries.map(([id,name])=>`<option value="${esc(id)}" ${id===v?'selected':''}>${esc(name)}</option>`).join('')}</select></label>`;
     }
@@ -1673,6 +1685,8 @@ function publicCopy(source) {
   const data = copy(source);
   data.settings.publicSite='https://vithkuqi.com/';
   if(data.settings.forumStatus!=='Publikuar')data.forum=[];
+  // Kronologjia e paprekur mbetet te data/koha.js, që përditësimet e saj të mos ngrijnë te data.js.
+  if(window.VKKohaRows&&JSON.stringify(data.events)===JSON.stringify(window.VKKohaRows))delete data.events;
   if((data.settings.museumStatus||'Publikuar')!=='Publikuar'){data.museum=[];data.museumRooms=[];}
   data.settings.siteName = 'Vithkuqi___';
   if (data.covers) {

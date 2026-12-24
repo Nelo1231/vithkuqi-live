@@ -149,7 +149,7 @@ function isSampleItem(x, col = '') {
 }
 const isScheduledFuture = x => !!(x && x.publishAt && new Date(x.publishAt).getTime() > Date.now());
 const fmtSched = s => { if (!s) return ''; const d = new Date(s); if (isNaN(d)) return esc(s); return `${d.getDate()} ${MONTHS[d.getMonth()]} · ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
-const sectionCollections = {lajme:['news','media'],artikuj:['books','articles'],kishat:['churches'],materiale:['materials'],alfabeti:[],figurat:['figures'],sot:['daily'],muzika:['music'],fjalori:['words'],diaspora:['diaspora'],investime:['investments','ledger'],promovim:['promos']};
+const sectionCollections = {lajme:['news','media'],artikuj:['books','articles'],kishat:['churches'],materiale:['materials'],alfabeti:[],koha:['events'],figurat:['figures'],sot:['daily'],muzika:['music'],fjalori:['words'],diaspora:['diaspora'],investime:['investments','ledger'],promovim:['promos']};
 const sectionStatus = id => id==='muzeu' ? (DB.settings?.museumStatus || 'Publikuar') :
   id==='forumi' ? (DB.settings?.forumStatus || 'Fshehur') :
   ['Publikuar','Fshehur','Së shpejti'].includes(DB.settings?.['section_'+id]) ? DB.settings['section_'+id] : 'Publikuar';

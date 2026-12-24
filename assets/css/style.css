@@ -18,7 +18,7 @@
 :root[data-theme="light"]{
   --bg:#f3eee3; --bg2:#ebe4d4; --bg3:#e2d9c5; --card:#fffaf0;
   --line:rgba(23,22,15,.1); --line2:rgba(23,22,15,.2);
-  --text:#17160f; --mute:#625d50; --faint:#9a937f;
+  --text:#17160f; --mute:#625d50; --faint:#716b57;
   --ember:#e0501d; --ember2:#d98a2b; --moss:#4b7a12; --sky:#2f62c9;
   --glass:rgba(250,246,236,.7);
   color-scheme:light;

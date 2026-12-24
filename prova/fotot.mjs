@@ -1,6 +1,7 @@
 // Përgatit pamjet që faqja i llogariste në telefon te çdo hapje, dhe fotot në disa madhësi. Origjinalet nuk preken.
 //   node fotot.mjs [dosja me media/ dhe materiale/]
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
+import vm from 'node:vm';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
@@ -82,6 +83,8 @@ const add = (src, widths) => { if (local(src) && !jobs.some(job => job[0] === sr
 for (const f of data.figures || []) { add(f.portrait, [360, 720]); for (const p of f.photos || []) add(p.src, [360, 720]); }
 for (const m of [...(data.materials || []), ...(data.books || []), ...(data.articles || [])]) add(m.cover || m.image, [360, 720]);
 for (const m of data.music || []) add(m.cover, [360]);
+const story = {addEventListener() {}, structuredClone}; story.window = story; vm.runInNewContext(readFileSync(join(root, 'data/koha.js'), 'utf8'), story);
+for (const e of data.events || story.VKKohaRows) add(e.image, [360, 720]);
 // Çiftet bardhezi / me ngjyra që krahasohen në ballinë.
 for (const post of ['C-ktRGLsge9', 'C-ks6IBsz_e']) for (let i = 1; i <= 4; i++) add(`media/foto/${post}_slide_${i}.webp`, [720]);
 const posts = JSON.parse(readFileSync(join(root, 'data/postime.json'), 'utf8'));

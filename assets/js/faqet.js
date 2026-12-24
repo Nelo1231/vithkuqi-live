@@ -2,7 +2,7 @@
 (() => {
  'use strict';
  const get=id=>document.getElementById(id);
- const pages={muzeu:'Muzeu digjital',fjalori:'Fjalori',diaspora:'Diaspora',lajme:'Arkivi',foto:'Foto',video:'Video dhe Reels',artikuj:'Libra dhe artikuj',kishat:'Kishat 3D',materiale:'Postera & broshura',alfabeti:'Alfabeti i Vithkuqit',figurat:'Figurat e shquara',forumi:'Agoraja e Vithkuqit',investime:'Investime',promovim:'Promovim'};
+ const pages={muzeu:'Muzeu digjital',fjalori:'Fjalori',diaspora:'Diaspora',lajme:'Arkivi',foto:'Foto',video:'Video dhe Reels',artikuj:'Libra dhe artikuj',kishat:'Kishat 3D',materiale:'Postera & broshura',alfabeti:'Alfabeti i Vithkuqit',koha:'Vithkuqi në kohë',figurat:'Figurat e shquara',forumi:'Agoraja e Vithkuqit',investime:'Investime',promovim:'Promovim'};
  const params=window.VKAdresa.params();
  const rooms=['muzeu','fjalori','diaspora'];
  const hashRoom=!params.has('faqja')&&rooms.includes(location.hash.slice(1));
@@ -72,7 +72,7 @@
    const trail=document.createElement('nav');
    trail.className='trail';trail.innerHTML='<a href="'+VKAdresa.href('index.html')+'#'+(rooms.includes(key)?'collections':key)+'">← Kreu</a><span aria-hidden="true">/</span><span>'+pages[route]+'</span>';
    current.before(trail);
-   if(!['alfabeti','muzeu','fjalori','diaspora'].includes(key)){
+   if(!['alfabeti','muzeu','fjalori','diaspora','koha'].includes(key)){
      const head=current.querySelector('.sec__head');
      let controls=document.createElement('div');
      controls.className='collection-controls';

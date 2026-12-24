@@ -18,3 +18,4 @@
 #koha .admin-x{position:static;margin:10px 20px 20px}
 #koha button,#koha summary{cursor:pointer}
 @media(max-width:820px){#koha .koh-list{grid-template-columns:1fr}#koha select{margin:0}#koha .koh-item{padding:18px;gap:6px}}
+#koha .koh-page{display:inline-flex;gap:8px;align-items:center;min-height:44px;margin:10px 0 0;color:var(--text);font:600 15px/1.4 var(--sans);text-decoration:underline;text-decoration-color:var(--ember);text-underline-offset:5px}

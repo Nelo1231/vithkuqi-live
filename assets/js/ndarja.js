@@ -42,7 +42,7 @@
     const withheld = {}, secret = {rows:{},aux:{postime:[],materiale:[]},ig:{custom:[],ov:{}}};
     const clean = {postime:[],materiale:[],evetari:aux.evetari || {}};
     const sections = {news:'lajme',media:'lajme',books:'artikuj',articles:'artikuj',churches:'kishat',
-      materials:'materiale',figures:'figurat',daily:'sot',music:'muzika',words:'fjalori',diaspora:'diaspora',
+      materials:'materiale',figures:'figurat',daily:'sot',music:'muzika',words:'fjalori',diaspora:'diaspora',events:'koha',
       investments:'investime',ledger:'investime',promos:'promovim'};
     const restricted = id => ['Fshehur','Së shpejti'].includes(source.settings?.['section_'+id]);
     const closed = col => col==='forum' ? source.settings?.forumStatus!=='Publikuar' :
