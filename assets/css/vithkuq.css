@@ -190,7 +190,7 @@ html[data-theme=dark] #figTimeline:before{background:linear-gradient(var(--ember
 .ref-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .ref-card{padding:clamp(20px,2vw,32px);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;align-items:start;gap:12px}
 .ref-card small{font-weight:700;color:var(--ember);font-size:12px;letter-spacing:.065em;text-transform:uppercase}
-.ref-card h4{font:600 clamp(21px,2vw,29px)/1.2 var(--serif)}
+.ref-card h3{font:600 clamp(21px,2vw,29px)/1.2 var(--serif)}
 .ref-card p{color:var(--mute);margin:0}
 .ref-card a{margin-top:auto;font-weight:700;color:var(--ember);font-size:14px}
 .family-link{margin-top:18px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(110deg,#233e32,#142c25);color:#f7fff2;border:1px solid #baed8040;border-radius:22px;padding:24px;gap:14px}

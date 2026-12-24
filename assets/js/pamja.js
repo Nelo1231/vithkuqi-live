@@ -81,7 +81,9 @@
   function updateWeather() {
     const value=get('motiSot').textContent.match(/-?\d+\s*°C/);
     get('degrees').textContent=value && !get('motiSot').textContent.startsWith('Leximi') ? value[0] : 'Moti';
-    weather.setAttribute('aria-label',get('motiSot').textContent);
+    // Emri i butonit përmban edhe tekstin që shihet, që komanda me zë ta gjejë.
+    const text=get('degrees').textContent,full=get('motiSot').textContent;
+    weather.setAttribute('aria-label',full.includes(text)?full:text+' · '+full);
   }
   new MutationObserver(updateWeather).observe(get('motiSot'),{childList:true});
   updateWeather();

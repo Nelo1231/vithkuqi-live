@@ -669,6 +669,7 @@ function openFigure(id) { const f = (DB.figures || []).find(x => x.id === id); i
 
 const isEvetari = b => b && (b.flipbook === 'evetari-1844' || b.id === 'b1' || /[eë]vetar/i.test(b.title || ''));
 const bookCoverOf = b => (isEvetari(b) && !b.cover) ? 'materiale/kopertina/evetari-1844.webp' : b.cover;
+const coverAttrs = (b, sizes) => bookCoverOf(b) ? VKFoto.attrs(bookCoverOf(b), sizes) : `src="${ph(b.id, b.title)}" width="400" height="600"`;
 
 function renderBooks() {
   const list = visibleItems('books').slice().sort((a,b)=>(parseInt(a.year,10)||Infinity)-(parseInt(b.year,10)||Infinity));
@@ -680,7 +681,7 @@ function renderBooks() {
     shelf.innerHTML = `<article class="book-showcase" data-reveal>
       ${adminX('books', b.id)}
       <div class="book book--real" data-book="${b.id}" style="margin:0">
-        <div class="book__cover"><span class="book__badge">✦ Shfleto 3D · 8 f.</span><img loading="lazy" src="${img(bookCoverOf(b), b.id, b.title)}" alt="${esc(b.title)}"></div>
+        <div class="book__cover"><span class="book__badge">✦ Shfleto 3D · 8 f.</span><img loading="lazy" decoding="async" ${coverAttrs(b, '(max-width:760px) 40vw, 220px')} alt="${esc(b.title)}"></div>
       </div>
       <div class="book-showcase__body">
         <div class="meta"><span class="tag tag--hot">Botimi origjinal · ${esc(b.year || '1844')}</span><span>${esc(b.author)}</span></div>
@@ -701,8 +702,8 @@ function renderBooks() {
     return `
     <div class="book${ev ? ' book--real' : ''}${sampleCls(b, 'books')}" data-book="${b.id}" data-reveal style="transition-delay:${(i % 4) * 80}ms;position:relative">
       ${samplePill(b, 'books')}${adminX('books', b.id)}
-      <div class="book__cover">${ev ? '<span class="book__badge">✦ Shfleto 3D · 18 f.</span>' : ''}<img loading="lazy" src="${img(bookCoverOf(b), b.id, b.title)}" alt="${esc(b.title)}"></div>
-      <div><h4>${esc(b.title)}</h4><small>${esc(b.author)}${b.year ? ' · ' + esc(b.year) : ''}</small></div>
+      <div class="book__cover">${ev ? '<span class="book__badge">✦ Shfleto 3D · 18 f.</span>' : ''}<img loading="lazy" decoding="async" ${coverAttrs(b, '(max-width:760px) 40vw, 220px')} alt="${esc(b.title)}"></div>
+      <div><h3>${esc(b.title)}</h3><small>${esc(b.author)}${b.year ? ' · ' + esc(b.year) : ''}</small></div>
     </div>`;
   }).join('') : '<div class="empty">Asnjë libër ende.</div>';
 }
@@ -711,7 +712,7 @@ const bookDetail = b => {
   const ev = isEvetari(b);
   const href = b.link || (ev ? 'materiale/libra/evetari-1844.pdf' : '');
   return `<div class="bookd">
-    <img src="${img(bookCoverOf(b), b.id, b.title)}" alt="" style="border-radius:4px 12px 12px 4px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6);aspect-ratio:2/3;object-fit:cover;width:100%">
+    <img ${coverAttrs(b, '(max-width:760px) 60vw, 320px')} alt="" style="border-radius:4px 12px 12px 4px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6);aspect-ratio:2/3;object-fit:cover;width:100%;height:auto">
     <div><div class="meta"><span data-bind="author">${esc(b.author)}</span>${b.year ? `<span>· ${esc(b.year)}</span>` : ''}</div><h2 style="margin-top:8px" data-bind="title">${esc(b.title)}</h2><div class="prose" data-bind="description">${paras(b.description)}</div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       ${ev ? `<button type="button" class="btn btn--primary" data-open-evetari="book"><span>📖 Shfleto si libër real</span><i>→</i></button><button type="button" class="btn btn--ghost" data-open-evetari="preface"><span>📜 Parathënia</span></button>` : ''}
@@ -1394,11 +1395,13 @@ function syncSectionVisibility() {
       if (locked) {
         if (a.hasAttribute('href')) a.dataset.roomHref = a.getAttribute('href');
         a.removeAttribute('href');
+        a.setAttribute('role','link');
         a.setAttribute('aria-disabled','true');
         a.setAttribute('tabindex','-1');
       } else if (a.dataset.roomHref) {
         a.setAttribute('href',a.dataset.roomHref);
         delete a.dataset.roomHref;
+        a.removeAttribute('role');
         a.removeAttribute('aria-disabled');
         a.removeAttribute('tabindex');
       }

@@ -227,7 +227,7 @@
   window.VKShare={open,button,item};
   addEventListener('vk-ready',()=>{
     for(const ref of document.querySelectorAll('#readingGrid .ref-card[id]')){
-      ref.insertAdjacentHTML('beforeend',button('reference',ref.id,ref.querySelector('h4').textContent));
+      ref.insertAdjacentHTML('beforeend',button('reference',ref.id,ref.querySelector('h3').textContent));
       if(location.hash==='#'+ref.id&&window.VKPages.key==='artikuj')requestAnimationFrame(()=>ref.scrollIntoView({block:'center'}));
     }
     const p=window.VKAdresa.params(),kind=p.get('lloji'),id=p.get('id');
