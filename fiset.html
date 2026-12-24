@@ -16,7 +16,7 @@
 <script defer src="assets/js/emertimet.js"></script>
 <script defer src="data/redaksia/lagjet.js?v=20261223-audit1"></script>
 <script defer src="assets/js/admin-vault.js?v=20261223-session"></script>
-<script defer src="assets/js/fiset.js?v=20261223-session"></script>
+<script defer src="assets/js/fiset.js?v=20261224-import-merge"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/icon-192.png">
 <link rel="stylesheet" href="assets/css/rete.css?v=40fc947a6784">
@@ -66,10 +66,11 @@
 <button id="share" class="primary" hidden>↓ Shkarko për ndarje</button></div>
 </section>
 <details id="backup"><summary>Kopja private dhe rikthimi</summary>
-<p>Regjistri ruhet vetëm në këtë shfletues. Kopja private përmban të gjithë personat dhe skedarët, pa enkriptim. Mbaje në një vend të sigurt.</p>
+<p>Regjistri ruhet vetëm në këtë shfletues. Kopja private përmban të gjithë personat dhe skedarët, pa enkriptim. Mbaje në një vend të sigurt. Me Shto fis nga skedari JSON ruan personat ekzistues.</p>
 <div class="row">
 <button id="save" disabled>↓ Shkarko kopjen private</button>
-<button id="restore" disabled>↑ Ngarko kopjen JSON</button>
+<button id="merge" disabled>＋ Shto fis nga skedari JSON</button>
+<button id="restore" disabled>↑ Zëvendëso me kopjen JSON</button>
 <button id="undo" hidden>Rikthe gjendjen para importit</button>
 <input type="file" id="file" accept=".json,application/json" hidden>
 </div></details>

@@ -22,14 +22,14 @@ const quarters=(window.VK_HISTORY||[]).filter(row=>row.cat==='Lagje').map(({name
 const incoming=new URLSearchParams(location.search).get('lagjja')||'';
 const selected=quarters.find(q=>clean(q)===clean(byQuarter[incoming]||incoming));
 const filters=['clan','period','quarter','generation','search','bornFrom','bornTo'];
-let db,revision=0,previous=false,sharing=false,chronicle=false,files=[],pending=false,ready=false;
+let db,revision=0,previous=false,sharing=false,chronicle=false,files=[],pending=false,ready=false,importMode='restore';
 let people=[],levels=new Map(),editId,active=[],rows=[],ranks=new Map();
 const validMedia={'image/jpeg':'/9j/','image/png':'iVBORw0KGgo','image/webp':'UklGR','application/pdf':'JVBERi0'};
 const family=new Intl.Collator('sq',{sensitivity:'base'});
 const linked=p=>[...parents(p),p.partner].filter(Boolean);
 const channel='BroadcastChannel' in window?new BroadcastChannel('fiset-rev'):null;
 const warn=message=>{$('notice').textContent=message;};
-const outside=()=>{ready=false;$('add').disabled=$('restore').disabled=true;warn('Regjistri ndryshoi në një skedë tjetër. Rifresko faqen para redaktimit.');};
+const outside=()=>{ready=false;$('add').disabled=$('restore').disabled=$('merge').disabled=true;warn('Regjistri ndryshoi në një skedë tjetër. Rifresko faqen para redaktimit.');};
 if(channel)channel.onmessage=e=>{if(e.data>revision)outside();};
 function normalize(p){
   const row=Object.fromEntries(['id',...keys].map(k=>[k,p[k]]));
@@ -90,7 +90,7 @@ function refresh(){
     $(list).replaceChildren(...values(rows.map(p=>p[k])).map(v=>new Option(v,v)));
   }
   $('save').disabled=!people.length;
-  $('restore').disabled=!ready;
+  $('restore').disabled=$('merge').disabled=!ready;
   $('undo').hidden=!previous;
   $('add').hidden=$('backup').hidden=sharing;
   $('add').disabled=!ready;
@@ -496,19 +496,30 @@ function download(publicView){
 }
 $('save').onclick=()=>download(false);
 $('share').onclick=()=>download(true);
-$('restore').onclick=()=>$('file').click();
+$('restore').onclick=()=>{importMode='restore';$('file').click();};
+$('merge').onclick=()=>{importMode='merge';$('file').click();};
 $('file').onchange=async()=>{
  const file=$('file').files[0];if(!file||sharing)return;
  try{
    if(file.size>100000000)throw Error('Skedari është shumë i madh.');
    const data=JSON.parse(await file.text());
    if(![1,2].includes(data.version)||!Array.isArray(data.people)||!data.people.length)throw Error('Zgjidh kopjen private të regjistrit.');
-   const next=data.people.map(normalize);
-   validate(next);
-   if(people.length&&!confirm('Të zëvendësohen personat aktualë me '+next.length+' persona? Gjendja aktuale do të ruhet për rikthim.'))return;
-   await commit(next,true,people.length>0);$('clear').click();warn('Kopja u ngarkua.');
+   const incoming=data.people.map(normalize);
+   validate(incoming);
+   if(importMode==='merge'){
+     const byId=new Map(people.map(p=>[p.id,p]));
+     for(const p of incoming)if(byId.has(p.id)&&byId.get(p.id).group!==p.group)throw Error('Një ID përkon me një fis tjetër. Importi u ndal pa ndryshime.');
+     const additions=incoming.filter(p=>!byId.has(p.id));
+     if(!additions.length){warn('Ky fis është tashmë në regjistër. Nuk u dublikua asnjë person.');return;}
+     const next=people.concat(additions);validate(next);
+     if(!confirm('Të shtohen '+additions.length+' persona pa zëvendësuar regjistrin ekzistues?'))return;
+     await commit(next,true,people.length>0);$('clear').click();if(new Set(additions.map(p=>p.group)).size===1){$('clan').value=additions[0].group;render();}warn('U shtuan '+additions.length+' persona; të dhënat e tua u ruajtën.');
+   }else{
+     if(people.length&&!confirm('Të zëvendësohen personat aktualë me '+incoming.length+' persona? Gjendja aktuale do të ruhet për rikthim.'))return;
+     await commit(incoming,true,people.length>0);$('clear').click();warn('Kopja u ngarkua.');
+   }
  }catch(e){warn(e.message);}
- finally{$('file').value='';}
+ finally{$('file').value='';importMode='restore';}
 };
 $('undo').onclick=async()=>{
  if(!confirm('Të rikthehet regjistri para importit?'))return;
@@ -529,5 +540,5 @@ async function boot(){
   await commit(saved.map(normalize),false);
   if(selected){$('quarter').value=selected;render();}
 }
-boot().catch(()=>{ready=false;$('add').disabled=$('restore').disabled=true;warn('Nuk u lexua regjistri lokal. Kontrollo ruajtjen në shfletues. Të dhënat e mëparshme mbeten të paprekura.');});
+boot().catch(()=>{ready=false;$('add').disabled=$('restore').disabled=$('merge').disabled=true;warn('Nuk u lexua regjistri lokal. Kontrollo ruajtjen në shfletues. Të dhënat e mëparshme mbeten të paprekura.');});
 })().catch(()=>{});
