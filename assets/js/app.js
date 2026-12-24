@@ -473,7 +473,7 @@ async function prepareMaterialPDF(file, progress = () => {}) {
       }catch{}
       page.cleanup();
     }
-    return {cover,pages:doc.numPages,materialData:{faqet,tekst:{sq:secs}}};
+    return {cover,pages:doc.numPages,materialData:{faqet,rawText:secs}};
   }finally{await doc.destroy();}
 }
 
@@ -556,7 +556,14 @@ async function openMaterialLight(m) {
     <div class="pdfv__text read" id="pdfText"><div class="pdfv__load"><span></span>Duke përgatitur tekstin…</div></div><div data-album="${esc(m.title)}" data-subject="poster" hidden></div></div>`, 'wide',['materials',m.id]);
   const box = $('#pdfPages'), tbox = $('#pdfText');
   const all = await matData();
-  const dataOf = x => x.materialData || all.find(y => y.id === x.tekst) || {};
+  const dataOf = x => {
+    const reviewed = x.tekst ? all.find(y=>y.id===x.tekst) : null;
+    if(!x.materialData) return reviewed || {};
+    // Faqet i përkasin gjithmonë PDF-së së fundit; teksti i redaktuar vetëm kur konfirmohet nga admini.
+    const rawText=x.materialData.rawText || (!x.materialData.tekst?.en?.length ? x.materialData.tekst?.sq : []) || [];
+    const {tekst:unreviewed,...prepared}=x.materialData;
+    return {...prepared,rawText,tekst:reviewed?.tekst || x.materialData.tekst?.en?.length && unreviewed || null,title_en:reviewed?.title_en};
+  };
   let d = dataOf(cur);
   if (!tbox.isConnected) return;
   $$('[data-pdftab]').forEach(b => b.onclick = () => {
@@ -578,18 +585,19 @@ async function openMaterialLight(m) {
     });
   }
   const paint = () => {
-    const code=curLang(), lang=code==='en'&&d.tekst?.en?.length?'en':'sq';
-    const native=code===lang;
+    const raw=!(d.tekst?.sq?.length||d.tekst?.en?.length);
+    const code=curLang(), lang=code==='en'&&d.tekst?.en?.length?'en':d.tekst?.sq?.length?'sq':'en';
+    const native=raw||code===lang;
     const header=tbox.closest('.pdfv').querySelector('.pdfv__head h2');
     header.translate=!native;
     header.textContent=lang==='en'?d.title_en||cur.title:cur.title;
     tbox.innerHTML = `<div class="read__bar">
-      <label class="read-language"><span>Gjuha</span><select data-language translate="no">${window.VKLanguage.options(code)}</select></label>
+      ${raw?'':'<label class="read-language"><span>Gjuha</span><select data-language translate="no">'+window.VKLanguage.options(code)+'</select></label>'}
       ${docs.length>1?`<div class="seg read__lang">${docs.map(x=>`<button data-rsrc="${esc(x.id)}" class="${x===cur?'on':''}">${x.kind==='Poster'?'Posteri':'Broshura'}</button>`).join('')}</div>`:''}
       <div class="read__size"><button data-rs="-1" aria-label="Shkronja më të vogla">A−</button><button data-rs="1" aria-label="Shkronja më të mëdha">A+</button></div></div>
-      ${native?'':'<p class="fine">Përkthim automatik nga shqipja</p>'}
-      <article class="read__body" lang="${code}" ${native?'translate="no"':''}>${readHTML(d.tekst,lang)}</article>
-      <p class="read__src">Minuel Çollaku · Vithkuq · ${cur.kind==='Poster'?'2024':'2026'}</p>`;
+      ${raw?'<p class="fine">Teksti origjinal i nxjerrë nga PDF-ja, pa redaktim ose përkthim automatik. Për pamjen e saktë, shiko faqet e dokumentit.</p>':native?'':'<p class="fine">Përkthim automatik nga '+(lang==='sq'?'shqipja':'anglishtja')+'</p>'}
+      <article class="read__body" lang="${raw?'und':code}" ${native?'translate="no"':''}>${raw?readHTML({sq:d.rawText},'sq'):readHTML(d.tekst,lang)}</article>
+      <p class="read__src">Minuel Çollaku · Vithkuq · ${esc(cur.date?.slice(0,4) || (cur.kind==='Poster'?'2024':'2026'))}</p>`;
     $$('[data-rsrc]', tbox).forEach(x => x.onclick = () => { cur = docs.find(y => y.id === x.dataset.rsrc) || cur; d = dataOf(cur); paint(); });
     $$('[data-rs]', tbox).forEach(x => x.onclick = () => {
       let cur = 0; try { cur = +(localStorage.getItem('vk_rs') || 0); } catch {}
@@ -608,7 +616,11 @@ async function openMaterialLight(m) {
     if(!tbox.isConnected){document.removeEventListener('vk-language',refreshLanguage);detach.disconnect();}
   });
   detach.observe($('#modalBody'),{childList:true});
-  if (d.tekst?.sq?.length || d.tekst?.en?.length) paint(); else { tbox.innerHTML = '<div class="empty">Teksti nuk u gjet.</div>'; const t = $('[data-pdftab]:not([data-pdftab="txt"])'); if (t) t.click(); }
+  paint();
+  if(!(d.tekst?.sq?.length||d.tekst?.en?.length)){
+    const t=$$('[data-pdftab]').find(b=>b.dataset.pdftab===cur.id);
+    if(t)t.click();
+  }
 }
 
 // Nxjerr tekstin e çdo faqeje, duke ruajtur rreshtat

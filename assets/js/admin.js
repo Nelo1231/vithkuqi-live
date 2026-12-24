@@ -1089,6 +1089,8 @@ function wire(f, onChange, base = {}) {
           const pdf=await storeBig(fl.type?fl:new File([fl],fl.name,{type:'application/pdf'}));
           if(!f.isConnected)return;
           f._materialPrepared=prepared.materialData;
+          const keep=f.elements.keepMaterialText;
+          if(keep){keep.checked=false;keep.disabled=false;keep.closest('label').hidden=false;}
           blobs.pdf=pdf;blobs.cover=prepared.cover;txt.value='';
           f.dataset.pages=prepared.pages;
           if(!f.elements.title.value)f.elements.title.value=titleFromFile(fl.name);
@@ -1207,6 +1209,11 @@ function edit(col, id, draft) {
   if (col==='materials') {
     f.insertAdjacentHTML('afterbegin','<p class="fine">Ngarko PDF-në e re, kontrollo faqet e saj te Pamja dhe publiko. Për posterin e broshurën e së njëjtës kishë përdor të njëjtën temë.</p>');
     if(it&&!base.topic)f.elements.topic.value=String(it.id).replace(/^(poster|broshure)-/,'');
+    if(base.tekst||base.previousText){
+      // Mos etiketo tekstin e nxjerrë mekanikisht si shqip apo anglisht të redaktuar.
+      // Vetëm autori vendos nëse teksti i kontrolluar përputhet me dokumentin e ri.
+      $('.adm-actions',f).insertAdjacentHTML('beforebegin','<label class="fine" '+(base.materialData?'':'hidden')+'><input type="checkbox" name="keepMaterialText" '+(base.materialData&&base.tekst?'checked ':'')+(base.materialData?'':'disabled')+'> Ruaj tekstin e mëparshëm të redaktuar (shqip/anglisht), vetëm nëse përputhet me PDF-në e re.</label>');
+    }
   }
   if (col==='music') f.insertAdjacentHTML('afterbegin','<p class="fine">Ngarko audio deri në 12 MB ose video deri në 25 MB. Mund të vendosësh edhe të dyja, me skedarë ose lidhje direkte.</p>');
   if (col==='museum') {
@@ -1253,8 +1260,14 @@ function edit(col, id, draft) {
     if (!out.id) out.id = V.uid();
     if(col==='materials'){
       if($('[data-pdffield] input[type=file]',f).disabled){V.toast('Prit të përfundojë përpunimi i PDF-së.');return false;}
-      if(f._materialPrepared){out.materialData=f._materialPrepared;delete out.tekst;}
+      if(f._materialPrepared){out.materialData=f._materialPrepared;}
       else if(it?.pdf&&!out.pdf)out.pdf=it.pdf;
+      if(out.materialData&&f.elements.keepMaterialText){
+        const reviewed=base.tekst||base.previousText;
+        if(reviewed)out.previousText=reviewed;
+        if(reviewed&&f.elements.keepMaterialText.checked)out.tekst=reviewed;
+        else delete out.tekst;
+      }else if(f._materialPrepared)delete out.tekst;
       if(!out.materialData?.faqet?.length&&!out.tekst&&!out.pdf){V.toast('Ngarko një PDF para ruajtjes.');return false;}
       if(!out.cover){V.toast('Vendos kopertinën.');return false;}
     }
