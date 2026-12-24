@@ -31,7 +31,10 @@
 <main id="familyPrivate" hidden>
 <div class="row">
 <div><small>VITHKUQ &nbsp; / &nbsp; GJENEALOGJI</small><h1>Fiset Vithkuqare</h1></div>
+<div class="row" aria-label="Veprime të regjistrit">
 <button class="primary" id="add" disabled>＋ Shto person</button>
+<button id="merge" disabled>↑ Importo fis (JSON)</button>
+</div>
 </div>
 <p id="intro">Ndiq lidhjet mes fiseve, shtëpive dhe brezave të Vithkuqit.</p>
 <section class="filters" aria-label="Kërkimi në regjistër">
@@ -66,10 +69,9 @@
 <button id="share" class="primary" hidden>↓ Shkarko për ndarje</button></div>
 </section>
 <details id="backup"><summary>Kopja private dhe rikthimi</summary>
-<p>Regjistri ruhet vetëm në këtë shfletues. Kopja private përmban të gjithë personat dhe skedarët, pa enkriptim. Mbaje në një vend të sigurt. Me Shto fis nga skedari JSON ruan personat ekzistues.</p>
+<p>Regjistri ruhet vetëm në këtë shfletues. Kopja private përmban të gjithë personat dhe skedarët, pa enkriptim. Mbaje në një vend të sigurt. Me Importo fis (JSON), pranë Shto person, ruan personat ekzistues.</p>
 <div class="row">
 <button id="save" disabled>↓ Shkarko kopjen private</button>
-<button id="merge" disabled>＋ Shto fis nga skedari JSON</button>
 <button id="restore" disabled>↑ Zëvendëso me kopjen JSON</button>
 <button id="undo" hidden>Rikthe gjendjen para importit</button>
 <input type="file" id="file" accept=".json,application/json" hidden>
