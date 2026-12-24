@@ -117,7 +117,8 @@
       const canvas = document.createElement('canvas');
       canvas.width = Math.ceil(viewport.width);
       canvas.height = Math.ceil(viewport.height);
-      task = page.render({canvasContext: canvas.getContext('2d',{willReadFrequently:true}),viewport,background:'rgba(0,0,0,0)'});
+      // Me canvas:null pdf.js përdor kontekstin tonë, që hapësira rreth skanimit të mbetet e tejdukshme për paper().
+      task = page.render({canvas:null,canvasContext: canvas.getContext('2d',{willReadFrequently:true}),viewport,background:'rgba(0,0,0,0)'});
       data.tasks.set(frame,task);
       await task.promise;
       if (needed() && data.tasks.get(frame) === task) {

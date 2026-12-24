@@ -44,7 +44,7 @@
     "E mëparshmja",
     "Tjetra",
     "Mbyll tekstin",
-    "Kërko lajme, artikuj, libra, tema…"
+    "Kërko emra, vende, libra…"
   ],
   "top": [
     "Vithkuqi",

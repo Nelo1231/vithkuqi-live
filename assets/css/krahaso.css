@@ -2,8 +2,10 @@
 #krahaso .cmp-side small,.cmp-inset summary{color:var(--moss)}
 .cmp[hidden],.cmp [hidden]{display:none!important}
 .cmp{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(218px,1fr);align-items:center;gap:clamp(18px,4vw,62px);text-align:left}
-.cmp-stage{position:relative;aspect-ratio:1.35;overflow:hidden;border-radius:clamp(16px,2vw,32px);background:var(--bg2);isolation:isolate;box-shadow:0 20px 60px #0002;--split:50%}
-.cmp .cmp-stage img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;max-width:none;margin:0;border-radius:0}
+.cmp-stage{position:relative;aspect-ratio:var(--ratio,1.35);overflow:hidden;border-radius:clamp(16px,2vw,32px);background:var(--bg2) center/100% 100%;cursor:ew-resize;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;isolation:isolate;box-shadow:0 20px 60px #0002;--split:50%}
+.cmp .cmp-stage img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;max-width:none;margin:0;border-radius:0;pointer-events:none;transition:opacity .3s}
+.cmp .cmp-stage.cmp-wait img{opacity:0}
+.cmp .cmp-stage[aria-busy=true]:not(.cmp-wait) img{opacity:.6}
 .care-pane .care-grid :is(input,select){max-width:100%;min-width:0;width:100%}
 .care-pane .care-grid>div{min-width:0}
 .cmp .cmp-stage.cmp-fit img{object-fit:contain;background:#101918}
@@ -14,8 +16,8 @@
 .cmp-stage img:nth-child(2){clip-path:inset(0 0 0 var(--split))}
 .cmp-legend{position:absolute;inset:14px 14px auto;display:flex;justify-content:space-between}
 .cmp-legend span{font:600 clamp(11px,1vw,14px)/1.3 var(--sans);padding:7px 12px;border-radius:22px;color:white;background:#071610b8;border:1px solid #fff4}
-.cmp .cmp-stage input[type=range]{position:absolute;inset:0;margin:0;opacity:0;width:100%;height:100%;cursor:ew-resize;touch-action:pan-y}
-.cmp-stage:focus-within{outline:3px solid var(--moss);outline-offset:3px}
+.cmp .cmp-stage input[type=range]{position:absolute;inset:0;margin:0;opacity:0;width:100%;height:100%;pointer-events:none}
+.cmp-stage:has(input:focus-visible){outline:3px solid var(--moss);outline-offset:3px}
 .cmp-handle{position:absolute;background:white;top:0;bottom:0;left:var(--split);width:2px;box-shadow:0 0 8px #0007}
 .cmp-handle i{position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);display:grid;place-content:center;width:42px;height:42px;border-radius:50%;font:600 23px var(--sans);background:#ffffffed;color:#10251d;white-space:pre;box-shadow:0 4px 20px #0003}
 .cmp-side small{font:700 12px/1.6 var(--sans);letter-spacing:.1em;color:var(--accent)}

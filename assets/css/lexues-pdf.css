@@ -1,0 +1,89 @@
+/* Lexuesi i dokumenteve: ngarkohet bashkë me assets/js/lexues-pdf.js, vetëm kur hapet një dokument */
+#modal:has(.modal__body .pdfv.lexues) .modal__sheet{padding:0;overflow:hidden}
+#modal:has(.modal__body .pdfv.lexues) .modal__body{width:100%;height:100%;margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);display:flex;flex-direction:column}
+#modal:has(.modal__body .pdfv.lexues) .modal__close{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 10px);margin:0;width:44px;height:44px}
+#modal .modal__body:has(>.lexues)>.admin-x{padding:8px 64px 0 0}
+
+.pdfv.lexues{flex:1;min-height:0;padding:0;display:grid;grid-template:"koka bar" auto "kerko kerko" auto "trupi trupi" minmax(0,1fr)/auto minmax(0,1fr);background:var(--bg2)}
+.lexues__koka,.lexues__bar,.lexues__kerko{display:flex;align-items:center;gap:4px;background:var(--bg);color:var(--text)}
+.lexues__koka{grid-area:koka;padding:8px 0 8px 14px;gap:8px;border-bottom:1px solid var(--line)}
+.lexues__tabs.seg{padding:3px;width:auto}
+.lexues__tabs.seg button{min-height:44px;padding:6px 18px;flex:none}
+.lexues__tabs.seg button.on{background:var(--text);color:var(--bg)}
+.lexues__b{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:inherit;transition:background .2s}
+.lexues__b svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lexues__b:hover,.lexues__b[aria-expanded=true]{background:var(--bg3)}
+.lexues__b:disabled{opacity:.35;background:none;cursor:default}
+.lexues :is(button,input):focus-visible,.lexues__rrjedha:focus-visible{outline:2px solid var(--ember);outline-offset:-2px}
+.lexues__rrjedha[data-nis]:focus-visible{outline:none}
+
+.lexues__bar{grid-area:bar;justify-content:center;padding:8px 68px 8px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.lexues__nr{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:14px;color:var(--mute)}
+.lexues__nr b{font-weight:600}
+.lexues__nr input{width:calc(max(2,var(--shifra,2))*1ch + 24px);height:44px;padding:0 6px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);color:var(--text);font:700 16px var(--sans);text-align:center}
+.lexues__ndaj{width:1px;height:24px;margin:0 8px;background:var(--line2)}
+.lexues__pq{min-width:5ch;text-align:center;font-size:14px;color:var(--mute)}
+.lexues:not([data-gjendja=gati]) :is(.lexues__bar,.lexues__b[data-cmd=kerko]),.lexues[data-pamja=txt] .lexues__bar>*{visibility:hidden}
+
+.lexues__kerko{grid-area:kerko;padding:6px 12px;border-bottom:1px solid var(--line)}
+.lexues__kerko input{flex:0 1 420px;min-width:0;height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2);color:var(--text);font:500 16px var(--sans)}
+.lexues__kerko input::-webkit-search-cancel-button{display:none}
+.lexues__sa{flex:none;min-width:11ch;padding:0 8px;font-size:14px;line-height:1.25;color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* Një kuti e vetme lëviz në të dy drejtimet; hyrja me titullin ikën bashkë me faqet */
+.lexues__rrjedha{grid-area:trupi;position:relative;overflow:auto;overflow-anchor:none;overscroll-behavior:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.lexues .pdfv__intro{position:sticky;left:0;box-sizing:border-box;width:100%;max-width:1048px;margin:0 auto;padding:18px 24px 6px}
+.lexues .pdfv__head h2{font-size:clamp(23px,2.6vw,36px);line-height:1.12;margin:8px 0 4px}
+.lexues__flete{box-sizing:border-box;width:max(100%,calc(var(--gj,800)*1px + 2*var(--ane,24px)));padding:8px var(--ane,24px) 28px;display:grid;justify-items:center;gap:16px}
+.lexues__faqe{position:relative;width:calc(var(--gj,800)*1px);aspect-ratio:var(--r,.707);overflow:hidden;background:#fff;color:#223;border-radius:3px;box-shadow:0 1px 3px #0003,0 14px 34px -18px #0009;--total-scale-factor:calc(var(--gj,800)/var(--pw,595));--scale-round-x:1px;--scale-round-y:1px}
+.lexues__faqe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lexues__faqe:not(.gati,.gabim)::after{content:"";position:absolute;top:min(50%,40vh);left:50%;width:26px;height:26px;margin:-13px;border-radius:50%;border:3px solid #0002;border-top-color:#49711c;animation:spin .8s linear infinite}
+.lexues__faqe.gabim{display:grid;place-items:center;text-align:center;font-weight:600}
+.lexues__faqe.gabim .btn{margin-top:12px;color:#17301f;border-color:#0004;min-height:44px}
+
+/* Shtresa e tekstit, sipas pdf.js: e padukshme mbi pamjen, e zgjedhshme dhe e lexueshme nga lexuesi i ekranit */
+.lexues__shkronja{color-scheme:only light;position:absolute;inset:0;overflow:clip;text-align:initial;line-height:1;letter-spacing:normal;word-spacing:normal;text-size-adjust:none;-webkit-text-size-adjust:none;forced-color-adjust:none;transform-origin:0 0;z-index:1;
+  --min-font-size:1;--text-scale-factor:calc(var(--total-scale-factor)*var(--min-font-size));--min-font-size-inv:calc(1/var(--min-font-size))}
+.lexues__shkronja :is(span,br){position:absolute;color:transparent;white-space:pre;cursor:text;transform-origin:0 0;overflow-wrap:normal;-webkit-user-select:text;user-select:text}
+.lexues__shkronja>span{z-index:1;--font-height:0;--scale-x:1;--rotate:0deg;font-size:calc(var(--text-scale-factor)*var(--font-height));transform:rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv))}
+.lexues__shkronja ::selection{background:#2f7bff59;color:transparent}
+.lexues__shkronja br::selection{background:none}
+.lexues__shkronja[data-main-rotation="90"]{transform:rotate(90deg) translateY(-100%)}
+.lexues__shkronja[data-main-rotation="180"]{transform:rotate(180deg) translate(-100%,-100%)}
+.lexues__shkronja[data-main-rotation="270"]{transform:rotate(270deg) translateX(-100%)}
+.lexues__fund{position:absolute;inset:100% 0 0;z-index:0;cursor:default;-webkit-user-select:none;user-select:none}
+.lexues__shkronja.zgjedh .lexues__fund{top:0}
+.lexues__gjetje{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:multiply}
+.lexues__gjetje i{position:absolute;border-radius:2px;background:#ffe066}
+.lexues__gjetje i.on{background:#ff9f43;box-shadow:0 0 0 2px #d9480f}
+
+.lexues__tekst{box-sizing:border-box;padding:0 24px 48px}
+.lexues__gjendja{position:sticky;left:0}
+.lexues__gjendja .pdfv__load{justify-content:center;align-items:flex-start;padding:48px 24px;text-align:left}
+.lexues__gjendja progress{display:block;width:min(240px,60vw);height:6px;margin:12px 0 6px;accent-color:var(--ember)}
+.lexues__gjendja small{font-weight:500;font-variant-numeric:tabular-nums}
+.lexues__gabim{display:grid;justify-items:center;gap:14px;padding:32px 24px 48px;text-align:center;font-weight:600}
+.lexues__gabim .btn{min-height:44px}
+.lexues__gabim img{width:min(320px,70vw);margin-top:10px;border-radius:4px;box-shadow:0 14px 34px -18px #0009}
+.lexues__zeri{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Dokumentet si foto faqesh: i njëjti shirit, poshtë pamjes */
+.lexues__bar--pamje{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:4;width:max-content;max-width:100%;margin:14px auto 0;padding:4px 8px;border:1px solid var(--line2);border-radius:18px;box-shadow:0 10px 30px -12px #000a}
+.pdfv__pages[hidden]+.lexues__bar--pamje{display:none}
+
+@media(max-width:720px){
+  .pdfv.lexues{grid-template:"koka" auto "kerko" auto "trupi" minmax(0,1fr) "bar" auto/minmax(0,1fr)}
+  .lexues__koka{padding-right:68px;justify-content:space-between}
+  .lexues__tabs.seg button{padding:6px 14px}
+  .lexues__bar{padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);gap:2px;border:0;border-top:1px solid var(--line)}
+  .lexues__bar--pamje{padding:4px 6px;border:1px solid var(--line2)}
+  .lexues:not([data-gjendja=gati]) .lexues__bar,.lexues[data-pamja=txt] .lexues__bar{display:none}
+  .lexues__nr span,.lexues__pq{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .lexues__ndaj{margin:0 4px}
+  .lexues__kerko{flex-wrap:wrap;gap:0 4px;padding:6px 8px}
+  .lexues__kerko input{flex:1 0 100%;order:-1}
+  .lexues__sa{flex:1;min-width:0}
+  .lexues .pdfv__intro{padding:12px 16px 4px}
+  .lexues__tekst{padding:0 16px 40px}
+}
+@media(prefers-reduced-motion:reduce){.lexues *{animation-duration:2s!important;transition:none!important}}

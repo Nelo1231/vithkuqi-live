@@ -105,7 +105,13 @@ function setAddress(el, subject) {
   el.dataset.titull = title || row?.title || row?.name || '';
   el.dataset.adresa = window.VKAdresa.item(kind, id, photo);
 }
+// Lexuesi i dokumenteve lëshon PDF-në kur dritarja mbyllet ose merr përmbajtje tjetër.
+let leaveDoc = null, opener = null;
+const dropDoc = () => { const leave = leaveDoc; leaveDoc = null; leave?.(); };
 function openModal(html, cls = '', record = null, subject = record) {
+  dropDoc();
+  // Studimi hapet nga brenda artikullit: fokusi kthehet te elementi që hapi dritaren e parë.
+  if (!modal.classList.contains('open')) opener = document.activeElement;
   setAddress(modal, subject);
   $('#modalBody').innerHTML = (record?editAction(record[0],record[1]):'')+html;
   $('#modalBody').querySelectorAll('[data-album][data-subject]').forEach(el=>window.VKFillAlbum?.(el));
@@ -113,22 +119,31 @@ function openModal(html, cls = '', record = null, subject = record) {
   modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('lock');
   $('.modal__sheet').scrollTop = 0;
+  // "Të lidhura" shtohet në fund pasi dritarja është hapur (kerko.js).
+  if (['figures', 'materials', 'books', 'articles'].includes(subject?.[0])) {
+    const shown = $('#modalBody').firstElementChild;
+    setTimeout(() => { if (shown?.isConnected) loadSearch().then(K => { if (shown.isConnected) K.strip($('#modalBody'), subject[0], subject[1]); }).catch(() => {}); }, 450);
+  }
 }
 function closeModal() {
+  const at = document.activeElement, back = $('.pdfv', modal) && (at === document.body || modal.contains(at)) ? opener : null;
+  dropDoc();
   $$('audio,video',modal).forEach(v=>v.pause());
   setAddress(modal, null);
   modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('lock');
   setTimeout(() => { if (!modal.classList.contains('open')) $('#modalBody').innerHTML = ''; }, 600);
+  if (back?.isConnected) back.focus({ preventScroll: true });
 }
 modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    if (search.classList.contains('open')) { closeSearch(); return; } // kërkimi qëndron mbi çdo dritare tjetër
     if ($('#cinema')?.classList.contains('open')) { window.vkCloseCinema?.(); return; }
     const z = $('#rbookZoom');
     if (z && !z.hidden) { closeBookZoom(); return; }
     if ($('#bookViewer')?.classList.contains('open')) { closeBookViewer(); return; }
-    closeViewer(); closeModal(); closeSearch(); closeMenu();
+    closeViewer(); closeModal(); closeMenu();
   }
 });
 
@@ -233,7 +248,7 @@ function renderNews() {
   try { window.vkInjectNews?.(newsFilter); } catch (e) { console.error(e); }
 }
 
-const newsDetail = n => `<div class="modal__hero"><img src="${img(n.image, n.id, '')}" alt=""></div>
+const newsDetail = n => `<div class="modal__hero">${VKFoto.open(n.image, `<img src="${img(n.image, n.id, '')}" alt="">`, {caption:n.title})}</div>
     <div class="meta">${n.category ? `<span class="tag" data-bind="category">${esc(n.category)}</span>` : ''}<span>${fmtDate(n.date)}</span></div>
     <h2 data-bind="title">${esc(n.title)}</h2><div class="prose" data-bind="body">${paras(n.body || n.summary)}</div>${shareBtns('news',n)}`;
 function openNews(id) { const n = DB.news.find(x => x.id === id); if (n) openModal(newsDetail(n),'',['news',n.id]); }
@@ -245,7 +260,7 @@ function shareBtns(kind,item) {
 function mediaDetail(m, autoplay = true) {
   const poster = img(m.thumb, m.id, '');
   const isIg = /instagram\.com\/(?:[\w.]+\/)?(p|reel|tv)\//.test(m.src || '');
-  let hero = m.type === 'photo' ? `<img src="${img(m.src, m.id, '')}" alt="">` : embed(m.src, poster);
+  let hero = m.type === 'photo' ? VKFoto.open(m.src, `<img src="${img(m.src, m.id, '')}" alt="">`, {caption:m.caption||m.title}) : embed(m.src, poster);
   if (!autoplay) hero = hero.replace('autoplay=1', 'autoplay=0').replace(' autoplay ', ' ');
   return `<div class="modal__hero ${isIg ? 'ig' : ''}">${hero}</div><div class="meta"><span>${fmtDate(m.date)}</span></div><h2 data-bind="title">${esc(m.title)}</h2><div class="prose" data-bind="caption"><p>${esc(m.caption || '')}</p></div>${shareBtns('media',m)}`;
 }
@@ -258,7 +273,8 @@ function articleMedia(row, preview=false) {
   const attr=esc(src), alt=esc(row.caption||'');
   if (yt) return preview ? '<span class="tag">YouTube</span>' : `<iframe loading="lazy" title="${alt||'Video'}" allowfullscreen src="https://www.youtube-nocookie.com/embed/${yt[1]}"></iframe>`;
   if (/^data:video|\.(mp4|webm|mov)([?#]|$)/i.test(src)) return `<video src="${attr}" playsinline preload="metadata" ${preview?'muted':'controls'}></video>`;
-  return `<img loading="lazy" src="${attr}" alt="${alt}">`;
+  const pic=`<img loading="lazy" src="${attr}" alt="${alt}">`;
+  return preview ? pic : VKFoto.open(src,pic,{caption:row.caption||row.title});
 }
 function articleCover(a){
   const media=articleMedia(a.cover?{image:a.cover}:a.attachments?.[0]||{},true);
@@ -296,7 +312,7 @@ function articleDetail(a) {
   const tags = String(a.tags || '').split(',').map(t => t.trim()).filter(Boolean).map(t => `<span class="tag">#${esc(t)}</span>`).join(' ');
   const isEv = a && (a.id === 'a1' || /[eë]vetar/i.test(a.title || ''));
   const evBtns = isEv ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button type="button" class="btn btn--primary btn--sm" data-open-evetari="book"><span>📖 Shfleto Ëvetarin origjinal (1844)</span><i>→</i></button><button type="button" class="btn btn--ghost btn--sm" data-open-evetari="preface"><span>📜 Lexo Parathënien e plotë</span></button></div>` : '';
-  return `${a.cover?`<div class="modal__hero">${articleMedia({image:a.cover})}</div>`:''}
+  return `${a.cover?`<div class="modal__hero">${articleMedia({image:a.cover,title:a.title})}</div>`:''}
     <div class="meta">${a.author&&(isAdmin()||!/^(?:Redaksia|Arkivi)(?:\s|$)/i.test(a.author))?'<span data-bind="author">'+esc(isAdmin()?a.author:a.author.replace(/\s*·\s*(?:Redaksia|Arkivi)(?:\s+.*)?$/i,''))+'</span><span>·</span>':''}<span>${fmtDate(a.date)}</span></div>
     <h2 data-bind="title">${esc(a.title)}</h2><div class="prose" data-bind="body">${paras(a.body)}</div>${articleAlbum(a)}<div style="display:flex;gap:6px;flex-wrap:wrap">${tags}</div>${evBtns}${studyLink(a)}${shareBtns('articles',a)}`;
 }
@@ -318,7 +334,7 @@ function renderChurches() {
 }
 const churchSrc = c => c.html ? { srcdoc: c.html } : (c.file || c.link) ? { src: c.file || c.link } : null;
 function churchDetail(c) {
-  return `<div class="modal__hero"><img src="${img(c.cover, c.id, '')}" alt=""></div>
+  return `<div class="modal__hero">${VKFoto.open(c.cover, `<img src="${img(c.cover, c.id, '')}" alt="">`, {caption:c.name})}</div>
     <div class="meta">${c.year ? `<span data-bind="year">${esc(c.year)}</span>` : ''}</div>
     <h2 translate="no" data-bind="name">${esc(c.name)}</h2><div class="prose" data-bind="description">${paras(c.description || c.short)}</div>
     <div data-album="${esc(c.name)}" data-subject="church" hidden></div>
@@ -404,25 +420,15 @@ function renderMaterials() {
   $('#matGrid').innerHTML = list.length ? list.map(matCard).join('') : '<div class="empty">Postera dhe fletëpalosje të kishave do shtohen së shpejti.</div>';
 }
 
-// pdf.js ngarkohet vetëm kur duhet
-let pdfjsP;
-function pdfjs() {
-  return pdfjsP ||= new Promise((res, rej) => {
-    const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-    s.onload = async () => {
-      // worker-i nga CDN ngarkohet si blob, që të funksionojë nga çdo domain
-      try {
-        const code = await (await fetch('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js')).text();
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
-        window.pdfjsLib.GlobalWorkerOptions.workerPort = new Worker(window.pdfjsLib.GlobalWorkerOptions.workerSrc);
-      } catch { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; }
-      res(window.pdfjsLib);
-    };
-    s.onerror = () => { pdfjsP = null; rej(new Error('pdf.js nuk u ngarkua')); };
-    document.head.append(s);
-  });
-}
+// Lexuesi (bashkë me pdf.js) ngarkohet vetëm kur hapet një dokument. Skedarët janë te #modal[data-skedare].
+let readerP;
+const loadFile = src => new Promise((res, rej) => {
+  const css = /\.css(\?|$)/.test(src), el = document.createElement(css ? 'link' : 'script');
+  if (css) { el.rel = 'stylesheet'; el.href = src; } else el.src = src;
+  el.onload = res; el.onerror = () => { el.remove(); rej(new Error('Lexuesi nuk u ngarkua')); };
+  document.head.append(el);
+});
+const reader = () => readerP ||= Promise.all((modal.dataset.skedare || '').split(/\s+/).filter(f => /lexues-pdf\./.test(f)).map(loadFile)).then(() => window.VKLexues).catch(e => { readerP = null; throw e; });
 const dataBytes = u => { const b = atob(u.slice(u.indexOf(',') + 1)); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; };
 // Burimi i një skedari: "idb:<çelës>" (në pajisje), data: URL, ose link/rrugë
 async function fileBlob(src) {
@@ -431,21 +437,15 @@ async function fileBlob(src) {
   if (String(src).startsWith('data:')) return new Blob([dataBytes(src)], { type: src.slice(5, src.indexOf(';')) });
   return null;
 }
-async function pdfDoc(src) {
-  const lib = await pdfjs(); const b = await fileBlob(src);
-  const source = b ? { data: new Uint8Array(await b.arrayBuffer()) } : { url: src, rangeChunkSize: 1 << 20 };
-  return lib.getDocument({ ...source, isEvalSupported: false }).promise;
-}
-async function renderPage(doc, n, width) {
-  const p = await doc.getPage(n), v1 = p.getViewport({ scale: 1 });
-  const vp = p.getViewport({ scale: width / v1.width });
-  const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
-  await p.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-  return c;
-}
-async function pdfThumb(src, width = 900) {
-  const doc = await pdfDoc(src); const c = await renderPage(doc, 1, width);
-  return { cover: c.toDataURL('image/jpeg', .82), pages: doc.numPages };
+const pdfDoc = async src => (await reader()).doc(await fileBlob(src) || src);
+const pdfThumb = async (src, width) => (await reader()).thumb(await fileBlob(src) || src, width);
+// /dokumente/emri?faqe=12: faqja vlen vetëm për dokumentin e parë që hapet nga adresa.
+let linkPage = VKAdresa.params().has('id') ? Math.trunc(VKAdresa.params().get('faqe')) || 0 : 0;
+function docPage() {
+  const page = linkPage, address = modal.dataset.adresa; linkPage = 0;
+  const move = n => { if (address) modal.dataset.adresa = address + (n > 1 ? (address.includes('?') ? '&' : '?') + 'faqe=' + n : ''); };
+  if (page > 1) move(page);
+  return { page, move };
 }
 
 // Teksti i strukturuar (SQ + EN) dhe faqet si imazhe të lehta — krijohen nga _burime/ndert_materiale.py
@@ -461,52 +461,23 @@ function readHTML(t, lang) {
 async function openMaterial(id) {
   const m = visibleItems('materials').find(x => x.id === id); if (!m) return;
   if (m.tekst) return openMaterialLight(m);
-  openModal(`<div class="pdfv">
+  openModal(`<div class="pdfv"><div class="pdfv__intro">
     <div class="pdfv__head"><div><span class="tag ${m.kind === 'Fletëpalosje' ? 'tag--hot' : ''}">${esc(m.kind || 'Dokument')}</span>
       <h2>${esc(m.title)}</h2>${m.about ? `<div class="meta"><span>${esc(m.about)}</span></div>` : ''}</div>
       ${canDl(m) && m.pdf ? `<button class="btn btn--primary" data-dl="${m.id}"><span>Shkarko PDF</span><i>⬇</i></button>` : ''}</div>
     ${shareBtns('materials',m)}
-    ${m.description ? `<div class="prose"><p>${esc(m.description)}</p></div>` : ''}
-    <div class="pdfv__tabs seg"><button class="on" data-pdftab="doc">📄 Dokumenti</button><button data-pdftab="txt">📝 Teksti${curLang() !== 'sq' ? ' (i përkthyer)' : ''}</button></div>
-    <p class="fine pdfv__hint">Prek faqen për ta zmadhuar (1× → 2× → 4×). Postera të mëdhenj A0/A1 shfaqen me cilësi të plotë kur zmadhon.</p>
-    <div class="pdfv__pages notranslate" translate="no" id="pdfPages"><div class="pdfv__load"><span></span>Duke hapur dokumentin…</div></div>
-    <div class="pdfv__text" id="pdfText" hidden><div class="pdfv__load"><span></span>Duke nxjerrë tekstin…</div></div></div>`, 'wide',['materials',m.id]);
-  const box = $('#pdfPages'), tbox = $('#pdfText');
-  $$('[data-pdftab]').forEach(b => b.onclick = () => {
-    $$('[data-pdftab]').forEach(x => x.classList.toggle('on', x === b));
-    const txt = b.dataset.pdftab === 'txt'; tbox.hidden = !txt; box.hidden = txt; $('.pdfv__hint').hidden = txt;
-  });
-  if (!m.pdf) { box.innerHTML = m.cover ? `<img src="${esc(m.cover)}" alt="">` : '<div class="empty">Dokumenti nuk është ngarkuar ende.</div>'; tbox.innerHTML = ''; return; }
+    ${m.description ? `<div class="prose"><p>${esc(m.description)}</p></div>` : ''}</div>
+    <div class="pdfv__pages" id="pdfPages"><div class="pdfv__load" role="status"><span></span>Duke hapur dokumentin…</div></div></div>`, 'wide',['materials',m.id]);
+  const box = $('#pdfPages');
+  if (!m.pdf) { box.innerHTML = m.cover ? `<img src="${esc(m.cover)}" alt="">` : '<div class="empty">Dokumenti nuk është ngarkuar ende.</div>'; return; }
+  const live = () => box.isConnected && modal.classList.contains('open'), at = docPage();
   try {
-    const doc = await pdfDoc(m.pdf);
-    // Teksti i PDF-së (Google e përkthen automatikisht në gjuhën e zgjedhur)
-    pdfText(doc).then(pages => {
-      if (!tbox.isConnected) return;
-      const has = pages.some(p => p.trim());
-      tbox.innerHTML = has ? (curLang() !== 'sq' ? '<p class="fine">Dokumenti origjinal është në shqip. Teksti më poshtë përkthehet automatikisht.</p>' : '')
-        + pages.map((p, i) => p.trim() ? `<section><small class="notranslate" translate="no">Faqja ${i + 1}</small>${paras(p)}</section>` : '').join('')
-        : '<div class="empty">Ky dokument nuk ka tekst të lexueshëm (është vetëm imazh).</div>';
-    }).catch(() => { tbox.innerHTML = '<div class="empty">Teksti nuk u nxorr dot.</div>'; });
-    if (curLang() !== 'sq') { const tb = $('[data-pdftab="txt"]'); if (tb) tb.click(); }
-    const baseW = Math.min(2400, Math.max(900, box.clientWidth * (devicePixelRatio || 1) * 1.25));
-    box.innerHTML = '';
-    for (let n = 1; n <= doc.numPages; n++) {
-      if (!$('#pdfPages')) return; // modali u mbyll
-      const wrap = document.createElement('div'); wrap.className = 'pdfv__page'; wrap.dataset.z = '1'; wrap.title = `Faqja ${n}`;
-      const c = await renderPage(doc, n, baseW); wrap.append(c);
-      wrap.oncontextmenu = e => { if (!canDl(m)) e.preventDefault(); };
-      // zmadhim me cilësi: rivizato faqen me rezolucion më të lartë
-      wrap.zoom = async () => {
-        const z = { 1: 2, 2: 4, 4: 1 }[wrap.dataset.z] || 1; wrap.dataset.z = z;
-        if (z > 1) {
-          const want = Math.min(6000, baseW * z * .75);
-          if ((wrap.firstChild.width || 0) < want - 10) { wrap.classList.add('busy'); try { wrap.firstChild.replaceWith(await renderPage(doc, n, want)); } catch {} wrap.classList.remove('busy'); }
-        }
-      };
-      box.append(wrap);
-    }
-  } catch (err) {
-    box.innerHTML = m.cover ? `<img src="${esc(m.cover)}" alt="">` : `<div class="empty">Dokumenti nuk u hap (${esc(err.message)}).</div>`;
+    const kit = await reader(); if (!live()) return;
+    leaveDoc = kit.open(box.parentElement, { title: m.title, src: async () => await fileBlob(m.pdf) || m.pdf, cover: m.cover, text: curLang() !== 'sq', menu: () => canDl(m), direct: !opener || opener === document.body, ...at });
+  } catch {
+    if (!live()) return;
+    box.innerHTML = '<div class="empty" role="alert"><p>Dokumenti nuk u hap. Kontrollo lidhjen me internetin.</p><button type="button" class="btn btn--primary btn--sm"><span>Provo sërish</span></button></div>';
+    box.querySelector('button').onclick = () => { linkPage = at.page; openMaterial(id); };
   }
 }
 
@@ -525,7 +496,8 @@ async function openMaterialLight(m) {
     <p class="fine pdfv__hint" hidden>Prek faqen për ta zmadhuar · prek sërish për ta kthyer.</p>
     <div class="pdfv__pages notranslate" translate="no" id="pdfPages" hidden></div>
     <div class="pdfv__text read" id="pdfText"><div class="pdfv__load"><span></span>Duke përgatitur tekstin…</div></div><div data-album="${esc(m.title)}" data-subject="poster" hidden></div></div>`, 'wide',['materials',m.id]);
-  const box = $('#pdfPages'), tbox = $('#pdfText');
+  const box = $('#pdfPages'), tbox = $('#pdfText'), at = docPage(), sheet = $('.modal__sheet');
+  sheet.tabIndex = -1; sheet.style.outline = 'none'; sheet.focus({ preventScroll: true });
   const all = await matData();
   const dataOf = x => all.find(y => y.id === x.tekst) || {};
   let d = dataOf(cur);
@@ -539,14 +511,20 @@ async function openMaterialLight(m) {
     const pages = dataOf(x).faqet || [];
     if (!pages.length) { box.innerHTML = x.cover ? `<img src="${esc(x.cover)}" alt="">` : '<div class="empty">Nuk ka pamje.</div>'; return; }
     box.innerHTML = pages.map((p, i) => `<div class="pdfv__page" data-z="1" title="Faqja ${i + 1}"><img src="${esc(p.s)}" data-big="${esc(p.l)}" alt="${esc(x.title)} — faqja ${i + 1}" decoding="async" ${i ? 'loading="lazy"' : ''}></div>`).join('');
+    const first = box.firstChild;
     $$('.pdfv__page', box).forEach(w => {
       if (!canDl(x)) w.oncontextmenu = e => e.preventDefault();
-      w.zoom = () => {
-        const z = w.dataset.z === '1' ? 2 : 1; w.dataset.z = z;
+      w.zoom = () => { w.dataset.z = w.dataset.z === '1' ? 2 : 1; if (w.dataset.z > 1) w.big(); };
+      w.big = () => {
         const im = w.querySelector('img');
-        if (z > 1 && im.dataset.big && !im.dataset.hi) { w.classList.add('busy'); const hi = new Image(); hi.onload = () => { im.src = hi.src; im.dataset.hi = 1; w.classList.remove('busy'); }; hi.onerror = () => w.classList.remove('busy'); hi.src = im.dataset.big; }
+        if (im.dataset.big && !im.dataset.hi && !w.classList.contains('busy')) { w.classList.add('busy'); const hi = new Image(); hi.onload = () => { im.src = hi.src; im.dataset.hi = 1; w.classList.remove('busy'); }; hi.onerror = () => w.classList.remove('busy'); hi.src = im.dataset.big; }
       };
     });
+    // Numëruesi i faqeve dhe zmadhimi; derisa të ngarkohet lexuesi, klikimi mbi faqe e zmadhon si më parë.
+    dropDoc();
+    reader().then(kit => {
+      if (first.isConnected && !box.hidden) { leaveDoc = kit.pamjet(box, { page: at.page, move: x === m ? at.move : null }); at.page = 0; }
+    }).catch(() => {});
   }
   const paint = () => {
     const code=curLang(), lang=code==='en'?'en':'sq';
@@ -580,22 +558,7 @@ async function openMaterialLight(m) {
   });
   detach.observe($('#modalBody'),{childList:true});
   if (d.tekst) paint(); else { tbox.innerHTML = '<div class="empty">Teksti nuk u gjet.</div>'; const t = $('[data-pdftab]:not([data-pdftab="txt"])'); if (t) t.click(); }
-}
-
-// Nxjerr tekstin e çdo faqeje, duke ruajtur rreshtat
-async function pdfText(doc) {
-  const out = [];
-  for (let n = 1; n <= doc.numPages; n++) {
-    const tc = await (await doc.getPage(n)).getTextContent();
-    let s = '', lastY = null;
-    for (const it of tc.items) {
-      const y = it.transform ? Math.round(it.transform[5]) : null;
-      if (lastY !== null && y !== null && Math.abs(y - lastY) > 2 && !s.endsWith('\n')) s += Math.abs(y - lastY) > (it.height || 10) * 1.8 ? '\n\n' : '\n';
-      s += it.str; if (it.hasEOL) s += '\n'; lastY = y;
-    }
-    out.push(s.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n'));
-  }
-  return out;
+  if (at.page) $$('[data-pdftab]').find(b => b.dataset.pdftab === m.id)?.click();
 }
 
 async function downloadMat(id) {
@@ -648,9 +611,10 @@ function figureDetail(f) {
   const matBtns = [...new Set([...(f.materials||[]),...(isNaum?['poster-shoqata-naum-veqilharxhi']:[])])].map(id => { const m = visibleItems('materials').find(x => x.id === id); return m ? `<button class="btn btn--ghost btn--sm" data-matview="${esc(m.id)}"><span>📖 ${id==='poster-shoqata-naum-veqilharxhi'?'Posteri i shoqatës':matSibs(m).length > 1 ? 'posterin & broshurën' : m.kind === 'Poster' ? 'posterin' : 'broshurën'}</span></button>` : ''; }).join('');
   const evBtns = isNaum ? `<button type="button" class="btn btn--primary btn--sm" data-open-evetari="book"><span>📖 Shfleto Ëvetarin (1844)</span><i>→</i></button><button type="button" class="btn btn--ghost btn--sm" data-open-evetari="preface"><span>📜 Parathënia e Naumit</span></button>` : '';
   const sourced=f.portraitSource&&/^https:\/\//.test(f.portraitSource)&&f.portrait===window.VK_DATA.figures.find(row=>row.id===f.id)?.portrait;
+  const credit=f.credit&&(isAdmin()||/copyright|creative commons|cc[\s-]by|licen[cs]|foto\s*:|photo\s*:|©/i.test(f.credit))?f.credit:'';
   const extras=(f.photos||[]).filter(ph=>(typeof ph==='string'?ph:ph.src)!==f.portrait&&!/^media\/(foto|mini)\//.test(typeof ph==='string'?ph:ph.src));
-  const extraPhotos = extras.length ? `<div class="figd__photos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:18px 0">${extras.map(ph => `<a href="${esc(typeof ph === 'string' ? ph : ph.src)}" target="_blank" rel="noopener" style="display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)"><img ${VKFoto.attrs(typeof ph === 'string' ? ph : ph.src, '(max-width:760px) 45vw, 220px')} alt="${esc((typeof ph === 'object' && ph.caption) || f.name)}" loading="lazy" decoding="async">${typeof ph === 'object' && ph.caption ? `<small style="display:block;padding:6px 8px;font-size:11.5px;color:var(--mute)">${esc(ph.caption)}</small>` : ''}</a>`).join('')}</div>` : '';
-  return `<div class="figd">${f.portrait ? `<img class="figd__img" decoding="async" ${VKFoto.attrs(f.portrait, '(max-width:760px) 150px, 320px', {soft:true})} alt="${esc(sourced?f.portraitCaption:f.name)}">` : ''}
+  const extraPhotos = extras.length ? `<div class="figd__photos">${extras.map(ph => VKFoto.open(typeof ph === 'string' ? ph : ph.src, `<img ${VKFoto.attrs(typeof ph === 'string' ? ph : ph.src, '(max-width:760px) 45vw, 220px')} alt="${esc((typeof ph === 'object' && ph.caption) || f.name)}" loading="lazy" decoding="async">${typeof ph === 'object' && ph.caption ? `<small>${esc(ph.caption)}</small>` : ''}`, {caption:(typeof ph === 'object' && ph.caption) || f.name})).join('')}</div>` : '';
+  return `<div class="figd">${f.portrait ? VKFoto.open(f.portrait, `<img class="figd__img" decoding="async" ${VKFoto.attrs(f.portrait, '(max-width:760px) 150px, 320px', {soft:true})} alt="${esc(sourced?f.portraitCaption:f.name)}">`, sourced?{caption:f.portraitCaption,link:f.portraitSource}:{caption:f.name,credit}) : ''}
     <div><span class="tag" data-bind="category">${esc(f.category || '')}</span>
     <h2 translate="no" data-bind="name">${esc(f.name)}</h2>
     <div class="meta"><span>${esc(f.activeYears?f.activeYears+(f.died?' · Vdiq më '+f.died:''):[f.born,f.died].filter(Boolean).join(' – '))}</span>${f.role ? `<span><span data-bind="role">${esc(f.role)}</span></span>` : ''}</div>
@@ -659,7 +623,7 @@ function figureDetail(f) {
     <div class="prose" data-bind="bio">${paras(f.bio || f.short)}</div>
     <div data-album="${esc(f.name)}" data-subject="figure" hidden></div>
     ${extraPhotos}
-    ${f.credit&&(isAdmin()||/copyright|creative commons|cc[\s-]by|licen[cs]|foto\s*:|photo\s*:|©/i.test(f.credit))?'<details class="figure-credit"'+(isAdmin()?' open':'')+'><summary>Kreditë</summary>'+esc(f.credit)+'</details>':''}
+    ${credit?'<details class="figure-credit"'+(isAdmin()?' open':'')+'><summary>Kreditë</summary>'+esc(credit)+'</details>':''}
     ${isAdmin()&&f.sources?.length?`<div class="reference-list"><strong>Burime</strong>${f.sources.filter(x=>/^https:\/\//i.test(x.url)).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)} ↗</a>`).join('')}</div>`:''}
 
     ${f.legacy ? `<div class="figd__legacy"><b>Trashëgimia</b><p data-bind="legacy">${esc(f.legacy)}</p></div>` : ''}
@@ -712,7 +676,7 @@ const bookDetail = b => {
   const ev = isEvetari(b);
   const href = b.link || (ev ? 'materiale/libra/evetari-1844.pdf' : '');
   return `<div class="bookd">
-    <img ${coverAttrs(b, '(max-width:760px) 60vw, 320px')} alt="" style="border-radius:4px 12px 12px 4px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6);aspect-ratio:2/3;object-fit:cover;width:100%;height:auto">
+    ${VKFoto.open(bookCoverOf(b), `<img ${coverAttrs(b, '(max-width:760px) 60vw, 320px')} alt="" style="border-radius:4px 12px 12px 4px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6);aspect-ratio:2/3;object-fit:cover;width:100%;height:auto">`, {caption:[b.title,b.author,b.year].filter(Boolean).join(' · ')})}
     <div><div class="meta"><span data-bind="author">${esc(b.author)}</span>${b.year ? `<span>· ${esc(b.year)}</span>` : ''}</div><h2 style="margin-top:8px" data-bind="title">${esc(b.title)}</h2><div class="prose" data-bind="description">${paras(b.description)}</div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       ${ev ? `<button type="button" class="btn btn--primary" data-open-evetari="book"><span>📖 Shfleto si libër real</span><i>→</i></button><button type="button" class="btn btn--ghost" data-open-evetari="preface"><span>📜 Parathënia</span></button>` : ''}
@@ -1655,59 +1619,47 @@ document.addEventListener('click', e => {
 sysLight.addEventListener?.('change', () => { if (themePref === 'auto') setTheme('auto'); });
 setTheme(themePref);
 
+/* Kërkimi: indeksi dhe pamja janë te kerko.js. Skedarët (#search[data-skedare]) merren në hapjen e parë ose kur butoni po preket. */
 const search = $('#search');
-function openSearch() {
+let kerko, searchFrom;
+const siteRoot = new URL('.', document.baseURI); // adresa ndryshon kur hapet një dritare
+const loadSearch = () => kerko ||= Promise.allSettled(search.dataset.skedare.split(' ').map(src => new Promise((done, fail) => {
+  const s = document.createElement('script'); s.src = new URL(src, siteRoot).href; s.async = false; s.onload = done; s.onerror = () => { s.remove(); fail(Error(src)); }; document.head.append(s);
+}))).then(() => { if (window.VKKerko) return window.VKKerko; kerko = null; throw Error('kerko.js'); });
+function openSearch(query) {
   const input = $('#searchInput');
+  if (typeof query === 'string') input.value = query;
+  if (search.classList.contains('open')) { input.focus(); input.select(); return; }
+  searchFrom = document.activeElement;
   search.classList.add('open');
   search.setAttribute('aria-hidden', 'false');
   document.body.classList.add('lock');
-  runSearch(input.value);
-  setTimeout(() => { if (search.classList.contains('open')) input.focus(); }, 50);
+  input.focus({ preventScroll: true }); input.select();
+  loadSearch().then(K => K.open()).catch(() => { $('#searchResults').textContent = 'Kërkimi nuk u ngarkua. Kontrollo lidhjen dhe provo sërish.'; });
 }
-function closeSearch() { if (!search.classList.contains('open')) return; search.classList.remove('open'); search.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock'); }
+function closeSearch() {
+  if (!search.classList.contains('open')) return;
+  search.classList.remove('open');
+  document.body.classList.toggle('lock', !!$('.modal.open,.viewer.open,.cinema.open,.rbook.open,.menu.open'));
+  // Fokusi kthehet pasi hiqet "lock": butoni i kërkimit është i fshehur deri atëherë.
+  if (search.contains(document.activeElement)) {
+    (searchFrom?.isConnected && searchFrom !== document.body ? searchFrom : $('#searchBtn')).focus({ preventScroll: true });
+    if (search.contains(document.activeElement)) document.activeElement.blur();
+  }
+  search.setAttribute('aria-hidden', 'true');
+  window.VKKerko?.closed();
+}
 $('#searchBtn').addEventListener('click', openSearch);
+for (const type of ['pointerenter', 'touchstart', 'focus']) $('#searchBtn').addEventListener(type, () => loadSearch().catch(() => {}), { once: true, passive: true });
 search.addEventListener('click', e => { if (e.target.closest('[data-close-search]') || e.target === search) closeSearch(); });
 addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); } });
-const searchText = value => String(value ?? '').toLowerCase().replace(/ë/g, 'e').replace(/ç/g, 'c');
-function runSearch(q) {
-  q = searchText(q.trim());
-  const rawPool = [
-    ...(visibleItems('books').some(isEvetari)?[['Parathënie', 'Fare i ri (1845) — Për djemtë e rinj shqiptarë!', 'Naum Panajot Veqilharxhi · Bredhasi', () => openRealBook('preface')]]:[]),
-    ...(window.VKDaily?.search()||[]),
-    ...(window.VKMusic?.search()||[]),
-    ...(window.VKDiscover?.search()||[]),
-    ...(window.vkSearchPool?.() || []),
-    ...visibleItems('news').map(x => ['Lajm', x.title, x.summary, () => openNews(x.id)]),
-    ...visibleItems('articles').map(x => ['Artikull', x.title, x.excerpt, () => openArticle(x.id)]),
-    ...visibleItems('books').map(x => ['Libër', x.title, x.author, () => openBook(x.id)]),
-    ...visibleItems('media').map(x => [x.type === 'video' ? 'Video' : 'Foto', x.title, x.caption, () => openMedia(x.id)]),
-    ...(isAdmin() ? allThreads() : allThreads().filter(x => x._src === 'user' || !isSampleItem(x, 'forum'))).map(x => [{ forum: 'Forum', pyetje: 'Pyetje', debat: 'Debat', thirrje: 'Thirrje' }[x.type], x.title, x.body, () => openThread(x.id)]),
-    ...visibleItems('investments').map(x => ['Investim', x.title, x.description, () => { location.hash = 'investime'; }]),
-    ...visibleItems('promos').map(x => ['Promovim', x.name, x.description, () => { location.hash = 'promovim'; }]),
-    ...visibleItems('churches').map(x => ['Kishë', x.name, x.short, () => openChurch(x.id)]),
-    ...visibleItems('materials').map(x => [x.kind || 'Dokument', x.title, x.about, () => openMaterial(x.id)]),
-    ...visibleItems('figures').map(x => ['Figurë', x.name, x.short, () => openFigure(x.id)])
-  ];
-  const res = (q ? rawPool.filter(p => searchText([p[1], p[2]].join(' ')).includes(q)) : rawPool).slice(0, 35);
-  const box = $('#searchResults'); box.innerHTML = '';
-  res.forEach(([k, t, d, fn]) => {
-    const el = document.createElement('div'); el.className = 'sres';
-    el.innerHTML = `<div><small>${esc(k)}</small><b>${esc(t)}</b><span class="fine">${esc(String(d || '').slice(0, 90))}</span></div>`;
-    el.onclick = () => { closeSearch(); fn(); }; box.append(el);
-  });
-  if (!res.length) box.innerHTML = '<div class="empty">Asnjë rezultat.</div>';
+// /?kerko=fjala hap kërkimin. Adresa pastrohet para se ta lexojë kthimi.js: Back e mbyll kërkimin dhe nuk e rihap.
+const wanted = window.VKAdresa.params().get('kerko');
+if (wanted !== null) {
+  const url = new URL(location.href); url.searchParams.delete('kerko');
+  history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+  addEventListener('vk-ready', () => openSearch(wanted), { once: true });
 }
-let searchFrame=0;
-function syncSearch(){
-  if(searchFrame||!search.classList.contains('open'))return;
-  searchFrame=requestAnimationFrame(()=>{
-    searchFrame=0;
-    if(search.classList.contains('open'))runSearch($('#searchInput').value);
-  });
-}
-$('#searchInput').addEventListener('input',syncSearch);
-window.addEventListener('vk-archive',syncSearch);
-window.addEventListener('vk-content',syncSearch);
 
 /* ---------- Gjuhët: përkthim automatik nga shqipja ---------- */
 const curLang = window.VKLanguage.current;
@@ -1783,7 +1735,8 @@ window.VK = {
   sectionStatus,
   get DB() { return DB; }, set DB(v) { DB = v; },
   get USER() { return USER; },
-  readItem(col,id){ ({daily:window.VKDaily?.open,music:window.VKMusic?.open,news:openNews,media:openMedia,figures:openFigure,materials:openMaterial,books:openBook,articles:openArticle})[col]?.(id); },
+  readItem(col,id){ ({daily:window.VKDaily?.open,music:window.VKMusic?.open,news:openNews,media:openMedia,figures:openFigure,materials:openMaterial,books:openBook,articles:openArticle,churches:openChurch,forum:openThread})[col]?.(id); },
+  studyFiles, threads: () => isAdmin() ? allThreads() : allThreads().filter(x => x._src === 'user' || !isSampleItem(x, 'forum')),
   renderCollection(key) {
     ({artikuj:renderArticles,kishat:renderChurches,materiale:renderMaterials,biblioteka:renderBooks,figurat:renderFigures,forumi:renderForum,investime:renderInvest,promovim:renderPromo})[key]?.();
     observe();

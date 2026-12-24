@@ -308,6 +308,7 @@
           gjere:{type:'image', url:url('assets/atlas/reliev-12-1536.webp'), coordinates:T.wide}, afer:{type:'image', url:url('assets/atlas/reliev-14.webp'), coordinates:T.near}, vijat:{type:'geojson', data:T.data}},
         layers:[{id:'toka', type:'background', paint:{'background-color':dark() ? '#13211f' : '#dfe6d6'}}, {id:'gjere', type:'raster', source:'gjere', paint:tone()}, {id:'afer', type:'raster', source:'afer', paint:tone()},
           {id:'liqenet', type:'fill', source:'vijat', filter:['==', ['get', 'kind'], 'liqen'], paint:{'fill-color':'#5fa3b8', 'fill-opacity':.85}},
+          {id:'ndertesat', type:'fill', source:'vijat', minzoom:13, filter:['==', ['get', 'kind'], 'ndërtesë'], paint:{'fill-color':'#f0dcc0', 'fill-opacity':['interpolate', ['linear'], ['zoom'], 13, .25, 15, .62], 'fill-outline-color':'#8a6a48'}},
           line('ujerat', 'ujë', '#6fb2c6', ['interpolate', ['linear'], ['zoom'], 12, .8, 16, 3]), line('shtigjet', 'shteg', '#f3e6c4', ['interpolate', ['linear'], ['zoom'], 13, .5, 16, 1.6], {'line-dasharray':[2, 2], 'line-opacity':.7}),
           line('rruget', 'rrugë', '#fff6df', ['interpolate', ['linear'], ['zoom'], 12, .6, 16, 3.4], {'line-opacity':.82})],
         terrain:{source:'kuotat', exaggeration:1.25}}

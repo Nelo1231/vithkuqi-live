@@ -97,6 +97,7 @@
    active('.leaflet-popup',e=>click('.leaflet-popup-close-button',e),out);
    active('#vkTour',e=>click('[data-do="close"]',e),out);
    active('#vkTour .tour-shade:not([hidden])',e=>click(e.querySelector('.tour-record:not([hidden])')?'[data-do="dismiss"]':'[data-do="return"]',e),out);
+   active('.vk-galeri.vk-hapur',e=>click('.pswp__button--close',e),out);
    active('dialog[open]',e=>{if(typeof e.requestClose==='function')e.requestClose();else e.close();},out);
    return out;
  }

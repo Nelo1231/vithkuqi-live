@@ -165,8 +165,8 @@ function dress(html, meta, home) {
     const name = value && decodeURIComponent(value), to = key === 'faqja' ? A.PAGES[name] : key ? A.PLACES[name] : file === 'index' ? '' : file;
     return to === undefined ? whole : `href="/${to}${hash}"`;
   });
-  // Nën /figurat/… lidhjet relative duhen lexuar nga rrënja e faqes.
-  if (meta.path !== '/') page = page.replace("base-uri 'none'", "base-uri 'self'").replace(/<head>/, '<head>\n<base href="/">');
+  // Lidhjet relative lexohen gjithmonë nga rrënja: edhe kur vizitori nis nga kreu, një dritare e bën adresën /figurat/….
+  page = page.replace("base-uri 'none'", "base-uri 'self'").replace(/<head>/, '<head>\n<base href="/">');
   return page;
 }
 export async function notFound(request, env) {

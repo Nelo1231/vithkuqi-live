@@ -256,11 +256,12 @@
    }
    q.oninput=draw;draw();
  }
+ // Për kerko.js: [lloji, titulli, teksti, hapja ose null, id, adresa, fotoja].
  function search(){
-   return [...listed('words').map(o=>['Fjalori',o.title,o.body,()=>location.href=VKAdresa.href('index.html?faqja=fjalori&q='+encode(o.title))]),
-     ...listed('museum').map(o=>['Muzeu',o.title,[o.inventoryNo,o.year,o.exhibition,o.body].filter(Boolean).join(' · '),()=>show({col:'museum',o})]),
-     ...listed('diaspora').map(o=>['Diaspora',o.title,o.city,()=>location.href=VKAdresa.href('index.html?faqja=diaspora&id='+encode(o.id))]),
-     ...(available()?placeData():[]).map(n=>['Vendi',n,'Harta dhe arkivi',()=>location.href=VKAdresa.href(placeURL(n))])];
+   const page=(id,query)=>VKAdresa.href('index.html?faqja='+id+'&'+query);
+   return [...listed('words').map(o=>['Fjalori',o.title,o.body,null,o.id,page('fjalori','q='+encode(o.title))]),
+     ...listed('museum').map(o=>['Muzeu',o.title,[o.inventoryNo,o.year,o.exhibition,o.body].filter(Boolean).join(' · '),()=>show({col:'museum',o}),o.id,page('muzeu','q='+encode(o.title)),safe(o.image)&&o.image]),
+     ...listed('diaspora').map(o=>['Diaspora',o.title,[o.city,o.country,o.year,o.body].filter(Boolean).join(' · '),null,o.id,page('diaspora','id='+encode(o.id))])];
  }
  window.VKDiscover={items,places:placeData,search,show,available,labelData,label};
  function render(){

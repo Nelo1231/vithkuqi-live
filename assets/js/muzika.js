@@ -112,7 +112,7 @@
     toggle.focus({preventScroll:true});
   }
   function search(){
-    return records().filter(playable).map(p=>['Muzikë',p.title,[byline(p),p.description].filter(Boolean).join(' · '),()=>open(p.id)]);
+    return records().filter(playable).map(p=>['Muzikë',p.title,[byline(p),p.description].filter(Boolean).join(' · '),()=>open(p.id),p.id]);
   }
   let query='',more=false;
   function results(){

@@ -120,7 +120,7 @@
     document.querySelector('#modal .modal__close')?.focus({preventScroll:true});
   }
   function search(){
-    return rows().filter(p=>admin()||!coming(p)).map(p=>[p.kind||'Lajm',p.title,p.body,()=>open(p.id)]);
+    return rows().filter(p=>admin()||!coming(p)).map(p=>[p.kind||'Lajm',p.title,p.body,()=>open(p.id),p.id]);
   }
   function card(p){
     const esc=window.VK.esc, id=esc(p.id);

@@ -21,17 +21,29 @@
     const fit = [...r[3]].sort((a, b) => a - b).find(w => w >= width);
     return fit ? file(r, fit) : r[3].includes(r[0]) ? file(r, r[0]) : src;
   }
+  // Të gjitha kopjet e një fotoje, me origjinalin si më të madhen.
+  function set(src) {
+    const r = row(src);
+    if (!r || !r[2]) return '';
+    const all = r[3].map(n => `${file(r, n)} ${n}w`);
+    if (!r[3].includes(r[0])) all.push(`${encodeURI(src)} ${r[0]}w`);
+    return all.join(', ');
+  }
   // Tiparet e një <img>. Me {soft:true} vendoset pamja e turbullt, për foto të mëdha.
   function attrs(src, sizes, {soft = false} = {}) {
     const r = row(src);
     if (!r) return `src="${esc(src)}"`;
-    const [w, h, key, widths] = r, set = key ? widths.map(n => `${file(r, n)} ${n}w`) : [];
-    if (key && !widths.includes(w)) set.push(`${encodeURI(src)} ${w}w`);
-    const view = soft && blur(src);
-    return `src="${esc(key ? best(src, 700) : src)}"` + (set.length ? ` srcset="${esc(set.join(', '))}" sizes="${esc(sizes)}"` : '') + ` width="${w}" height="${h}"` +
+    const [w, h, key] = r, all = set(src), view = soft && blur(src);
+    return `src="${esc(key ? best(src, 700) : src)}"` + (all ? ` srcset="${esc(all)}" sizes="${esc(sizes)}"` : '') + ` width="${w}" height="${h}"` +
       (view ? ` data-soft style="background-image:url(${view})"` : '');
   }
-  window.VKFoto = {attrs, best, blur, size:src => row(src)?.slice(0, 2) || null};
+  // Një foto që hapet në ekran të plotë (galeri.js). Pamjet e vizatuara dhe videot kthehen siç janë.
+  function open(src, html, {caption = '', credit = '', link = ''} = {}) {
+    if (/^data:/.test(src || '') || !/\.(?:webp|jpe?g|png|avif)(?:[?#]|$)/i.test(src || '')) return html;
+    const data = Object.entries({galeri:src, mbishkrim:caption, kredi:credit, burim:link}).filter(([, v]) => v).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('');
+    return `<button type="button" class="foto-hap"${data} aria-label="Zmadho foton${caption ? ': ' + esc(caption) : ''}">${html}</button>`;
+  }
+  window.VKFoto = {attrs, best, blur, set, open, size:src => row(src)?.slice(0, 2) || null};
   // Kur fotoja vjen, pamja e turbullt hiqet, që të mos duket pas një fotoje me anë të zbrazëta.
   document.addEventListener('load', e => { const el = e.target; if (el.matches?.('img[data-soft]')) { el.style.backgroundImage = ''; delete el.dataset.soft; } }, true);
 })();

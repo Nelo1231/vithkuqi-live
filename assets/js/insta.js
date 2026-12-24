@@ -382,16 +382,14 @@
   }, true);
 
   /* ---------- Lojtësi & Galeria Fullscreen e Web-it (#cinema) ---------- */
-  const cin = { open: false, pool: [], postIdx: 0, slideIdx: 0, zoomed: false, wired: false };
+  const cin = { open: false, pool: [], postIdx: 0, slideIdx: 0, wired: false };
 
   function stopCinemaMedia() {
     const v = $('#cinemaView');
     if (v) {
       $$('video', v).forEach(vd => { try { vd.pause(); vd.removeAttribute('src'); vd.load(); } catch {} });
       v.innerHTML = '';
-      v.classList.remove('zoomed');
     }
-    cin.zoomed = false;
   }
 
   let underlying=null;
@@ -505,11 +503,16 @@
     renderCinema();
   }
 
-  function toggleCinemaZoom() {
-    const view = $('#cinemaView');
-    if (!view || !view.querySelector('.cinema__img')) return;
-    cin.zoomed = !cin.zoomed;
-    view.classList.toggle('zoomed', cin.zoomed);
+  // Zmadhimi hapet te galeria (galeri.js). Kinemaja mban videot, tekstin, veglat dhe adresën, dhe ndjek foton që shihet.
+  function zoomCinema(at = true) {
+    const post = cin.pool[cin.postIdx], img = () => $('#cinemaView .cinema__img');
+    const rows = (cin.album || slidesOf(post)).map((s, i) => ({ s, i })).filter(({ s }) => s.t !== 'vid' && s.s);
+    const start = rows.findIndex(r => r.i === cin.slideIdx);
+    if (start < 0) return;
+    window.VKGaleri?.open(rows.map(({ s }) => {
+      const p = s.post || post;
+      return { src: s.s, srcset: '', thumb: img, caption: [s.version, s.caption || p.title].filter(Boolean).join(' · '), credit: isAdmin() ? p.citimi : publicCredit(p) };
+    }), start, { trigger: $('#cinemaZoomBtn'), zoom: at, onChange: n => { cin.slideIdx = rows[n].i; renderCinema(); } });
   }
 
   function wireCinema() {
@@ -519,7 +522,7 @@
     $('#cinemaClose').onclick = closeCinema;
     $('#cinemaPrev').onclick = () => stepCinema(-1);
     $('#cinemaNext').onclick = () => stepCinema(1);
-    $('#cinemaZoomBtn').onclick = toggleCinemaZoom;
+    $('#cinemaZoomBtn').onclick = () => zoomCinema();
     $('#cinemaTextBtn').onclick = () => { const d = $('#cinemaDrawer'); d.hidden = !d.hidden; };
     $('#cinemaDrawerClose').onclick = () => { $('#cinemaDrawer').hidden = true; };
     $('#cinemaFsBtn').onclick = () => {
@@ -531,31 +534,23 @@
       if (b) { cin.slideIdx = +b.dataset.cinslide; renderCinema(); }
     });
 
-    // Klikim / tërheqje në foto të zmadhuar + swipe në celular
+    // Prekja ose dy gishtat mbi foto e zmadhojnë; tërheqja anash kalon te fotoja tjetër
     let drag = null;
     view.addEventListener('pointerdown', e => {
-      if (e.target.closest('video,iframe,button')) return;
-      drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, sl: view.scrollLeft, st: view.scrollTop, moved: false };
+      if (e.button || e.target.closest('video,iframe,button')) return;
+      if (drag && e.pointerType === 'touch' && !e.isPrimary) {
+        const mid = { x: (drag.x0 + e.clientX) / 2, y: (drag.y0 + e.clientY) / 2 };
+        drag = null; zoomCinema(mid); return;
+      }
+      drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, photo: e.target.classList.contains('cinema__img') };
       try { view.setPointerCapture(e.pointerId); } catch {}
     });
-    view.addEventListener('pointermove', e => {
-      if (!drag || e.pointerId !== drag.id) return;
-      const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
-      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) drag.moved = true;
-      if (cin.zoomed) {
-        view.scrollLeft = drag.sl - dx;
-        view.scrollTop = drag.st - dy;
-      }
-    });
+    view.addEventListener('pointercancel', () => { drag = null; });
     view.addEventListener('pointerup', e => {
       if (!drag || e.pointerId !== drag.id) return;
-      const d = drag; drag = null;
-      const dx = e.clientX - d.x0;
-      if (!cin.zoomed && Math.abs(dx) > 48) {
-        stepCinema(dx < 0 ? 1 : -1);
-      } else if (!d.moved && e.target.classList.contains('cinema__img')) {
-        toggleCinemaZoom();
-      }
+      const d = drag, dx = e.clientX - d.x0; drag = null;
+      if (Math.abs(dx) > 48) stepCinema(dx < 0 ? 1 : -1);
+      else if (d.photo && Math.hypot(dx, e.clientY - d.y0) < 8 && !document.querySelector('.vk-dl')) zoomCinema({ x: e.clientX, y: e.clientY });
     });
 
     addEventListener('keydown', e => {

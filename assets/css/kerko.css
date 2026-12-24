@@ -1,0 +1,53 @@
+/* Kërkimi dhe "Të lidhura" (kerko.js) */
+.search{--kerko-gjere:900px;background:color-mix(in srgb,var(--bg) 93%,transparent);overscroll-behavior:contain;scrollbar-gutter:stable}
+.search__box{position:sticky;top:0;z-index:2;max-width:var(--kerko-gjere);margin:clamp(6px,3vh,34px) auto 14px;padding:6px 8px 6px 20px;display:flex;gap:10px;align-items:center;border-radius:28px}
+.search__box input{flex:1;min-width:0;font:500 clamp(19px,3vw,32px)/1.3 var(--serif);padding:10px 0;border:0;border-radius:0;background:none;box-shadow:none!important;outline:none!important;appearance:none;-webkit-appearance:none}
+.search__box input::-webkit-search-cancel-button{display:none}
+.search__box input::selection{background:var(--ember);color:var(--bg)}
+.search__box input::placeholder{color:var(--mute);opacity:1}
+.search__box:has(input:focus-visible){border-color:var(--ember)!important;box-shadow:0 0 0 1px var(--ember)}
+.search__box .iconbtn{flex:none;width:44px;height:44px}
+.search__results,.kerko__llojet,.kerko__gjendja{max-width:var(--kerko-gjere);margin-inline:auto}
+.search__results{display:block}
+.kerko__llojet{display:flex;flex-wrap:wrap;gap:8px;margin-block:0 12px}
+.search .chip{display:inline-flex;align-items:center;gap:7px;min-height:44px}
+.search .chip small{font-size:.82em;font-variant-numeric:tabular-nums;opacity:.86}
+.kerko__gjendja{min-height:1.6em;margin-bottom:12px;color:var(--mute);font-size:14px}
+.kerko__lista{display:grid;gap:8px;list-style:none}
+.sres{display:flex;gap:14px;align-items:center;min-height:76px;padding:9px 14px 9px 10px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--text);transition:border-color .2s,translate .3s var(--ease)}
+.sres:hover{border-color:var(--ember);translate:4px 0}
+.search .sres:focus-visible{outline:2px solid var(--ember);outline-offset:2px;border-color:transparent}
+.kerko__foto{flex:none;display:grid;place-items:center;width:56px;height:56px;overflow:hidden;border-radius:12px;background:var(--bg3);color:var(--mute)}
+.kerko__foto img{width:100%;height:100%;object-fit:cover}
+.kerko__foto svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.kerko__tekst{min-width:0;display:grid;gap:1px}
+.kerko__tekst small,.lidhur small{color:var(--mute);font-weight:700;font-size:12px;letter-spacing:.02em}
+.kerko__tekst b{font:600 18px/1.3 var(--serif);overflow-wrap:anywhere}
+.kerko__tekst .fine{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--mute);font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.sres mark{background:color-mix(in srgb,var(--ember) 24%,transparent);color:var(--text);border-radius:4px;padding-inline:1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.kerko__me{display:flex;align-items:center;justify-content:center;min-height:46px;margin:16px auto 0;padding:0 24px;border:1px solid var(--line2);border-radius:42px;font-weight:700;color:var(--text)}
+.kerko__me:hover{border-color:var(--ember)}
+.kerko__ndihme{padding:26px 0}
+.kerko__ndihme p{margin-bottom:14px;font-size:17px}
+/* Enter te fusha hap rezultatin e parë: shenja del vetëm me tastierë kompjuteri. */
+@media(hover:hover) and (pointer:fine){
+ .search:has(#searchInput:focus:not(:placeholder-shown)) .kerko__lista>li:first-child .sres::after{content:'↵';margin-left:auto;padding-left:10px;color:var(--mute);font-size:18px}
+}
+@media(max-width:600px){
+ .search{padding-inline:14px}
+ .kerko__llojet{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding-inline:14px;scrollbar-width:none}
+ .kerko__llojet::-webkit-scrollbar{display:none}
+ .kerko__ndihme .kerko__llojet{flex-wrap:wrap;overflow:visible}
+ .search .chip{flex:none}
+}
+.lidhur{margin-top:34px;padding-top:20px;border-top:1px solid var(--line2);clear:both}
+.modal .lidhur h3{margin:0 0 12px;font:600 22px/1.2 var(--serif)}
+.lidhur ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;list-style:none}
+.lidhur a{display:flex;align-items:center;gap:12px;height:100%;min-height:72px;padding:9px 14px 9px 9px;border:1px solid var(--line);border-radius:16px;color:var(--text);transition:border-color .2s}
+.lidhur a:hover{border-color:var(--ember)}
+.lidhur a:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.lidhur a>span:last-child{min-width:0;display:grid}
+.lidhur b{font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.lidhur .kerko__foto{width:52px;height:52px}
+@media(prefers-reduced-motion:no-preference){.lidhur{animation:kerkoShfaq .35s both}@keyframes kerkoShfaq{from{opacity:0}}}
+@media(prefers-reduced-motion:reduce){.sres:hover{translate:none}}

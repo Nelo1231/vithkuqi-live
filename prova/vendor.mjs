@@ -7,7 +7,9 @@ import {gzipSync} from 'node:zlib';
 import esbuild from 'esbuild';
 
 const here = dirname(fileURLToPath(import.meta.url)), out = resolve(here, '../assets/vendor'); mkdirSync(out, {recursive:true});
-const pkg = name => JSON.parse(readFileSync(join(here, 'node_modules', name, 'package.json'), 'utf8'));
+// Te klonet e pjesshme (git worktree) node_modules gjendet më lart, si në kërkimin e vetë Node-it.
+const find = dir => existsSync(join(dir, 'node_modules/esbuild')) ? join(dir, 'node_modules') : find(dirname(dir)), modules = find(here);
+const pkg = name => JSON.parse(readFileSync(join(modules, name, 'package.json'), 'utf8'));
 // emri → [hyrja, paketat e përfshira]
 export const LIBS = {
   thumbhash:["export {thumbHashToDataURL as url} from 'thumbhash'", ['thumbhash'], 'VKThumbHash'],
@@ -37,6 +39,22 @@ for (const [name, [entry, packages, globalName, plugins = []]] of Object.entries
     const css = file.path.endsWith('.css'), path = join(out, name + (css ? '.css' : '.js')), text = css ? file.text : file.text.replace(/^((?:\/\*!.*?\*\/\s*)?)(?:"use strict";)?var /, `$1"use strict";var `);
     writeFileSync(path, text); rows.push([name + (css ? '.css' : '.js'), text.length, gzipSync(text).length]);
   }
-  for (const p of packages) for (const file of ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'license']) { const from = join(here, 'node_modules', p, file); if (existsSync(from)) { copyFileSync(from, join(out, p.replace(/[@/]/g, '_').replace(/^_/, '') + '.LICENSE.txt')); break; } }
+  for (const p of packages) for (const file of ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'license']) { const from = join(modules, p, file); if (existsSync(from)) { copyFileSync(from, join(out, p.replace(/[@/]/g, '_').replace(/^_/, '') + '.LICENSE.txt')); break; } }
+}
+// pdf.js është modul më vete: hapet me import() vetëm kur lexohet një PDF. Ndërtimi "legacy" punon edhe në telefona më të vjetër.
+// Nga dosja wasm merret vetëm jbig2 (skanimet CCITT/JBIG2 të librave); kopja pa wasm përdoret kur shfletuesi e ndalon wasm-in.
+if (!only || only === 'pdf') {
+  const from = join(modules, 'pdfjs-dist'), to = join(out, 'pdf'), head = `/*! ${licence(['pdfjs-dist'])} */\n`; mkdirSync(to, {recursive:true});
+  const slim = {name:'pa-global', setup(b) { b.onLoad({filter:/pdfjs-dist[\\/]legacy[\\/]build[\\/]pdf\.mjs$/}, ({path}) => {
+    // Pa objektin e përbashkët globalThis.pdfjsLib, esbuild heq redaktuesin e shënimeve dhe formularët që nuk përdoren këtu.
+    const text = readFileSync(path, 'utf8'), at = text.lastIndexOf('globalThis.pdfjsLib = {'); if (at < 0) throw Error('pdf.js ndryshoi: kontrollo globalThis.pdfjsLib');
+    return {contents:text.slice(0, at) + text.slice(text.indexOf('};', at) + 2), loader:'js'}; }); }};
+  const main = await esbuild.build({stdin:{contents:"export {getDocument, GlobalWorkerOptions, TextLayer} from 'pdfjs-dist/legacy/build/pdf.mjs'", resolveDir:here}, bundle:true, minify:true, format:'esm', target:'es2022',
+    charset:'utf8', legalComments:'none', treeShaking:true, write:false, plugins:[slim]});
+  const bare = path => readFileSync(join(from, path), 'utf8').replace(/\n\/\/# sourceMappingURL=.*\s*$/, '\n');
+  for (const [name, text] of [['pdf.js', head + main.outputFiles[0].text], ['pdf.worker.js', bare('legacy/build/pdf.worker.min.mjs')], ['jbig2_nowasm_fallback.js', bare('wasm/jbig2_nowasm_fallback.js')]]) {
+    writeFileSync(join(to, name), text); rows.push(['pdf/' + name, text.length, gzipSync(text).length]);
+  }
+  for (const [file, name] of [['wasm/jbig2.wasm', 'jbig2.wasm'], ['LICENSE', 'pdfjs-dist.LICENSE.txt'], ['wasm/LICENSE_JBIG2', 'jbig2.LICENSE.txt'], ['wasm/LICENSE_PDFJS_JBIG2', 'pdfjs-jbig2.LICENSE.txt']]) copyFileSync(join(from, file), join(to, name));
 }
 console.table(rows.map(([file, raw, gz]) => ({file, KB:Math.round(raw / 1024), gzip:+(gz / 1024).toFixed(1)})));

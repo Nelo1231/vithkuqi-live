@@ -77,6 +77,33 @@ export async function movie(request, assets, file, bucket) {
   });
   return new Response(body,{status,headers});
 }
+// Lexuesi i PDF-ve kërkon vetëm copat që shfaq, por pdf.js e bën këtë vetëm kur sheh "Accept-Ranges".
+// Kur "assets" e kthen skedarin të plotë edhe për një kërkesë me Range, copa nxirret këtu.
+export function pieces(request,reply){
+  const size=Number(reply.headers.get('Content-Length'));
+  if(![200,206].includes(reply.status)||!size||reply.headers.has('Content-Encoding'))return reply;
+  const headers=new Headers(reply.headers);headers.set('Accept-Ranges','bytes');
+  const range=/^bytes=(\d+)-(\d*)$/i.exec((request.headers.get('Range')||'').trim()),same=request.headers.get('If-Range');
+  if(reply.status===206||!range||!reply.body||same&&same!==reply.headers.get('ETag'))return new Response(reply.body,{status:reply.status,headers});
+  const start=Number(range[1]),end=Math.min(size-1,range[2]?Number(range[2]):size-1);
+  if(start>end){reply.body.cancel();return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}})}
+  headers.set('Content-Range','bytes '+start+'-'+end+'/'+size);headers.set('Content-Length',String(end-start+1));
+  const reader=reply.body.getReader();let position=0;
+  return new Response(new ReadableStream({
+    async pull(controller){
+      for(;;){
+        const {done,value}=await reader.read();
+        if(done)return controller.close();
+        const from=position,data=value.subarray(Math.max(0,start-from),Math.max(0,end+1-from));
+        position+=value.length;
+        if(data.length)controller.enqueue(data);
+        if(position>end){await reader.cancel();return controller.close()}
+        if(data.length)return;
+      }
+    },
+    cancel(reason){return reader.cancel(reason)}
+  }),{status:206,headers});
+}
 // Skedarët me shenjën e ndërtimit (?v=k-…) nuk ndryshojnë kurrë. Fotot rifreskohen në sfond.
 function dressed(reply,url,path){
   const headers=secure(new Headers(reply.headers));
@@ -122,6 +149,6 @@ export default {
       return base;
     }
     const reply=await env.ASSETS.fetch(request);
-    return reply.status===404?notFound(request,env):dressed(reply,new URL(request.url),path);
+    return reply.status===404?notFound(request,env):dressed(/\.pdf$/i.test(path)?pieces(request,reply):reply,new URL(request.url),path);
   }
 };

@@ -73,6 +73,8 @@
     }
     return list.sort((a,b)=>Number(b.period==='current')-Number(a.period==='current') || a.label.localeCompare(b.label,'sq'));
   }
+  // Të njëjtat vende dhe rregulla dukshmërie për kerko.js.
+  window.VKPlaces=category=>places(window.VK?.DB||window.VK_DATA,category);
   let materialData;
   async function histories(list,db) {
     if(!list.some(p=>p.document))return;
