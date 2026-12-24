@@ -11,7 +11,7 @@
   const saved=navigator.connection?.saveData;
   if(saved||/2g|3g/.test(navigator.connection?.effectiveType)||navigator.deviceMemory<=4||
     navigator.hardwareConcurrency<=4||matchMedia('(pointer:coarse)').matches)root.dataset.compact='1';
-  const params=new URLSearchParams(location.search);
+  const params=window.VKAdresa.params();
   if(!saved&&!params.has('faqja')&&!params.has('lloji')&&!['#muzeu','#fjalori','#diaspora'].includes(location.hash)){
     const mask=new Image();
     mask.decoding='async';mask.src='assets/img/qielli-ballina.png';

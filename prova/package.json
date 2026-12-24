@@ -1,0 +1,33 @@
+{
+  "name": "vithkuqi-prova",
+  "private": true,
+  "type": "module",
+  "description": "Veglat e provës. Nuk publikohen me faqen dhe nuk janë te rrënja, që Cloudflare të mos i instalojë gjatë ndërtimit.",
+  "scripts": {
+    "server": "node server.mjs",
+    "test": "playwright test",
+    "lighthouse": "node lighthouse.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/fraunces": "5.3.2",
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource-variable/noto-sans-vithkuqi": "5.3.1",
+    "@knight-lab/timelinejs": "3.9.13",
+    "@playwright/test": "1.66.1",
+    "@turf/turf": "7.5.1",
+    "dompurify": "3.5.2",
+    "esbuild": "0.28.2",
+    "html-validate": "11.30.0",
+    "lighthouse": "13.9.1",
+    "linkinator": "8.1.0",
+    "maplibre-gl": "6.23.1",
+    "minisearch": "7.3.0",
+    "motion": "15.0.3",
+    "pdfjs-dist": "6.5.438",
+    "photoswipe": "5.4.4",
+    "secretlint": "15.1.0",
+    "sharp": "0.35.6",
+    "thumbhash": "0.1.1"
+  }
+}

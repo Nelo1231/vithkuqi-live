@@ -7,23 +7,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://di-albania-satellite1.img.arcgis.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'self' https://api.open-meteo.com https://translate.googleapis.com https://api.github.com">
+<meta name="description" content="Harta interaktive e Vithkuqit: lagjet, kishat, manastiret, krojet, urat dhe toponimet, me reliev dhe pamje 3D.">
 <title>Atlasi i Vithkuqit · Harta interaktive · Vithkuqi___</title>
-<link rel="stylesheet" href="assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css?v=k-a78371028241">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/css/harta.css?v=c82a16899f70">
-<link rel="stylesheet" href="assets/css/gjuha.css">
-<link rel="stylesheet" href="assets/css/fluid.css?v=17074558469b">
-<link rel="stylesheet" href="assets/css/rete.css?v=40fc947a6784">
+<link rel="stylesheet" href="assets/css/harta.css?v=k-c82a16899f70">
+<link rel="stylesheet" href="assets/css/gjuha.css?v=k-5d13e77f65ae">
+<link rel="stylesheet" href="assets/css/fluid.css?v=k-17074558469b">
+<link rel="stylesheet" href="assets/css/rete.css?v=k-40fc947a6784">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/icon-192.png">
-<link rel="stylesheet" href="assets/css/lundrimi.css">
-<link rel="stylesheet" href="assets/css/levizja.css">
-<script defer src="assets/js/levizja.js?v=3e1c15207090"></script>
-<link rel="stylesheet" href="assets/css/leximi.css?v=20261223-audit1">
+<link rel="stylesheet" href="assets/css/lundrimi.css?v=k-4639b8da5d15">
+<link rel="stylesheet" href="assets/css/levizja.css?v=k-f4b137957b14">
+<script src="assets/js/adresat.js?v=k-c68f2a58af68"></script>
+<script defer src="assets/js/levizja.js?v=k-3e1c15207090"></script>
+<link rel="stylesheet" href="assets/css/leximi.css?v=k-138a50cab332">
 </head>
 <body>
 <header>
-  <a href="index.html?v=389763fe22be" class="home" aria-label="Kthehu në faqen kryesore"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+  <a href="index.html" class="home" aria-label="Kthehu në faqen kryesore"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
   <h1>Atlasi i Vithkuqit</h1>
   <div id="levels" class="switch"><button data-area="unit">Njësia administrative</button><button data-area="village">Fshati Vithkuq</button></div>
   <select aria-label="Gjuha" translate="no" data-language class="vk-code"></select>
@@ -114,34 +116,34 @@
     <small id="ownStatus" role="status">Zgjidh dy foto. Qëndrojnë në këtë dritare dhe nuk publikohen.</small>
   </details>
 </dialog>
-<script src="assets/leaflet/leaflet.js"></script>
-<script src="assets/leaflet/proj4.js"></script>
-<script src="assets/atlas/atlas.js?v=20261223-lagjet"></script>
-<script src="assets/js/emertimet.js"></script>
-<script src="assets/js/gjuha.js"></script>
-<script src="assets/js/data.js?v=20261223-muzika"></script>
-<script src="data/redaksia/lagjet.js?v=20261223-audit1"></script>
-<script src="data/redaksia/figurat.js?v=20261223-audit4"></script>
-<script src="assets/js/redaksia.js?v=20261223-audit4"></script>
-<script src="assets/atlas/liqenet.js"></script>
-<script src="assets/atlas/rrjedha.js"></script>
-<script src="assets/atlas/dem-12.js"></script>
-<script src="assets/atlas/dem-14.js"></script>
-<script src="assets/atlas/pyjet.js"></script>
-<script src="assets/js/objekte3d.js"></script>
-<script src="assets/js/satelit3d.js?v=554fdf6b0d75"></script>
-<script src="assets/js/drita.js?v=3a31df2ecccf"></script>
-<script src="assets/js/terreni.js?v=20261223-map"></script>
-<script src="assets/js/admin-vault.js?v=20261223-session"></script>
-<script src="assets/js/harta-admin.js?v=20261223-map"></script>
-<script src="assets/js/udhetim.js?v=7190bee98ca5"></script>
-<script src="data/redaksia/krojet.js?v=2"></script>
-<script src="data/redaksia/toponimet.js?v=1"></script>
-<script src="assets/js/harta.js?v=20261223-map"></script>
-<script src="assets/js/rete.js?v=585d17421341"></script>
-<script src="assets/js/instalo.js"></script>
-<script src="assets/js/lundrimi.js"></script>
-<script src="assets/js/shenja.js?v=20261223-original"></script>
-<script src="assets/js/kthimi.js?v=20261223-doubleback"></script>
+<script src="assets/leaflet/leaflet.js?v=k-db49d009c841"></script>
+<script src="assets/leaflet/proj4.js?v=k-5c73f2719b0c"></script>
+<script src="assets/atlas/atlas.js?v=k-1307b2244c64"></script>
+<script src="assets/js/emertimet.js?v=k-6afc69844b43"></script>
+<script src="assets/js/gjuha.js?v=k-95a3dc92eff8"></script>
+<script src="assets/js/data.js"></script>
+<script src="data/redaksia/lagjet.js"></script>
+<script src="data/redaksia/figurat.js"></script>
+<script src="assets/js/redaksia.js?v=k-6be6ffaec209"></script>
+<script src="assets/atlas/liqenet.js?v=k-bc2f5cd107b8"></script>
+<script src="assets/atlas/rrjedha.js?v=k-41bca0c146da"></script>
+<script src="assets/atlas/dem-12.js?v=k-5327d76b0a57"></script>
+<script src="assets/atlas/dem-14.js?v=k-b5644d05a9b9"></script>
+<script src="assets/atlas/pyjet.js?v=k-4c33bacab1be"></script>
+<script src="assets/js/objekte3d.js?v=k-c2527cb3a291"></script>
+<script src="assets/js/satelit3d.js?v=k-554fdf6b0d75"></script>
+<script src="assets/js/drita.js?v=k-3a31df2ecccf"></script>
+<script src="assets/js/terreni.js?v=k-cdb9c60fcfe8"></script>
+<script src="assets/js/admin-vault.js?v=k-b0595bd15305"></script>
+<script src="assets/js/harta-admin.js?v=k-ac413785f0bb"></script>
+<script src="assets/js/udhetim.js?v=k-7190bee98ca5"></script>
+<script src="data/redaksia/krojet.js"></script>
+<script src="data/redaksia/toponimet.js"></script>
+<script src="assets/js/harta.js?v=k-008e017a5529"></script>
+<script src="assets/js/rete.js?v=k-585d17421341"></script>
+<script src="assets/js/instalo.js?v=k-2638d3bb9f99"></script>
+<script src="assets/js/lundrimi.js?v=k-95da86211101"></script>
+<script src="assets/js/shenja.js?v=k-ba33523d6818"></script>
+<script src="assets/js/kthimi.js?v=k-2f55ea900ac0"></script>
 </body>
 </html>

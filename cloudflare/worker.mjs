@@ -1,4 +1,4 @@
-import {sharePage} from './share.mjs';
+import {page,notFound,sitemap,robots,secure} from './faqe.mjs';
 import { posts, excludedVisitIds } from './instagram.mjs';
 import { stats } from './stats.mjs';
 import { forum } from './forum.mjs';
@@ -76,6 +76,15 @@ export async function movie(request, assets, file, bucket) {
   });
   return new Response(body,{status,headers});
 }
+// Skedarët me shenjën e ndërtimit (?v=k-…) nuk ndryshojnë kurrë. Fotot rifreskohen në sfond.
+function dressed(reply,url,path){
+  const headers=secure(new Headers(reply.headers));
+  if(reply.ok||reply.status===304){
+    if(/^k-[a-f0-9]{12}$/.test(url.searchParams.get('v')||''))headers.set('Cache-Control','public, max-age=31536000, immutable');
+    else if(/\.(?:webp|avif|png|jpe?g|gif|svg|woff2|mp3|pdf)$/i.test(path))headers.set('Cache-Control','public, max-age=86400, stale-while-revalidate=604800');
+  }
+  return new Response(reply.body,{status:reply.status,statusText:reply.statusText,headers});
+}
 export default {
   async scheduled(event,env,ctx){
     if(!env.IG_FEED||!env.IG_TOKEN||!env.IG_SINCE)return;
@@ -93,15 +102,18 @@ export default {
     if(path==='/api/stats')return stats(request,env);
     if(path==='/api/forum'||path.startsWith('/api/forum/'))return forum(request,env);
     if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});
-    if((path==='/'||path==='/index.html') && new URL(request.url).searchParams.has('lloji')){
-      try{return await sharePage(request,env,ctx)}catch{return missing()}
+    if(path==='/sitemap.xml'||path==='/robots.txt'){
+      try{return path==='/robots.txt'?robots(request,env):await sitemap(request,env,ctx)}catch{return missing()}
     }
+    const html=await page(request,env,ctx,path).catch(error=>{console.error('Faqja',path,error);return null});
+    if(html)return html;
     if(Object.hasOwn(videos,path))return movie(request,env.ASSETS,videos[path],env.VIDEOS);
     if(path==='/data/postime.json'&&request.method==='GET'){
       const base=await env.ASSETS.fetch(new Request(new URL(path,request.url)));
       if(base.ok)return posts(request,env,base,ctx);
       return base;
     }
-    return env.ASSETS.fetch(request);
+    const reply=await env.ASSETS.fetch(request);
+    return reply.status===404?notFound(request,env):dressed(reply,new URL(request.url),path);
   }
 };

@@ -2,17 +2,32 @@
 (()=>{
  'use strict';
  const KEY='vkBackV2', PENDING='vkBackPendingV2', ROOT_TAP='vkRootTapV2';
- const base=new URL('.',location.href), root=new URL('index.html',base);
+ const A=window.VKAdresa, clean=!!A?.clean;
+ const base=new URL('.',document.baseURI), root=clean?base:new URL('index.html',base);
  const kinds={daily:'lajme',post:'lajme',news:'lajme',media:'lajme',music:'',articles:'artikuj',books:'artikuj',materials:'materiale',figures:'figurat'};
- const pages=new Set(['muzeu','fjalori','diaspora','lajme','foto','video','artikuj','kishat','materiale','alfabeti','figurat','forumi','investime','promovim']);
+ const pages=new Set(['muzeu','fjalori','diaspora','lajme','foto','video','artikuj','kishat','materiale','alfabeti','figurat','forumi','investime','promovim','koha']);
  const roomHashes=new Set(['muzeu','fjalori','diaspora']);
  const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
  const appBack=()=>standalone()||matchMedia('(pointer: coarse) and (hover: none)').matches;
  const readTap=()=>{try{return Number(sessionStorage.getItem(ROOT_TAP)||0)}catch{return 0}};
  const saveTap=(v)=>{try{v?sessionStorage.setItem(ROOT_TAP,String(v)):sessionStorage.removeItem(ROOT_TAP)}catch{}};
+ // Me adresa të pastra: /figurat/emri është brenda /figurat, dhe /figurat është brenda kreut.
+ function cleanRoute(u){
+   const old=/^\/(?:(index|harta|fiset)(?:\.html)?)?$/.exec(u.pathname);
+   if(old&&(u.search||u.pathname.endsWith('.html')))u=new URL(A.href((old[1]||'index')+'.html'+u.search+u.hash),base);
+   const r=A.parse(u.pathname);if(!r||r.redirect)return null;
+   if(r.kind){
+     const page=A.PARENT[r.kind],parents=page?[root.href,new URL('/'+A.PAGES[page],base).href]:[root.href];
+     return {key:'detail:'+r.kind+':'+r.slug,level:parents.length,parents,url:u.href};
+   }
+   if(r.file!=='index')return {key:r.file,level:1,parents:[root.href],url:u.href};
+   const name=r.page||(roomHashes.has(u.hash.slice(1))?u.hash.slice(1):'');
+   return name?{key:'collection:'+name,level:1,parents:[root.href],url:u.href}:{key:'kreu',level:0,parents:[],url:u.href};
+ }
  function route(url){
    const u=new URL(url,location.href);
    if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))return null;
+   if(clean)return cleanRoute(u);
    const relative=u.pathname.slice(base.pathname.length).replace(/\/$/,'');
    if(!/^(?:index(?:\.html)?|harta(?:\.html)?|fiset(?:\.html)?)?$/.test(relative))return null;
    const p=u.searchParams, kind=p.get('lloji'), collection=p.get('faqja');
@@ -31,7 +46,7 @@
  const pendingGet=()=>{try{const v=JSON.parse(sessionStorage.getItem(PENDING)||'null');sessionStorage.removeItem(PENDING);return v;}catch{return null;}};
  const pendingSet=(v)=>{try{sessionStorage.setItem(PENDING,JSON.stringify(v));}catch{}};
  let old=read(),pending=pendingGet();
- const inherited=old?.kind==='base'&&old.key===here.key;
+ const inherited=old?.kind==='base'&&(old.key===here.key||old.shown===here.key);
  const arrival=pending?.key===here.key&&Date.now()-pending.at<30000;
  let chain=!!(inherited&&old.chain||arrival&&pending.chain);
  let guard=!!(inherited&&old.guard);
@@ -46,8 +61,17 @@
  if(!here.level&&appBack()&&!guard){
    try{write('replaceState',{kind:'guard',url:here.url});write('pushState',{kind:'base',doc,key:here.key,level:0,chain:true,depth:0,guard:true});guard=true;}catch{}
  }
- const marker=(depth=0)=>({kind:'base',doc,key:here.key,level:here.level,chain,guard,depth});
+ const marker=(depth=0,shown)=>({kind:'base',doc,key:here.key,level:here.level,chain,guard,depth,...(shown?{shown}:{})});
  try{write('replaceState',marker());}catch{}
+ // Një zë i hapur mbi faqe (figurë, postim, poster) merr adresën dhe titullin e vet sa kohë që është i hapur.
+ const homeURL=here.url,homeTitle=document.title;
+ const face=(items)=>{for(let n=items.length-1;n>=0;n--){const d=items[n].el.dataset;if(d.adresa)return {url:new URL(d.adresa,base).href,title:d.titull};}return null;};
+ function showAddress(items){
+   const all=routeOverlay?.isConnected?[{el:routeOverlay},...items]:items,now=face(all),s=read();
+   const url=now?.url||(routeOverlay||here.key.startsWith('detail:')?location.href:homeURL);
+   if(s?.doc===doc&&location.href!==url)try{write('replaceState',marker(Number(s.depth)||0,route(url)?.key),url);}catch{}
+   document.title=now?.title?now.title+' · Vithkuqi___':homeTitle;
+ }
  let stack=[],moving=false,scheduled=false,restoreScroll=null,routeOverlay=null,routeLeaving=false,last2D='sat';
  const click=(selector,root=document)=>{const x=root.querySelector(selector);if(x){x.click();return true;}return false;};
  const visible=(e)=>e&&e.isConnected&&!e.hidden&&e.getAttribute('aria-hidden')!=='true'&&e.getClientRects().length>0;
@@ -97,14 +121,15 @@
    try{
      if(now.length>depth){
        if(!depth)restoreScroll={x:scrollX,y:scrollY};
-       for(let n=depth+1;n<=now.length;n++)write('pushState',marker(n));
+       for(let n=depth+1;n<=now.length;n++){const at=face(now.slice(0,n))?.url||location.href;write('pushState',marker(n,route(at)?.key),at);}
      }else if(now.length<depth){moving=true;history.go(now.length-depth);}
      else if(s?.doc!==doc)write('replaceState',marker(depth));
+     if(!moving)showAddress(now);
    }catch{moving=false;}
  }
  const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(sync);}};
  const observer=new MutationObserver(schedule);
- observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','open','aria-hidden']});
+ observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','open','aria-hidden','data-adresa']});
  addEventListener('popstate',e=>{
    const target=e.state?.[KEY];
    if(target?.kind==='parent'){
@@ -119,6 +144,10 @@
      try{write('pushState',marker());history.scrollRestoration='manual';}catch{}
      scrollTo({top:0,behavior:'instant'});location.reload();return;
    }
+   // Pas një rifreskimi hyrjet e vjetra i përkasin një faqeje tjetër: lexoje atë nga adresa e saj.
+   if(target?.kind==='base'&&target.doc!==doc&&target.key!==here.key){
+     routeLeaving=true;pendingSet({key:route(location.href)?.key,chain:!!target.chain,at:Date.now()});location.reload();return;
+   }
    if(target?.doc!==doc){moving=false;stack=[];schedule();return;}
    const depth=Number(target.depth)||0;
    const current=ordered(layers());
@@ -126,6 +155,7 @@
    for(let n=current.length-1;n>=depth;n--)try{current[n].close();}catch{}
    stack=ordered(layers());
    moving=false;
+   showAddress(stack);
    if(!depth&&restoreScroll){const {x,y}=restoreScroll;restoreScroll=null;requestAnimationFrame(()=>scrollTo({left:x,top:y,behavior:'instant'}));}
    // Mos rikrijo një dritare që është mbyllur: butoni Forward mbetet një hyrje pa dritare.
    if(stack.length<depth)try{write('replaceState',marker(stack.length));}catch{}
@@ -162,7 +192,10 @@
    const layer=e.target.closest?.('#layers [data-layer]')?.dataset.layer;if(layer==='terrain'||layer==='sat')last2D=layer;
    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
    const a=e.target.closest?.('a[href]');if(!a||a.hasAttribute('download')||a.target&&a.target!=='_self'||a.getAttribute('aria-disabled')==='true')return;
-   const target=route(a.href);if(!target)return;
+   // Me <base>, lidhja "#seksion" duhet lexuar nga faqja e hapur, jo nga rrënja.
+   const raw=a.getAttribute('href'),local=clean&&raw[0]==='#'&&location.pathname!==base.pathname;
+   const target=route(local?homeURL.replace(/#.*$/,'')+raw:a.href);if(!target)return;
+   if(local&&/^#admin(?:-|$)/.test(raw)){e.preventDefault();location.hash=raw;return;}
    if(e.defaultPrevented){
      // Lenis mund ta ketë nisur scroll-in e menusë tashmë: mos e anuloni me pozicionin e mëparshëm.
      if(target.key===here.key&&new URL(target.url).hash)restoreScroll=null;

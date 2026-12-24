@@ -2,12 +2,15 @@
 'use strict';
 const base=new URL(self.registration.scope);
 const prefix='vithkuq-'+base.pathname+'-shell-';
-const cacheName=prefix+'20261223-alpha4';
+const cacheName=prefix+'k-1dea8a87f611';
 const pages=['index.html','harta.html','fiset.html'];
+const PLACES=/^(?:harta$|(?:lagjet|kishat|manastiret|krojet|urat|toponimet|objektet|hidrocentralet|fshatrat|perrenjte|lumenjte|liqenet|rezervuaret)(?:\/|$))/;
+const SECTIONS=/^(?:arkivi|foto|video|libra|artikuj|kishat-3d|materiale|alfabeti|figurat|muzeu|fjalori|diaspora|agoraja|investime|promovim|koha|lajme|muzika|sot|galeria)(?:\/|$)/;
 const onDemand=[
   'assets/js/three.min.js','assets/js/galeria3d.js','assets/img/salla-muze.webp','assets/atlas/materiale-muze.js',
   'assets/atlas/reliev-12.webp','assets/atlas/reliev-14.webp'
 ];
+const PLAIN=/^(?:|(?:index|harta|fiset)(?:\.html)?)$/;
 const essential=[
   'manifest.webmanifest','assets/img/vithkuq.svg','assets/img/icon-192.png','assets/img/icon-512.png',
   'assets/img/ballina.webp','assets/img/logo.webp','assets/img/osum.svg','assets/img/vithkuqi-alfabeti.jpg',
@@ -15,7 +18,9 @@ const essential=[
 const pathFor=url=>{
   const u=new URL(url,base);
   if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))return null;
-  const file=u.pathname.slice(base.pathname.length)||'index.html';
+  let file=u.pathname.slice(base.pathname.length)||'index.html';
+  // Pa internet, /figurat/… dhe /lagjet/… hapen nga kopja e faqes që i shfaq.
+  if(!/\.\w+$/.test(file))file=PLACES.test(file)?'harta.html':/^fiset(\/|$)/.test(file)?'fiset.html':SECTIONS.test(file)?'index.html':file;
   if(file.includes('..')||/admin|uploads|_burime|private|session/i.test(file))return null;
   // Mos përdor kopje të vjetra të përmbajtjes pasi administratori ndryshon qasjen.
   if(['assets/js/data.js','data/pamje-lokale.js'].includes(file))return null;
@@ -89,7 +94,8 @@ self.addEventListener('fetch',e=>{
       try{
         const refresh=req.mode==='navigate'||name.startsWith('data/redaksia/');
         const response=await fetch(req,{cache:refresh?'no-cache':'default'});
-        if(response.ok&&saved)await cache.put(local(name),response.clone()).catch(()=>{});
+        // Faqja e një zëri ka titullin dhe adresën e vet: mos e ruaj në vend të kreut.
+        if(response.ok&&saved&&(req.mode!=='navigate'||PLAIN.test(new URL(req.url).pathname.slice(base.pathname.length))))await cache.put(local(name),response.clone()).catch(()=>{});
         return response;
       }catch(error){if(!saved)throw error;}
     }

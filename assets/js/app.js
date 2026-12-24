@@ -97,7 +97,16 @@ function embed(src, poster) {
 /* ---------- Modal ---------- */
 const modal = $('#modal');
 const editAction=(col,id)=>isAdmin()&&id?'<div class="admin-x" style="position:static;display:flex;justify-content:flex-end;margin:0 0 12px"><button type="button" data-aedit="'+esc(col)+'" data-id="'+esc(id)+'" title="Redakto përmbajtjen" style="width:auto;padding:0 10px">✎ Edito</button></div>':'';
-function openModal(html, cls = '', record = null) {
+// subject = [koleksioni, id, titulli]: adresa që shfaq shfletuesi sa kohë që dritarja është e hapur.
+function setAddress(el, subject) {
+  const [kind, id, title, photo] = subject || [];
+  const row = kind && kind !== 'post' ? (DB[kind] || []).find(x => x.id === id) : null;
+  if (!kind || !window.VKAdresa.ITEMS[kind] || (row && !isPublicItem(row, kind))) { delete el.dataset.adresa; delete el.dataset.titull; return; }
+  el.dataset.titull = title || row?.title || row?.name || '';
+  el.dataset.adresa = window.VKAdresa.item(kind, id, photo);
+}
+function openModal(html, cls = '', record = null, subject = record) {
+  setAddress(modal, subject);
   $('#modalBody').innerHTML = (record?editAction(record[0],record[1]):'')+html;
   $('#modalBody').querySelectorAll('[data-album][data-subject]').forEach(el=>window.VKFillAlbum?.(el));
   modal.classList.toggle('wide', cls === 'wide');
@@ -107,6 +116,7 @@ function openModal(html, cls = '', record = null) {
 }
 function closeModal() {
   $$('audio,video',modal).forEach(v=>v.pause());
+  setAddress(modal, null);
   modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('lock');
   setTimeout(() => { if (!modal.classList.contains('open')) $('#modalBody').innerHTML = ''; }, 600);
@@ -1789,7 +1799,7 @@ window.VK = {
     ({artikuj:renderArticles,kishat:renderChurches,materiale:renderMaterials,biblioteka:renderBooks,figurat:renderFigures,forumi:renderForum,investime:renderInvest,promovim:renderPromo})[key]?.();
     observe();
   },
-  Store, saveDB, saveUser, renderAll, visibleItems, toast, openModal, closeModal, editAction, uid, esc, clone, ph, openViewer, openRealBook, isSampleItem, isScheduledFuture, fmtSched, pdfThumb, fileBlob,
+  Store, saveDB, saveUser, renderAll, setAddress, visibleItems, toast, openModal, closeModal, editAction, uid, esc, clone, ph, openViewer, openRealBook, isSampleItem, isScheduledFuture, fmtSched, pdfThumb, fileBlob,
   detail: { materials: matCard, news: newsDetail, articles: articleDetail, books: bookDetail, media: m => mediaDetail(m, false), churches: churchDetail, figures: figureDetail, investments: investCard, promos: promoCard }
 };
 

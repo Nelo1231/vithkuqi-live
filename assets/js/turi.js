@@ -255,7 +255,7 @@
      shell.remove();
      document.documentElement.classList.remove('tour-open');
      opener.focus({preventScroll:true});
-     if(new URLSearchParams(location.search).get('tur')==='3d'){
+     if(window.VKAdresa.params().get('tur')==='3d'){
        const url=new URL(location.href);
        url.searchParams.delete('tur');
        url.searchParams.delete('salla');
@@ -366,7 +366,7 @@
    }).catch(error);
  }
  entry.onclick=()=>launch();
- const params=new URLSearchParams(location.search),room=Number(params.get('salla'))-1;
+ const params=window.VKAdresa.params(),room=Number(params.get('salla'))-1;
  const part=Number(params.get('pjesa'));
  ready.then(()=>{
    plan();

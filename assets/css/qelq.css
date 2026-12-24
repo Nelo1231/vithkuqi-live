@@ -220,22 +220,3 @@ body #floatTools #searchBtn{color:#f1ffd6}
  #hero #heroTitle{font-size:clamp(42px,16.9vw,60px)}
  #kreu .sec__title,.room-page h2{font-size:clamp(25px,8.3vw,30px)}
 }
-
-/* Kartelat e koleksioneve në përgatitje */
-#kreu .room.coming-link::after{position:absolute;right:14px;top:14px;padding:5px 9px;border:1px solid var(--vk-rim);border-radius:20px;background:#10221fbb;color:#d3efad;font-size:11px;line-height:1.2;white-space:nowrap}
-a[aria-disabled="true"].coming-link{cursor:default}
-
-body.front #kreu #collections:has(.room[hidden]){grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-
-/* Muzika, kartela e koleksionit; pa seksion të dyfishtë deri në botim. */
-body:not(.is-admin) #kreu #muzika.unavailable{display:none!important}
-#kreu .room-music{--room-accent:#d4a6d8}
-
-/* Katër koleksionet; Fiset para Muzikës */
-body.front #kreu #collections,body.front #kreu #collections:has(.room[hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:1020px){body.front #kreu #collections,body.front #kreu #collections:has(.room[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){body.front #kreu #collections,body.front #kreu #collections:has(.room[hidden]){grid-template-columns:minmax(0,1fr)}}
-#kreu .room-family{--room-accent:#d2e6b3}
-
-body:not(.is-admin).front #kreu #forumi.unavailable{display:none!important}
-@media(min-width:1021px){body.front #kreu #collections,body.front #kreu #collections:has(.room[hidden]){grid-template-columns:repeat(5,minmax(0,1fr))}}

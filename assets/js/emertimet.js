@@ -335,8 +335,7 @@
     "Nuk ka përputhje. Provo një emër ose kategori tjetër."
   ]
 };
- const path=location.pathname.split('/').pop();
- const page=path==='harta.html'?'harta':path==='fiset.html'?'fiset':'index';
+ const page=window.VKAdresa.file;
  const groupsById=['top','menu','hero','zbulo','lajme','artikuj','kishat','materiale','biblioteka','alfabeti','figurat','forumi','investime','promovim' ];
  const selector=groupsById.map(x=>'#'+x).join(',');
  const attributes=['placeholder','aria-label','title','alt'];

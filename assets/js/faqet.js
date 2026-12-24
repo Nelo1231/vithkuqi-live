@@ -3,7 +3,7 @@
  'use strict';
  const get=id=>document.getElementById(id);
  const pages={muzeu:'Muzeu digjital',fjalori:'Fjalori',diaspora:'Diaspora',lajme:'Arkivi',foto:'Foto',video:'Video dhe Reels',artikuj:'Libra dhe artikuj',kishat:'Kishat 3D',materiale:'Postera & broshura',alfabeti:'Alfabeti i Vithkuqit',figurat:'Figurat e shquara',forumi:'Agoraja e Vithkuqit',investime:'Investime',promovim:'Promovim'};
- const params=new URLSearchParams(location.search);
+ const params=window.VKAdresa.params();
  const rooms=['muzeu','fjalori','diaspora'];
  const hashRoom=!params.has('faqja')&&rooms.includes(location.hash.slice(1));
  if(hashRoom)params.set('faqja',location.hash.slice(1));
@@ -16,7 +16,7 @@
  const route=Object.hasOwn(pages,params.get('faqja'))?params.get('faqja'):'';
  const key=['foto','video'].includes(route)?'lajme':route;
  const current=get(key);
- const url=id=>'index.html?faqja='+id;
+ const url=id=>VKAdresa.page(id);
  const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  const dateKey=value=>{
    const s=String(value||'').trim(),rev=s.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})/);
@@ -37,7 +37,7 @@
    if(Object.hasOwn(pages,id)){
      a.dataset.destination=id;a.href=url(id);
      if(id===key)a.setAttribute('aria-current','page');
-   }else if(id==='kreu'&&key)a.href='index.html';
+   }else if(id==='kreu'&&key)a.href=VKAdresa.href('index.html');
  }
  const archiveLinks=document.createElement('nav');archiveLinks.className='archive-links';
  for(const id of ['lajme','foto','video'])if(key||id!=='lajme')archiveLinks.append(link(id,pages[id]));
@@ -70,7 +70,7 @@
    if(route==='foto'||route==='video')heading.textContent=pages[route];
    document.title=pages[route]+' · Vithkuqi___';
    const trail=document.createElement('nav');
-   trail.className='trail';trail.innerHTML='<a href="index.html#'+(rooms.includes(key)?'collections':key)+'">← Kreu</a><span aria-hidden="true">/</span><span>'+pages[route]+'</span>';
+   trail.className='trail';trail.innerHTML='<a href="'+VKAdresa.href('index.html')+'#'+(rooms.includes(key)?'collections':key)+'">← Kreu</a><span aria-hidden="true">/</span><span>'+pages[route]+'</span>';
    current.before(trail);
    if(!['alfabeti','muzeu','fjalori','diaspora'].includes(key)){
      const head=current.querySelector('.sec__head');
@@ -176,6 +176,7 @@
  for(const id in grids)if(!key||id===key)attach(id);
  if(key==='materiale'&&params.has('id'))addEventListener('vk-ready',()=>{
    const id=params.get('id');
+   if(params.has('lloji'))return; // shpernda.js e hap
    const item=window.VK.visibleItems('materials').find(m=>m.id===id&&m.tekst&&!m.private);
    if(item)window.VK.readItem('materials',item.id);
    else window.VK.toast('Ky material nuk është i disponueshëm.');

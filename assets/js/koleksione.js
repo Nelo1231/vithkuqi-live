@@ -21,7 +21,7 @@
  const listed=key=>key==='museum'&&!available()?[]:(V.visibleItems(key)||[]).filter(published);
  const yearBook={'C_XvMVnu6k8':1697,DIpOZUpq6GR:1773,DRzAGYFCPYS:1908,'C-ktRGLsge9':1930,'C-ks6IBsz_e':1930,'C-qgf6aOwYR':1930};
  const labels={'C_XvMVnu6k8':'Ungjilli i kishës së Kryeengjëjve',DIpOZUpq6GR:'Zbritja në Hadh',DRzAGYFCPYS:'Valët e Detit · Spiro Dine','C-ktRGLsge9':'Vithkuqi në objektivin e Vangjush Mios','C-ks6IBsz_e':'Lagjet e Vithkuqit nga Miçuçi','C-qgf6aOwYR':'Pamje të Vithkuqit, 1930–1935'};
- let docs=window.vkLocalData?.materiale||[],all=[];
+ let docs=window.vkLocalData?.materiale||[],all=[],worldTask;
  const excerpt=o=>[o.body,o.short,o.description,o.excerpt,o.caption,o.bio,o.source,o.author].filter(Boolean).join(' ');
  function items(){
    if(!available())return [];
@@ -100,7 +100,7 @@
      (world.length?'<a class="vk-tie" href="index.html?faqja=diaspora&id='+encode(world[0].id)+'">Diaspora ↗</a>':'')+'</div></div>';
  }
  function museum(){
-   const box=$('museumRoom'),params=new URLSearchParams(location.search);
+   const box=$('museumRoom'),params=window.VKAdresa.params();
    let place=canonical(params.get('vendi')||''),limit=9;
    const places=placeData();
    const pOptions=places.sort((a,b)=>a.localeCompare(b,'sq')).map(n=>'<option>'+E(n)+'</option>').join('');
@@ -187,7 +187,7 @@
  }
 
  function words(){
-   const box=$('wordRoom'),place=new URLSearchParams(location.search).get('vendi');
+   const box=$('wordRoom'),place=window.VKAdresa.params().get('vendi');
    box.innerHTML='<div class="word-studio"><div><h3>Shkruaj me alfabetin e Naumit</h3><textarea id="scriptText" maxlength="320" rows="2" placeholder="Shkruaj një emër…" aria-label="Tekst në shqip" translate="no">Vithkuqi</textarea><div class="script-preview" translate="no" aria-live="polite"></div><div class="keyline"><button class="vk-tie" id="copyScript">Kopjo shkrimin</button><a class="vk-tie" href="index.html?faqja=alfabeti">Abetarja ↗</a></div><small id="scriptNote"></small></div><div class="virtualKeys" translate="no"></div></div><div class="collection-controls"><input type="search" aria-label="Kërko në fjalor" id="lookupWord" placeholder="Kërko fjalën ose kuptimin…"><select id="whereWord" aria-label="Vendi"></select></div><p class="collection-count">Fjalë të përdorura në dëshmitë e Vithkuqit. Përzgjidh një fjalë për shembullin dhe burimin.</p><div id="wordCards"></div>';
    const latin='a b c ç d dh e ë f g h i j k l ll m n nj o p q r s sh t th u v x y z gj zh rr xh'.split(' ');
    const codes=[0,1,3,4,5,6,7,8,9,10,12,14,16,17,18,19,20,21,22,23,24,25,26,28,29,30,31,32,33,34,36,37];
@@ -229,9 +229,13 @@
    where.onchange=q.oninput=define;define();
  }
  function diaspora(){
+   if(!window.VKWorld){
+     if(!worldTask){worldTask=document.createElement('script');worldTask.src='assets/atlas/bota.js';worldTask.onload=diaspora;document.head.append(worldTask);}
+     return;
+   }
    const box=$('worldRoom'),entries=listed('diaspora');
    const list=entries.filter(e=>e.city&&String(e.lat).trim()&&String(e.lon).trim()&&Math.abs(+e.lat)<=90&&Math.abs(+e.lon)<=180);
-   const params=new URLSearchParams(location.search);
+   const params=window.VKAdresa.params();
    let selected=list.find(x=>x.id===params.get('id'))||list[0];
    const point=([x,y])=>[(x+180)*3,(90-y)*3];
    const shape=window.VKWorld.map(ring=>'M'+ring.map(point).map(p=>p.join(',')).join('L')+'Z').join('');
@@ -253,14 +257,14 @@
    q.oninput=draw;draw();
  }
  function search(){
-   return [...listed('words').map(o=>['Fjalori',o.title,o.body,()=>location.href='index.html?faqja=fjalori&q='+encode(o.title)]),
+   return [...listed('words').map(o=>['Fjalori',o.title,o.body,()=>location.href=VKAdresa.href('index.html?faqja=fjalori&q='+encode(o.title))]),
      ...listed('museum').map(o=>['Muzeu',o.title,[o.inventoryNo,o.year,o.exhibition,o.body].filter(Boolean).join(' · '),()=>show({col:'museum',o})]),
-     ...listed('diaspora').map(o=>['Diaspora',o.title,o.city,()=>location.href='index.html?faqja=diaspora&id='+encode(o.id)]),
-     ...(available()?placeData():[]).map(n=>['Vendi',n,'Harta dhe arkivi',()=>location.href=placeURL(n)])];
+     ...listed('diaspora').map(o=>['Diaspora',o.title,o.city,()=>location.href=VKAdresa.href('index.html?faqja=diaspora&id='+encode(o.id))]),
+     ...(available()?placeData():[]).map(n=>['Vendi',n,'Harta dhe arkivi',()=>location.href=VKAdresa.href(placeURL(n))])];
  }
  window.VKDiscover={items,places:placeData,search,show,available,labelData,label};
  function render(){
-   if(VKPages.key==='fjalori'){words();const q=new URLSearchParams(location.search).get('q');if(q){$('lookupWord').value=q;$('lookupWord').oninput();}}
+   if(VKPages.key==='fjalori'){words();const q=window.VKAdresa.params().get('q');if(q){$('lookupWord').value=q;$('lookupWord').oninput();}}
    if(VKPages.key==='diaspora')diaspora();
  }
  if(VKPages.key==='muzeu')museum();

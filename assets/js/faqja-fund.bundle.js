@@ -1,210 +1,23 @@
-/* === assets/js/instalo.js === */
-(() => {
-  'use strict';
-  const publicSite=document.querySelector('meta[name="vk-public"][content="yes"]');
-  if(!publicSite||!window.isSecureContext||!/^https?:$/.test(location.protocol)||!('serviceWorker' in navigator))return;
-  const button=document.getElementById('installSite');
-  let request=null;
-  if(button){
-    window.addEventListener('beforeinstallprompt',event=>{
-      event.preventDefault();
-      request=event;button.hidden=false;
-    });
-    window.addEventListener('appinstalled',()=>{request=null;button.hidden=true;});
-    button.addEventListener('click',async()=>{
-      if(!request)return;
-      const current=request;request=null;button.hidden=true;
-      try{await current.prompt();await current.userChoice;}catch{/* Shfletuesi e kontrollon instalimin. */}
-    });
-  }
-  function register(){
-    const start=()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
-      .catch(()=>console.warn('Leximi pa internet nuk u aktivizua.'));
-    if(window.requestIdleCallback)requestIdleCallback(start,{timeout:4000});
-    else setTimeout(start,1200);
-  }
-  if(document.readyState==='complete')register();
-  else addEventListener('load',register,{once:true});
-})();
+/* vk-bundle 56888a1aa5f0 9d7486d1d0c5 · Mos e redakto: ndrysho burimet dhe nis cloudflare/bashko.mjs */
+(()=>{"use strict";if(!document.querySelector('meta[name="vk-public"][content="yes"]')||!window.isSecureContext||!/^https?:$/.test(location.protocol)||!("serviceWorker"in navigator))return;const t=document.getElementById("installSite");let n=null;t&&(window.addEventListener("beforeinstallprompt",e=>{e.preventDefault(),n=e,t.hidden=!1}),window.addEventListener("appinstalled",()=>{n=null,t.hidden=!0}),t.addEventListener("click",async()=>{if(!n)return;const e=n;n=null,t.hidden=!0;try{await e.prompt(),await e.userChoice}catch{}}));function i(){const e=()=>navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).catch(()=>console.warn("Leximi pa internet nuk u aktivizua."));window.requestIdleCallback?requestIdleCallback(e,{timeout:4e3}):setTimeout(e,1200)}document.readyState==="complete"?i():addEventListener("load",i,{once:!0})})();
 ;
-/* === assets/js/lundrimi.js === */
-// Në pamjet pa scroll, gjestet e lëvizjes kanë të njëjtin rol.
-(()=>{
- const map=document.getElementById('stage');
- const mapButtons='body>header,#layers,#navigation3D,#pitchBox,#stage .tools,#exploreTime,#listToggle,#toolsToggle,#enter';
- const media='.cinema__bar,.cinema__nav,.rbook__bar,.rbook__nav,.viewer__bar,.viewer__nav';
- function attach(root,selector,permanent){
-   const controls=[...root.querySelectorAll(selector)];
-   if(!controls.length)return;
-   let timer=0,dragging=false;
-   const held=()=>permanent?.()||controls.some(c=>c.matches(':focus-visible,:has(:focus-visible),:has(select:focus)'));
-   const set=hidden=>controls.forEach(c=>{
-     c.classList.add('vk-float');c.classList.toggle('vk-faded',hidden)
-   });
-   const wake=()=>{
-     clearTimeout(timer);set(false);
-     if(dragging)return;
-     timer=setTimeout(()=>{if(!held()&&root.isConnected)set(true)},2100)
-   };
-   root.addEventListener('pointerdown',()=>{dragging=true;wake()},{passive:true,capture:true});
-   for(const ev of ['pointercancel','pointerup'])root.addEventListener(ev,()=>{dragging=false;wake()},{passive:true,capture:true});
-   root.addEventListener('pointermove',e=>{if(!dragging&&e.pointerType==='mouse')wake()},{passive:true});
-   for(const ev of ['scroll','wheel','keydown','focusin','focusout'])root.addEventListener(ev,wake,{capture:true,passive:true});
-   set(false)
- }
- if(map){
-   if(!new URLSearchParams(location.search).has('panel')){
-     attach(document.body,mapButtons,()=>!!document.querySelector('body.quietMap,#sidebar.open,#timeDock:not([hidden]),#stage.touring'));
-   }
-   return
- }
- for(const root of document.querySelectorAll('#cinema,#bookViewer,#viewer')){
-   attach(root,media,()=>!!root.querySelector('.cinema__drawer:not([hidden]),.rbook__zoom:not([hidden])'));
-   new MutationObserver(()=>{if(root.classList.contains('open'))root.querySelectorAll('.vk-faded').forEach(c=>c.classList.remove('vk-faded'))}).observe(root,{attributes:true,attributeFilter:['class']})
- }
- function connectTour(node){
-   if(node?.id==='vkTour')attach(node,'.tour-top,.tour-foot',()=>node.inert||!node.querySelector('.tour-load')?.hidden);
- }
- connectTour(document.getElementById('vkTour'));
- new MutationObserver(changes=>{
-   for(const change of changes)for(const node of change.addedNodes)connectTour(node);
- }).observe(document.body,{childList:true});
-})();
+(()=>{const f=document.getElementById("stage"),v="body>header,#layers,#navigation3D,#pitchBox,#stage .tools,#exploreTime,#listToggle,#toolsToggle,#enter",m=".cinema__bar,.cinema__nav,.rbook__bar,.rbook__nav,.viewer__bar,.viewer__nav";function s(e,o,a){const i=[...e.querySelectorAll(o)];if(!i.length)return;let d=0,r=!1;const p=()=>a?.()||i.some(t=>t.matches(":focus-visible,:has(:focus-visible),:has(select:focus)")),c=t=>i.forEach(l=>{l.classList.add("vk-float"),l.classList.toggle("vk-faded",t)}),n=()=>{clearTimeout(d),c(!1),!r&&(d=setTimeout(()=>{!p()&&e.isConnected&&c(!0)},2100))};e.addEventListener("pointerdown",()=>{r=!0,n()},{passive:!0,capture:!0});for(const t of["pointercancel","pointerup"])e.addEventListener(t,()=>{r=!1,n()},{passive:!0,capture:!0});e.addEventListener("pointermove",t=>{!r&&t.pointerType==="mouse"&&n()},{passive:!0});for(const t of["scroll","wheel","keydown","focusin","focusout"])e.addEventListener(t,n,{capture:!0,passive:!0});c(!1)}if(f){new URLSearchParams(location.search).has("panel")||s(document.body,v,()=>!!document.querySelector("body.quietMap,#sidebar.open,#timeDock:not([hidden]),#stage.touring"));return}for(const e of document.querySelectorAll("#cinema,#bookViewer,#viewer"))s(e,m,()=>!!e.querySelector(".cinema__drawer:not([hidden]),.rbook__zoom:not([hidden])")),new MutationObserver(()=>{e.classList.contains("open")&&e.querySelectorAll(".vk-faded").forEach(o=>o.classList.remove("vk-faded"))}).observe(e,{attributes:!0,attributeFilter:["class"]});function u(e){e?.id==="vkTour"&&s(e,".tour-top,.tour-foot",()=>e.inert||!e.querySelector(".tour-load")?.hidden)}u(document.getElementById("vkTour")),new MutationObserver(e=>{for(const o of e)for(const a of o.addedNodes)u(a)}).observe(document.body,{childList:!0})})();
 ;
-/* === assets/js/shenja.js === */
-// Fotot shfaqen pa logo. Logoja e Vithkuqit vihet vetëm kur dikush e shkarkon foton
-// (kliku i djathtë, shtypja e gjatë në telefon ose tërheqja jashtë faqes).
-(() => {
-  'use strict';
-  if (window.VKMark) return;
-  const PHOTO = /\.(webp|jpe?g|png|avif)(?:[?#]|$)/i;
-  const style = document.createElement('style');
-  style.textContent = `img{-webkit-touch-callout:none;-webkit-user-drag:none}
+(()=>{"use strict";if(window.VKMark)return;const h=/\.(webp|jpe?g|png|avif)(?:[?#]|$)/i,g=document.createElement("style");g.textContent=`img{-webkit-touch-callout:none;-webkit-user-drag:none}
 .vk-dl{position:fixed;z-index:2147483000;display:flex;gap:6px;align-items:center;padding:9px 14px;border:0;border-radius:999px;
 background:#0d1f22f2;color:#fff;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 8px 28px #0007;cursor:pointer}
-.vk-dl:focus-visible{outline:2px solid #c9f27a;outline-offset:2px}`;
-  document.head.append(style);
-
-  // E njëjta shenjë si _burime/markim.py: maja malesh, rrethi dhe "Vithkuqi", gjerësi 1300×300.
-  function stamp(ctx, x, y, width) {
-    const s = width / 1300 * 6;
-    const pass = (alpha, val, dx, dy, weight) => {
-      ctx.save();
-      ctx.translate(x, y); ctx.scale(s, s);
-      const c = `rgba(${val},${val},${val},${alpha / 255})`;
-      ctx.fillStyle = c; ctx.strokeStyle = c; ctx.lineWidth = weight;
-      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-      ctx.font = 'bold 35px "Segoe UI",system-ui,sans-serif'; ctx.textBaseline = 'top';
-      ctx.fillText('Vithkuqi', 55 + dx, dy + 3);
-      ctx.translate(4 + dx, 5 + dy);
-      const line = pts => { ctx.beginPath(); pts.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.stroke(); };
-      line([[2, 32], [20, 4], [30, 20], [36, 11], [49, 32], [38, 32], [20, 4]]);
-      line([[11, 32], [20, 18], [29, 32]]);
-      ctx.beginPath(); ctx.arc(33, 4, 3, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-    };
-    pass(29, 10, -0.65, 0.2, 4);
-    pass(43, 10, 0.85, 1.3, 4.3);
-    pass(99, 255, 0, 0, 3.1);
-  }
-
-  async function marked(src) {
-    const img = new Image();
-    img.decoding = 'async';
-    img.src = src;
-    await img.decode();
-    const w = img.naturalWidth, h = img.naturalHeight;
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    const ctx = c.getContext('2d');
-    ctx.drawImage(img, 0, 0);
-    const size = Math.max(32, Math.min(w * .235, h * .38));
-    stamp(ctx, (w - size) / 2, (h - size * 300 / 1300) / 2, size);
-    return new Promise((ok, fail) => c.toBlob(b => b ? ok(b) : fail(Error('Fotoja nuk u përgatit.')), 'image/jpeg', .92));
-  }
-
-  function name(src) {
-    const base = decodeURIComponent(src.split(/[?#]/)[0].split('/').pop() || 'foto').replace(/\.[a-z0-9]+$/i, '');
-    return 'vithkuqi-' + base.replace(/[^\w-]+/g, '-').slice(0, 60) + '.jpg';
-  }
-
-  const admin=()=>document.body.classList.contains('is-admin');
-  const videoPath=src=>new URL(src,location.href).pathname.match(/\/media\/video\/([\w.-]+\.mp4)$/i)?.[1];
-  async function download(src) {
-    const file=videoPath(src);
-    if(file||admin()){
-      const url=new URL(src,location.href);
-      if(url.origin!==location.origin && !src.startsWith('blob:'))return;
-      const a=document.createElement('a');
-      a.href=file&&!admin()?new URL('media/shkarko/'+file,location.href).href:src;
-      a.download=file||url.pathname.split('/').pop();
-      document.body.append(a);a.click();a.remove();return;
-    }
-    try {
-      const blob = await marked(src);
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = name(src);
-      document.body.append(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-    } catch {
-      (window.VK?.toast || alert)('Kjo foto nuk mund të shkarkohet këtu.');
-    }
-  }
-
-  // Fotoja pas një elementi: <img> ose sfond me foto (p.sh. ballina).
-  function photoOf(el) {
-    if (!el || el.closest('#admin,.adm-login,[contenteditable],input,textarea')) return '';
-    if(el.tagName==='VIDEO'){
-      const src=el.currentSrc||el.src;
-      return src&&window.VKCloud&&videoPath(src)?src:'';
-    }
-    if (el.tagName === 'IMG') {
-      const src = el.currentSrc || el.src || '';
-      return PHOTO.test(src) && !/^data:|^blob:/.test(src) ? src : '';
-    }
-    for (let n = el; n && n !== document.body; n = n.parentElement) {
-      const m = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(n).backgroundImage || '');
-      if (m && PHOTO.test(m[1])) return new URL(m[1], location.href).href;
-      if (n.matches?.('a,button,section,article,main')) break;
-    }
-    return '';
-  }
-
-  let menu;
-  function close() { menu?.remove(); menu = null; }
-  function offer(src, x, y) {
-    close();
-    menu = document.createElement('button');
-    menu.type = 'button'; menu.className = 'vk-dl';
-    menu.textContent = admin()?'↓ Shkarko pa logo':videoPath(src)?'↓ Shkarko videon me logo':'↓ Shkarko foton me logo';
-    (document.fullscreenElement || document.body).append(menu);
-    const r = menu.getBoundingClientRect();
-    menu.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';
-    menu.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px';
-    menu.onclick = e => { e.stopPropagation(); close(); download(src); };
-    menu.focus({ preventScroll: true });
-  }
-
-  addEventListener('contextmenu', e => {
-    const src = photoOf(e.target);
-    if (!src) return;
-    e.preventDefault();
-    offer(src, e.clientX, e.clientY);
-  }, true);
-  addEventListener('dragstart', e => { if (photoOf(e.target)) e.preventDefault(); }, true);
-  addEventListener('pointerdown', e => { if (menu && e.target !== menu) close(); }, true);
-  addEventListener('scroll', close, { passive: true });
-  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-
-  // iPhone nuk e njofton menynë e shtypjes së gjatë, prandaj e masim vetë.
-  let timer = 0;
-  addEventListener('touchstart', e => {
-    clearTimeout(timer);
-    if (e.touches.length !== 1) return;
-    const t = e.touches[0], src = photoOf(e.target);
-    if (!src) return;
-    timer = setTimeout(() => offer(src, t.clientX, t.clientY), 600);
-  }, { passive: true });
-  for (const ev of ['touchend', 'touchmove', 'touchcancel']) addEventListener(ev, () => clearTimeout(timer), { passive: true });
-
-  window.VKMark = { download, stamp };
-})();
+.vk-dl:focus-visible{outline:2px solid #c9f27a;outline-offset:2px}`,document.head.append(g);function b(e,t,o,n){const i=n/1300*6,r=(c,d,l,u,M)=>{e.save(),e.translate(t,o),e.scale(i,i);const y=`rgba(${d},${d},${d},${c/255})`;e.fillStyle=y,e.strokeStyle=y,e.lineWidth=M,e.lineJoin="round",e.lineCap="round",e.font='bold 35px "Segoe UI",system-ui,sans-serif',e.textBaseline="top",e.fillText("Vithkuqi",55+l,u+3),e.translate(4+l,5+u);const E=S=>{e.beginPath(),S.forEach(([L,R],C)=>C?e.lineTo(L,R):e.moveTo(L,R)),e.stroke()};E([[2,32],[20,4],[30,20],[36,11],[49,32],[38,32],[20,4]]),E([[11,32],[20,18],[29,32]]),e.beginPath(),e.arc(33,4,3,0,Math.PI*2),e.fill(),e.restore()};r(29,10,-.65,.2,4),r(43,10,.85,1.3,4.3),r(99,255,0,0,3.1)}async function U(e){const t=new Image;t.decoding="async",t.src=e,await t.decode();const o=t.naturalWidth,n=t.naturalHeight,i=document.createElement("canvas");i.width=o,i.height=n;const r=i.getContext("2d");r.drawImage(t,0,0);const c=Math.max(32,Math.min(o*.235,n*.38));return b(r,(o-c)/2,(n-c*300/1300)/2,c),new Promise((d,l)=>i.toBlob(u=>u?d(u):l(Error("Fotoja nuk u përgatit.")),"image/jpeg",.92))}function I(e){return"vithkuqi-"+decodeURIComponent(e.split(/[?#]/)[0].split("/").pop()||"foto").replace(/\.[a-z0-9]+$/i,"").replace(/[^\w-]+/g,"-").slice(0,60)+".jpg"}const k=()=>document.body.classList.contains("is-admin"),m=e=>new URL(e,document.baseURI).pathname.match(/\/media\/video\/([\w.-]+\.mp4)$/i)?.[1];async function w(e){const t=m(e);if(t||k()){const o=new URL(e,document.baseURI);if(o.origin!==location.origin&&!e.startsWith("blob:"))return;const n=document.createElement("a");n.href=e,n.download=t||o.pathname.split("/").pop(),document.body.append(n),n.click(),n.remove();return}try{const o=await U(e),n=document.createElement("a");n.href=URL.createObjectURL(o),n.download=I(e),document.body.append(n),n.click(),n.remove(),setTimeout(()=>URL.revokeObjectURL(n.href),3e4)}catch{(window.VK?.toast||alert)("Kjo foto nuk mund të shkarkohet këtu.")}}function p(e){if(!e||e.closest("#admin,.adm-login,[contenteditable],input,textarea"))return"";if(e.tagName==="VIDEO"){const t=e.currentSrc||e.src;return t&&window.VKCloud&&m(t)?t:""}if(e.tagName==="IMG"){const t=e.currentSrc||e.src||"";return h.test(t)&&!/^data:|^blob:/.test(t)?t:""}for(let t=e;t&&t!==document.body;t=t.parentElement){const o=/url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(t).backgroundImage||"");if(o&&h.test(o[1]))return new URL(o[1],document.baseURI).href;if(t.matches?.("a,button,section,article,main"))break}return""}let a;function s(){a?.remove(),a=null}function v(e,t,o){s(),a=document.createElement("button"),a.type="button",a.className="vk-dl",a.textContent=k()?"↓ Shkarko pa logo":m(e)?"↓ Shkarko videon":"↓ Shkarko foton me logo",(document.fullscreenElement||document.body).append(a);const n=a.getBoundingClientRect();a.style.left=Math.max(8,Math.min(t,innerWidth-n.width-8))+"px",a.style.top=Math.max(8,Math.min(o,innerHeight-n.height-8))+"px",a.onclick=i=>{i.stopPropagation(),s(),w(e)},a.focus({preventScroll:!0})}addEventListener("contextmenu",e=>{const t=p(e.target);t&&(e.preventDefault(),v(t,e.clientX,e.clientY))},!0),addEventListener("dragstart",e=>{p(e.target)&&e.preventDefault()},!0),addEventListener("pointerdown",e=>{a&&e.target!==a&&s()},!0),addEventListener("scroll",s,{passive:!0}),addEventListener("keydown",e=>{e.key==="Escape"&&s()});let f=0;addEventListener("touchstart",e=>{if(clearTimeout(f),e.touches.length!==1)return;const t=e.touches[0],o=p(e.target);o&&(f=setTimeout(()=>v(o,t.clientX,t.clientY),600))},{passive:!0});for(const e of["touchend","touchmove","touchcancel"])addEventListener(e,()=>clearTimeout(f),{passive:!0});window.VKMark={download:w,stamp:b}})();
+;
+(()=>{"use strict";const p=window.VK,o=document.getElementById("krahaso"),S=["Grekasi nga lëmi i Kolacit","Grekasi nga spitali","Saraqi dhe Dukasi nga Miçuçi","Saraqi nga Miçuçi"].map((n,e)=>({title:n,a:"C-ktRGLsge9:"+e,b:"C-ks6IBsz_e:"+e,color:!0,label:"ARKIVI I VANGJUSH MIOS · 1930"}));let C="",h="";const v=()=>Array.isArray(p.DB.settings.photoPairs)?p.DB.settings.photoPairs.filter(n=>n?.color===!0):S,f=()=>window.vkChroniclesAPI?.pictures?.()||new Map,b=(n,e=v())=>e.filter(a=>a?.title&&a.a!==a.b&&n.has(a.a)&&n.has(a.b));function y(n,e,a,r=0){n.innerHTML=`<div class="cmp-stage">
+     <img decoding="async" loading="lazy" alt=""><img decoding="async" loading="lazy" alt="">
+     <div class="cmp-legend" aria-hidden="true"><span></span><span></span></div>
+     <div class="cmp-handle" aria-hidden="true"><i>‹ ›</i></div>
+     <input type="range" min="0" max="100" value="50" aria-label="Krahaso fotografitë">
+   </div><div class="cmp-side"><small></small><h3></h3><p></p>
+   <div class="cmp-controls"><button type="button" aria-label="Çifti i mëparshëm">←</button><output aria-live="polite"></output><button type="button" aria-label="Çifti tjetër">→</button></div></div>`;const t=x=>n.querySelector(x),d=n.querySelectorAll("img"),s=n.querySelectorAll(".cmp-legend span"),l=t("input"),c=()=>{t(".cmp-stage").style.setProperty("--split",l.value+"%"),l.setAttribute("aria-valuetext",s[0].textContent+" "+l.value+"%, "+s[1].textContent+" "+(100-l.value)+"%")};l.oninput=c;let i=r;function k(x){i=(x+e.length)%e.length;const u=e[i];n===o&&(C=u.a);const I=["Bardhezi","Me ngjyra"];[u.a,u.b].forEach((w,m)=>{s[m].textContent=I[m],d[m].alt=u.title+" · "+I[m],d[m].src=a.get(w).src}),t("h3").textContent=u.title,t("small").textContent=u.label||"VITHKUQI · BARDHEZI / ME NGJYRA",t(".cmp-stage").classList.toggle("cmp-fit",!u.color),t("p").textContent="Tërhiq vijën për të krahasuar dy pamjet.",t("output").textContent=i+1+" / "+e.length,t(".cmp-controls").hidden=e.length===1,l.value=50,c()}t(".cmp-controls button").onclick=()=>k(i-1),t(".cmp-controls button:last-child").onclick=()=>k(i+1),k(i)}function g(){if(!o||window.VKPages?.key)return;if(p.sectionStatus("krahaso")==="Së shpejti"){o.hidden=!1,o.innerHTML='<h2 class="sec__title">Bardhezi dhe me ngjyra</h2><p>Së shpejti</p>',h="";return}const e=f(),a=p.sectionStatus("krahaso")==="Publikuar"?b(e):[],r=JSON.stringify(a.map(t=>[t,e.get(t.a).src,e.get(t.b).src]));if(o.hidden=!a.length,r!==h){if(h=r,!a.length){o.replaceChildren();return}y(o,a,e,Math.max(0,a.findIndex(t=>t.a===C)))}}function A(n,e){if(p.sectionStatus("krahaso")!=="Publikuar")return;const a=new Set(e.map(i=>i.post.id+":"+(i.originalIndex??i.index))),r=v().filter(i=>a.has(i.a)&&a.has(i.b));if(!r.length)return;const t=f(),d=b(t,r);if(!d.length)return;const s=document.createElement("details"),l=document.createElement("summary");s.className="cmp-inset",l.textContent="Krahaso pamjet · "+d.length;const c=document.createElement("div");c.className="cmp",s.ontoggle=()=>{s.open&&!c.children.length&&y(c,d,t)},s.append(l,c),n.append(s)}window.VKCompare={pairs:v,pictures:f,mount:y,render:g,seed:S,available:b,attach:A},addEventListener("vk-archive",g),addEventListener("vk-content",g),g()})();
+;
+(()=>{"use strict";const c=document.getElementById("koha");if(!c||!window.VK||window.VKPages?.key)return;const v=window.VK,m=a=>v.esc(String(a??"")),T=a=>String(a||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim(),L="janar shkurt mars prill maj qershor korrik gusht shtator tetor nëntor dhjetor".split(" "),D=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Tirane",year:"numeric",month:"2-digit",day:"2-digit"}),F=()=>Object.fromEntries(D.formatToParts(new Date).map(a=>[a.type,+a.value])),I=["Kronologjia","Kalendari","Kujtesa gojore"],f=[],j=[],b=[];let n=0,h="",p=3,u=F(),w=[];const q=()=>document.body.classList.contains("is-admin"),g=a=>v.visibleItems(a).filter(t=>t?.id&&!v.isSampleItem(t,a)),E=(a,t)=>a+" "+L[t-1],S=(a,t,e,o,s=0,d=!0)=>{if(!e||!t||new Date(2e3,e-1,t).getMonth()!==e-1)return;let l=d?Math.max(u.year,s):s;if(d&&(e<u.month||e===u.month&&t<u.day)&&l++,d&&t===29&&e===2)for(;new Date(l,1,29).getMonth()!==1;)l++;const r=Date.UTC(l,e-1,t)-Date.UTC(u.year,u.month-1,u.day);j.push({...a,period:E(t,e)+(d?"":" "+s),label:(r===0?"Si sot · ":"")+o,month:e,diff:r})};function M(){f.length=j.length=b.length=0,u=F();for(const t of g("figures")){const e={col:"figures",id:t.id,title:t.name,detail:t.short||t.role,year:+t.year,period:t.activeYears||[t.born,t.died].filter(Boolean).join(" – "),label:t.category||"Figurë"};e.year&&e.period&&f.push(e);for(const o of["born","died"]){const s=String(t[o]||"").match(/^(\d{1,2})\s+(\S+)\s+(\d{4})$/);s&&S(e,+s[1],L.indexOf(s[2].toLowerCase())+1,(o==="born"?"Lindja · ":"Ndarja nga jeta · ")+s[3],+s[3])}t.id==="fg-nikodhimi"&&/(?:çdo 10 korrik kremtohet panairi|festa në Vithkuq kremtohet çdo 10 korrik)/i.test(t.bio)&&S({...e,title:"Panairi i Shën Nikodhimit",detail:"Festa e fshatit në kishën e Shën Nikodhimit."},10,7,"Festë e Vithkuqit"),t.id==="fg-jorgji-kroi"&&/25 janar 1945/i.test(t.bio)&&t.died==="1945"&&S(e,25,1,"Ndarja nga jeta · 1945",1945)}for(const t of g("books"))/^\d{4}$/.test(t.year)&&f.push({col:"books",id:t.id,title:t.title,label:"Botim",year:+t.year,period:t.year,detail:t.author||t.description});const a=[["broshure-shen-gjergji",4,4,1896,"Kisha e Shën Gjergjit","Data e gdhendjes sipas mbishkrimit të dokumentuar në broshurë."],["poster-shen-nikolla",20,5,2022,"Kisha e Shën Nikollës","Përurimi i kishës së rindërtuar."],["broshure-shen-nikodhimi",10,7,0,"Festa e Shën Nikodhimit","Kremtimi i përvitshëm në Vithkuq."],["poster-kishat-e-tjera",20,7,1938,"Kisha e Profetit Ilia","Në ditën e festës së Profetit Ilia, kisha u hap për shërbesa liturgjike."]];for(const[t,e,o,s,d,l]of a){if(!g("materials").some(k=>k.id===t))continue;const r={col:"materials",id:t,title:d,year:s,period:E(e,o)+" "+s,label:"Trashëgimi kishtare",detail:l};s&&f.push(r),!(!s&&j.some(k=>k.id==="fg-nikodhimi"&&k.month===o))&&S(r,e,o,s?"Përvjetor · "+s:"Festë e Vithkuqit",s)}for(const t of g("articles")){const e=T(t.tags).split(",").map(i=>i.trim()),[o,s,d]=String(t.date||"").split("-").map(Number),l={col:"articles",id:t.id,title:t.title,detail:t.excerpt||t.author,period:o||"",year:o,label:"Ngjarje"};e.includes("ngjarje")&&o&&f.push(l);const r=e.find(i=>["feste","kalendar","pervjetor","ngjarje"].includes(i));o&&r&&S(l,d,s,{feste:"Festë",pervjetor:"Përvjetor",kalendar:"Aktivitet",ngjarje:"Ngjarje · "+o}[r],o,r!=="kalendar");const K=["Kujtesë","Intervistë","Histori gojore","Tradita","Legjenda","Kujtime","Receta","E folmja"].find(i=>e.includes(T(i)));K&&b.push({...l,label:K})}for(const t of g("music"))t.visibility==="Së shpejti"||!/^#(?:kujtesë|kujtese)\b/i.test(T(t.description))||b.push({col:"music",id:t.id,title:t.title,period:t.year,label:"Regjistrim",detail:t.artist});f.sort((t,e)=>t.year-e.year),b.sort((t,e)=>(+e.period||0)-(+t.period||0)),j.sort((t,e)=>(t.diff<0)-(e.diff<0)||t.diff-e.diff)}const P=a=>Math.ceil(a.year/100);function N(){const a=v.sectionStatus("koha");c.hidden=!q()&&a==="Fshehur";const t=document.querySelector('a[href="index.html#koha"]');if(t&&(t.hidden=c.hidden),!q()&&a==="Së shpejti"){c.innerHTML='<h2 class="sec__title">Koha dhe kujtesa</h2><p class="koh-empty">Së shpejti</p>';return}if(c.hidden)return;const e=[f,j,b][n],o=i=>String(n===0?P(i):n===1?i.month:i.label),s=[...new Set(e.map(o))];n===1&&s.sort((i,y)=>i-y),s.includes(h)||(h="");const d=e.filter(i=>!h||o(i)===h);w=d.slice(0,p);const l=i=>n===0?(+i-1)*100+1+"–"+ +i*100:n===1?L[+i-1]:i,r=j.find(i=>i.diff>=0),k=r?(r.diff===0?"Si sot":"Në kalendar")+" · "+r.period+" · "+r.title:"Kalendari i Vithkuqit",K=w.map((i,y)=>'<article><button type="button" class="koh-item" data-open="'+y+'"><small>'+m(i.label)+"</small><strong>"+m(i.period)+"</strong><b>"+m(i.title)+"</b><span>"+m(i.detail)+"</span></button>"+(q()?'<div class="admin-x"><button type="button" data-aedit="'+i.col+'" data-id="'+m(i.id)+'">Redakto</button></div>':"")+"</article>").join("");c.innerHTML='<div class="sec__head"><h2 class="sec__title">Koha dhe kujtesa</h2><button type="button" class="koh-today" data-tab="1">'+m(k)+' ↗</button></div><div class="koh-bar">'+I.map((i,y)=>'<button type="button" data-tab="'+y+'" aria-pressed="'+(n===y)+'">'+i+"</button>").join("")+(s.length>1?'<select aria-label="Filtro sipas '+["periudhës","muajit","temës"][n]+'"><option value="">'+["Të gjitha periudhat","Të gjithë muajt","Të gjitha temat"][n]+"</option>"+s.map(i=>'<option value="'+m(i)+'" '+(h===i?"selected":"")+">"+m(l(i))+"</option>").join("")+"</select>":"")+"</div>"+(K?'<div class="koh-list">'+K+"</div>":'<p class="koh-empty">'+(n===2?"Këtu do të mblidhen zërat e Vithkuqit, kujtimet e familjeve, gojëdhënat dhe recetat e trashëguara.":"Ende nuk ka materiale.")+"</p>")+(d.length>3?'<button type="button" class="koh-more">'+(d.length>p?"Shiko më shumë":"Shfaq më pak")+"</button>":"")+(q()?'<details><summary>Shto në arkiv</summary><p>Vendos si datë të artikullit datën e ngjarjes. Etiketa “ngjarje” e shton në kronologji dhe në përvjetorë. “Festë” dhe “përvjetor” përsëriten çdo vit. “Kalendar” shfaq aktivitetin vetëm në datën e caktuar.</p><p>Për kujtesën gojore përdor etiketën “kujtesë”, “intervistë”, “tradita”, “legjenda”, “kujtime”, “receta” ose “e folmja”. Për audio, nis përshkrimin me #kujtesë. Merre pëlqimin përpara publikimit të rrëfimeve.</p><div class="admin-x"><button type="button" data-aedit="articles">+ Artikull</button><button type="button" data-aedit="music">+ Regjistrim</button></div></details>':"")}c.addEventListener("click",a=>{const t=a.target.closest("button");if(t){if(t.hasAttribute("data-open")){const e=w[Number(t.dataset.open)];e&&g(e.col).some(o=>o.id===e.id)&&v.readItem(e.col,e.id);return}if(t.hasAttribute("data-tab"))n=Number(t.dataset.tab),h="",p=3,N(),c.querySelector('.koh-bar [aria-pressed="true"]').focus({preventScroll:!0});else if(t.classList.contains("koh-more")){const e=p;p=w.length===[f,j,b][n].filter(o=>!h||String(n===0?P(o):n===1?o.month:o.label)===h).length?3:p+6,N(),c.querySelector('[data-open="'+(e<p?e:0)+'"]')?.focus()}}}),c.addEventListener("change",a=>{a.target.matches("select")&&(h=a.target.value,p=3,N(),c.querySelector("select")?.focus({preventScroll:!0}))});function V(){M(),N()}addEventListener("vk-content",V),document.addEventListener("visibilitychange",()=>{!document.hidden&&F().day!==u.day&&V()}),V()})();
+;
+(()=>{"use strict";const i=(document.getElementById("admin")?.dataset.skedare||"").split(/\s+/).filter(Boolean);if(!i.length)return;let r;const h=e=>new Promise((n,s)=>{const a=/\.css(?:\?|$)/.test(e),t=document.createElement(a?"link":"script");a?(t.rel="stylesheet",t.href=e):(t.async=!1,t.src=e),t.onload=n,t.onerror=()=>{t.remove(),s(Error(e))},document.head.append(t)}),d=()=>r||=Promise.all(i.map(h)).catch(e=>{throw r=null,window.VK?.toast("Paneli nuk u ngarkua. Kontrollo lidhjen dhe provo sërish."),e}),l=()=>!!window.VKPanelReady,u=()=>{l()||(document.getElementById("menu")?.classList.contains("open")&&document.getElementById("burger").click(),d().then(()=>{window.VKPanelReady=!0,location.hash="#admin"}).catch(()=>{}))},c=()=>d().then(()=>{window.VKPanelReady=!0}).catch(()=>{});for(const e of["secretMark","adminEntry"])document.getElementById(e)?.addEventListener("click",u);addEventListener("keydown",e=>{e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="a"&&!l()&&(e.preventDefault(),u())});const m=()=>{/^#admin(?:-(?:harta|muzeu|kopertina))?$/.test(location.hash)&&c()};addEventListener("hashchange",m);const f=()=>new Promise(e=>{let n;try{n=indexedDB.open("vk-admin-vault-v1",1)}catch{return e(!1)}n.onupgradeneeded=()=>n.transaction.abort(),n.onerror=s=>{s.preventDefault(),e(!1)},n.onsuccess=()=>{const s=n.result,a=y=>{s.close(),e(y)};if(!s.objectStoreNames.contains("keys"))return a(!1);const t=s.transaction("keys","readonly").objectStore("keys").count("active-session");t.onsuccess=()=>a(t.result>0),t.onerror=()=>a(!1)}}),o=async()=>{!r&&await f()&&c()};addEventListener("storage",e=>{e.key==="vk_admin_session_event"&&o()}),typeof BroadcastChannel=="function"&&new BroadcastChannel("vk-admin-session").addEventListener("message",o),addEventListener("pageshow",o),document.querySelector('meta[name="vk-public"]')?(m(),o()):c()})();
+;
+(()=>{"use strict";const C="vkBackV2",I="vkBackPendingV2",q="vkRootTapV2",v=window.VKAdresa,N=!!v?.clean,f=new URL(".",document.baseURI),h=N?f:new URL("index.html",f),B={daily:"lajme",post:"lajme",news:"lajme",media:"lajme",music:"",articles:"artikuj",books:"artikuj",materials:"materiale",figures:"figurat"},K=new Set(["muzeu","fjalori","diaspora","lajme","foto","video","artikuj","kishat","materiale","alfabeti","figurat","forumi","investime","promovim","koha"]),F=new Set(["muzeu","fjalori","diaspora"]),X=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===!0,M=()=>X()||matchMedia("(pointer: coarse) and (hover: none)").matches,O=()=>{try{return Number(sessionStorage.getItem(q)||0)}catch{return 0}},P=e=>{try{e?sessionStorage.setItem(q,String(e)):sessionStorage.removeItem(q)}catch{}};function Q(e){const t=/^\/(?:(index|harta|fiset)(?:\.html)?)?$/.exec(e.pathname);t&&(e.search||e.pathname.endsWith(".html"))&&(e=new URL(v.href((t[1]||"index")+".html"+e.search+e.hash),f));const n=v.parse(e.pathname);if(!n||n.redirect)return null;if(n.kind){const r=v.PARENT[n.kind],l=r?[h.href,new URL("/"+v.PAGES[r],f).href]:[h.href];return{key:"detail:"+n.kind+":"+n.slug,level:l.length,parents:l,url:e.href}}if(n.file!=="index")return{key:n.file,level:1,parents:[h.href],url:e.href};const a=n.page||(F.has(e.hash.slice(1))?e.hash.slice(1):"");return a?{key:"collection:"+a,level:1,parents:[h.href],url:e.href}:{key:"kreu",level:0,parents:[],url:e.href}}function p(e){const t=new URL(e,location.href);if(t.origin!==f.origin||!t.pathname.startsWith(f.pathname))return null;if(N)return Q(t);const n=t.pathname.slice(f.pathname.length).replace(/\/$/,"");if(!/^(?:index(?:\.html)?|harta(?:\.html)?|fiset(?:\.html)?)?$/.test(n))return null;const a=t.searchParams,r=a.get("lloji"),l=a.get("faqja"),k=n.replace(/\.html$/,""),se=L=>{const R=new URL(h);return L&&R.searchParams.set("faqja",L),R.href};if(k==="harta"||k==="fiset")return{key:k,level:1,parents:[h.href],url:t.href};if(a.get("id")&&r&&Object.hasOwn(B,r)){const L=K.has(l)?l:B[r],R=L?[h.href,se(L)]:[h.href];return{key:"detail:"+r+":"+a.get("id"),level:R.length,parents:R,url:t.href}}const Z=K.has(l)?l:F.has(t.hash.slice(1))?t.hash.slice(1):"";return Z?{key:"collection:"+Z,level:1,parents:[h.href],url:t.href}:{key:"kreu",level:0,parents:[],url:t.href}}const o=p(location.href);if(!o)return;const u=Math.random().toString(36).slice(2),b=()=>history.state?.[C],ee=e=>({...history.state,[C]:e}),c=(e,t,n=location.href)=>history[e](ee(t),"",n),te=()=>{try{const e=JSON.parse(sessionStorage.getItem(I)||"null");return sessionStorage.removeItem(I),e}catch{return null}},D=e=>{try{sessionStorage.setItem(I,JSON.stringify(e))}catch{}};let w=b(),V=te();const _=w?.kind==="base"&&(w.key===o.key||w.shown===o.key),W=V?.key===o.key&&Date.now()-V.at<3e4;let T=!!(_&&w.chain||W&&V.chain),U=!!(_&&w.guard);if(!_&&!W&&o.level)try{for(let e=0;e<o.parents.length;e++)c(e?"pushState":"replaceState",{kind:"parent",url:o.parents[e],level:e},o.parents[e]);c("pushState",{kind:"base",doc:u,key:o.key,level:o.level,chain:!0,depth:0},o.url),T=!0}catch{}if(o.level&&P(0),!o.level&&M()&&!U)try{c("replaceState",{kind:"guard",url:o.url}),c("pushState",{kind:"base",doc:u,key:o.key,level:0,chain:!0,depth:0,guard:!0}),U=!0}catch{}const g=(e=0,t)=>({kind:"base",doc:u,key:o.key,level:o.level,chain:T,guard:U,depth:e,...t?{shown:t}:{}});try{c("replaceState",g())}catch{}const G=o.url,re=document.title,z=e=>{for(let t=e.length-1;t>=0;t--){const n=e[t].el.dataset;if(n.adresa)return{url:new URL(n.adresa,f).href,title:n.titull}}return null};function H(e){const t=y?.isConnected?[{el:y},...e]:e,n=z(t),a=b(),r=n?.url||(y||o.key.startsWith("detail:")?location.href:G);if(a?.doc===u&&location.href!==r)try{c("replaceState",g(Number(a.depth)||0,p(r)?.key),r)}catch{}document.title=n?.title?n.title+" · Vithkuqi___":re}let m=[],d=!1,$=!1,S=null,y=null,j=!1,J="sat";const i=(e,t=document)=>{const n=t.querySelector(e);return n?(n.click(),!0):!1},ne=e=>e&&e.isConnected&&!e.hidden&&e.getAttribute("aria-hidden")!=="true"&&e.getClientRects().length>0,s=(e,t,n)=>{for(const a of document.querySelectorAll(e))ne(a)&&n.push({el:a,close:()=>t(a)})};function E(){const e=[];return s("#weatherDetails:not([hidden])",t=>i("#weatherButton"),e),s("#menu.open",t=>i("#burger"),e),s("#search.open",t=>i("[data-close-search]",t),e),s("#admin.open",t=>i('[data-act="site"],[data-x]',t),e),s("#viewer.open",t=>i("#viewerClose",t),e),s("#modal.open",t=>i(".modal__close",t),e),s("#bookViewer.open",t=>i("#rbookClose",t),e),s("#bookViewer.open #rbookZoom:not([hidden])",t=>i("#rbookZoomClose",t),e),s("#cinema.open",t=>i("#cinemaClose",t),e),s("#cinema.open #cinemaDrawer:not([hidden])",t=>i("#cinemaDrawerClose",t),e),s("#mountains:not([hidden])",t=>i('#layers [data-layer="'+J+'"]'),e),s("#sidebar.open",t=>i("#listToggle"),e),s("#timeDock:not([hidden])",t=>i("#closeTime",t),e),s("#stage.touring #tripPlayer:not([hidden])",t=>i("#tripStop",t),e),s(".leaflet-popup",t=>i(".leaflet-popup-close-button",t),e),s("#vkTour",t=>i('[data-do="close"]',t),e),s("#vkTour .tour-shade:not([hidden])",t=>i(t.querySelector(".tour-record:not([hidden])")?'[data-do="dismiss"]':'[data-do="return"]',t),e),s("dialog[open]",t=>{typeof t.requestClose=="function"?t.requestClose():t.close()},e),e}function A(e){o.key.startsWith("detail:")&&!y&&(y=e.find(r=>r.el.matches("#modal,#bookViewer,#cinema,#viewer"))?.el||null),y&&(e=e.filter(r=>r.el!==y));const t=new Set(e.map(r=>r.el)),n=m.filter(r=>t.has(r.el)),a=new Set(n.map(r=>r.el));return n.concat(e.filter(r=>!a.has(r.el)))}function ae(){if($=!1,d||j)return;const e=E();if(y&&!e.some(r=>r.el===y)&&!m.length){j=!0,T?history.back():location.replace(o.parents.at(-1)||h.href);return}const t=A(e),n=b(),a=n?.doc===u&&Number(n.depth)||0;m=t;try{if(t.length>a){a||(S={x:scrollX,y:scrollY});for(let r=a+1;r<=t.length;r++){const l=z(t.slice(0,r))?.url||location.href;c("pushState",g(r,p(l)?.key),l)}}else t.length<a?(d=!0,history.go(t.length-a)):n?.doc!==u&&c("replaceState",g(a));d||H(t)}catch{d=!1}}const x=()=>{$||($=!0,requestAnimationFrame(ae))};new MutationObserver(x).observe(document.body,{subtree:!0,childList:!0,attributes:!0,attributeFilter:["class","hidden","open","aria-hidden","data-adresa"]}),addEventListener("popstate",e=>{const t=e.state?.[C];if(t?.kind==="parent"){D({key:p(t.url)?.key,chain:t.level>0,at:Date.now()}),location.replace(t.url);return}if(t?.kind==="guard"&&M()){d=!1;const r=Date.now(),l=O();if(l&&r-l<=3200){P(0),U=!1,j=!0,history.back();return}P(r);try{c("pushState",g()),history.scrollRestoration="manual"}catch{}scrollTo({top:0,behavior:"instant"}),location.reload();return}if(t?.kind==="base"&&t.doc!==u&&t.key!==o.key){j=!0,D({key:p(location.href)?.key,chain:!!t.chain,at:Date.now()}),location.reload();return}if(t?.doc!==u){d=!1,m=[],x();return}const n=Number(t.depth)||0,a=A(E());d=!0;for(let r=a.length-1;r>=n;r--)try{a[r].close()}catch{}if(m=A(E()),d=!1,H(m),!n&&S){const{x:r,y:l}=S;S=null,requestAnimationFrame(()=>scrollTo({left:r,top:l,behavior:"instant"}))}if(m.length<n)try{c("replaceState",g(m.length))}catch{}});function oe(e,t){D({key:e.key,chain:!0,at:Date.now()}),t?location.replace(e.url):location.assign(e.url)}function le(e){const t=b(),n=t?.doc===u&&Number(t.depth)||0;if(n){d=!0;for(const r of[...A(E())].reverse())try{r.close()}catch{}D({key:e.key,chain:!0,at:Date.now()});const a=()=>{removeEventListener("popstate",a),Y(e)};addEventListener("popstate",a,{once:!0}),history.go(-n);return}Y(e)}function Y(e){if(e.key===o.key){const r=new URL(e.url),l=location.href;if(r.hash){try{c("replaceState",g(),r.href);const k=decodeURIComponent(r.hash.slice(1));document.getElementById(k)?.scrollIntoView({block:"start"}),k==="kreu"&&scrollTo({top:0,behavior:"smooth"}),l!==r.href&&dispatchEvent(new HashChangeEvent("hashchange",{oldURL:l,newURL:r.href}))}catch{location.replace(e.url)}return}location.replace(e.url);return}const t=o.parents.map(r=>p(r)?.key),n=t.indexOf(e.key);if(n>=0&&T){history.go(-(o.level-n));return}const a=e.parents.some(r=>p(r)?.key===o.key);oe(e,!a&&o.level>0)}document.addEventListener("click",e=>{const t=e.target.closest?.("#layers [data-layer]")?.dataset.layer;if((t==="terrain"||t==="sat")&&(J=t),e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const n=e.target.closest?.("a[href]");if(!n||n.hasAttribute("download")||n.target&&n.target!=="_self"||n.getAttribute("aria-disabled")==="true")return;const a=n.getAttribute("href"),r=N&&a[0]==="#"&&location.pathname!==f.pathname,l=p(r?G.replace(/#.*$/,"")+a:n.href);if(l){if(r&&/^#admin(?:-|$)/.test(a)){e.preventDefault(),location.hash=a;return}if(e.defaultPrevented){l.key===o.key&&new URL(l.url).hash&&(S=null);return}if(l.key===o.key){const k=new URL(l.url);if(!k.hash||/^#admin(?:-|$)/.test(k.hash))return}e.preventDefault(),le(l)}}),addEventListener("hashchange",()=>{if(p(location.href)?.key===o.key&&!d&&b()?.doc!==u)try{c("replaceState",g(m.length))}catch{}}),addEventListener("pageshow",()=>{!o.level&&O()&&Date.now()-O()<=1e4&&scrollTo({top:0,behavior:"instant"}),x()}),x()})();

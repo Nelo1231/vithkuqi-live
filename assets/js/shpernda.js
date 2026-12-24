@@ -8,13 +8,15 @@
     return '<button type="button" class="btn btn--ghost btn--sm vk-share" data-share="'+esc(title||'Vithkuqi___')+'" data-kind="'+esc(kind)+'" data-ref="'+esc(id)+'">'+send+'<span>Shpërndaje</span></button>';
   }
   function publicURL({kind,id,slide,original}){
-    const base='https://www.vithkuqi.workers.dev/'; // Adresa publike kanonike, edhe kur faqja hapet nga GitHub Pages
+    // Adresa kanonike vjen nga Worker-i. GitHub Pages dërgon gjithmonë te faqja kryesore.
+    const home=VKAdresa.clean&&document.querySelector('link[rel="canonical"]')?.href;
+    const base=home?new URL('/',home).href:'https://www.vithkuqi.workers.dev/';
     const target=new URL(base);
     if(kind==='reference'){
       const el=document.getElementById(id);
       if(!el?.matches('#readingGrid .ref-card'))return '';
       if(target.protocol==='https:'&&document.querySelector('meta[name="vk-public"]')){
-        const link=new URL('index.html?faqja=artikuj',base);
+        const link=new URL(VKAdresa.page('artikuj'),base);
         link.hash=id;
         return link.href;
       }
@@ -23,6 +25,7 @@
     // Mos dërgo skedarë lokalë, parametra të panelit apo adresën e serverit të provës.
     const host=target.hostname;
     if(target.protocol==='https:'&&!/^(localhost$|.*\.localhost$|.*\.local$|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[)/i.test(host)){
+      if(id&&VKAdresa.clean&&(kind==='post'||groups.includes(kind)))return new URL(VKAdresa.item(kind,id,slide),base).href;
       const u=new URL('./',base);
       if(id&&(kind==='post'||groups.includes(kind))){
         u.searchParams.set('lloji',kind);u.searchParams.set('id',id);
@@ -54,7 +57,7 @@
     if(info.image){
       try{
         const local=await window.VK.fileBlob(info.image);
-        const url=new URL(local?URL.createObjectURL(local):info.image,location.href);
+        const url=new URL(local?URL.createObjectURL(local):info.image,document.baseURI);
         if(!['data:','blob:'].includes(url.protocol)&&(url.origin!==location.origin||url.protocol==='file:'))throw Error();
         const img=new Image();
         try{img.src=url.href;await img.decode()}finally{if(local)URL.revokeObjectURL(url.href)}
@@ -105,7 +108,7 @@
     const type=video?'video/mp4':'application/pdf',max=25*1024*1024;
     let blob=await window.VK.fileBlob(src);
     if(!blob){
-      const u=new URL(src,location.href),base=new URL('.',location.href);
+      const u=new URL(src,document.baseURI),base=new URL('.',document.baseURI);
       if(!/^https?:$/.test(u.protocol)||!u.href.startsWith(base.href)||
         !/^(assets\/uploads|media|materiale)\//.test(u.href.slice(base.href.length))||
         !(video?/\.mp4$/i:/\.pdf$/i).test(u.pathname))throw Error();
@@ -227,9 +230,10 @@
       ref.insertAdjacentHTML('beforeend',button('reference',ref.id,ref.querySelector('h4').textContent));
       if(location.hash==='#'+ref.id&&window.VKPages.key==='artikuj')requestAnimationFrame(()=>ref.scrollIntoView({block:'center'}));
     }
-    const p=new URLSearchParams(location.search),kind=p.get('lloji'),id=p.get('id');
+    const p=window.VKAdresa.params(),kind=p.get('lloji'),id=p.get('id');
     if(!groups.includes(kind)||!id)return;
-    const row=publicItem(kind,id);
+    // Pa Worker (kopja pa internet, GitHub Pages) id-ja mund të jetë emri i adresës.
+    const row=publicItem(kind,id)||publicItem(kind,VKAdresa.index(kind,window.VK.visibleItems(kind)).find(id)?.row.id);
     if(row)window.VK.readItem(kind,row.id);
     else window.VK.toast('Materiali nuk është i disponueshëm.');
   },{once:true});

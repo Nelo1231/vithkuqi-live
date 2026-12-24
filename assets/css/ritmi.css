@@ -21,3 +21,46 @@ html[data-season]:not([data-palette]) :is(#koha,#krahaso,.discover,.vk-places,.t
  --vk-pane:linear-gradient(130deg,color-mix(in srgb,var(--season) 10%,transparent),transparent 74%),color-mix(in srgb,var(--bg2) 65%,transparent);
  --vk-rim:color-mix(in srgb,var(--season) 22%,var(--line))
 }
+
+/* Kartelat e koleksioneve në përgatitje */
+#kreu .room.coming-link::after{position:absolute;right:14px;top:14px;padding:5px 9px;border:1px solid var(--vk-rim);border-radius:20px;background:#10221fbb;color:#d3efad;font-size:11px;line-height:1.2;white-space:nowrap}
+a[aria-disabled="true"].coming-link{cursor:default}
+
+/* Muzika, kartela e koleksionit; pa seksion të dyfishtë deri në botim. */
+body:not(.is-admin) #kreu #muzika.unavailable{display:none!important}
+#kreu .room-music{--room-accent:#d4a6d8}
+
+/* Katër koleksionet; Fiset para Muzikës */
+body.front #kreu #collections,body.front #kreu #collections:has(.room[hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1020px){body.front #kreu #collections,body.front #kreu #collections:has(.room[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){body.front #kreu #collections,body.front #kreu #collections:has(.room[hidden]){grid-template-columns:minmax(0,1fr)}}
+#kreu .room-family{--room-accent:#d2e6b3}
+
+body:not(.is-admin).front #kreu #forumi.unavailable{display:none!important}
+@media(min-width:1021px){body.front #kreu #collections,body.front #kreu #collections:has(.room[hidden]){grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Titujt e jetëshkrimeve dhe rrëfimet historike. */
+.prose .prose__heading{font-family:var(--serif);font-size:1.25em;line-height:1.35;margin:1.65em 0 .7em;text-align:start;text-indent:0;color:var(--text);font-weight:600}
+body :is(.figd__legacy,.place-detail,.map-related-history) p:not(.meta,.fine,.eyebrow),#quarter>p:not(.q-empty){text-align:justify;text-align-last:start;hyphens:auto;overflow-wrap:break-word}
+
+/* Shkrim praktik me alfabetin e Vithkuqit. */
+#alfabeti .alpha-writer{
+ grid-column:1/-1;min-width:0;display:grid;gap:14px;margin:22px 0 0;padding:clamp(17px,3vw,30px);
+ border:1px solid #ecffda35;border-radius:26px;background:linear-gradient(150deg,#2c4940e6,#0c201ef7);color:#f4f2e6;
+ box-shadow:inset 0 1px #ffffff20,0 20px 55px -38px #000a
+}
+.alpha-writer__head{display:grid;gap:6px}
+.alpha-writer__head h3{margin:0;font:600 clamp(24px,3vw,33px)/1.2 var(--serif);color:#f3e6c9}
+.alpha-writer__head p,.alpha-writer__note{margin:0;color:#c4cebf;font:500 14px/1.6 var(--sans)}
+.alpha-writer__label{font:700 13px/1.4 var(--sans);color:#d7e2cd}
+#alphaWriterInput{box-sizing:border-box;width:100%;min-width:0;border-radius:14px;border:1px solid #e3efda42;background:#0e211e;color:#f6f7ed;padding:14px 16px;font:600 17px/1.4 var(--sans)}
+#alphaWriterInput:focus{outline:2px solid #d1f493;outline-offset:3px}
+.alpha-writer__paper{min-width:0;display:grid;place-items:center;min-height:108px;border-radius:17px;padding:20px 13px;background:radial-gradient(ellipse at center,#fffbea,#e9d4a7);color:#182f27;text-align:center}
+#alphaWriterResult{display:block;min-width:0;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;font:400 clamp(29px,6vw,53px)/1.65 var(--vith)}
+.alpha-writer__actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#alphaWriterStatus{font:600 13px/1.4 var(--sans);color:#d1f493}
+.alpha-writer__note[hidden]{display:none}
+@media(max-width:760px){#alfabeti .alpha-writer{margin-top:14px;border-radius:22px;padding:16px;gap:11px}.alpha-writer__paper{min-height:90px;padding:15px 10px}.alpha-writer__head h3{font-size:24px}}
+
+/* Vektorët plotësues të alfabetit në shkrimin e lirë. */
+#alphaWriterResult .alpha-writer__extra{display:inline-block;width:.773em;height:1em;vertical-align:-.12em;overflow:visible;flex:none}

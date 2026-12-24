@@ -2,7 +2,7 @@
   'use strict';
   const atlas = window.VITHKUQ;
   const $ = id => document.getElementById(id);
-  const params = new URLSearchParams(location.search);
+  const params = window.VKAdresa.params();
   const colors = {Lagje:'#d1fc77',Kisha:'#ffc088',Manastire:'#ff886b',Kroje:'#56d7ff',Ura:'#e4c0ff',Toponime:'#ffda63',Objekte:'#ff9ebc',HEC:'#acafff',Fshat:'#cef96a'};
   const labels={Kroje:'Burime / kroje',HEC:'Hidrocentrale',Fshat:'Fshat'};
   // Ujërat mbeten gjeometri. Shenja shërben vetëm për kërkim dhe përzgjedhje.
@@ -244,7 +244,8 @@
     return names.filter(name=>!mapped.has(springKey(name))&&!removed.has(springKey(name))).map(name=>({id:'toponim-liste-'+encodeURIComponent(name),name,cat:'Toponime',listOnly:true}));
   }
   const lookup = params.get('vendi');
-  const initialPlace = atlas.points.concat(waters).find(p => lookup && (p.slug===lookup || norm(p.name).startsWith(norm(lookup))));
+  const initialPlace = atlas.points.concat(waters).find(p => lookup && (p.slug===lookup || norm(p.name)===norm(lookup)))
+    || atlas.points.concat(waters,atlas.villages).find(p => lookup && (window.VKAdresa.slug(p.name)===lookup || norm(p.name).startsWith(norm(lookup))));
   const unit = 'unit', village = 'village';
   const localWaterCategory=cat=>waters.some(p=>!p.water.regional&&p.cat===cat);
   let category = params.get('kategoria')!=='Fshat' && (Object.hasOwn(colors,params.get('kategoria'))||localWaterCategory(params.get('kategoria'))) ? params.get('kategoria') : '';

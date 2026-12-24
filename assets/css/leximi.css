@@ -13,7 +13,7 @@ body :is(.vk-kronike-text,.vkig-full__text,.muz-description,.museum-history) {
 }
 #readingGrid [hidden],#menuLinks a[hidden],#collections .room[hidden],#kreu>section[hidden],
 #forumPin[hidden],#kreu .unavailable>:not(.section-notice){display:none!important}
-body.front #kreu #collections:has(.room-art[hidden]){grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+body.front #kreu #collections:has(.room[hidden]){grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 #kreu .section-notice,#kreu .item-preview,#kreu .archive-preview{
   margin-block:1rem;padding:1.1rem 1.4rem;border:1px solid color-mix(in srgb,currentColor 18%,transparent);
   border-radius:1.25rem;background:color-mix(in srgb,currentColor 4%,transparent);font-weight:600
@@ -27,7 +27,3 @@ body.front #artikuj .item-preview[data-collection="articles"],
 #artikuj[data-reading="book"] .item-preview[data-collection="articles"],
 #artikuj[data-reading="article"] .item-preview[data-collection="books"],
 #artikuj:is([data-reading="ref"],[data-reading="study"]) .item-preview{display:none}
-
-/* Titujt e jetëshkrimeve dhe rrëfimet historike. */
-.prose .prose__heading{font-family:var(--serif);font-size:1.25em;line-height:1.35;margin:1.65em 0 .7em;text-align:start;text-indent:0;color:var(--text);font-weight:600}
-body :is(.figd__legacy,.place-detail,.map-related-history) p:not(.meta,.fine,.eyebrow),#quarter>p:not(.q-empty){text-align:justify;text-align-last:start;hyphens:auto;overflow-wrap:break-word}
