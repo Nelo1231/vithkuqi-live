@@ -1,4 +1,5 @@
-import {page,notFound,sitemap,robots,secure} from './faqe.mjs';
+import {HOME,page,notFound,sitemap,robots,secure} from './faqe.mjs';
+import '../assets/js/adresat.js';
 import { posts, excludedVisitIds } from './instagram.mjs';
 import { stats } from './stats.mjs';
 import { forum } from './forum.mjs';
@@ -91,7 +92,14 @@ export default {
     await posts(new Request('https://vithkuqi.invalid/data/postime.json'),env,Response.json([]),ctx,true);
   },
   async fetch(request,env,ctx){
-    const raw=new URL(request.url).pathname;
+    const incoming=new URL(request.url);
+    // www dhe adresa e vjetër Workers çojnë te vithkuqi.com. Me ?legacy=1 kopja e vjetër mbetet e arritshme.
+    if(env.PRIMARY_DOMAIN_READY==='true'&&['GET','HEAD'].includes(request.method)&&(incoming.hostname==='www.vithkuqi.com'||
+      incoming.hostname==='www.vithkuqi.workers.dev'&&incoming.searchParams.get('legacy')!=='1'&&
+      (/^\/(?:index|harta|fiset)\.html$/.test(incoming.pathname)||globalThis.VKAdresa.parse(incoming.pathname)))){
+      return new Response(null,{status:301,headers:{Location:HOME.origin+incoming.pathname+incoming.search,'Cache-Control':'public, max-age=300'}});
+    }
+    const raw=incoming.pathname;
     let path;
     try { path=decodeURIComponent(raw); } catch { return new Response(null,{status:400}); }
     const missing=()=>new Response(null,{status:404,headers:{'Cache-Control':'no-store'}});

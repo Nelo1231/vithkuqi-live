@@ -111,7 +111,7 @@ const SETTINGS = [
   ['hideHolidayIcons', 'Fshih simbolet automatike të festave në ballinë', 'check'],
   ['footer', 'Teksti në fund', 'textarea'], ['instagram', 'Linku i Instagramit', 'url'],
   ['tiktok','Linku i TikTok','url'], ['youtube','Linku i YouTube','url'],
-  ['publicSite','Adresa publike për shpërndarje (Cloudflare, https://…)','url'],
+  ['publicSite','Adresa publike kanonike (https://vithkuqi.com/)','url'],
   ['email', 'Email kontakti', 'text'], ['phone', 'Telefon kontakti', 'text'], ['followers', 'Numri i ndjekësve', 'number'], ['currency', 'Monedha', 'text'],
   ['visitorPosts', 'Lejo vizitorët të shkruajnë tema/komente në forum (si parazgjedhje: JO, vetëm admini)', 'check']
 ];
@@ -644,6 +644,7 @@ function editorialPanel(){
 }
 
 function prepareCollections(D) {
+  D.settings.publicSite='https://vithkuqi.com/';
   D.daily ??= [];
   D.routeEdits ??= [];
   D.music ??= [];
@@ -1670,6 +1671,7 @@ function publicCopy(source) {
       }));
   }
   const data = copy(source);
+  data.settings.publicSite='https://vithkuqi.com/';
   if(data.settings.forumStatus!=='Publikuar')data.forum=[];
   if((data.settings.museumStatus||'Publikuar')!=='Publikuar'){data.museum=[];data.museumRooms=[];}
   data.settings.siteName = 'Vithkuqi___';

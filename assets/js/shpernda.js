@@ -8,9 +8,9 @@
     return '<button type="button" class="btn btn--ghost btn--sm vk-share" data-share="'+esc(title||'Vithkuqi___')+'" data-kind="'+esc(kind)+'" data-ref="'+esc(id)+'">'+send+'<span>Shpërndaje</span></button>';
   }
   function publicURL({kind,id,slide,original}){
-    // Adresa kanonike vjen nga Worker-i. GitHub Pages dërgon gjithmonë te faqja kryesore.
+    // Adresa publike kanonike, edhe kur faqja hapet nga GitHub Pages.
     const home=VKAdresa.clean&&document.querySelector('link[rel="canonical"]')?.href;
-    const base=home?new URL('/',home).href:'https://www.vithkuqi.workers.dev/';
+    const base=home&&/^https:/.test(home)?new URL('/',home).href:'https://vithkuqi.com/';
     const target=new URL(base);
     if(kind==='reference'){
       const el=document.getElementById(id);
@@ -25,7 +25,7 @@
     // Mos dërgo skedarë lokalë, parametra të panelit apo adresën e serverit të provës.
     const host=target.hostname;
     if(target.protocol==='https:'&&!/^(localhost$|.*\.localhost$|.*\.local$|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[)/i.test(host)){
-      if(id&&VKAdresa.clean&&(kind==='post'||groups.includes(kind)))return new URL(VKAdresa.item(kind,id,slide),base).href;
+      if(id&&(kind==='post'||groups.includes(kind))){const path=VKAdresa.path(kind,id,slide);if(path)return new URL(path,base).href;}
       const u=new URL('./',base);
       if(id&&(kind==='post'||groups.includes(kind))){
         u.searchParams.set('lloji',kind);u.searchParams.set('id',id);

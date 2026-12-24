@@ -3,19 +3,21 @@
 (root => {
   'use strict';
   // faqja e brendshme → rruga publike
-  const PAGES = {lajme:'arkivi',foto:'foto',video:'video',artikuj:'libra',kishat:'kishat-3d',materiale:'materiale',
+  const PAGES = {lajme:'arkivi',foto:'foto',video:'video',artikuj:'artikuj',kishat:'kishat-3d',materiale:'dokumente',
     alfabeti:'alfabeti',figurat:'figurat',muzeu:'muzeu',fjalori:'fjalori',diaspora:'diaspora',forumi:'agoraja',
     investime:'investime',promovim:'promovim',koha:'koha'};
   // koleksioni i një zëri → rruga publike
-  const ITEMS = {figures:'figurat',articles:'artikuj',books:'libra',news:'lajme',post:'arkivi',materials:'materiale',
-    music:'muzika',daily:'sot',media:'galeria'};
+  const ITEMS = {figures:'figurat',articles:'artikuj',books:'libra',news:'lajme',post:'postime',materials:'dokumente',
+    music:'muzika',daily:'sot',media:'video'};
   // koleksioni → faqja ku kthehet lexuesi
   const PARENT = {figures:'figurat',articles:'artikuj',books:'artikuj',news:'lajme',post:'lajme',materials:'materiale',
     media:'lajme',music:'',daily:''};
   const PLACES = {Lagje:'lagjet',Kisha:'kishat',Manastire:'manastiret',Kroje:'krojet',Ura:'urat',Toponime:'toponimet',
     Objekte:'objektet',HEC:'hidrocentralet',Fshat:'fshatrat','Përrenj':'perrenjte',Lumenj:'lumenjte',Liqene:'liqenet',
     'Rezervuarë':'rezervuaret'};
-  const ALIAS = {lajme:'arkivi',artikuj:'libra',biblioteka:'libra',postera:'materiale',agora:'agoraja'};
+  const ALIAS = {lajme:'arkivi',postime:'arkivi',libra:'artikuj',biblioteka:'artikuj',materiale:'dokumente',agora:'agoraja'};
+  // Parashtesat e shkurtra të lidhjeve të ndara më parë: /f/fg-naum, /p/<id>/2
+  const SHORT = {p:'post',l:'news',a:'articles',f:'figures',d:'daily',m:'music',b:'books',dok:'materials',v:'media'};
   // Emra të shkurtër për figurat me emër të gjatë. Fusha "slug" e një zëri ka përparësi.
   const FIXED = {figures:{'fg-jakovi':'shen-jakovi','fg-nikodhimi':'shen-nikodhimi','fg-bimara':'athanas-bimara',
     'fg-evstrat':'evstrat-vithkuqari','fg-cepi':'koste-cepi','fg-petro':'petro-korcari','fg-naum':'naum-veqilharxhi',
@@ -47,12 +49,23 @@
       const path = second.get(item.dated) > 1 ? item.base + '-' + slug(item.row.id) : item.dated;
       byId.set(String(item.row.id), path); bySlug.set(path, item.row);
     }
+    // Kur një titull ndryshon, lidhja e vjetër çon te i njëjti zë nëse shumica e fjalëve përputhen dhe zgjedhja është e vetme.
+    function similar(path) {
+      const words = new Set(path.split('-').filter(word => word.length > 2));
+      if (words.size < 2) return null;
+      const scored = list.map(item => {
+        const other = new Set(item.base.split('-').filter(word => word.length > 2)), same = [...words].filter(word => other.has(word)).length;
+        return {row:item.row, score:same / (words.size + other.size - same || 1)};
+      }).sort((a, b) => b.score - a.score);
+      return scored[0]?.score >= .6 && scored[0].score - (scored[1]?.score || 0) >= .15 ? scored[0] : null;
+    }
     return {byId, find(path) {
       if (bySlug.has(path)) return {row:bySlug.get(path), slug:path};
       // Lidhje më e vjetër se një përplasje emrash, ose lidhje me id-në e brendshme.
       const same = list.filter(item => item.base === path).sort((a, b) => day(a.row.date).localeCompare(day(b.row.date)))[0]
         || list.find(item => String(item.row.id) === path || slug(item.row.id) === path);
-      return same ? {row:same.row, slug:byId.get(String(same.row.id))} : null;
+      const near = same || similar(path);
+      return near ? {row:near.row, slug:byId.get(String(near.row.id))} : null;
     }};
   }
   function placeIndex(points) {
@@ -67,8 +80,12 @@
   function parse(pathname) {
     let parts;
     try { parts = decodeURIComponent(pathname).split('/').filter(Boolean); } catch { return null; }
+    // /postime/<id>/3 është fotoja e tretë e një lidhjeje të ndarë më parë.
+    const photo = parts.length === 3 && /^(?:postime|p)$/.test(parts[0]) && /^\d{1,6}$/.test(parts[2]) ? Number(parts.pop()) : null;
     if (parts.length > 2 || parts.some(part => part.includes('.'))) return null;
     const [head, name] = parts;
+    const short = name && Object.hasOwn(SHORT, head) ? SHORT[head] : photo !== null ? 'post' : '';
+    if (short) return {file:'index', kind:short, slug:name, path:'/' + ITEMS[short] + '/' + name, photo, old:true};
     if (!head) return {file:'index', path:'/'};
     if (head === 'harta' || head === 'fiset') return !name ? {file:head, path:'/' + head} : head === 'fiset' ? {file:'fiset', slug:name, path:'/fiset/' + name} : null;
     if (name) {
@@ -97,9 +114,14 @@
     if (saved?.stamp !== stamp) cache.set(kind, saved = {stamp, index:index(kind, rows)});
     return saved.index.byId.get(String(id));
   }
+  // Adresa publike e një zëri, e njëjtë kudo që hapet faqja.
+  function path(kind, id, photo) {
+    const name = ITEMS[kind] && slugOf(kind, id);
+    return name ? '/' + ITEMS[kind] + '/' + name + (Number.isInteger(photo) && photo > 0 ? '?foto=' + photo : '') : '';
+  }
   function item(kind, id, photo) {
-    const name = clean && ITEMS[kind] && slugOf(kind, id), extra = Number.isInteger(photo) && photo > 0 ? photo : null;
-    if (name) return '/' + ITEMS[kind] + '/' + name + (extra ? '?foto=' + extra : '');
+    const extra = Number.isInteger(photo) && photo > 0 ? photo : null, full = clean && path(kind, id, photo);
+    if (full) return full;
     const query = new URLSearchParams({lloji:kind, id});
     if (extra) query.set('foto', extra);
     return (clean ? '/?' : 'index.html?') + query;
@@ -132,7 +154,7 @@
     const rest = query.toString();
     return path + (rest ? (path.includes('?') ? '&' : '?') + rest : '') + hash;
   }
-  Object.assign(api, {clean, params:() => new URLSearchParams(own), item, place, href,
+  Object.assign(api, {clean, params:() => new URLSearchParams(own), path, item, place, href,
     page:(id, hash = '') => href('index.html?faqja=' + id) + hash,
     // Cila nga tri faqet është hapur: index, harta apo fiset.
     file:(clean ? parse(location.pathname)?.file : /(harta|fiset)(?:\.html)?$/.exec(location.pathname)?.[1]) || 'index'});
@@ -141,5 +163,5 @@
   const tidy = a => { const old = a.getAttribute('href'), now = old && href(old); if (now && now !== old) a.setAttribute('href', now); };
   for (const type of ['pointerover', 'touchstart', 'focusin', 'click'])
     document.addEventListener(type, e => { const a = e.target.closest?.('a[href]'); if (a) tidy(a); }, {capture:true, passive:true});
-  addEventListener('vk-ready', () => (root.requestIdleCallback || setTimeout)(() => document.querySelectorAll('a[href*=".html"],a[href^="?"]').forEach(tidy)), {once:true});
+  addEventListener('vk-ready', () => setTimeout(() => document.querySelectorAll('a[href*=".html"],a[href^="?"]').forEach(tidy), 600), {once:true});
 })(globalThis);

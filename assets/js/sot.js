@@ -161,7 +161,7 @@
     if(Number.isFinite(next))boundaryTimer=setTimeout(refresh,Math.min(2147483647,Math.max(1,next-now+10)));
     const list=admin()?rows():rows().filter(current), hasPosts=list.length>0;
     root.hidden=!hasPosts&&!admin();
-    for(const link of document.querySelectorAll('a[href="#sot"],a[href="index.html#sot"],a[data-destination="sot"]')){
+    for(const link of document.querySelectorAll('a[href$="#sot"],a[data-destination="sot"]')){
       link.hidden=root.hidden;
       if(window.VKPages?.key&&link.getAttribute('href')==='#sot')link.href='index.html#sot';
     }

@@ -85,13 +85,17 @@ const image = (candidates, url) => {
   for (const src of candidates) {
     if (typeof src !== 'string' || !src) continue;
     try {
-      const u = new URL(src, url.origin + '/');
-      if ((u.origin === url.origin && /\.(webp|avif|png|jpe?g|gif)$/i.test(u.pathname)) || (u.protocol === 'https:' && /\.(cdninstagram\.com|fbcdn\.net)$/.test(u.hostname))) return u.href;
+      const u = new URL(src, HOME), mirror = u.origin === 'https://nelo1231.github.io' && u.pathname.startsWith('/vithkuqi-live/');
+      if (u.protocol === 'https:' && /\.(cdninstagram\.com|fbcdn\.net)$/.test(u.hostname)) return u.href;
+      if ((mirror || OWN.has(u.origin) || u.origin === url.origin) && /\.(webp|avif|png|jpe?g|gif)$/i.test(u.pathname)) return HOME.origin + u.pathname.slice(mirror ? 14 : 0);
     } catch {}
   }
-  return url.origin + '/assets/img/share.jpg';
+  return HOME.origin + '/assets/img/share.jpg';
 };
-const site = (url, env) => new URL(/^https:\/\/[\w.-]+$/.test(env.SITE_URL || '') ? env.SITE_URL : url.origin);
+export const HOME = new URL('https://vithkuqi.com/');
+const site = () => HOME;
+// Kopjet e tjera të faqes (adresa e vjetër Workers, GitHub Pages) tregojnë të njëjtat skedarë.
+const OWN = new Set([HOME.origin, 'https://www.vithkuqi.com', 'https://www.vithkuqi.workers.dev', 'https://vithkuqi.workers.dev']);
 
 async function describe(route, request, env, ctx) {
   const url = new URL(request.url), db = await database(env, url);
@@ -99,7 +103,7 @@ async function describe(route, request, env, ctx) {
     const found = A.index(route.kind, await rowsFor(route.kind, request, env, ctx, db)).find(route.slug);
     if (!found) return null;
     const row = found.row, path = '/' + A.ITEMS[route.kind] + '/' + found.slug;
-    if (found.slug !== route.slug) return {redirect:path};
+    if (found.slug !== route.slug || route.old) return {redirect:path + (route.photo ? '?foto=' + route.photo : '')};
     const photo = Number(url.searchParams.get('foto')) || 0, parent = A.PARENT[route.kind];
     const text = row.short || row.excerpt || row.summary || row.about || row.description || row.body || row.bio || row.caption;
     const title = clean(row.title || row.name, 110), description = clean(text, 200) || [row.role || row.author || row.kind, row.year].filter(Boolean).join(' · ') || 'Nga arkivi i Vithkuqit.';
@@ -141,7 +145,7 @@ export const secure = headers => {
 const htmlHeaders = () => secure(new Headers({'Content-Type':'text/html; charset=UTF-8', 'Cache-Control':'public, max-age=0, must-revalidate'}));
 
 function dress(html, meta, home) {
-  const link = home.origin + meta.path, cover = meta.image?.replace(/^https?:\/\/[^/]+(?=\/assets\/|\/media\/|\/materiale\/)/, home.origin) || home.origin + '/assets/img/share.jpg';
+  const link = home.origin + meta.path, cover = meta.image || home.origin + '/assets/img/share.jpg';
   const og = {'og:type':meta.type || 'website', 'og:site_name':'Vithkuqi___', 'og:locale':'sq_AL', 'og:title':meta.title, 'og:description':meta.description, 'og:image':cover, 'og:image:alt':meta.title, 'og:url':link};
   const twitter = {'twitter:card':'summary_large_image', 'twitter:title':meta.title, 'twitter:description':meta.description, 'twitter:image':cover};
   const crumbs = [['Vithkuqi___', '/'], ...(meta.parent ? [meta.parent] : []), ...(meta.path === '/' ? [] : [[meta.title, meta.path]])];
@@ -154,8 +158,13 @@ function dress(html, meta, home) {
     `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org', '@graph':graph}).replaceAll('<', '\\u003c')}</script>`].filter(Boolean).join('\n');
   const title = meta.path === '/' ? meta.title : meta.title + ' · Vithkuqi___';
   const plain = meta.full ? `<noscript><article><h1>${esc(meta.title)}</h1><p>${esc(meta.full)}</p></article></noscript>` : '';
-  let page = html.replace(/<meta property="og:[^>]+>\s*/g, '').replace(/<meta name="description"[^>]*>\s*/, '').replace(/<link rel="canonical"[^>]*>\s*/, '')
+  let page = html.replace(/<meta (?:property="og:|name="(?:twitter:|robots"))[^>]+>\s*/g, '').replace(/<meta name="description"[^>]*>\s*/, '').replace(/<link rel="canonical"[^>]*>\s*/, '')
     .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>\n${tags}`).replace(/<\/body>/, () => plain + '</body>');
+  // Lidhjet e shkruara në HTML marrin adresën e pastër, që edhe kërkuesit të ndjekin atë.
+  page = page.replace(/href="(index|harta|fiset)\.html(?:\?(faqja|kategoria)=([^"&#]+))?(#[^"]*)?"/g, (whole, file, key, value, hash = '') => {
+    const name = value && decodeURIComponent(value), to = key === 'faqja' ? A.PAGES[name] : key ? A.PLACES[name] : file === 'index' ? '' : file;
+    return to === undefined ? whole : `href="/${to}${hash}"`;
+  });
   // Nën /figurat/… lidhjet relative duhen lexuar nga rrënja e faqes.
   if (meta.path !== '/') page = page.replace("base-uri 'none'", "base-uri 'self'").replace(/<head>/, '<head>\n<base href="/">');
   return page;
@@ -195,6 +204,8 @@ async function legacy(url, path, request, env, ctx) {
     } else if (Object.hasOwn(A.PLACES, q.get('kategoria') || '')) { const cat = q.get('kategoria'); q.delete('kategoria'); return move(rest('/' + A.PLACES[cat])); }
     return path === '/harta.html' ? move(rest('/harta')) : null;
   }
+  if (path !== '/fiset' && path !== '/fiset.html') return null;
+  if (q.has('lagjja')) { const name = A.slug(q.get('lagjja')); q.delete('lagjja'); return move(rest('/fiset' + (name ? '/' + name : ''))); }
   return path === '/fiset.html' ? move(rest('/fiset')) : null;
 }
 
@@ -214,7 +225,7 @@ export async function sitemap(request, env, ctx) {
     rows.map(([path, date]) => `<url><loc>${esc(home.origin + path)}</loc>${date && date <= today ? `<lastmod>${date}</lastmod>` : ''}</url>`).join('\n') + '\n</urlset>\n';
   return new Response(body, {headers:secure(new Headers({'Content-Type':'application/xml; charset=UTF-8', 'Cache-Control':'public, max-age=3600'}))});
 }
-export const robots = (request, env) => new Response(`User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site(new URL(request.url), env).origin}/sitemap.xml\n`,
+export const robots = (request, env) => new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /parts/\n\nSitemap: ${site(new URL(request.url), env).origin}/sitemap.xml\n`,
   {headers:secure(new Headers({'Content-Type':'text/plain; charset=UTF-8', 'Cache-Control':'public, max-age=3600'}))});
 
 // Kthen faqen HTML për një adresë, ose null kur kërkesa është për një skedar.
@@ -228,9 +239,13 @@ export async function page(request, env, ctx, path) {
   const route = A.parse(path);
   if (!route) return null;
   if (route.redirect) return move(route.redirect + url.search);
+  if (route.slug && route.file === 'fiset') return shellPage(request, env, url, route, {path:'/fiset', title:'Fiset Vithkuqare', description:'Regjistri familjar i Vithkuqit: fiset, brezat dhe lagjet.', query:{lagjja:route.slug}, noindex:true});
   const meta = await describe(route, request, env, ctx);
   if (!meta) return notFound(request, env);
-  if (meta.redirect) return move(meta.redirect + url.search);
+  if (meta.redirect) return move(meta.redirect + (meta.redirect.includes('?') ? '' : url.search));
+  return shellPage(request, env, url, route, meta);
+}
+async function shellPage(request, env, url, route, meta) {
   const shell = await env.ASSETS.fetch(new Request(new URL(route.file === 'index' ? '/' : '/' + route.file, url)));
   if (!shell.ok) return shell;
   return new Response(request.method === 'HEAD' ? null : dress(await shell.text(), meta, site(url, env)), {headers:htmlHeaders()});

@@ -76,7 +76,7 @@
   function render(){
     const state=V.sectionStatus('koha');
     root.hidden=!admin()&&state==='Fshehur';
-    const link=document.querySelector('a[href="index.html#koha"]');
+    const link=document.querySelector('a[href$="#koha"]');
     if(link)link.hidden=root.hidden;
     if(!admin()&&state==='Së shpejti'){
       root.innerHTML='<h2 class="sec__title">Koha dhe kujtesa</h2><p class="koh-empty">Së shpejti</p>';return;
