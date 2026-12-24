@@ -467,7 +467,7 @@
     const index=cinema ? entry?.index??cin.slideIdx : album ? Math.round(album.scrollLeft/(album.clientWidth+8)) : 0;
     const slide=slides[index] ? index : 0;
     if (!window.VKShare?.open) return V.toast('Shpërndarja nuk u ngarkua.');
-    window.VKShare.open({kind:'post',id:p.id,title:p.title,image:slides[slide]?.s||'',video:slides[slide]?.v||'',slide,original:p.url});
+    window.VKShare.open({kind:'post',id:p.id,title:p.title,image:slides[slide]?.s||'',video:slides[slide]?.v||'',slide,original:p.url,owned:p.mine===true&&p.kind!=='yt',isPublic:()=>publicPost(p)});
   }
 
   function renderSlides(p, cls, inCard = false) {

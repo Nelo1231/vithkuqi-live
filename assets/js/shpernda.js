@@ -42,7 +42,7 @@
     return '';
   }
 
-  // Kartolina ka gjithmonë markën në qendër. Origjinali nuk dërgohet.
+  // Kopertina ruan foton dhe shenjën e faqes; videoja publike vetjake mund të ndahet si skedar.
   async function card(canvas,info,story){
     const w=1080,h=story?1920:1350;
     canvas.width=w;canvas.height=h;
@@ -92,7 +92,7 @@
     if(lines.length>3){lines.length=3;lines[2]+='…'}
     lines.forEach((line,i)=>ctx.fillText(line,76,h*.82-80*(lines.length-1-i),w-152));
     ctx.fillStyle='#cbf89f';ctx.font='600 33px sans-serif';ctx.fillText('@vithkuqi___',76,h*.82+66);
-    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.92));
     if(!blob)throw Error();
     return {photo,blob};
   }
@@ -120,7 +120,7 @@
   }
   function open(info){
     if(document.getElementById('shareSheet'))return;
-    const available=()=>!groups.includes(info.kind)||!!publicItem(info.kind,info.id);
+    const available=()=>info.isPublic?!!info.isPublic():!groups.includes(info.kind)||!!publicItem(info.kind,info.id);
     if(!available())return window.VK.toast('Materiali ende nuk është publik.');
     const original=instagramURL(info.instagramUrl||info.original);
     const url=publicURL({...info,original}),title=String(info.title||'Vithkuqi___');
@@ -128,7 +128,7 @@
     const full=[text,url].filter(Boolean).join('\n');
     const el=document.createElement('dialog');
     el.id='shareSheet';el.setAttribute('aria-labelledby','shareHeading');
-    el.innerHTML='<header><h2 id="shareHeading">Shpërndaje</h2><button type="button" aria-label="Mbyll">'+icon('M5 5l14 14M19 5 5 19')+'</button></header><p class="sh-title"></p><div class="sh-choices"></div><h3>Instagram · Facebook</h3><div class="sh-choices sh-formats"></div><div class="sh-preview"></div><p role="status"></p>';
+    el.innerHTML='<header><h2 id="shareHeading">Shpërndaje</h2><button type="button" aria-label="Mbyll">'+icon('M5 5l14 14M19 5 5 19')+'</button></header><p class="sh-title"></p><div class="sh-choices"></div><h3>Lidhje dhe formate të tjera</h3><div class="sh-choices sh-formats"></div><div class="sh-preview"></div><p role="status"></p>';
     const $=s=>el.querySelector(s),status=$('[role=status]');
     $('.sh-title').textContent=title;
     $('header button').onclick=()=>el.close();
@@ -154,46 +154,98 @@
       }
     }
     const native=()=>share({title,text,...(url?{url}:{})});
-    const mobile=navigator.share&&matchMedia('(pointer:coarse)').matches;
     const ig=icon('M8 3h8q5 0 5 5v8q0 5-5 5H8q-5 0-5-5V8q0-5 5-5ZM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17 7h.1');
+    const fb=icon('M14 22V13h3l1-4h-4V7q0-2 2-2h2V2h-4q-4 0-4 5v2H7v4h3v9Z');
+    const wa=icon('M4 16a9 9 0 1 1 4 4l-6 2 2-6M9 7q-3 2 1 6t6 1l-2-1-1 1-4-4 1-1Z');
     const messenger=icon('M4 17a9 9 0 1 1 5 4l-5 1v-5ZM7 14l4-5 3 3 4-2-4 5-3-3Z');
-    control(row,'Instagram',ig,()=>prepare(false,'Instagram'));
-    if(url||mobile)control(row,'Facebook',icon('M14 22V13h3l1-4h-4V7q0-2 2-2h2V2h-4q-4 0-4 5v2H7v4h3v9Z'),mobile?native:'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url));
-    control(row,'WhatsApp',icon('M4 16a9 9 0 1 1 4 4l-6 2 2-6M9 7q-3 2 1 6t6 1l-2-1-1 1-4-4 1-1Z'),'https://wa.me/?text='+encodeURIComponent(full));
-    control(row,'Messenger',messenger,navigator.share?native:async()=>{
-      preview.replaceChildren();
-      if(await copy(full))status.textContent='U kopjua. Hape Messenger dhe ngjite në bisedë.';
-      control(preview,'Hap Messenger',messenger,'https://www.messenger.com/');
-    });
-    if(navigator.share)control(row,'Më shumë',send,native);
-    control(row,url?'Kopjo lidhjen':'Kopjo tekstin',copyIcon,()=>copy(url||text));
-    if(original)control(row,'Shiko në Instagram',ig,original).className='sh-wide';
-    if(navigator.share)status.textContent='Zgjidh aplikacionin në menynë e pajisjes.';
-    if(!url)status.textContent='Kjo pamje lokale nuk ka ende adresë publike. Mund të ndash tekstin ose kartolinën.';
-    async function prepare(story,target){
-      const canvas=document.createElement('canvas');canvas.setAttribute('aria-label',title);
-      preview.replaceChildren(canvas);status.textContent='Po përgatitet kartolina…';
-      try{
+    const storyIcon=icon('M6 2h12v20H6ZM10 18h4');
+    const canShareFiles=file=>{try{return typeof navigator.share==='function'&&!!navigator.canShare?.({files:[file]})}catch{return false}};
+    const prepared=new Map();
+    let generation=0;
+    const live=()=>el.isConnected&&el.open&&available()&&(!info.isPublic||info.isPublic());
+    const ownedVideo=info.kind==='post'&&info.owned===true&&!!info.video;
+    function getMedia(story){
+      const key=(ownedVideo?'video-':'photo-')+(story?'story':'post');
+      if(prepared.has(key))return prepared.get(key);
+      const state={result:null,error:null};
+      state.promise=(async()=>{
+        // Only a public, explicitly owned post may supply its own same-origin MP4.
+        // No remote video download. A cover is used when the MP4 cannot be shared.
+        if(ownedVideo){
+          try{const file=await originalFile(info.video,true);return {file,video:true,story}}
+          catch{}
+        }
+        const canvas=document.createElement('canvas');
         const {photo,blob}=await card(canvas,{...info,title},story);
-        if(!canvas.isConnected)return;
-        const file=new File([blob],story?'vithkuqi-story.png':'vithkuqi-post.png',{type:'image/png'});
-        const hint=photo?'':'Kartolinë me titullin e materialit. ';
-        if(navigator.share&&navigator.canShare?.({files:[file]})){
-          control(preview,'Shpërndaj kartolinën',send,()=>share({files:[file]}));
-          status.textContent=hint+(target?'Shtyp “Shpërndaj kartolinën” dhe zgjidh Instagram në menynë e pajisjes.':'Zgjidh aplikacionin dhe destinacionin nga menyja e pajisjes.');
-        }else if(navigator.clipboard?.write&&window.ClipboardItem){
-          control(preview,'Kopjo kartolinën',send,async()=>{
-            try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);status.textContent='Kartolina u kopjua.'}
-            catch{status.textContent='Shfletuesi nuk lejoi kopjimin e figurës.'}
-          });
-          status.textContent=hint+'Ngjite kartolinën në aplikacionin ku do ta publikosh.';
-        }else status.textContent=hint+'Shfletuesi nuk e mbështet ndarjen e figurave. Përdor lidhjen ose tekstin.';
-        if(target)control(preview,'Hap Instagram',ig,'https://www.instagram.com/');
-        status.scrollIntoView({block:'nearest'});
-      }catch{if(canvas.isConnected)status.textContent='Kartolina nuk u krijua. Provo ndarjen si tekst.'}
+        const file=new File([blob],story?'vithkuqi-story.jpg':'vithkuqi-post.jpg',{type:'image/jpeg'});
+        return {file,canvas,photo,story,coverOnly:!!info.video};
+      })().then(result=>{state.result=result;return result},err=>{state.error=err;return null});
+      prepared.set(key,state);return state;
     }
-    control(formats,'Story · 9∶16',icon('M6 2h12v20H6ZM10 18h4'),()=>prepare(true));
-    control(formats,'Postim · 4∶5',icon('M4 2h16v20H4ZM4 16l5-6 4 5 3-3 4 5'),()=>prepare(false));
+    function download(file){
+      if(!live())return;
+      const object=URL.createObjectURL(file),a=document.createElement('a');
+      a.href=object;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(object),30000);
+      status.textContent='Skedari u përgatit për shkarkim.';
+    }
+    function sendMedia(result,target){
+      if(!live()||!canShareFiles(result.file))return;
+      // File-only for social feed/story targets: adding text can hide media destinations.
+      // Messaging apps may accept the cover and caption/link together.
+      const data={files:[result.file]},withCaption={...data,title,text:full};
+      if(['WhatsApp','Messenger','Tjetër'].includes(target)){
+        try{if(navigator.canShare?.(withCaption))Object.assign(data,withCaption)}catch{}
+      }
+      share(data);
+    }
+    function present(result,target,auto=false){
+      if(!live())return;
+      preview.replaceChildren();
+      if(result.canvas){result.canvas.setAttribute('aria-label',title);preview.append(result.canvas)}
+      const format=result.story?'Story':'Postim';
+      const destination=target==='Tjetër'?'aplikacionin e dëshiruar':target;
+      if(canShareFiles(result.file)){
+        control(preview,result.video?'Shpërndaj videon':'Shpërndaj '+format.toLowerCase(),send,()=>sendMedia(result,target));
+        status.textContent=(result.coverOnly?'Videoja nuk u hap si skedar; do të dërgohet kopertina. ':(!result.video&&!result.photo?'Do të dërgohet një kopertinë me titull. ':''))+
+          'Zgjidh '+destination+' dhe '+format+' në menynë e telefonit.'+
+          (result.video&&result.story?' Raportin e videos e përshtat aplikacioni pritës.':'');
+        if(auto)sendMedia(result,target);
+      }else{
+        status.textContent='Ky shfletues nuk ndan skedarë drejtpërdrejt. Shkarko '+(result.video?'videon':'kopertinën')+' dhe hape në aplikacionin e zgjedhur.';
+      }
+      control(preview,result.video?'Shkarko videon':'Shkarko kopertinën',icon('M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5'),()=>download(result.file));
+      if(url)control(preview,'Kopjo titullin dhe lidhjen',copyIcon,()=>copy(full));
+      status.scrollIntoView({block:'nearest'});
+    }
+    function prepare(story,target='Tjetër'){
+      if(!live())return;
+      const ticket=++generation,state=getMedia(story);
+      if(state.result){present(state.result,target,true);return}
+      preview.replaceChildren();
+      status.textContent='Po përgatitet '+(ownedVideo?'videoja ose kopertina':'kopertina')+'…';
+      state.promise.then(result=>{
+        if(ticket!==generation||!live())return;
+        if(result)present(result,target,false);
+        else status.textContent='Nuk u përgatit skedari. Përdor lidhjen me kopertinë ose provo përsëri.';
+      });
+    }
+    // In a ready state the first tap opens the OS share menu immediately.
+    // If a file needs time, a second explicit tap preserves transient activation.
+    control(row,'Instagram · Postim',ig,()=>prepare(false,'Instagram'));
+    control(row,'Facebook · Postim',fb,()=>prepare(false,'Facebook'));
+    control(row,'Instagram · Story',ig,()=>prepare(true,'Instagram'));
+    control(row,'Facebook · Story',fb,()=>prepare(true,'Facebook'));
+    control(row,'WhatsApp',wa,()=>prepare(false,'WhatsApp'));
+    control(row,'Messenger',messenger,()=>prepare(false,'Messenger'));
+    control(row,'Më shumë · Media',send,()=>prepare(false,'Tjetër'));
+    control(row,url?'Kopjo lidhjen':'Kopjo tekstin',copyIcon,()=>copy(url||text));
+    if(url)control(formats,'Facebook · Lidhje me kopertinë',fb,'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)).className='sh-wide';
+    if(navigator.share&&url)control(formats,'Shpërndaj lidhjen',send,native);
+    if(url)control(formats,'WhatsApp · Lidhje',wa,'https://wa.me/?text='+encodeURIComponent(full));
+    control(formats,'Story · 9:16',storyIcon,()=>prepare(true,'Tjetër'));
+    if(original)control(formats,'Shiko në Instagram',ig,original);
+    status.textContent='Postim ose Story: dërgohet skedari i medias, jo vetëm teksti. Zgjidh destinacionin në menynë e pajisjes.';
+    if(!url)status.textContent='Kjo pamje lokale nuk ka ende adresë publike. Mund të ndash kopertinën.';
     if(admin()&&info.body)control(formats,'Kopjo përshkrimin',copyIcon,()=>admin()&&copy([title,info.body,'@vithkuqi___',url].filter(Boolean).join('\n\n'))).className='sh-wide';
     if(admin()&&navigator.share&&navigator.canShare){
       for(const [src,video] of [[info.video,true],[info.attachment,false]]){
@@ -216,6 +268,8 @@
       }
     }
     (document.fullscreenElement||document.body).append(el);el.showModal();
+    // Warm image covers, never prefetch large videos on dialog open.
+    if(!ownedVideo){getMedia(false);getMedia(true);}
   }
   function item(el){
     const kind=el.dataset.kind,id=el.dataset.ref;
