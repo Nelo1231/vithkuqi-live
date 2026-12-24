@@ -88,7 +88,11 @@ const posts = JSON.parse(readFileSync(join(root, 'data/postime.json'), 'utf8'));
 for (const p of posts) add(p.mini, [360]);
 
 const only = process.argv[3];
-if (!only || only === 'pamjet') { await clouds(); await sky(); }
+async function relief() {
+  const info = await sharp(join(root, 'assets/atlas/reliev-12.webp')).resize({width:1536}).webp({quality:74, effort:6, smartSubsample:true}).toFile(join(root, 'assets/atlas/reliev-12-1536.webp'));
+  console.log('reliev-12-1536.webp', Math.round(info.size / 1024) + ' KB');
+}
+if (!only || only === 'pamjet') { await clouds(); await sky(); await relief(); }
 if (!only || only === 'fotot') {
   const queue = [...jobs]; await Promise.all(Array.from({length:4}, async () => { while (queue.length) await photo(...queue.shift()); }));
   const keep = new Set(Object.values(table).flatMap(([, , key, made]) => made.map(w => `${key}-${w}.webp`)));

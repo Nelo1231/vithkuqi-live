@@ -106,6 +106,7 @@ window.VKJourney=(()=>{
     stop();$('timeDock').hidden=true;$('exploreTime').setAttribute('aria-expanded','false');
   }
   function resetLight(){
+    if(!api.ready3D())return api.load3D(resetLight);
     const camera=api.camera3D();
     if(!camera)return;
     camera.liveLight();
@@ -120,6 +121,7 @@ window.VKJourney=(()=>{
     const hour=Number($('sunRange').value);
     $('sunLabel').textContent=String(hour).padStart(2,'0')+':00';
     states(buttons('seasons'),season);
+    if(!api.ready3D())return api.load3D(light);
     api.camera3D()?.light(hour,season);
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -153,6 +155,7 @@ window.VKJourney=(()=>{
     return 'Kuotat e modelit '+low+'–'+high+' m · Disniveli '+(high-low)+' m. ';
   }
   function travel(type){
+    if(!api.ready3D())return api.load3D(()=>travel(type));
     stop();
     if(api.unit||epoch!==4)choose(4);
     const camera=api.camera3D();

@@ -20,20 +20,11 @@
 <meta name="twitter:title" content="Atlasi i Vithkuqit">
 <meta name="twitter:description" content="Harta interaktive e Vithkuqit, lagjet, monumentet, rrugët dhe natyra.">
 <meta name="twitter:image" content="https://vithkuqi.com/assets/img/share.jpg">
-<link rel="stylesheet" href="assets/leaflet/leaflet.css?v=k-a78371028241">
-<link rel="stylesheet" href="assets/css/fontet.css?v=k-5ab1def9dd06">
-<link rel="stylesheet" href="assets/css/harta.css?v=k-c82a16899f70">
-<link rel="stylesheet" href="assets/css/gjuha.css?v=k-5d13e77f65ae">
-<link rel="stylesheet" href="assets/css/fluid.css?v=k-17074558469b">
-<link rel="stylesheet" href="assets/css/rete.css?v=k-40fc947a6784">
+<link rel="stylesheet" href="assets/css/harta.bundle.css?v=k-44c5b91db126">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/icon-192.png">
-<link rel="stylesheet" href="assets/css/lundrimi.css?v=k-4639b8da5d15">
-<link rel="stylesheet" href="assets/css/levizja.css?v=k-7cd0eaae4e66">
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <script src="assets/js/adresat.js?v=k-6c7a45f09721"></script>
-<script defer src="assets/js/levizja.js?v=k-d5b6df8990f8"></script>
-<link rel="stylesheet" href="assets/css/leximi.css?v=k-138a50cab332">
 </head>
 <body>
 <header>
@@ -54,7 +45,7 @@
   </aside>
   <section id="stage" aria-label="Harta interaktive">
     <div id="map"></div>
-    <div id="mountains" hidden>
+    <div id="mountains" data-skedare="assets/atlas/dem-12.js?v=k-5327d76b0a57 assets/atlas/dem-14.js?v=k-b5644d05a9b9 assets/atlas/pyjet.js?v=k-4c33bacab1be assets/js/objekte3d.js?v=k-c2527cb3a291 assets/js/satelit3d.js?v=k-554fdf6b0d75" hidden>
       <canvas id="terrain3D" tabindex="0" aria-label="Terreni në 3D. Tërhiq ose përdor shigjetat për lëvizje. Me Shift ose butonin e mesit ndrysho këndin. Me dy gishta zmadho, rrotullo ose rrëshqit lart e poshtë. N për veriun, U për pamjen nga lart, R për të dyja."></canvas>
       <div id="pins3D"></div>
       <div id="navigation3D" class="switch">
@@ -128,34 +119,14 @@
     <small id="ownStatus" role="status">Zgjidh dy foto. Qëndrojnë në këtë dritare dhe nuk publikohen.</small>
   </details>
 </dialog>
-<script src="assets/leaflet/leaflet.js?v=k-db49d009c841"></script>
-<script src="assets/leaflet/proj4.js?v=k-5c73f2719b0c"></script>
-<script src="assets/atlas/atlas.js?v=k-1307b2244c64"></script>
-<script src="assets/js/emertimet.js?v=k-6afc69844b43"></script>
-<script src="assets/js/gjuha.js?v=k-95a3dc92eff8"></script>
-<script src="assets/js/data.js"></script>
-<script src="data/redaksia/lagjet.js"></script>
-<script src="data/redaksia/figurat.js"></script>
-<script src="assets/js/redaksia.js?v=k-6be6ffaec209"></script>
-<script src="assets/atlas/liqenet.js?v=k-bc2f5cd107b8"></script>
-<script src="assets/atlas/rrjedha.js?v=k-41bca0c146da"></script>
-<script src="assets/atlas/dem-12.js?v=k-5327d76b0a57"></script>
-<script src="assets/atlas/dem-14.js?v=k-b5644d05a9b9"></script>
-<script src="assets/atlas/pyjet.js?v=k-4c33bacab1be"></script>
-<script src="assets/js/objekte3d.js?v=k-c2527cb3a291"></script>
-<script src="assets/js/satelit3d.js?v=k-554fdf6b0d75"></script>
-<script src="assets/js/drita.js?v=k-bf3e2d041b26"></script>
-<script src="assets/js/terreni.js?v=k-cdb9c60fcfe8"></script>
-<script src="assets/js/admin-vault.js?v=k-b0595bd15305"></script>
-<script src="assets/js/harta-admin.js?v=k-ac413785f0bb"></script>
-<script src="assets/js/udhetim.js?v=k-7190bee98ca5"></script>
-<script src="data/redaksia/krojet.js"></script>
-<script src="data/redaksia/toponimet.js"></script>
-<script src="assets/js/harta.js?v=k-008e017a5529"></script>
-<script src="assets/js/rete.js?v=k-309e4252ba83"></script>
-<script src="assets/js/instalo.js?v=k-2638d3bb9f99"></script>
-<script src="assets/js/lundrimi.js?v=k-95da86211101"></script>
-<script src="assets/js/shenja.js?v=k-ba33523d6818"></script>
-<script src="assets/js/kthimi.js?v=k-2f55ea900ac0"></script>
+<script defer src="assets/js/harta-baze.bundle.js?v=k-107ff6bbdf3d"></script>
+<script defer src="assets/atlas/atlas.js?v=k-1307b2244c64"></script>
+<script defer src="assets/js/data.js"></script>
+<script defer src="data/redaksia/lagjet.js"></script>
+<script defer src="data/redaksia/figurat.js"></script>
+<script defer src="assets/js/redaksia.js?v=k-6be6ffaec209"></script>
+<script defer src="data/redaksia/krojet.js"></script>
+<script defer src="data/redaksia/toponimet.js"></script>
+<script defer src="assets/js/harta-fund.bundle.js?v=k-1cd7f4ac5227"></script>
 </body>
 </html>

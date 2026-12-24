@@ -15,17 +15,23 @@ const css = (...names) => names.map(name => `assets/css/${name}.css`);
 export const BUNDLES = {
   'assets/css/faqja.bundle.css': css('fontet', 'style', 'moti', 'kronika', 'vithkuq', 'gjuha', 'libra', 'sot', 'muzika', 'leximi', 'fluid', 'qelq', 'turi',
     'lundrimi', 'levizja', 'ballina', 'shpernda', 'shpernda-postime', 'vendet', 'ritmi', 'rete', 'koha', 'krahaso'),
+  'assets/css/harta.bundle.css': ['assets/leaflet/leaflet.css', ...css('fontet', 'harta', 'gjuha', 'fluid', 'rete', 'lundrimi', 'levizja', 'leximi')],
+  'assets/js/faqja-koka.bundle.js': js('adresat', 'dielli', 'nisja'),
   'assets/js/faqja-hyrje.bundle.js': js('emertimet', 'gjuha'),
   'assets/js/faqja-baze.bundle.js': js('data/fotot.js', 'foto', 'assets/vendor/thumbhash.js', 'libra', 'trashegimi', 'assets/atlas/vendet.js', 'shpernda', 'faqet', 'app', 'sot', 'muzika', 'drita', 'moti', 'festat', 'pamja', 'planimetria'),
   'assets/js/faqja-media.bundle.js': js('titujt', 'insta', 'objekti-muze', 'koleksione', 'vendet', 'turi'),
-  'assets/js/faqja-fund.bundle.js': js('instalo', 'lundrimi', 'shenja', 'krahaso', 'koha', 'hyrja', 'kthimi')
+  'assets/js/faqja-fund.bundle.js': js('instalo', 'lundrimi', 'shenja', 'krahaso', 'koha', 'hyrja', 'kthimi'),
+  'assets/js/harta-baze.bundle.js': js('assets/leaflet/leaflet.js', 'assets/leaflet/proj4.js', 'emertimet', 'gjuha'),
+  'assets/js/harta-fund.bundle.js': js('assets/atlas/liqenet.js', 'assets/atlas/rrjedha.js', 'dielli', 'drita', 'terreni', 'admin-vault', 'harta-admin', 'udhetim',
+    'harta', 'rete', 'instalo', 'lundrimi', 'shenja', 'kthimi', 'levizja')
 };
 // Këta ndryshojnë nga paneli ose nga agjentët pa kaluar këtu, ndaj nuk marrin shenjë të përhershme.
 const LIVE = /^(?:assets\/js\/(?:data|lokal)\.js|data\/)/;
 const PAGES = ['index.html', 'harta.html', 'fiset.html'];
 
 const hash = (value, size = 12) => createHash('sha256').update(value).digest('hex').slice(0, size);
-const read = path => readFileSync(join(root, path), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+const read = path => { const text = readFileSync(join(root, path), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+  return path === 'assets/leaflet/leaflet.css' ? text.replace(/url\((?:#default#VML|images\/)[^)]*\)/g, 'none') : text.replace(/\n\/\/# sourceMappingURL=.*\s*$/, '\n'); };
 const HEAD = /^\/\* vk-bundle ([a-f0-9]{12}) ([a-f0-9]{12}) .*\*\/\n/;
 
 async function minifier() {

@@ -66,11 +66,12 @@
     }
     rows=Array.from(byId.values());
     lakes.length=runs.length=0;
-    for(const rings of originalLakes)lakes.push({rings,b:L.latLngBounds(rings[0])});
+    const edges=ring=>{let s=90,w=180,n=-90,e=-180;for(const [y,x] of ring){if(y<s)s=y;if(y>n)n=y;if(x<w)w=x;if(x>e)e=x}return [s,w,n,e]};
+    for(const rings of originalLakes)lakes.push({rings,b:L.latLngBounds(rings[0]),edge:edges(rings[0])});
     for(const row of rows)if(['lake','reservoir'].includes(row.kind)){
       const ring=row.points.slice();
       if(ring[0].join()!==ring.at(-1).join())ring.push(ring[0]);
-      lakes.push({rings:[ring],b:L.latLngBounds(ring)});
+      lakes.push({rings:[ring],b:L.latLngBounds(ring),edge:edges(ring)});
     }
     for(const {points:line,kind,name,named,edited} of rows){
       if(kind!=='stream'&&kind!=='river')continue;
@@ -79,7 +80,7 @@
       const done=()=>{if(part.length>1)runs.push({line:part,main,name:(named||edited)&&typeof name==='string'?name.trim():''});part=[];};
       for(let j=1;j<line.length;j++){
         const a=line[j-1],b=line[j],delta=[b[0]-a[0],b[1]-a[1]];
-        const boxes=lakes.filter(l=>l.b.intersects(L.latLngBounds(a,b)));
+        const [s,w,n,e]=edges([a,b]),boxes=lakes.filter(({edge})=>edge[2]>=s&&edge[0]<=n&&edge[3]>=w&&edge[1]<=e);
         const cuts=[0,1],at=t=>[a[0]+delta[0]*t,a[1]+delta[1]*t];
         for(const l of boxes)for(const ring of l.rings)for(let k=1;k<ring.length;k++){
           const [c,d]=ring[k-1],u=ring[k][0]-c,v=ring[k][1]-d;
@@ -91,11 +92,11 @@
         }
         cuts.sort((x,y)=>x-y);
         for(let i=1;i<cuts.length;i++){
-          const t=cuts[i-1],s=cuts[i];
-          if(s-t<1e-8)continue;
-          if(boxes.some(l=>inside(l.rings,...at((s+t)/2)))){done();continue;}
+          const t=cuts[i-1],u=cuts[i];
+          if(u-t<1e-8)continue;
+          if(boxes.some(l=>inside(l.rings,...at((u+t)/2)))){done();continue;}
           if(!part.length)part.push(at(t));
-          part.push(at(s));
+          part.push(at(u));
         }
       }
       done();

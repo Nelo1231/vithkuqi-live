@@ -268,8 +268,24 @@
     activeButtons('layers','layer',layer);
     map.invalidateSize();
   }
+  // Kuotat, pyjet dhe ndërtesat 3D (rreth 400 KB) merren vetëm kur hapet pamja 3D.
+  let relief3D;
+  const has3D=()=>!!window.VKHeight14&&!!window.VKGeometry&&!!window.satellite3D;
+  function load3D(then){
+    if(has3D())return then();
+    $('notice').textContent='Po hapet pamja 3D…';$('notice').hidden=false;
+    relief3D??=Promise.all($('mountains').dataset.skedare.split(' ').map(src=>new Promise((done,fail)=>{
+      const script=document.createElement('script');
+      script.src=src;script.async=false;script.onload=done;script.onerror=fail;document.head.append(script);
+    })));
+    relief3D.then(()=>{$('notice').hidden=true;then()},()=>{
+      relief3D=null;$('notice').textContent='Pamja 3D nuk u ngarkua. Kontrollo lidhjen dhe provo sërish.';
+      setTimeout(()=>$('notice').hidden=true,5200);
+    });
+  }
   function start3D(sat=false){
     if(panelOnly)return;
+    if(!has3D())return load3D(()=>start3D(sat));
     satelliteMode=sat;
     try{
       terrain3D??=window.mountains({glyph,pick,close:leave3D});
@@ -373,7 +389,16 @@
     home();
     zoomGroup=L.layerGroup().addTo(map);
     {
-      L.imageOverlay('assets/atlas/reliev-12.webp',atlas.overview,{pane:'tilePane',zIndex:0,interactive:false}).addTo(map);
+      // Relievi i plotë (1 MB) vjen vetëm kur zmadhimi e kërkon.
+      const small='assets/atlas/reliev-12-1536.webp',overview=L.imageOverlay(small,atlas.overview,{pane:'tilePane',zIndex:0,interactive:false}).addTo(map);
+      const here=map,sharpen=()=>{
+        const [a,b]=atlas.overview.map(p=>here.latLngToLayerPoint(p));
+        if(Math.abs(b.x-a.x)*Math.min(devicePixelRatio||1,2)<1900||!here.hasLayer(overview))return;
+        here.off('zoomend',sharpen);
+        const full=new Image();full.src='assets/atlas/reliev-12.webp';
+        full.decode().then(()=>{if(here===map)overview.setUrl(full.src)}).catch(()=>{});
+      };
+      here.on('zoomend',sharpen);setTimeout(()=>{if(here===map)sharpen()},1200);
       if(sat){
         const imagery=L.tileLayer('https://di-albania-satellite1.img.arcgis.com/arcgis/rest/services/rgb/Albania2026RGB/MapServer/tile/{z}/{y}/{x}',{zIndex:2,noWrap:true,bounds:bounds.pad(.15),maxNativeZoom:9,maxZoom:10,keepBuffer:1});
         let failures=0;
@@ -724,6 +749,7 @@
       manualLayer=true;
       changeArea(village);
     },
+    ready3D:has3D,load3D,
     camera3D(){
       if(!showing3D)start3D(layer==='sat');
       return showing3D?terrain3D:null;

@@ -2,7 +2,7 @@
 'use strict';
 const base=new URL(self.registration.scope);
 const prefix='vithkuq-'+base.pathname+'-shell-';
-const cacheName=prefix+'k-34861d7cf425';
+const cacheName=prefix+'k-0f22159ba6d6';
 const pages=['index.html','harta.html','fiset.html'];
 const PLACES=/^(?:harta$|(?:lagjet|kishat|manastiret|krojet|urat|toponimet|objektet|hidrocentralet|fshatrat|perrenjte|lumenjte|liqenet|rezervuaret)(?:\/|$))/;
 const SECTIONS=/^(?:arkivi|foto|video|libra|artikuj|kishat-3d|dokumente|postime|alfabeti|figurat|muzeu|fjalori|diaspora|agoraja|investime|promovim|koha|lajme|muzika|sot)(?:\/|$)/;
@@ -52,6 +52,8 @@ async function install(){
     const res=await get(file);
     docs.push([file,res]);
     const text=await res.clone().text();
+    const later=/data-skedare="([^"]*dem-12[^"]*)"/.exec(text)?.[1].split(' ')||[];
+    for(const src of later){const name=pathFor(src);if(name)files.set(name,src)}
     for(const [,src] of text.matchAll(/<(?:link|script)\b[^>]*?\b(?:href|src)=["']([^"']+)["']/gi)){
       const name=pathFor(src);
       if(name&&!pages.includes(name)&&!onDemand.includes(name))files.set(name,src);
