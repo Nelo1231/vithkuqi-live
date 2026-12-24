@@ -55,7 +55,7 @@ const turn = line => simplify({type:'Feature', properties:{}, geometry:{type:'Li
 const lines = (kind, rows) => ({type:'Feature', properties:{kind}, geometry:{type:'MultiLineString', coordinates:rows.filter(row => row.some(inside)).map(turn)}});
 const roads = kinds => atlas.roads.filter(([kind]) => kinds.includes(kind)).map(([, line]) => line);
 const data = {type:'FeatureCollection', features:[
-  lines('ujë', [...roads([0]), ...water.streams]), lines('rrugë', roads([1])), lines('shteg', roads([2, 3])),
+  lines('ujë', [...roads([0]), ...water.streams]), lines('rrugë', roads([1])), lines('shteg', roads([2])), lines('ndërtesë', roads([3])),
   {type:'Feature', properties:{kind:'liqen'}, geometry:{type:'MultiPolygon', coordinates:lakes.filter(rings => rings[0].some(inside)).map(rings => rings.map(turn).filter(ring => ring.length > 3)).filter(rings => rings.length)}}
 ]};
 const corners = ([[s, w], [n, e]]) => [[w, n], [e, n], [e, s], [w, s]];

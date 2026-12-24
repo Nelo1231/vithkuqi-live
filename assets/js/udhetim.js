@@ -154,32 +154,33 @@ window.VKJourney=(()=>{
     $('tourProfile').hidden=false;
     return 'Kuotat e modelit '+low+'–'+high+' m · Disniveli '+(high-low)+' m. ';
   }
-  function travel(type){
-    if(!api.ready3D())return api.load3D(()=>travel(type));
+  // "own" është një rrugë ose shteg i zgjedhur nga vizitori: e njëjta ecje, mbi vijën e tij.
+  function travel(type,own){
+    if(!api.ready3D())return api.load3D(()=>travel(type,own));
     stop();
     if(api.unit||epoch!==4)choose(4);
     const camera=api.camera3D();
     if(!camera)return;
     const foot=type==='walk';
     const keys=foot?['Grekasi','Dukasi','Saraqi']:['kryeengjejt','Grekasi','Dukasi','Saraqi','shen-maria','apostujt-pjeter-pavel'];
-    const stages=keys.map(key=>api.points.find(p=>p.slug===key||p.name===key||({Saraq:'Saraqi',Dukas:'Dukasi','Grekas (Krekas)':'Grekasi'})[p.alias]===key)).filter(Boolean);
-    const points=foot?walk:stages.map(p=>p.xy);
+    const stages=own?[{name:own.name}]:keys.map(key=>api.points.find(p=>p.slug===key||p.name===key||({Saraq:'Saraqi',Dukas:'Dukasi','Grekas (Krekas)':'Grekasi'})[p.alias]===key)).filter(Boolean);
+    const points=own?own.points.map(([y,x])=>[x,y]):foot?walk:stages.map(p=>p.xy);
     if(points.length<2)return;
     const dist=[0];
     points.slice(1).forEach(([x,y],i)=>dist.push(dist[i]+Math.hypot((x-points[i][0])*84600,(y-points[i][1])*111100)));
-    trip={points,dist,stages,foot,camera,playing:false,length:foot?95000:42000,progress:0};
+    trip={points,dist,stages,foot,own:!!own,camera,playing:false,length:own?Math.max(16000,Math.min(140000,dist.at(-1)*42)):foot?95000:42000,progress:0};
     $('stage').classList.add('touring');
     $('tripPlayer').hidden=false;
-    trip.summary=foot?profile(trip)+'Rrugë virtuale sipas OSM, pa udhëzime për ecje në terren.':'Pamje nga lart mbi lagjet dhe monumentet e fshatit.';
+    trip.summary=foot?profile(trip)+(own?'Ecje virtuale mbi modelin e relievit, pa udhëzime për terrenin.':'Rrugë virtuale sipas OSM, pa udhëzime për ecje në terren.'):'Pamje nga lart mbi lagjet dhe monumentet e fshatit.';
     $('tripNote').textContent=trip.summary;
-    states(buttons('timeDock','[data-tour]'),foot?1:0);
+    states(buttons('timeDock','[data-tour]'),own?-1:foot?1:0);
     show(0);if(!reduced.matches)play();else $('tripPlay').textContent='Nisu';
   }
   function show(t){
     if(!trip)return;
     const {dist,points,foot,stages,camera}=trip;
     trip.progress=t;$('tripPos').value=Math.round(t*1000);
-    const segment=Math.min(stages.length-2,Math.floor(t*(stages.length-1)));
+    const segment=Math.max(0,Math.min(stages.length-2,Math.floor(t*(stages.length-1))));
     const frac=t*(stages.length-1)-segment;
     const ease=frac*frac*(3-2*frac);
     const d=foot?dist.at(-1)*t:blend(dist[segment],dist[segment+1],ease);
@@ -194,12 +195,12 @@ window.VKJourney=(()=>{
     const heading=foot?Math.atan2((after[0]-before[0])*.76,before[1]-after[1]):-.39+1.22*t;
     const fov=foot?10.7:4.9-2.1*Math.sin(Math.PI*frac);
     camera.scene(xy,heading,foot?1.16:.81+.12*Math.cos(2*Math.PI*t),fov);
-    const index=foot?(d<437?0:d<1575?1:2):segment+Number(frac>=.5);
+    const index=trip.own?0:foot?(d<437?0:d<1575?1:2):segment+Number(frac>=.5);
     const p=stages[index];
     if(p&&trip.prev!==p){
-      trip.prev=p;inform(p);
+      trip.prev=p;if(!trip.own)inform(p);
       $('tripNote').textContent=foot?trip.summary:lookup(p)?.[1]||trip.summary;
-      $('tripTitle').textContent=(index+1)+' / '+stages.length+' · '+p.name;
+      $('tripTitle').textContent=trip.own?p.name:(index+1)+' / '+stages.length+' · '+p.name;
     }
   }
   function play(){
@@ -254,7 +255,8 @@ window.VKJourney=(()=>{
     if(params.get('krahaso'))compare({name:params.get('krahaso')});
     if(params.get('turi')){section('trip');travel(params.get('turi')==='ecje'?'walk':'fly');}
   }
-  return {bind,init,inform,count,evidence,compare,hasPair:p=>pairs.some(x=>x[0]===p.name),
+  function follow(points,name){section('trip');travel('walk',{points,name});}
+  return {bind,init,inform,follow,count,evidence,compare,hasPair:p=>pairs.some(x=>x[0]===p.name),
     visible:p=>epoch===4||lookup(p)?.[0]<=dates[epoch],
     reset(){stop();epoch=4;count(total);}};
 })();

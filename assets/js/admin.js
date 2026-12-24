@@ -497,19 +497,20 @@ function mapPanel(){
       if(p?.type==='route'){
         const before=V.DB.routeEdits||[],previous=V.DB._v;
         try{
-          const {id,name,kind,points}=p.row||{};
-          if(typeof id!=='string'||!['road','alley','trail'].includes(kind)||typeof name!=='string'||!name.trim()||name.trim().length>120)throw Error();
+          const {id,name,kind,points,notes='',deleted}=p.row||{};
+          if(typeof id!=='string')throw Error();
+          if(deleted!==true&&(!['road','alley','trail'].includes(kind)||typeof name!=='string'||!name.trim()||name.trim().length>120||typeof notes!=='string'||notes.length>1600))throw Error();
           const base=/^road-\d+-[a-f0-9]{1,8}$/.test(id);
-          if(!base&&(!/^route-new-[a-f0-9-]{36}$/i.test(id)||!Array.isArray(points)||points.length<2||points.length>500||
+          if(deleted===true?!before.some(x=>x.id===id):!base&&(!/^route-new-[a-f0-9-]{36}$/i.test(id)||!Array.isArray(points)||points.length<2||points.length>2000||
              !points.every(pt=>Array.isArray(pt)&&pt.length===2&&pt.every(Number.isFinite)&&pt[0]>40.25&&pt[0]<40.8&&pt[1]>20.1&&pt[1]<20.95)||
              new Set(points.map(pt=>pt.join())).size<2))throw Error();
           const next=before.filter(x=>x.id!==id);
-          next.push({id,name:name.trim(),kind,...(base?{}:{points})});
+          if(deleted!==true)next.push({id,name:name.trim(),kind,...(notes.trim()?{notes:notes.trim()}:{}),...(base?{}:{points})});
           V.DB.routeEdits=next;
           await commit();
           const stored=await V.Store.get('vk_data');
           if(JSON.stringify(stored?.routeEdits)!==JSON.stringify(next))throw Error();
-          port1.postMessage({type:'route',routeEdits:next});
+          port1.postMessage({type:'route',routeEdits:next,deleted:deleted===true});
         }catch{
           V.DB.routeEdits=before;V.DB._v=previous;
           port1.postMessage({type:'route',error:'Rruga nuk u ruajt. Kontrollo emrin dhe pikat.'});

@@ -22,6 +22,7 @@ window.bindAtlasEditor = api => {
           get.onsuccess=()=>{
             const saved=get.result;
             if(saved?.waterEdits && !(saved._v<window.VK_DATA._published))api.setWater(saved.waterEdits);
+            if(saved?.routeEdits && !(saved._v<window.VK_DATA._published))api.setRoutes(saved.routeEdits);
             if(saved?.villageOutline && !(saved._v<window.VK_DATA._published))api.setBoundary(saved.villageOutline);
             if(saved && !(saved._v<window.VK_DATA._published))api.refresh(window.VKEditorial.atlas(saved.atlasEdits,saved.textChoices,saved.quarters,saved.textVersions));
           };
@@ -77,6 +78,11 @@ window.bindAtlasEditor = api => {
         <div><strong>Ujërat e Vithkuqit</strong><button id="closeWater">Mbyll</button></div>
         <div><button id="newStream">＋ Përrua</button><button id="newRiver">＋ Lumë</button></div>
         <div><button id="newLake">＋ Liqen</button><button id="newReservoir">＋ Rezervuar</button></div>
+        <div id="routeWays" hidden>
+          <button id="routeFile" title="GPX, KML ose GeoJSON">Ngarko GPX</button><button id="routeWalk" aria-pressed="false">Regjistro duke ecur</button>
+          <button id="routeDone" hidden>Përfundo shtegun</button><button id="routeDrop" hidden>Fshi regjistrimin</button>
+          <input id="routeInput" type="file" accept=".gpx,.kml,.geojson,.json,application/gpx+xml" aria-label="Skedari i shtegut" hidden>
+        </div>
         <select id="chooseWater" aria-label="Zgjidh një objekt ujor"></select>
         <output id="waterHint" role="status"></output>
       </section>
@@ -90,9 +96,11 @@ window.bindAtlasEditor = api => {
           <input id="waterName" maxlength="120" autocomplete="off" placeholder="Emri në hartë" aria-label="Emri i objektit">
           <select id="waterKind" aria-label="Lloji i rrjedhës"><option value="stream">Përrua</option><option value="river">Lumë</option><option value="lake">Liqen</option><option value="reservoir">Rezervuar</option></select>
           <select id="waterSpring" aria-label="Fillo nga një krua"></select>
+          <textarea id="routeNotes" maxlength="1600" rows="3" placeholder="Përshkrimi: ku nis, ku mbaron, çfarë shihet, vështirësia" aria-label="Përshkrimi i shtegut" hidden></textarea>
           <div><button id="flipWater">Kthe drejtimin</button><button id="dropWater">Fshi nga harta</button></div>
         </div>
         <div>
+          <button id="routeSnap" aria-pressed="true" title="Vija ndjek rrugët e hartës mes dy prekjeve" hidden>Ndiq rrugët</button>
           <button id="undoWater">Zhbëj</button>
           <button id="delNode">Hiq pikën</button><button id="splitWater">Ndaj rrjedhën këtu</button>
           <button id="fitWater" title="Shfaq gjithë rrjedhën">Shfaq</button>
@@ -210,12 +218,23 @@ window.bindAtlasEditor = api => {
     const toPixel=ll=>waterMap.latLngToContainerPoint(ll);
     const polygon=()=>['lake','reservoir'].includes(kind.value);
     const label=row=>row.name||(routeMode?(routeKinds[row.kind]||'Rrugë')+' · '+row.id.split('-')[1]:(row.kind==='river'?'Lumë':'Përrua'));
-    const count=()=>nodes.length+' pika'+(active<0?'':' · Zgjedhur '+(active+1));
+    const notes=$('routeNotes'),snap=$('routeSnap');
+    let maker,trace;
+    // Prekja kapet te rruga kur bie brenda 24 pikselave prej saj, sado i zmadhuar të jetë kuadri.
+    const reach=()=>24*waterMap.distance(waterMap.containerPointToLatLng([0,0]),waterMap.containerPointToLatLng([100,0]))/100;
+    const following=()=>routeMode&&!!window.VKShteg&&snap.getAttribute('aria-pressed')==='true';
+    const most=()=>routeMode?2000:500;
+    const count=()=>routeMode&&window.VKShteg&&nodes.length>1?trailSize():nodes.length+' pika'+(active<0?'':' · Zgjedhur '+(active+1));
+    function trailSize(){
+      const m=window.VKShteg.measure(nodes);
+      return window.VKShteg.metres(m.length)+(m.known?' · ngjitje '+Math.round(m.up)+' m · zbritje '+Math.round(m.down)+' m':'');
+    }
     function showMeta(on){
       fields.hidden=!on;
       spring.hidden=routeMode||polygon()||spring.options.length<2;
-      $('flipWater').hidden=routeMode||polygon();$('waterMeta').setAttribute('aria-expanded',String(on));
-      $('waterMeta').textContent=(waterName.value.trim()||(polygon()?'Emri dhe lloji':'Emri dhe burimi'))+(on?' ▴':' ▾');
+      notes.hidden=!routeMode;snap.hidden=!routeMode||fixedRoute();
+      $('flipWater').hidden=fixedRoute()||polygon();$('waterMeta').setAttribute('aria-expanded',String(on));
+      $('waterMeta').textContent=(waterName.value.trim()||(routeMode?'Emri dhe përshkrimi':polygon()?'Emri dhe lloji':'Emri dhe burimi'))+(on?' ▴':' ▾');
     }
     function renderNodes(){
       handles.clearLayers();
@@ -256,7 +275,7 @@ window.bindAtlasEditor = api => {
       split.disabled=!baseRow||polygon()||active<=0||active>=nodes.length-1||kind.value!==baseRow.kind||JSON.stringify(nodes)!==JSON.stringify(baseRow.points);
       $('flipWater').disabled=nodes.length<2;
       $('fitWater').disabled=!nodes.length;
-      waterOutput.textContent=note||(!nodes.length?(polygon()?'Prek buzën e ujit në të paktën tri vende.':'Prek burimin në hartë ose zgjidh një krua.'):count()+' · Prek për të shtuar, tërhiq për të lëvizur.');
+      waterOutput.textContent=note||(!nodes.length?(polygon()?'Prek buzën e ujit në të paktën tri vende.':routeMode?'Prek hartën aty ku nis shtegu.':'Prek burimin në hartë ose zgjidh një krua.'):count()+' · Prek për të shtuar, tërhiq për të lëvizur.');
     }
     function fit(){
       if(!nodes.length)return;
@@ -269,14 +288,15 @@ window.bindAtlasEditor = api => {
       undo.push([nodes.slice(),active]);if(undo.length>60)undo.shift();
     }
     function capacity(){
-      if(nodes.length<Math.max(500,baseRow?.points.length||0))return true;
+      if(nodes.length<Math.max(most(),baseRow?.points.length||0))return true;
       waterOutput.textContent='U arrit kufiri i pikave.';return false;
     }
     function editWater(row,newKind){
       picker.hidden=true;panel.hidden=false;baseRow=row;modified=false;undo=[];
       nodes=row?row.points.slice():[];active=nodes.length-1;
-      waterName.value=row?.name||'';kind.value=row?.kind||newKind;
-      $('dropWater').hidden=routeMode||!row;
+      waterName.value=row?.name||'';kind.value=row?.kind||newKind;notes.value=row?.notes||'';
+      $('dropWater').hidden=!row||routeMode&&row.base&&!row.name;
+      $('dropWater').textContent=fixedRoute()?'Hiq emrin':'Fshi nga harta';
       spring.replaceChildren(new Option('Fillo nga një krua…',''));
       for(const p of (api.points?.()||[]).filter(p=>p.cat==='Kroje').sort((a,b)=>a.name.localeCompare(b.name,'sq'))){
         spring.add(new Option(p.name,p.id));
@@ -314,8 +334,15 @@ window.bindAtlasEditor = api => {
       if(!allowed(evt.latlng)){waterOutput.textContent='Zgjidh një pikë në zonën e Vithkuqit.';return;}
       if(!capacity())return;
       const hit=nearest([{points:nodes,kind:nodes.length>2?kind.value:null}],evt.containerPoint,12);
-      remember();active=hit?.i??nodes.length;
-      nodes.splice(active,0,pair(evt.latlng));showMeta(false);sync();
+      let next=[pair(evt.latlng)];
+      if(!hit&&following()){
+        // Mes dy prekjeve mbi rrugë merret vija e vërtetë e rrugës, jo një e drejtë.
+        const S=window.VKShteg,way=nodes.length?S.follow(nodes.at(-1),next[0],reach()):null,on=!way&&S.touch(next[0],reach());
+        if(way)next=way.slice(1).map(p=>p.map(v=>+v.toFixed(7)));else if(on)next=[on.map(v=>+v.toFixed(7))];
+        if(nodes.length+next.length>most()){waterOutput.textContent='U arrit kufiri i pikave.';return;}
+      }
+      remember();const at=hit?.i??nodes.length;
+      nodes.splice(at,0,...next);active=at+next.length-1;showMeta(false);sync();
     }
     function attachWater(){
       waterMap=api.map;
@@ -330,6 +357,7 @@ window.bindAtlasEditor = api => {
     }
     function closeWater(){
       waterMap.off('click',waterClick).off('moveend',renderNodes).off('unload',reloadWater);
+      maker?.stop();trace?.remove();trace=null;
       handles.remove();paths.remove();picker.hidden=panel.hidden=true;
       $('atlasAdd').hidden=false;document.body.classList.remove('editingWater');api.showRoutes(false);routeMode=false;
     }
@@ -341,15 +369,43 @@ window.bindAtlasEditor = api => {
       $('waterPicker').querySelector('strong').textContent=routes?'Rrugët dhe shtigjet':'Ujërat e Vithkuqit';
       $('newStream').textContent=routes?'＋ Shteg i ri':'＋ Përrua';
       for(const id of ['newRiver','newLake','newReservoir'])$(id).hidden=routes;
+      $('newLake').parentElement.hidden=routes;$('routeWays').hidden=!routes;
+      if(routes)trailTools();
       api.showRoutes(routes);
       api.map.closePopup();$('sidebar').classList.remove('open');
       $('atlasAdd').hidden=true;picker.hidden=false;msg.hidden=true;
       document.body.classList.add('editingWater');attachWater();
       const rows=routeMode?api.routeRows():api.waterRows();
       waterChoice.replaceChildren(new Option('Ndrysho nga lista…',''));
+      if(routeMode)rows.sort((a,b)=>!!b.name-!!a.name||a.name.localeCompare(b.name,'sq'));
       for(const row of rows)waterChoice.add(new Option(label(row),row.id));
       hint.textContent='Për ndryshime, prek vijën në hartë ose zgjidh një emër nga lista.';
     }
+    // Rrjeti, lartësitë dhe regjistrimi merren vetëm kur hapen shtigjet.
+    async function trailTools(){
+      const ways=[...$('routeWays').querySelectorAll('button'),$('newStream')];
+      ways.forEach(b=>b.disabled=true);
+      try{
+        await api.loadRoutes();
+        if(!window.VKShtegAdmin)await new Promise((done,fail)=>{const s=document.createElement('script');s.src='assets/js/shtigje-admin.js';s.onload=done;s.onerror=fail;document.head.append(s);});
+      }catch{hint.textContent='Mjetet e shtigjeve nuk u ngarkuan. Kontrollo lidhjen.';}
+      ways.forEach(b=>b.disabled=false);
+      if(!window.VKShtegAdmin||picker.hidden||!routeMode)return;
+      const input=$('routeInput');
+      maker=window.VKShtegAdmin({
+        pane:{walk:$('routeWalk'),done:$('routeDone'),drop:$('routeDrop'),others:[$('routeFile'),$('newStream'),waterChoice],
+          trace(points){trace?.remove();trace=points.length>1?L.polyline(points,{color:'#cdff85',weight:5,interactive:false}).addTo(waterMap):null;if(trace)waterMap.panTo(points.at(-1),{animate:false});}},
+        status:text=>{hint.textContent=text;},limit:text=>announce(text,false),inZone:p=>allowed(L.latLng(p)),
+        finish(points,name){
+          trace?.remove();trace=null;editWater(null,'trail');nodes=points;active=nodes.length-1;modified=true;waterName.value=name||'';
+          showMeta(true);sync();fit();
+        }
+      });
+      $('routeFile').onclick=()=>input.click();
+      input.onchange=()=>{maker.file(input.files[0]);input.value='';};
+    }
+    snap.onclick=()=>snap.setAttribute('aria-pressed',String(snap.getAttribute('aria-pressed')!=='true'));
+    notes.oninput=()=>{modified=true;};
     $('openWater').onclick=()=>openWater(false);
     $('openRoutes').onclick=()=>openWater(true);
     $('closeWater').onclick=closeWater;
@@ -363,7 +419,7 @@ window.bindAtlasEditor = api => {
     };
     $('waterMeta').onclick=()=>showMeta(fields.hidden);
     $('cancelWater').onclick=()=>{
-      if(!busy&&(!modified||confirm('Të anulohen ndryshimet e paruajtura?')))closeWater();
+      if(!busy&&(!modified||confirm('Të anulohen ndryshimet e paruajtura?'))){if(routeMode)maker?.saved();closeWater();}
     };
     $('fitWater').onclick=fit;
     waterName.oninput=()=>{modified=true;};
@@ -400,8 +456,12 @@ window.bindAtlasEditor = api => {
       if(nodes.length<2||nodes.some((p,i)=>i&&L.latLng(p).equals(nodes[i-1]))){
         showMeta(false);waterOutput.textContent='Duhen të paktën dy pika të ndryshme. Hiq pikat e dyfishta.';return;
       }
+      const id=baseRow?.id||'route-new-'+crypto.randomUUID(),slug=window.VKAdresa.slug;
+      if(routeMode&&api.routeRows().some(r=>r.id!==id&&r.name&&slug(r.name)===slug(name))){
+        showMeta(true);waterName.focus();waterOutput.textContent='Ky emër është i zënë nga një rrugë tjetër. Zgjidh një tjetër.';return;
+      }
       waiting(true);
-      if(routeMode){port.postMessage({type:'route',row:{id:baseRow?.id||'route-new-'+crypto.randomUUID(),name,kind:kind.value,...(fixedRoute()?{}:{points:nodes})}});return;}
+      if(routeMode){port.postMessage({type:'route',row:{id,name,kind:kind.value,notes:notes.value.trim(),...(fixedRoute()?{}:{points:nodes})}});return;}
       port.postMessage({type:'water',row:{id:baseRow?.id||'new-'+crypto.randomUUID(),name,kind:kind.value,points:nodes,regional:!!baseRow?.regional}});
     };
     $('splitWater').onclick=()=>{
@@ -416,7 +476,7 @@ window.bindAtlasEditor = api => {
     };
     $('dropWater').onclick=()=>{
       if(busy||!baseRow||!confirm('Të fshihet “'+label(baseRow)+'”?'))return;
-      waiting(true);port.postMessage({type:'water',row:{...baseRow,deleted:true}});
+      waiting(true);port.postMessage({type:routeMode?'route':'water',row:{...baseRow,deleted:true}});
     };
     form.onsubmit=event=>{
       event.preventDefault();
@@ -431,7 +491,7 @@ window.bindAtlasEditor = api => {
     port.onmessage=({data})=>{
       if(data.type==='route'){
         waiting(false);if(data.error){sync(data.error);return;}
-        closeWater();api.setRoutes(data.routeEdits);announce('Rruga ose shtegu u ruajt.',false);return;
+        maker?.saved();closeWater();api.setRoutes(data.routeEdits);announce(data.deleted?'U hoq nga harta. Publikoje që të hiqet edhe te vizitorët.':'U ruajt. Del te vizitorët kur ta publikosh.',false);return;
       }
       if(data.type==='water'){
         waiting(false);

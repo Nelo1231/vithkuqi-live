@@ -29,7 +29,12 @@
 :is(#pinForm,.water-panel) div{display:flex;justify-content:space-between;align-items:center;gap:6px}
 #pinForm output{color:#ffd699}
 #waterForm #waterFields{display:grid;grid-template-columns:minmax(0,1fr) 122px}
-#waterFields :is(div,#waterSpring){grid-column:1/-1}
+#waterFields :is(div,#waterSpring,#routeNotes){grid-column:1/-1}
+#waterFields #routeNotes{resize:vertical}
+#routeWays{flex-wrap:wrap}
+#routeWays button{flex:1 1 44%}
+.water-panel [hidden]{display:none!important}
+#stage .water-panel button[aria-pressed=true]{background:#cdff852e;color:#e9ffc9;box-shadow:inset 0 0 0 1px #cdff8580}
 .water-panel button{flex:1;white-space:nowrap}
 .water-panel button:is(#closeWater,#saveWater,#cancelWater){flex:none}
 #waterMeta{text-align:left;min-width:0;text-overflow:ellipsis;overflow:hidden}

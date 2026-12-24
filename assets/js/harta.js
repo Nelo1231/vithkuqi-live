@@ -13,7 +13,8 @@
     reservoir:{cat:'Rezervuarë',label:'Rezervuar',color:'#9aacff',polygon:true}
   };
   const waterCats=Object.values(hydro).map(h=>h.cat);
-  const pinColors={...colors,...Object.fromEntries(Object.values(hydro).map(h=>[h.cat,h.color]))};
+  const TRAILS='Shtigje';
+  const pinColors={...colors,...Object.fromEntries(Object.values(hydro).map(h=>[h.cat,h.color])),[TRAILS]:'#d0e487'};
   function waterPlaces(){
     const rows=window.VKHydro.rows().filter(r=>(r.edited||r.named)&&typeof r.name==='string'&&r.name.trim());
     const names=new Set(rows.filter(r=>!r.regional).map(r=>r.name));
@@ -62,20 +63,79 @@
     for(const row of Array.isArray(routeEdits)?routeEdits:[]){
       if(!row||!Object.hasOwn(routeKinds,row.kind)||typeof row.name!=='string')continue;
       const prior=base.get(row.id);
-      if(prior){base.set(row.id,{...prior,kind:row.kind,name:row.name});continue;}
+      if(prior){base.set(row.id,{...prior,kind:row.kind,name:row.name,notes:row.notes});continue;}
       if(!/^route-new-[a-f0-9-]+$/i.test(row.id)||!Array.isArray(row.points)||row.points.length<2||
         !row.points.every(pt=>Array.isArray(pt)&&pt.length===2&&pt.every(Number.isFinite)))continue;
       base.set(row.id,{...row,base:false});
     }
     return [...base.values()];
   }
-  window.VKRoutes={rows:routeRows};
+  let routeOpen=null,routeWalk=null,routeTrace=null;
+  // Relievi 3D vizaton edhe rrugën e hapur, jo vetëm shtigjet me emër.
+  window.VKRoutes={rows:routeRows,drawn:()=>[...routeRows(),...[routeOpen,routeWalk].filter(Boolean).map(r=>({points:r.line,kind:'route',name:r.name}))]};
+  const lineLength=points=>points.reduce((sum,ll,i)=>i?sum+L.latLng(ll).distanceTo(points[i-1]):0,0);
+  // Rrugët dhe shtigjet me emër dalin në listë dhe në kërkim si çdo vend tjetër.
+  function trailPlaces(){
+    return routeRows().filter(r=>r.name.trim()).map(r=>{
+      const half=lineLength(r.points)/2;let sum=0,i=1;
+      while(i<r.points.length-1&&(sum+=L.latLng(r.points[i]).distanceTo(r.points[i-1]))<half)i++;
+      return {name:r.name,id:r.id,cat:TRAILS,alias:routeKinds[r.kind],trail:r,xy:[r.points[i][1],r.points[i][0]]};
+    });
+  }
+  let trails=trailPlaces();
+  let routeFiles;
+  function loadRoutes(){
+    return routeFiles??=Promise.all($('routePanel').dataset.skedare.split(' ').map(src=>new Promise((done,fail)=>{
+      const css=/\.css/.test(src),el=document.createElement(css?'link':'script');
+      if(css){el.rel='stylesheet';el.href=src;}else{el.src=src;el.async=false;}
+      el.onload=done;el.onerror=()=>{routeFiles=null;fail(Error(src));};document.head.append(el);
+    }))).then(()=>window.VKShteg);
+  }
+  const say=text=>{$('notice').textContent=text;$('notice').hidden=false;setTimeout(()=>{if($('notice').textContent===text)$('notice').hidden=true;},5200);};
+  const routeSide={
+    far:()=>new Promise((done,fail)=>{
+      const script=document.createElement('script');script.src=$('mountains').dataset.skedare.split(' ').find(src=>src.includes('dem-12'));
+      script.onload=done;script.onerror=fail;document.head.append(script);
+    }).catch(()=>{window.VKHeight12||='';}),
+    points:()=>atlas.points,center:()=>{const v=atlas.villages.find(v=>v.name==='Vithkuq');return [v.xy[1],v.xy[0]];},say,
+    draw(route){
+      routeOpen=route;routeWalk=routeTrace=null;paintRoutes();draw3D();
+      if(!route)return;
+      const size=map.getSize(),narrow=size.x<=900;
+      map.fitBounds([...route.line,...[route.before,route.after].filter(Boolean)],{animate:false,maxZoom:map.getMaxZoom()-1,
+        paddingTopLeft:[narrow?30:Math.min(440,size.x*.4),narrow?84:90],paddingBottomRight:[narrow?56:90,narrow?Math.min(size.y*.55,$('routePanel').offsetHeight+30):70]});
+    },
+    mark(at){
+      if(!routeTrace)routeTrace=L.circleMarker(at,{radius:7,color:'#10221c',weight:3,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(routeLayer);
+      routeTrace.setLatLng(at);
+    },
+    walk(points,name){window.VKShteg.close();selected=null;routeWalk={line:points,name};time.follow(points,name);draw3D();}
+  };
+  function openRoute(run){
+    map.closePopup();
+    loadRoutes().then(run,()=>say('Rruga nuk u ngarkua. Kontrollo lidhjen dhe provo sërish.'));
+  }
   function paintRoutes(){
-    routeLayer?.remove();routeLayer=L.layerGroup().addTo(map);
+    routeLayer?.remove();routeLayer=L.layerGroup().addTo(map);routeTrace=null;
     for(const r of routeRows()){
       if(!allRoutes&&!r.name)continue;
       const line=L.polyline(r.points,{color:r.kind==='trail'?'#d0e487':r.kind==='alley'?'#e4c1a6':'#f1d1a5',weight:allRoutes?3:2.5,opacity:allRoutes?.85:.72,dashArray:r.kind==='trail'?'7 5':null,interactive:!allRoutes}).addTo(routeLayer);
-      if(r.name&&!allRoutes){const label=document.createElement('span');label.textContent=r.name;line.bindTooltip(label,{sticky:true});}
+      if(r.name&&!allRoutes){
+        const label=document.createElement('span');label.textContent=r.name;line.bindTooltip(label,{sticky:true});
+        // Vija e hollë kapet me gisht nga një shirit i padukshëm mbi të.
+        const open=e=>{L.DomEvent.stop(e);const p=trails.find(t=>t.id===r.id);if(p)pick(p);};
+        line.on('click',open);
+        L.polyline(r.points,{weight:22,opacity:0,color:'#000'}).on('click',open).addTo(routeLayer);
+      }
+    }
+    if(routeOpen){
+      const still={interactive:false,lineCap:'round',lineJoin:'round'},{line,before,after}=routeOpen;
+      for(const [a,b] of [[before,line[0]],[line.at(-1),after]])if(a&&b&&L.latLng(a).distanceTo(b)>8)
+        L.polyline([a,b],{...still,color:'#fff',weight:2.5,opacity:.85,dashArray:'2 8'}).addTo(routeLayer);
+      L.polyline(line,{...still,color:'#0b1a15',weight:9,opacity:.75}).addTo(routeLayer);
+      L.polyline(line,{...still,color:'#cdff85',weight:4.5}).addTo(routeLayer);
+      for(const [at,fill] of [[before||line[0],'#fff'],[after||line.at(-1),'#ff9f6b']])
+        L.circleMarker(at,{interactive:false,radius:6,color:'#10221c',weight:2.5,fillColor:fill,fillOpacity:1}).addTo(routeLayer);
     }
   }
   function waterMeasure(row){
@@ -117,6 +177,7 @@
     Lumenj:'M3 3q14 1 8 6T21 18M3 8q9 0 4 5T21 22',
     Liqene:'M2 10l6-7 5 5 3-3 6 5M2 14q3-3 6 0t6 0t7 0M3 19q3-3 6 0t6 0t6 0',
     'Rezervuarë':'M3 5h18M5 5v14m14-14v14M5 12q3-3 7 0t7 0M5 18q3-3 7 0t7 0',
+    Shtigje:'M5 21c5-1 8-3 6-6s-6-3-3-7 6-2 9-5M14 3h4v4',
     Ura:'M2 9h20M3 9V5m6 4V5m6 4V5m6 4V5M2 5h20M4 9v10m16-10v10M4 19a8 8 0 0 1 16 0',
     UraOld:'M2 13Q12 0 22 13M3 12v7h3a6 6 0 0 1 12 0h3v-7M12 7v3',
     Toponime:'M2 20 10 5l5 9 3-5 5 11H2ZM7 11l3 2 3-2M15 14l-3 6',
@@ -244,10 +305,10 @@
     return names.filter(name=>!mapped.has(springKey(name))&&!removed.has(springKey(name))).map(name=>({id:'toponim-liste-'+encodeURIComponent(name),name,cat:'Toponime',listOnly:true}));
   }
   const lookup = params.get('vendi');
-  const initialPlace = atlas.points.concat(waters).find(p => lookup && (p.slug===lookup || norm(p.name)===norm(lookup)))
-    || atlas.points.concat(waters,atlas.villages).find(p => lookup && (window.VKAdresa.slug(p.name)===lookup || norm(p.name).startsWith(norm(lookup))));
+  const initialPlace = atlas.points.concat(waters,trails).find(p => lookup && (p.slug===lookup || norm(p.name)===norm(lookup)))
+    || atlas.points.concat(waters,trails,atlas.villages).find(p => lookup && (window.VKAdresa.slug(p.name)===lookup || norm(p.name).startsWith(norm(lookup))));
   const unit = 'unit', village = 'village';
-  const localWaterCategory=cat=>waters.some(p=>!p.water.regional&&p.cat===cat);
+  const localWaterCategory=cat=>cat===TRAILS?trails.length>0:waters.some(p=>!p.water.regional&&p.cat===cat);
   let category = params.get('kategoria')!=='Fshat' && (Object.hasOwn(colors,params.get('kategoria'))||localWaterCategory(params.get('kategoria'))) ? params.get('kategoria') : '';
   let area = initialPlace?.water?.regional ? unit : category || initialPlace || params.get('niveli')==='fshat' ? village : unit;
   let layer = area===village && navigator.onLine && !['3d','sat3d'].includes(params.get('pamja'))?'sat':'terrain', map, selected, markers, pointsShown=[], zoomGroup, detail, dense;
@@ -370,9 +431,10 @@
   const viewScale=()=>map.distance(map.containerPointToLatLng([0,0]),map.containerPointToLatLng([100,0]))/100;
   function home(){
     if(showing3D)terrain3D.home();
-    const target=waterCats.includes(category)&&pointsShown.length
-      ?L.latLngBounds(pointsShown.flatMap(p=>p.water.points)):area===unit?bounds:villageBounds();
-    const wideView=area===village&&!waterCats.includes(category);
+    const drawn=category===TRAILS||waterCats.includes(category);
+    const target=drawn&&pointsShown.length
+      ?L.latLngBounds(pointsShown.flatMap(p=>(p.water||p.trail).points)):area===unit?bounds:villageBounds();
+    const wideView=area===village&&!drawn;
     map.fitBounds(target,{paddingTopLeft:wideView?[8,60]:[32,118],paddingBottomRight:wideView?[10,40]:[51,94],animate:false});
     if(wideView)wideResolution=viewScale();
   }
@@ -520,6 +582,7 @@
   }
   function pick(p){
     if(p.listOnly||editor?.placing())return;
+    window.VKShteg?.close();
     if(p.contextOnly&&p.name==='Vithkuq'){
       if(showing3D)terrain3D.focus(p);
       else map.setView(coords(p),Math.min(map.getZoom()+1.75,map.getMaxZoom()),{animate:false});
@@ -533,6 +596,12 @@
       area=village;
       if(!manualLayer && navigator.onLine && layer!=='sat'){layer='sat';addBase();}
       else update();
+    }
+    if(p.trail){
+      for(const child of $('places').children)child.classList.toggle('active',child.dataset.id===p.id);
+      layout();
+      if(editor)return;
+      return openRoute(S=>S.trail(routeSide,p.trail));
     }
     const min=layer==='sat'?(p.cat?9:6):(p.cat?17:14);
     if(p.water){
@@ -548,6 +617,7 @@
     addText(box,'p',p.water?waterMeasure(p.water):p.xy[1].toFixed(5)+'° N, '+p.xy[0].toFixed(5)+'° E');
     related(box,p);
     time.evidence(box,p);
+    if(!editor&&p.cat&&p.cat!=='Fshat'&&!p.water)addText(box,'button','Rruga deri këtu →','route-open').onclick=()=>{$('place3D').close();openRoute(S=>S.to(routeSide,p));};
     if(p.slug){
       const id=['poster-','broshure-'].map(prefix=>prefix+p.slug).find(id=>
         window.VK_DATA?.materials?.some(m=>m.id===id&&m.tekst&&!m.private));
@@ -594,7 +664,7 @@
     const villages=[...atlas.villages].sort((a,b)=>a.name==='Vithkuq'?-1:b.name==='Vithkuq'?1:a.name.localeCompare(b.name,'sq'));
     const listSprings=(category==='Kroje'||q)&&!panelOnly?unlocatedSprings(atlas.points,window.VK_KROJET||[]):[];
     const listToponyms=(category==='Toponime'||q)&&(!panelOnly||editor)?unlocatedToponyms(atlas.points.concat(atlas.villages,waters),window.VK_TOPONIMET||[]):[];
-    const localPlaces=atlas.points.concat(area===unit?waters:waters.filter(p=>!p.water.regional),listSprings,listToponyms);
+    const localPlaces=atlas.points.concat(trails,area===unit?waters:waters.filter(p=>!p.water.regional),listSprings,listToponyms);
     const entries=area===unit?(q?[...villages,...localPlaces]:villages):localPlaces;
     for(const btn of $('categories').querySelectorAll('[data-water]')){
       btn.hidden=!localWaterCategory(btn.dataset.category);
@@ -635,7 +705,7 @@
         else row.disabled=true;
         continue;
       }
-      addText(text,'small',p.water?hydro[p.water.kind].label:dated(p.cat)?p.cat+' · '+(periods[p.period]||periods.unknown):labels[p.cat]||p.cat||(p.name==='Vithkuq'?'Hyr në fshat':'Fshat'));
+      addText(text,'small',p.water?hydro[p.water.kind].label:p.trail?routeKinds[p.trail.kind]+' · '+lengthText(p.trail.points):dated(p.cat)?p.cat+' · '+(periods[p.period]||periods.unknown):labels[p.cat]||p.cat||(p.name==='Vithkuq'?'Hyr në fshat':'Fshat'));
       row.onclick=()=>pick(p);
       if(!p.water||p.edited||category||q)pin(p);
     }
@@ -643,7 +713,9 @@
     layout();
     draw3D();
   }
+  const lengthText=points=>{const m=lineLength(points);return m<1000?Math.round(m/10)*10+' m':String(+(m/1000).toFixed(1)).replace('.',',')+' km';};
   function changeArea(mode){
+    window.VKShteg?.close();
     if(mode===unit)time.reset();
     area=mode;period='';category='';selected=null;$('query').value='';
     $('sidebar').classList.remove('open');
@@ -654,15 +726,17 @@
   }
   function changeLayer(mode){
     if(mode==='3d'||mode==='sat3d')return start3D(mode==='sat3d');
-    if(showing3D){leave3D();if(!selected)home();}
-    if(mode===layer){if(selected)pick(selected);return;}
+    if(showing3D){leave3D();if(!selected&&!routeOpen)home();}
+    if(mode===layer){if(routeOpen)routeSide.draw(routeOpen);else if(selected)pick(selected);return;}
     const keep=!selected;
     const center=map.getCenter();
     const resolution=map.distance(map.containerPointToLatLng([0,0]), map.containerPointToLatLng([100,0]))/100;
     layer=mode;
     const previous=selected;
     addBase();
-    if(previous)pick(previous);
+    // Rruga e hapur mbetet në ekran kur ndërrohet shtresa.
+    if(routeOpen)routeSide.draw(routeOpen);
+    else if(previous)pick(previous);
     else if(keep){
       const z=mode==='sat'?national.zoom(1/resolution):Math.log2(156543.03*Math.cos(center.lat*Math.PI/180)/resolution);
       map.setView(center,z,{animate:false});
@@ -671,10 +745,10 @@
   for(const cat of ['',...Object.keys(pinColors).filter(c=>c!=='Fshat')]){
     const button=addText($('categories'),'button',labels[cat]||cat||'Të gjitha');
     button.dataset.category=cat;
-    if(waterCats.includes(cat))button.dataset.water='';
+    if(cat===TRAILS||waterCats.includes(cat))button.dataset.water='';
     button.prepend(glyph(cat||'All'));
     button.onclick=()=>{
-      category=cat;period='';selected=null;map.closePopup();$('query').value='';update();home();
+      window.VKShteg?.close();category=cat;period='';selected=null;map.closePopup();$('query').value='';update();home();
       if(!dated(cat)&&!['Kroje','Toponime'].includes(cat))$('sidebar').classList.remove('open');
     };
   }
@@ -758,14 +832,16 @@
   addBase();
   if(['3d','sat3d'].includes(params.get('pamja')))start3D(params.get('pamja')==='sat3d');
   if(initialPlace)pick(initialPlace);
+  const goal=!panelOnly&&params.get('deri'),goalPlace=goal&&atlas.points.find(p=>window.VKAdresa.slug(p.name)===goal);
+  if(goalPlace)openRoute(S=>{if(area!==village)changeArea(village);S.to(routeSide,goalPlace,params.get('nga'));});
   if(['Kroje','Toponime'].includes(category)&&!initialPlace)rail.classList.add('open');
   if(!panelOnly)time.init(params);
   window.bindAtlasEditor?.({
     get map(){return map;},colors,labels,periods,dated,bounds,
     points:()=>atlas.points.concat(atlas.villages),
     waterRows:()=>window.VKHydro.rows(),routeRows,
-    setRoutes(edits){routeEdits=edits||[];paintRoutes();draw3D();},
-    showRoutes(on){allRoutes=!!on;paintRoutes();},
+    setRoutes(edits){routeEdits=edits||[];trails=trailPlaces();if(category===TRAILS&&!trails.length)category='';paintRoutes();update();},
+    showRoutes(on){allRoutes=!!on;paintRoutes();},loadRoutes,
     setWater(edits){
       window.VKHydro.set(edits);waters=waterPlaces();
       if(selected?.water){selected=null;map.closePopup();}

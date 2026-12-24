@@ -14,7 +14,7 @@
     media:'lajme',music:'',daily:''};
   const PLACES = {Lagje:'lagjet',Kisha:'kishat',Manastire:'manastiret',Kroje:'krojet',Ura:'urat',Toponime:'toponimet',
     Objekte:'objektet',HEC:'hidrocentralet',Fshat:'fshatrat','Përrenj':'perrenjte',Lumenj:'lumenjte',Liqene:'liqenet',
-    'Rezervuarë':'rezervuaret'};
+    'Rezervuarë':'rezervuaret', Shtigje:'shtigjet'};
   const ALIAS = {lajme:'arkivi',postime:'arkivi',libra:'artikuj',biblioteka:'artikuj',materiale:'dokumente',agora:'agoraja'};
   // Parashtesat e shkurtra të lidhjeve të ndara më parë: /f/fg-naum, /p/<id>/2
   const SHORT = {p:'post',l:'news',a:'articles',f:'figures',d:'daily',m:'music',b:'books',dok:'materials',v:'media'};
@@ -68,6 +68,8 @@
       return near ? {row:near.row, slug:byId.get(String(near.row.id))} : null;
     }};
   }
+  // Rrugët dhe shtigjet që redaksia u ka vënë emër.
+  const trails = db => (Array.isArray(db?.routeEdits) ? db.routeEdits : []).filter(row => typeof row?.name === 'string' && row.name.trim() && !row.deleted).map(row => ({...row, cat:'Shtigje'}));
   function placeIndex(points) {
     const seen = new Map();
     for (const point of points) {
@@ -96,7 +98,7 @@
     if (placeOf[head]) return {file:'harta', cat:placeOf[head], path:'/' + head};
     return ALIAS[head] ? {redirect:'/' + ALIAS[head]} : null;
   }
-  const api = {PAGES, ITEMS, PLACES, PARENT, slug, day, base, index, placeIndex, parse};
+  const api = {PAGES, ITEMS, PLACES, PARENT, slug, day, base, index, placeIndex, trails, parse};
   root.VKAdresa = api;
 
   /* ---------- Vetëm në shfletues ---------- */
@@ -128,7 +130,7 @@
   }
   function place(name, cat) {
     const key = slug(name), points = [...(root.VK_DATA?.atlasEdits || []), ...(root.VITHKUQ?.points || []),
-      ...(root.VITHKUQ?.villages || []).map(v => ({...v, cat:'Fshat'}))].filter(p => !p.deleted && PLACES[p.cat]);
+      ...(root.VITHKUQ?.villages || []).map(v => ({...v, cat:'Fshat'})), ...trails(root.VK_DATA)].filter(p => !p.deleted && PLACES[p.cat]);
     const point = key && (points.find(p => p.cat === cat && slug(p.name) === key) || points.find(p => slug(p.name) === key) || points.find(p => slug(p.alias) === key));
     return clean && point ? '/' + PLACES[point.cat] + '/' + slug(point.name) : (clean ? '/harta' : 'harta.html') + '?vendi=' + encodeURIComponent(name);
   }

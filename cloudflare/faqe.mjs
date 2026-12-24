@@ -9,7 +9,7 @@ import {posts, externalVisit, excludedVisitIds} from './instagram.mjs';
 
 const A = globalThis.VKAdresa;
 const SECTION = {daily:'sot',music:'muzika',articles:'artikuj',books:'artikuj',news:'lajme',materials:'materiale',figures:'figurat',media:'lajme',post:'lajme'};
-const LABEL = {Lagje:'Lagje',Kisha:'Kishë',Manastire:'Manastir',Kroje:'Krua',Ura:'Urë',Toponime:'Toponim',Objekte:'Objekt',HEC:'Hidrocentral',Fshat:'Fshat'};
+const LABEL = {Lagje:'Lagje',Kisha:'Kishë',Manastire:'Manastir',Kroje:'Krua',Ura:'Urë',Toponime:'Toponim',Objekte:'Objekt',HEC:'Hidrocentral',Fshat:'Fshat',Shtigje:'Shteg'};
 const PAGE = {
   lajme:['Arkivi i Vithkuqit','Kronika, fotografi dhe video nga Vithkuqi, sipas temës dhe datës.'],
   foto:['Foto nga Vithkuqi','Fotografi nga fshati, kishat, lagjet dhe natyra e Vithkuqit.'],
@@ -29,7 +29,7 @@ const PAGE = {
 };
 const PLACE_PAGE = {Lagje:'Lagjet e Vithkuqit',Kisha:'Kishat e Vithkuqit',Manastire:'Manastiret e Vithkuqit',Kroje:'Krojet dhe burimet e Vithkuqit',
   Ura:'Urat e Vithkuqit',Toponime:'Toponimet e Vithkuqit',Objekte:'Objekte në Vithkuq',HEC:'Hidrocentralet e Vithkuqit',Fshat:'Fshatrat e njësisë së Vithkuqit',
-  'Përrenj':'Përrenjtë e Vithkuqit',Lumenj:'Lumenjtë pranë Vithkuqit',Liqene:'Liqenet pranë Vithkuqit','Rezervuarë':'Rezervuarët pranë Vithkuqit'};
+  'Përrenj':'Përrenjtë e Vithkuqit',Lumenj:'Lumenjtë pranë Vithkuqit',Liqene:'Liqenet pranë Vithkuqit','Rezervuarë':'Rezervuarët pranë Vithkuqit',Shtigje:'Rrugët dhe shtigjet e Vithkuqit'};
 const SAMPLE = /^\s*Shembull\s*:|\b(lajm|tekst|numri|foto|video|kartë|artikull|libër|pyetje|përgjigje|debat|thirrje|projekt|promovim)\s+shembull\b/i;
 const TEXT = ['title','name','headline','short','summary','excerpt','description','lead','body','caption'];
 export const visible = p => !!p && !p.private && !p.draft && !p.prit && (!p.visibility || p.visibility === 'Publikuar') &&
@@ -79,7 +79,7 @@ const rowsFor = async (kind, request, env, ctx, db) => !open(db, SECTION[kind]) 
 function points(db, map) {
   const edits = db.atlasEdits || [], ids = new Set(edits.map(e => e.id));
   const key = p => p.id || 'p-' + p.u + '-' + p.v;
-  return [...edits.filter(e => !e.deleted), ...map.points.filter(p => !ids.has(key(p))), ...map.villages.map(v => ({...v, cat:'Fshat'}))];
+  return [...edits.filter(e => !e.deleted), ...map.points.filter(p => !ids.has(key(p))), ...map.villages.map(v => ({...v, cat:'Fshat'})), ...A.trails(db)];
 }
 const image = (candidates, url) => {
   for (const src of candidates) {
@@ -118,13 +118,13 @@ async function describe(route, request, env, ctx) {
   }
   if (route.cat) {
     const map = await atlas(env, url), list = points(db, map);
-    if (!route.slug) return PLACE_PAGE[route.cat] ? {path:route.path, title:PLACE_PAGE[route.cat], description:PLACE_PAGE[route.cat] + ' në hartën interaktive.', query:{kategoria:route.cat}} : null;
+    if (!route.slug) return PLACE_PAGE[route.cat] ? {path:route.path, title:PLACE_PAGE[route.cat], description:PLACE_PAGE[route.cat] + ' në hartën interaktive.', query:{kategoria:route.cat}, noindex:!list.some(p => p.cat === route.cat)} : null;
     const point = A.placeIndex(list).find(route.cat, route.slug);
     if (!point) return null;
     const quarter = db.quarters?.[point.alias || point.name] || db.quarters?.[point.name];
     const material = (db.materials || []).find(m => point.slug && visible(m) && ['poster-', 'broshure-'].some(prefix => m.id === prefix + point.slug));
-    const history = point.history || quarter?.history || material?.about || material?.description || '';
-    const description = clean(history, 200) || LABEL[route.cat] + ' në hartën e Vithkuqit.', cover = image([point.photos?.[0]?.src, quarter?.photos?.[0]?.src, material?.cover], url);
+    const history = (route.cat === 'Shtigje' ? point.notes : point.history) || quarter?.history || material?.about || material?.description || '';
+    const description = clean(history, 200) || (route.cat === 'Shtigje' && point.kind !== 'trail' ? 'Rrugë' : LABEL[route.cat]) + ' në hartën e Vithkuqit.', cover = image([point.photos?.[0]?.src, quarter?.photos?.[0]?.src, material?.cover], url);
     return {path:route.path, title:point.name + ' · ' + (route.cat === 'Fshat' ? 'Njësia e Vithkuqit' : 'Vithkuq'), description, image:cover, type:'article', full:clean(history, 1800),
       facts:{'@type':'Place', name:point.name, description, image:cover}, parent:[PLACE_PAGE[route.cat], '/' + A.PLACES[route.cat]], query:{vendi:point.name}};
   }

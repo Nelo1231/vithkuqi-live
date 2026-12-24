@@ -24,7 +24,7 @@
  }
  if(map){
    if(!new URLSearchParams(location.search).has('panel')){
-     attach(document.body,mapButtons,()=>!!document.querySelector('body.quietMap,#sidebar.open,#timeDock:not([hidden]),#stage.touring'));
+     attach(document.body,mapButtons,()=>!!document.querySelector('body.quietMap,#sidebar.open,#timeDock:not([hidden]),#routePanel:not([hidden]),#stage.touring'));
    }
    return
  }

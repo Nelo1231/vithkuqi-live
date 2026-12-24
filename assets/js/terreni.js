@@ -490,7 +490,7 @@
       for(const [type,line] of atlas.roads){
         if(type===1 || (local && type===2))path(line,type===1?2:1.4,type===1?'#f5d2a6b3':'#e4dfc05e');
       }
-      for(const row of window.VKRoutes?.rows()||[])if(!row.base||row.name)path(row.points,2,row.kind==='trail'?'#d0e487':'#f1d1a5');
+      for(const row of window.VKRoutes?.drawn()||[])if(!row.base||row.name)path(row.points,row.kind==='route'?3.4:2,row.kind==='route'?'#cdff85':row.kind==='trail'?'#d0e487':'#f1d1a5');
       if(border)for(const ring of (border.type==='Polygon'?border.coordinates:border.coordinates.flat())){
         path(ring.map(([x,y])=>[y,x]),3,'#cef96a');
       }
