@@ -133,7 +133,7 @@
          apply(id);
          try{localStorage.setItem(key,id)}catch{}
        };
-       if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(select);
+       if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(select).ready.catch(()=>{});
        else select();
      });
      group.append(b);

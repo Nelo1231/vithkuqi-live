@@ -100,7 +100,6 @@
    shell.setAttribute('role','dialog');
    shell.setAttribute('aria-label','Turi virtual i muzeut');
    shell.setAttribute('aria-modal','true');
-   shell.setAttribute('data-lenis-prevent','');
    const btn=(id,title,svg)=>'<button type="button" class="turn" data-do="'+id+'" aria-label="'+title+'" title="'+title+'">'+svg+'</button>';
    const left=icon('M15 6l-6 6 6 6'),right=icon('M9 6l6 6-6 6');
    shell.innerHTML='<canvas tabindex="0" aria-label="Salla e muzeut"></canvas>'+

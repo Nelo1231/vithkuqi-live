@@ -383,7 +383,7 @@ const matCard = (g, i = 0) => {
   return `
     <article class="card mat" data-mat="${m.id}" data-reveal style="transition-delay:${(i % 4) * 80}ms" data-tilt>
       ${items.map(x => adminX('materials', x.id)).join('')}
-      <div class="mat__paper"><img loading="lazy" decoding="async" class="mat__pg" src="${img(m.cover, m.id, m.title)}" alt="${esc(m.title)} — ${esc(KIND_LBL(m.kind))}"></div>
+      <div class="mat__paper"><img loading="lazy" decoding="async" class="mat__pg" ${m.cover ? VKFoto.attrs(m.cover, '(max-width:760px) 45vw, 260px') : `src="${img('', m.id, m.title)}"`} alt="${esc(m.title)} — ${esc(KIND_LBL(m.kind))}"></div>
       <div class="mat__body">
         <div class="mat__tags">${items.map(x => `<span class="tag ${x.kind === 'Fletëpalosje' ? 'tag--hot' : ''}">${esc(KIND_LBL(x.kind))}</span>`).join('')}</div>
         <h3 data-bind="title">${esc(m.title)}</h3>
@@ -633,7 +633,7 @@ function renderFigures() {
       ${samplePill(f)}${adminX('figures', f.id)}
       <span class="fig__year" translate="no">${esc(yearLabel(f))}</span>
       <div class="fig__card">
-        ${f.portrait ? `<div class="fig__img"><img loading="lazy" src="${esc(f.portrait)}" alt="${esc(f.name)}"></div>` : ''}
+        ${f.portrait ? `<div class="fig__img"><img loading="lazy" decoding="async" ${VKFoto.attrs(f.portrait, '(max-width:760px) 90px, 140px')} alt="${esc(f.name)}"></div>` : ''}
         <div class="fig__body">
           <span class="tag">${esc(f.category || '')}</span>
           <h3 translate="no">${esc(f.name)}</h3>
@@ -649,8 +649,8 @@ function figureDetail(f) {
   const evBtns = isNaum ? `<button type="button" class="btn btn--primary btn--sm" data-open-evetari="book"><span>📖 Shfleto Ëvetarin (1844)</span><i>→</i></button><button type="button" class="btn btn--ghost btn--sm" data-open-evetari="preface"><span>📜 Parathënia e Naumit</span></button>` : '';
   const sourced=f.portraitSource&&/^https:\/\//.test(f.portraitSource)&&f.portrait===window.VK_DATA.figures.find(row=>row.id===f.id)?.portrait;
   const extras=(f.photos||[]).filter(ph=>(typeof ph==='string'?ph:ph.src)!==f.portrait&&!/^media\/(foto|mini)\//.test(typeof ph==='string'?ph:ph.src));
-  const extraPhotos = extras.length ? `<div class="figd__photos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:18px 0">${extras.map(ph => `<a href="${esc(typeof ph === 'string' ? ph : ph.src)}" target="_blank" rel="noopener" style="display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)"><img src="${esc(typeof ph === 'string' ? ph : ph.src)}" alt="${esc((typeof ph === 'object' && ph.caption) || f.name)}" loading="lazy" style="width:100%;height:140px;object-fit:cover;display:block">${typeof ph === 'object' && ph.caption ? `<small style="display:block;padding:6px 8px;font-size:11.5px;color:var(--mute)">${esc(ph.caption)}</small>` : ''}</a>`).join('')}</div>` : '';
-  return `<div class="figd">${f.portrait ? `<img class="figd__img" style="object-fit:contain" src="${esc(f.portrait)}" alt="${esc(sourced?f.portraitCaption:f.name)}">` : ''}
+  const extraPhotos = extras.length ? `<div class="figd__photos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:18px 0">${extras.map(ph => `<a href="${esc(typeof ph === 'string' ? ph : ph.src)}" target="_blank" rel="noopener" style="display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)"><img ${VKFoto.attrs(typeof ph === 'string' ? ph : ph.src, '(max-width:760px) 45vw, 220px')} alt="${esc((typeof ph === 'object' && ph.caption) || f.name)}" loading="lazy" decoding="async">${typeof ph === 'object' && ph.caption ? `<small style="display:block;padding:6px 8px;font-size:11.5px;color:var(--mute)">${esc(ph.caption)}</small>` : ''}</a>`).join('')}</div>` : '';
+  return `<div class="figd">${f.portrait ? `<img class="figd__img" decoding="async" ${VKFoto.attrs(f.portrait, '(max-width:760px) 150px, 320px', {soft:true})} alt="${esc(sourced?f.portraitCaption:f.name)}">` : ''}
     <div><span class="tag" data-bind="category">${esc(f.category || '')}</span>
     <h2 translate="no" data-bind="name">${esc(f.name)}</h2>
     <div class="meta"><span>${esc(f.activeYears?f.activeYears+(f.died?' · Vdiq më '+f.died:''):[f.born,f.died].filter(Boolean).join(' – '))}</span>${f.role ? `<span><span data-bind="role">${esc(f.role)}</span></span>` : ''}</div>
@@ -1467,7 +1467,8 @@ document.addEventListener('click', async e => {
 
 /* ---------- Segmenti i forumit ---------- */
 function moveSeg() {
-  const on = $('#forumSeg button.on'), blob = $('#forumSeg .seg__blob'); if (!on) return;
+  // Forumi i fshehur nuk matet: leximi i përmasave do ta rillogariste gjithë faqen kot.
+  const on = $('#forumSeg button.on'), blob = $('#forumSeg .seg__blob'); if (!on || $('#forumi').hidden) return;
   blob.style.width = on.offsetWidth + 'px'; blob.style.transform = `translateX(${on.offsetLeft - 5}px)`;
 }
 $('#forumSeg').addEventListener('click', e => {
@@ -1563,29 +1564,6 @@ function velocity() {
   })();
 }
 
-/* Scroll i butë me inerci (Lenis) — vetëm në PC me maus */
-let lenis = null;
-function smoothScroll() {
-  if (reduce || !fine) return;
-  const s = document.createElement('script');
-  s.src = 'https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js';
-  s.onload = () => {
-    if (!window.Lenis) return;
-    $$('.modal__sheet,#menu,#search,#admin,#viewer,.hscroll__track').forEach(e => e.setAttribute('data-lenis-prevent', ''));
-    lenis = new Lenis({ lerp: .085, smoothWheel: true, wheelMultiplier: 1 });
-    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
-    new MutationObserver(() => document.body.classList.contains('lock') ? lenis.stop() : lenis.start()).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  };
-  document.head.append(s);
-  // lidhjet #seksion rrëshqasin butë
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]'); if (!a || !lenis) return;
-    const id = a.getAttribute('href'); if (id === '#' || id === '#admin') return;
-    const t = id === '#kreu' ? 0 : document.getElementById(id.slice(1)); if (t === null) return;
-    e.preventDefault(); lenis.scrollTo(t, { offset: -70, duration: 1.4 });
-  });
-}
-
 function magnetic() {
   if (!fine || reduce) return;
   $$('[data-magnetic]').forEach(b => {
@@ -1615,6 +1593,9 @@ const top = $('#top'), prog = $('#progress');
 const secIds = ['kreu', 'lajme', 'artikuj', 'kishat', 'materiale', 'alfabeti', 'figurat', 'forumi', 'investime', 'promovim'];
 let ticking = false;
 function onScroll() {
+  ticking = false;
+  // Në krye të faqes nuk ka çfarë të matet.
+  if (scrollY <= 0) { prog.style.transform = 'scaleX(0)'; top.classList.remove('scrolled'); if (!reduce) $$('[data-speed]').forEach(el => { el.style.transform = ''; }); return setActive(window.VKPages.key || 'kreu'); }
   const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
   prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
   top.classList.toggle('scrolled', y > 40);
@@ -1623,7 +1604,6 @@ function onScroll() {
   let cur = 'kreu';
   for (const id of secIds) { const el = document.getElementById(id); if (el && !el.hidden && el.getBoundingClientRect().top < innerHeight * .4) cur = id; }
   setActive(window.VKPages.key||cur);
-  ticking = false;
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
@@ -1661,7 +1641,7 @@ function setTheme(pref) {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-theme-set]'); if (!b) return;
   const go = () => setTheme(b.dataset.themeSet);
-  if (document.startViewTransition && !reduce) document.startViewTransition(go); else go();
+  if (document.startViewTransition && !reduce) document.startViewTransition(go).ready.catch(() => {}); else go();
 });
 sysLight.addEventListener?.('change', () => { if (themePref === 'auto') setTheme('auto'); });
 setTheme(themePref);

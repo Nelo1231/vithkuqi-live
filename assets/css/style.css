@@ -11,7 +11,7 @@
   --r:22px; --r2:34px;
   --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
   --gut:clamp(16px,4vw,56px);
-  --serif:"Fraunces",Georgia,serif; --sans:"Manrope",system-ui,sans-serif; --vith:"Noto Sans Vithkuqi",var(--sans);
+  --serif:"Fraunces","Fraunces Rezerve",Georgia,serif; --sans:"Manrope","Manrope Rezerve",system-ui,sans-serif; --vith:"Noto Sans Vithkuqi",var(--sans);
 
   color-scheme:dark;
 }
@@ -706,9 +706,6 @@ font{background:none!important;box-shadow:none!important}
 .pdfv__text p{margin-bottom:.5em}
 
 /* scroll i butë (Lenis) */
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-stopped{overflow:hidden}
 
 @media (prefers-reduced-motion:reduce){
   .hero__content,.hero__title,.sec__title,.igcta__marquee{transform:none!important}

@@ -12,6 +12,7 @@
     if(d==='01-06')return 'Theofania';
     return ''
   }
+  const compact=!!document.documentElement.dataset.compact;
   let day='',serial=0;
   const previewTheme=new Map([
     ['krishtlindje','Krishtlindje'],['viti-ri','Viti i Ri'],
@@ -24,7 +25,10 @@
     const item=(window.VK.DB.covers||[]).find(c=>!c.private&&!c.draft&&usable(c.image))||{};
     const photo=new Image();
     photo.fetchPriority='high';
-    photo.src=item.image||(usable(s.heroImage)&&s.heroImage!=='assets/img/ballina.webp'?s.heroImage:fallback);
+    // Në telefon mjafton kopja që mbush lartësinë e ekranit.
+    const need=Math.max(innerWidth,innerHeight*.9*1.4)*Math.min(devicePixelRatio||1,compact?1.5:2);
+    const chosen=item.image||(usable(s.heroImage)&&s.heroImage!=='assets/img/ballina.webp'?s.heroImage:fallback);
+    photo.src=window.VKFoto.best(chosen,need);
     let failed=false;
     try{await photo.decode()}catch{
       if(id!==serial)return;
@@ -33,7 +37,7 @@
     }
     if(id!==serial)return;
     const waits=[window.VKWeatherReady];
-    if(window.VKLight.now().phase!=='day'&&window.VKCanopy&&photo.src.endsWith('/DLdlKyvo762_slide_1.webp')){
+    if(window.VKLight.now().phase!=='day'&&window.VKCanopy&&/\/dldlkyvo762_slide_1/i.test(photo.src)){
       waits.push(Promise.race([window.VKCanopy.decode().catch(()=>{}),new Promise(done=>setTimeout(done,350))]));
     }
     await Promise.all(waits);
@@ -50,11 +54,12 @@
       photo.className='cover-icon';photo.alt=item.title||'Ikonë';photo.draggable=false;
       hero.querySelector('.hero__content').before(photo);
     }else delete hero.dataset.fit;
-    bg.dataset.custom=String(!photo.src.endsWith(fallback));
+    const main=chosen===fallback||failed;
+    bg.dataset.custom=String(!main);
     bg.style.backgroundImage='url("'+photo.src+'")';
     bg.style.backgroundPosition=fit?'center':({'Majtas':'0% 50%','Djathtas':'100% 50%','Lart':'50% 0%','Poshtë':'50% 100%','Qendër':'50% 50%'})[item.focus]||'';
     bg.setAttribute('role','img');
-    bg.setAttribute('aria-label',failed||photo.src.endsWith(fallback)?'Manastiri i Apostujve Pjetër dhe Pavël':item.title||'Vithkuqi');
+    bg.setAttribute('aria-label',main?'Manastiri i Apostujve Pjetër dhe Pavël':item.title||'Vithkuqi');
     window.VKLight.cover(photo);
   }
   addEventListener('vk-covers',refresh);
@@ -90,11 +95,11 @@
     tools.style.bottom=near?Math.round(innerHeight-action.top+12)+'px':'';
   }
   addEventListener('resize',placeTools,{passive:true});
-  let idle,hovering=false;
+  let idle,hovering=false,placing=0;
   function reveal(event){
     if(document.documentElement.classList.contains('tour-open'))return;
     up.hidden=scrollY<80;
-    placeTools();
+    if(!placing)placing=requestAnimationFrame(()=>{placing=0;placeTools()});
     if(event?.type==='scroll'||event?.type==='wheel')tools.classList.toggle('moving',scrollY>2);
     topBar.classList.remove('idle');
     topBar.classList.add('moving');

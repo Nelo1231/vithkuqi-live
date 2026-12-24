@@ -81,7 +81,7 @@ export async function movie(request, assets, file, bucket) {
 function dressed(reply,url,path){
   const headers=secure(new Headers(reply.headers));
   if(reply.ok||reply.status===304){
-    if(/^k-[a-f0-9]{12}$/.test(url.searchParams.get('v')||''))headers.set('Cache-Control','public, max-age=31536000, immutable');
+    if(/^k-[a-f0-9]{12}$/.test(url.searchParams.get("v")||"")||/^\/assets\/fonts\/[\w-]+-\d+\.\d+\.\d+[\w-]*\.woff2$/.test(path))headers.set('Cache-Control','public, max-age=31536000, immutable');
     else if(/\.(?:webp|avif|png|jpe?g|gif|svg|woff2|mp3|pdf)$/i.test(path))headers.set('Cache-Control','public, max-age=86400, stale-while-revalidate=604800');
   }
   return new Response(reply.body,{status:reply.status,statusText:reply.statusText,headers});

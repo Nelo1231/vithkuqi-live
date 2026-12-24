@@ -36,9 +36,8 @@
     return {hour,altitude};
   }
   // Fotot e ballinës me maskë qielli të përgatitur (_burime/maska_qiellit.py).
-  const SCENES={
-    'DLdlKyvo762_slide_1.webp':{mask:'assets/img/qielli-ballina.png'}
-  };
+  // Degët e pemëve janë tashmë në maskë: e përgatit prova/fotot.mjs, që telefoni të mos lexojë çdo piksel.
+  const SCENE={mask:'assets/img/qielli-ballina-dege.webp'};
   let enabled=true,clouds=0,photo,state,frame=0,scene=null,mask=null;
   try{enabled=localStorage.getItem('vkWeather')!=='off'}catch{}
   const hero=document.getElementById('hero'),bg=document.getElementById('heroImg');
@@ -64,7 +63,7 @@
   }
   function skyline(img){
     // file:// ndalon leximin e pikselëve. Profili i manastirit ruhet në përqindje të fotos.
-    if(img.src.endsWith('/DLdlKyvo762_slide_1.webp'))return [27,26,30,32,32,27,26,27,27,26,26,22,19,21,22,21,21,21,19,18,18,15,15,14,11,13,14,13,13,13,14,16,17,19,19,17,24,22,25,24,29,31,32];
+    if(/\/dldlkyvo762_slide_1/i.test(img.src))return [27,26,30,32,32,27,26,27,27,26,26,22,19,21,22,21,21,21,19,18,18,15,15,14,11,13,14,13,13,13,14,16,17,19,19,17,24,22,25,24,29,31,32];
     try{
       const c=document.createElement('canvas');c.width=180;c.height=120;
       const g=c.getContext('2d');g.drawImage(img,0,0,180,120);
@@ -79,52 +78,7 @@
       });
     }catch{return null}
   }
-  // The outline locates the ridge. A colour key recovers sky visible between
-  // twigs without eroding the canopy or projecting stars onto the mountains.
   let canopy;
-  function treeMask(img,outline){
-    const c=document.createElement('canvas');
-    const w=c.width=Math.min(img.naturalWidth,2400);
-    const h=c.height=Math.round(w*img.naturalHeight/img.naturalWidth);
-    const g=c.getContext('2d',{willReadFrequently:true});
-    if(!g)return outline;
-    g.drawImage(outline,0,0,w,h);
-    const top=Math.ceil(h*.46);
-    if(location.protocol!=='file:'){
-      try{
-        const matte=g.getImageData(0,0,w,top);
-        g.drawImage(img,0,0,w,h);
-        const rgb=g.getImageData(0,0,w,top).data,alpha=matte.data;
-        const soft=t=>{const a=clamp(t);return a*a*(3-2*a)};
-        for(let x=0;x<w;x++){
-          let edge=0;
-          while(edge<top&&alpha[(edge*w+x)*4+3]>130)edge++;
-          const start=Math.max(0,edge-Math.ceil(h*.009));
-          const end=Math.min(top,edge+Math.ceil(h*.068));
-          for(let y=start;y<end;y++){
-            const i=(y*w+x)*4;
-            const red=rgb[i],green=rgb[i+1],blue=rgb[i+2];
-            const cool=soft((blue-red-4)/26)*soft((blue-green+1)/13);
-            const light=soft((blue-78)/80);
-            const haze=soft((Math.min(red,green,blue)-157)/63);
-            const coverage=Math.max(cool*light,haze);
-            const band=1-soft((y-edge-h*.016)/(h*.052));
-            alpha[i+3]=Math.round(255*Math.max(alpha[i+3]/255,band*soft(coverage*1.55)));
-          }
-        }
-        g.clearRect(0,0,w,h);g.putImageData(matte,0,0);
-        return c;
-      }catch{g.clearRect(0,0,w,h);g.drawImage(outline,0,0,w,h)}
-    }
-    // Local file previews cannot sample pixels. Feather only the skyline.
-    g.save();g.globalAlpha=.54;
-    g.filter='blur('+Math.max(1,w*.0009)+'px)';
-    g.drawImage(outline,0,h*.002,w,h);
-    g.globalAlpha=.24;g.filter='blur('+Math.max(2,w*.004)+'px)';
-    g.drawImage(outline,0,h*.006,w,h);
-    g.restore();
-    return c;
-  }
   // Vetëm qielli i lidhur me skajin e sipërm. Kjo mbron fasadat dhe borën.
   function coverMask(img){
     const canvas=document.createElement('canvas');
@@ -202,7 +156,7 @@
     if(masked){
       // Maska ndjek çdo degë dhe majë mali; buza e saj është e zbutur që të mos duket prerja.
       ctx.globalCompositeOperation='destination-in';
-      canopy ||= treeMask(photo,mask);
+      canopy ||= mask;
       ctx.imageSmoothingQuality='high';
       ctx.drawImage(canopy,ox,oy,W,H);
       ctx.globalCompositeOperation='source-over';
@@ -220,7 +174,7 @@
   window.VKLight={now,stars,cover(img){
     photo=img;ridge=undefined;canopy=undefined;
     const name=decodeURIComponent(img.src.split(/[?#]/)[0].split('/').pop()||'');
-    const next=SCENES[name]||null;
+    const next=/^dldlkyvo762_slide_1/i.test(name)?SCENE:null;
     if(next!==scene){
       scene=next;mask=null;
       if(scene?.mask){

@@ -126,7 +126,7 @@
 
   /* ---------- Media dhe Lojtësi Native i Web-it (KURRË iframe nga Instagrami!) ---------- */
   const YT_EMBED_OK = /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]+/;
-  const imgTag = (u, cls, alt = '', extra = '') => `<img class="${cls}" src="${esc(u)}" ${remote(u) ? 'referrerpolicy="no-referrer" data-rm="1"' : ''} decoding="async" alt="${esc(alt)}" ${extra}>`;
+  const imgTag = (u, cls, alt = '', extra = '') => `<img class="${cls}" ${/ srcset=| style=/.test(extra) ? `src="${esc(u)}"` : VKFoto.attrs(u, '(max-width:760px) 92vw, 400px')} ${remote(u) ? 'referrerpolicy="no-referrer" data-rm="1"' : ''} decoding="async" alt="${esc(alt)}" ${extra}>`;
   const ytAlt = u => /i\.ytimg\.com\/vi\/.+\/maxresdefault\./.test(u || '') ? ` data-local="${esc(u.replace('/maxresdefault.', '/hqdefault.'))}"` : '';
 
   function slidesOf(p) {

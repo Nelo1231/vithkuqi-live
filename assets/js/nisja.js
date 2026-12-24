@@ -14,7 +14,7 @@
   const params=window.VKAdresa.params();
   if(!saved&&!params.has('faqja')&&!params.has('lloji')&&!['#muzeu','#fjalori','#diaspora'].includes(location.hash)){
     const mask=new Image();
-    mask.decoding='async';mask.src='assets/img/qielli-ballina.png';
+    mask.decoding='async';mask.src='assets/img/qielli-ballina-dege.webp';
     window.VKCanopy=mask;
     const hint=document.createElement('link');
     hint.rel='preload';hint.as='image';hint.fetchPriority='high';hint.href='media/foto/DLdlKyvo762_slide_1.webp';
@@ -39,9 +39,6 @@
   if(!window.VKFreshWeather()&&!['nate','diell','re','shi','bore','stuhi','mjegull'].includes(params.get('moti'))){
     window.VKFirstWeather=window.VKForecast();
   }
-  const fonts=document.getElementById('vkFonts');
-  if(fonts&&!saved){
-    if(fonts.sheet)fonts.media='all';
-    else fonts.addEventListener('load',()=>{fonts.media='all'},{once:true});
-  }
+  // Kur shfletuesi e ndërpret kalimin mes dy faqeve, faqja hapet normalisht dhe nuk ka gabim për t'u shënuar.
+  for(const name of ['pagereveal','pageswap'])addEventListener(name,e=>{const move=e.viewTransition;if(move)for(const part of ['ready','finished','updateCallbackDone'])move[part]?.catch(()=>{})});
 })();

@@ -37,49 +37,8 @@
  const smooth=v=>v*v*(3-2*v);
  const mix=(a,b,t)=>a+(b-a)*t;
 
- // Tri tekstura të qëndrueshme, me skaje të shpërndara në disa shkallë.
- // Pas vizatimit fillestar, punën e lëvizjes e bën përbërësi i shfletuesit.
- function texture(){
-   const w=compact?196:300,h=Math.round(w*272/448), canvas=document.createElement('canvas');
-   canvas.width=w;canvas.height=h;
-   const ctx=canvas.getContext('2d');if(!ctx)return '';
-   const field=new Float32Array(w*h),raw=ctx.createImageData(w,h);
-   for(let octave=0;octave<6;octave++){
-     const size=w*.19/2**octave,step=Math.ceil(w/size)+1,gain=.59**octave;
-     const noise=Float32Array.from({length:step*(Math.ceil(h/size)+1)},()=>rnd()-.5);
-     for(let y=0;y<h;y++){
-       const v=y/size,j=Math.floor(v)*step,fy=smooth(v%1);
-       for(let x=0;x<w;x++){
-         const t=x/size,k=j+Math.floor(t),fx=smooth(t%1);
-         field[y*w+x]+=gain*mix(mix(noise[k],noise[k+1],fx),mix(noise[k+step],noise[k+step+1],fx),fy);
-       }
-     }
-   }
-   const alpha=new Float32Array(w*h);
-   for(let y=0;y<h;y++){
-     for(let x=0;x<w;x++){
-       const i=y*w+x,u=2*x/w-1,v=2*y/h-1;
-       const envelope=clamp(1-u*u-v*v);
-       alpha[i]=smooth(clamp(envelope+.84*field[i]-.28))*smooth(clamp(envelope*2));
-     }
-   }
-   for(let y=0;y<h;y++){
-     for(let x=0;x<w;x++){
-       const i=y*w+x,a=alpha[i];
-       const shade=x>32&&y>22?alpha[i-22*w-32]*.42*(1-a):0;
-       const strength=a+shade;
-       if(!strength)continue;
-       const light=clamp(.73+field[i]*.45+(y>12?alpha[i-12*w]-a:0)*.48);
-       const lit=a/strength;
-       raw.data[i*4]=mix(8,181+74*light,lit);
-       raw.data[i*4+1]=mix(34,206+49*light,lit);
-       raw.data[i*4+2]=mix(54,220+35*light,lit);
-       raw.data[i*4+3]=strength*244;
-     }
-   }
-   ctx.putImageData(raw,0,0);
-   return canvas.toDataURL('image/png');
- }
+ // Tri pamje të gatshme resh (prova/fotot.mjs). Lëvizjen e bën përbërësi i shfletuesit.
+ const picture=n=>'url("'+new URL('assets/img/re-'+(n+1)+'.webp',document.baseURI).href+'")';
  const bank=document.createElement('div');
  bank.className='vk-bank';
  sky.append(bank);
@@ -138,26 +97,15 @@
  function makeClouds(){
    if(clouds.length)return;
    const total=compact?7:16,variants=reduced.matches?1:compact?2:3;
-   const textures=[];
-   // Ndaj gjenerimin në kuadro që klikimet dhe vizatimi i parë të mos presin.
-   function fill(){
-     if(textures.length>=variants)return;
-     if(!enabled||!weather?.cloud_cover){if(!textures.length){bank.replaceChildren();clouds=[]}return}
-     const index=textures.length;
-     textures.push(texture());
-     for(let i=index;i<clouds.length;i+=variants)clouds[i].node.style.backgroundImage='url("'+textures[index]+'")';
-     if(index===0)for(let i=1;i<clouds.length;i++)clouds[i].node.style.backgroundImage=clouds[0].node.style.backgroundImage;
-     if(textures.length<variants)requestAnimationFrame(fill);
-   }
    for(let i=0;i<total;i++){
      const node=document.createElement('div');
 
+     node.style.backgroundImage=picture(i%variants);
      node.style.setProperty('--turn',(rnd()-.5)*46+'deg');
      bank.append(node);
      clouds.push({node,side:(((i*7)%total)/total-.5)*.94+(rnd()-.5)*.12,
        phase:(i*.618+.25)%1,size:.38+rnd()*.37,speed:.72+rnd()*.45});
    }
-   requestAnimationFrame(fill);
  }
  let pane=null;
  function anchor(){
