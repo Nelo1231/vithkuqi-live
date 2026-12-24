@@ -364,12 +364,13 @@ let matFilter = 'Të gjitha';
 const canDl = () => isAdmin() && !!window.VKCare;
 const fileSlug = s => String(s || 'dokument').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'dokument';
 // Posteri dhe broshura e së njëjtës temë (p.sh. Kisha e Anargjendëve) dalin bashkë në një kartë
-const matTopic = m => String(m.id || '').replace(/^(poster|broshure)-/, '');
+const matTopic = m => m.topic ? fileSlug(m.topic) : String(m.id || '').replace(/^(poster|broshure)-/, '');
+const matPrepared = m => !!(m.materialData?.faqet?.length || m.tekst);
 const matSibs = m => { const t = matTopic(m); return visibleItems('materials').filter(x => matTopic(x) === t).sort((a, b) => (a.kind === 'Poster' ? 0 : 1) - (b.kind === 'Poster' ? 0 : 1)); };
 const KIND_LBL = k => k === 'Fletëpalosje' ? 'Broshurë' : (k || 'Dokument');
 const matCard = (g, i = 0) => {
   const items = Array.isArray(g) ? g : [g], m = items[0], dl = items.find(x => canDl(x) && x.pdf);
-  const about = items.length > 1 ? 'Poster A1 + broshurë · shqip & anglisht · Minuel Çollaku' : m.about;
+  const about = items.length > 1 ? items.map(x=>KIND_LBL(x.kind)).join(' + ') : m.about;
   return `
     <article class="card mat" data-mat="${m.id}" data-reveal style="transition-delay:${(i % 4) * 80}ms" data-tilt>
       ${items.map(x => adminX('materials', x.id)).join('')}
@@ -405,7 +406,7 @@ function pdfjs() {
       try {
         const code = await (await fetch('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js')).text();
         window.pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
-        window.pdfjsLib.GlobalWorkerOptions.workerPort = new Worker(window.pdfjsLib.GlobalWorkerOptions.workerSrc);
+        // Çdo dokument përdor worker-in e vet, që mund të mbyllet pas përpunimit.
       } catch { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; }
       res(window.pdfjsLib);
     };
@@ -417,6 +418,7 @@ const dataBytes = u => { const b = atob(u.slice(u.indexOf(',') + 1)); const a = 
 // Burimi i një skedari: "idb:<çelës>" (në pajisje), data: URL, ose link/rrugë
 async function fileBlob(src) {
   if (src instanceof Blob) return src;
+  if(String(src).startsWith('privatepdf:')){if(!isAdmin()||!window.VK?.privateMaterialPDF)throw Error('PDF privat.');return window.VK.privateMaterialPDF(src);}
   if (String(src).startsWith('idb:')) { const b = await Store.getFile(src.slice(4)); if (!b) throw new Error('skedari nuk gjendet në këtë pajisje'); return b; }
   if (String(src).startsWith('data:')) return new Blob([dataBytes(src)], { type: src.slice(5, src.indexOf(';')) });
   return null;
@@ -434,8 +436,45 @@ async function renderPage(doc, n, width) {
   return c;
 }
 async function pdfThumb(src, width = 900) {
-  const doc = await pdfDoc(src); const c = await renderPage(doc, 1, width);
-  return { cover: c.toDataURL('image/jpeg', .82), pages: doc.numPages };
+  const doc = await pdfDoc(src);
+  try { const c = await renderPage(doc, 1, width); return { cover: c.toDataURL('image/jpeg', .82), pages: doc.numPages }; }
+  finally { await doc.destroy(); }
+}
+
+// Përgatit faqet e reja nga vetë PDF-ja; origjinali mbetet në arkivin privat.
+async function prepareMaterialPDF(file, progress = () => {}) {
+  if (!(file instanceof Blob) || !file.size || file.size > 95*1048576 ||
+      (file.type && file.type !== 'application/pdf') ||
+      !/\.pdf$/i.test(file.name || '') || await file.slice(0,5).text() !== '%PDF-')
+    throw Error('Zgjidh një PDF të vlefshëm deri në 95 MB.');
+  const doc = await pdfDoc(file);
+  const scaled = (canvas,max,quality) => {
+    const ratio = Math.min(1,max/Math.max(canvas.width,canvas.height));
+    const c = document.createElement('canvas');
+    c.width=Math.max(1,Math.round(canvas.width*ratio)); c.height=Math.max(1,Math.round(canvas.height*ratio));
+    c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);
+    const result=c.toDataURL('image/webp',quality); c.width=c.height=0; return result;
+  };
+  try {
+    if (!doc.numPages || doc.numPages > 16) throw Error('Për posterat dhe broshurat lejohen deri në 16 faqe.');
+    const faqet=[], secs=[]; let cover='';
+    for(let n=1;n<=doc.numPages;n++){
+      progress(n,doc.numPages);
+      const page=await doc.getPage(n), v=page.getViewport({scale:1});
+      const c=await renderPage(doc,n,Math.max(1,Math.round(v.width*3600/Math.max(v.width,v.height))));
+      faqet.push({s:scaled(c,1600,.85),l:scaled(c,3600,.91)});
+      if(n===1)cover=scaled(c,900,.86);
+      c.width=c.height=0;
+      // Tekst burimor vetëm kur rendi i tekstit është i disponueshëm në PDF.
+      try {
+        const t=await page.getTextContent();
+        const raw=t.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('').trim();
+        if(raw)secs.push({h:'Faqja '+n,p:raw.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean)});
+      }catch{}
+      page.cleanup();
+    }
+    return {cover,pages:doc.numPages,materialData:{faqet,tekst:{sq:secs}}};
+  }finally{await doc.destroy();}
 }
 
 // Teksti i strukturuar (SQ + EN) dhe faqet si imazhe të lehta — krijohen nga _burime/ndert_materiale.py
@@ -450,7 +489,7 @@ function readHTML(t, lang) {
 
 async function openMaterial(id) {
   const m = visibleItems('materials').find(x => x.id === id); if (!m) return;
-  if (m.tekst) return openMaterialLight(m);
+  if (matPrepared(m)) return openMaterialLight(m);
   openModal(`<div class="pdfv">
     <div class="pdfv__head"><div><span class="tag ${m.kind === 'Fletëpalosje' ? 'tag--hot' : ''}">${esc(m.kind || 'Dokument')}</span>
       <h2>${esc(m.title)}</h2>${m.about ? `<div class="meta"><span>${esc(m.about)}</span></div>` : ''}</div>
@@ -502,7 +541,7 @@ async function openMaterial(id) {
 
 // Posterat/broshurat e përgatitura: hapen menjëherë si imazhe WebP (PDF vetëm për shkarkim)
 async function openMaterialLight(m) {
-  const sibs = matSibs(m).filter(x => x.tekst);
+  const sibs = matSibs(m).filter(matPrepared);
   const docs = sibs.length ? sibs : [m];
   let cur = m;
   const dl = docs.find(x => canDl(x) && x.pdf);
@@ -517,7 +556,7 @@ async function openMaterialLight(m) {
     <div class="pdfv__text read" id="pdfText"><div class="pdfv__load"><span></span>Duke përgatitur tekstin…</div></div><div data-album="${esc(m.title)}" data-subject="poster" hidden></div></div>`, 'wide',['materials',m.id]);
   const box = $('#pdfPages'), tbox = $('#pdfText');
   const all = await matData();
-  const dataOf = x => all.find(y => y.id === x.tekst) || {};
+  const dataOf = x => x.materialData || all.find(y => y.id === x.tekst) || {};
   let d = dataOf(cur);
   if (!tbox.isConnected) return;
   $$('[data-pdftab]').forEach(b => b.onclick = () => {
@@ -539,7 +578,7 @@ async function openMaterialLight(m) {
     });
   }
   const paint = () => {
-    const code=curLang(), lang=code==='en'?'en':'sq';
+    const code=curLang(), lang=code==='en'&&d.tekst?.en?.length?'en':'sq';
     const native=code===lang;
     const header=tbox.closest('.pdfv').querySelector('.pdfv__head h2');
     header.translate=!native;
@@ -569,7 +608,7 @@ async function openMaterialLight(m) {
     if(!tbox.isConnected){document.removeEventListener('vk-language',refreshLanguage);detach.disconnect();}
   });
   detach.observe($('#modalBody'),{childList:true});
-  if (d.tekst) paint(); else { tbox.innerHTML = '<div class="empty">Teksti nuk u gjet.</div>'; const t = $('[data-pdftab]:not([data-pdftab="txt"])'); if (t) t.click(); }
+  if (d.tekst?.sq?.length || d.tekst?.en?.length) paint(); else { tbox.innerHTML = '<div class="empty">Teksti nuk u gjet.</div>'; const t = $('[data-pdftab]:not([data-pdftab="txt"])'); if (t) t.click(); }
 }
 
 // Nxjerr tekstin e çdo faqeje, duke ruajtur rreshtat
@@ -1789,7 +1828,7 @@ window.VK = {
     ({artikuj:renderArticles,kishat:renderChurches,materiale:renderMaterials,biblioteka:renderBooks,figurat:renderFigures,forumi:renderForum,investime:renderInvest,promovim:renderPromo})[key]?.();
     observe();
   },
-  Store, saveDB, saveUser, renderAll, visibleItems, toast, openModal, closeModal, editAction, uid, esc, clone, ph, openViewer, openRealBook, isSampleItem, isScheduledFuture, fmtSched, pdfThumb, fileBlob,
+  Store, saveDB, saveUser, renderAll, visibleItems, toast, openModal, closeModal, editAction, uid, esc, clone, ph, openViewer, openRealBook, isSampleItem, isScheduledFuture, fmtSched, pdfThumb, prepareMaterialPDF, fileBlob,
   detail: { materials: matCard, news: newsDetail, articles: articleDetail, books: bookDetail, media: m => mediaDetail(m, false), churches: churchDetail, figures: figureDetail, investments: investCard, promos: promoCard }
 };
 
