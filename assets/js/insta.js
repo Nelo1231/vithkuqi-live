@@ -1232,7 +1232,7 @@
         .then(r => r.ok ? r.json() : []).catch(() => []);
   const allowed=p=>p.lloji==='ig' && p.imja===true && p.burimi==='@vithkuqi___' && !externalVisit(p);
   function openSharedPost() {
-    const query=new URLSearchParams(location.search);
+    const query=window.VKShareRoute?.params()||new URLSearchParams(location.search);
     if (query.get('lloji')!=='post') return;
     const p=list.find(item=>item.id===query.get('id') && publicPost(item));
     if (!p) return V.toast('Ky postim nuk është i disponueshëm.');

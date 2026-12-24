@@ -1,4 +1,4 @@
-import {sharePage} from './share.mjs';
+import {sharePage,shortShareRequest,referencePage} from './share.mjs';
 import { posts, excludedVisitIds } from './instagram.mjs';
 import { stats } from './stats.mjs';
 import { forum } from './forum.mjs';
@@ -82,7 +82,17 @@ export default {
     await posts(new Request('https://vithkuqi.invalid/data/postime.json'),env,Response.json([]),ctx,true);
   },
   async fetch(request,env,ctx){
-    const raw=new URL(request.url).pathname;
+    const incoming=new URL(request.url);
+    const canonicalHost='vithkuqi.com';
+    const oldDocument=['GET','HEAD'].includes(request.method) && incoming.hostname==='www.vithkuqi.workers.dev' &&
+      incoming.searchParams.get('legacy')!=='1' &&
+      (/^\/(?:index\.html|harta\.html|fiset\.html|artikuj)?\/?$/.test(incoming.pathname) || Boolean(shortShareRequest(request)));
+    if (env.PRIMARY_DOMAIN_READY==='true' && ['GET','HEAD'].includes(request.method) &&
+       (incoming.hostname==='www.vithkuqi.com'||oldDocument)) {
+      incoming.protocol='https:'; incoming.hostname=canonicalHost; incoming.port='';
+      return new Response(null,{status:301,headers:{Location:incoming.toString(),'Cache-Control':'public, max-age=300'}});
+    }
+    const raw=incoming.pathname;
     let path;
     try { path=decodeURIComponent(raw); } catch { return new Response(null,{status:400}); }
     const missing=()=>new Response(null,{status:404,headers:{'Cache-Control':'no-store'}});
@@ -93,6 +103,9 @@ export default {
     if(path==='/api/stats')return stats(request,env);
     if(path==='/api/forum'||path.startsWith('/api/forum/'))return forum(request,env);
     if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});
+    const short=shortShareRequest(request);
+    if(short){try{return await sharePage(short,env,ctx)}catch{return missing()}}
+    if(path==='/artikuj'||path==='/artikuj/'){try{return await referencePage(request,env)}catch{return missing()}}
     if((path==='/'||path==='/index.html') && new URL(request.url).searchParams.has('lloji')){
       try{return await sharePage(request,env,ctx)}catch{return missing()}
     }

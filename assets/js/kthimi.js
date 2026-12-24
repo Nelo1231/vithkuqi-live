@@ -2,7 +2,7 @@
 (()=>{
  'use strict';
  const KEY='vkBackV2', PENDING='vkBackPendingV2', ROOT_TAP='vkRootTapV2';
- const base=new URL('.',location.href), root=new URL('index.html',base);
+ const base=new URL('.',document.baseURI), root=new URL('index.html',base);
  const kinds={daily:'lajme',post:'lajme',news:'lajme',media:'lajme',music:'',articles:'artikuj',books:'artikuj',materials:'materiale',figures:'figurat'};
  const pages=new Set(['muzeu','fjalori','diaspora','lajme','foto','video','artikuj','kishat','materiale','alfabeti','figurat','forumi','investime','promovim']);
  const roomHashes=new Set(['muzeu','fjalori','diaspora']);
@@ -11,12 +11,13 @@
  const readTap=()=>{try{return Number(sessionStorage.getItem(ROOT_TAP)||0)}catch{return 0}};
  const saveTap=(v)=>{try{v?sessionStorage.setItem(ROOT_TAP,String(v)):sessionStorage.removeItem(ROOT_TAP)}catch{}};
  function route(url){
-   const u=new URL(url,location.href);
+   const u=new URL(url,document.baseURI);
    if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))return null;
    const relative=u.pathname.slice(base.pathname.length).replace(/\/$/,'');
-   if(!/^(?:index(?:\.html)?|harta(?:\.html)?|fiset(?:\.html)?)?$/.test(relative))return null;
-   const p=u.searchParams, kind=p.get('lloji'), collection=p.get('faqja');
-   const page=relative.replace(/\.html$/,'');
+   const pretty=window.VKShareRoute?.parse(u.pathname);
+   if(!pretty&&!/^(?:index(?:\.html)?|harta(?:\.html)?|fiset(?:\.html)?)?$/.test(relative))return null;
+   const p=window.VKShareRoute?.params(u.href)||u.searchParams, kind=p.get('lloji'), collection=p.get('faqja');
+   const page=pretty?'':relative.replace(/\.html$/,'');
    const parent=(name)=>{const x=new URL(root);if(name)x.searchParams.set('faqja',name);return x.href};
    if(page==='harta'||page==='fiset')return {key:page,level:1,parents:[root.href],url:u.href};
    if(p.get('id')&&kind&&Object.hasOwn(kinds,kind)){const name=pages.has(collection)?collection:kinds[kind],parents=name?[root.href,parent(name)]:[root.href];return {key:'detail:'+kind+':'+p.get('id'),level:parents.length,parents,url:u.href};}

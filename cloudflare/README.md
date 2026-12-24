@@ -1,6 +1,6 @@
 # Vithkuqi___ në Cloudflare Workers
 
-Faqja kryesore është [www.vithkuqi.workers.dev](https://www.vithkuqi.workers.dev/). Burimi i publikimit është dega `main` e `Nelo1231/vithkuqi-live`. Ndryshimet nga paneli shfaqen pas komandës **Ruaj & Publiko** dhe përfundimit të ndërtimit në Cloudflare.
+Faqja kanonike është [vithkuqi.com](https://vithkuqi.com/). [Adresa e mëparshme Workers](https://www.vithkuqi.workers.dev/) mbetet e disponueshme për lidhjet e vjetra. Burimi i publikimit është dega `main` e `Nelo1231/vithkuqi-live`. Ndryshimet nga paneli shfaqen pas komandës **Ruaj & Publiko** dhe përfundimit të ndërtimit në Cloudflare.
 
 ## Cilësimet e Workers Builds
 

@@ -128,11 +128,11 @@ background:#0d1f22f2;color:#fff;font:600 14px/1.2 system-ui,sans-serif;box-shado
   }
 
   const admin=()=>document.body.classList.contains('is-admin');
-  const videoPath=src=>new URL(src,location.href).pathname.match(/\/media\/video\/([\w.-]+\.mp4)$/i)?.[1];
+  const videoPath=src=>new URL(src,document.baseURI).pathname.match(/\/media\/video\/([\w.-]+\.mp4)$/i)?.[1];
   async function download(src) {
     const file=videoPath(src);
     if(file||admin()){
-      const url=new URL(src,location.href);
+      const url=new URL(src,document.baseURI);
       if(url.origin!==location.origin && !src.startsWith('blob:'))return;
       const a=document.createElement('a');
       a.href=file&&!admin()?new URL('media/shkarko/'+file,location.href).href:src;
@@ -163,7 +163,7 @@ background:#0d1f22f2;color:#fff;font:600 14px/1.2 system-ui,sans-serif;box-shado
     }
     for (let n = el; n && n !== document.body; n = n.parentElement) {
       const m = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(n).backgroundImage || '');
-      if (m && PHOTO.test(m[1])) return new URL(m[1], location.href).href;
+      if (m && PHOTO.test(m[1])) return new URL(m[1], document.baseURI).href;
       if (n.matches?.('a,button,section,article,main')) break;
     }
     return '';

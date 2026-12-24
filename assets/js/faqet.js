@@ -3,7 +3,7 @@
  'use strict';
  const get=id=>document.getElementById(id);
  const pages={muzeu:'Muzeu digjital',fjalori:'Fjalori',diaspora:'Diaspora',lajme:'Arkivi',foto:'Foto',video:'Video dhe Reels',artikuj:'Libra dhe artikuj',kishat:'Kishat 3D',materiale:'Postera & broshura',alfabeti:'Alfabeti i Vithkuqit',figurat:'Figurat e shquara',forumi:'Agoraja e Vithkuqit',investime:'Investime',promovim:'Promovim'};
- const params=new URLSearchParams(location.search);
+ const params=window.VKShareRoute?.params()||new URLSearchParams(location.search);
  const rooms=['muzeu','fjalori','diaspora'];
  const hashRoom=!params.has('faqja')&&rooms.includes(location.hash.slice(1));
  if(hashRoom)params.set('faqja',location.hash.slice(1));

@@ -278,13 +278,13 @@ window.VKWorld=[[[-59.57,-80.04],[-59.87,-80.55],[-60.16,-81.0],[-62.26,-80.86],
     return '<button type="button" class="btn btn--ghost btn--sm vk-share" data-share="'+esc(title||'Vithkuqi___')+'" data-kind="'+esc(kind)+'" data-ref="'+esc(id)+'">'+send+'<span>Shpërndaje</span></button>';
   }
   function publicURL({kind,id,slide,original}){
-    const base='https://www.vithkuqi.workers.dev/'; // Adresa publike kanonike, edhe kur faqja hapet nga GitHub Pages
+    const base='https://vithkuqi.com/'; // Adresa publike kanonike
     const target=new URL(base);
     if(kind==='reference'){
       const el=document.getElementById(id);
       if(!el?.matches('#readingGrid .ref-card'))return '';
       if(target.protocol==='https:'&&document.querySelector('meta[name="vk-public"]')){
-        const link=new URL('index.html?faqja=artikuj',base);
+        const link=new URL('artikuj',base);
         link.hash=id;
         return link.href;
       }
@@ -294,6 +294,8 @@ window.VKWorld=[[[-59.57,-80.04],[-59.87,-80.55],[-60.16,-81.0],[-62.26,-80.86],
     const host=target.hostname;
     if(target.protocol==='https:'&&!/^(localhost$|.*\.localhost$|.*\.local$|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[)/i.test(host)){
       const u=new URL('./',base);
+      const pretty=window.VKShareRoute?.link(kind,id,slide,base);
+      if(pretty)return pretty;
       if(id&&(kind==='post'||groups.includes(kind))){
         u.searchParams.set('lloji',kind);u.searchParams.set('id',id);
         if(kind==='post'&&Number.isInteger(slide)&&slide>=0)u.searchParams.set('foto',slide);
@@ -324,7 +326,7 @@ window.VKWorld=[[[-59.57,-80.04],[-59.87,-80.55],[-60.16,-81.0],[-62.26,-80.86],
     if(info.image){
       try{
         const local=await window.VK.fileBlob(info.image);
-        const url=new URL(local?URL.createObjectURL(local):info.image,location.href);
+        const url=new URL(local?URL.createObjectURL(local):info.image,document.baseURI);
         if(!['data:','blob:'].includes(url.protocol)&&(url.origin!==location.origin||url.protocol==='file:'))throw Error();
         const img=new Image();
         try{img.src=url.href;await img.decode()}finally{if(local)URL.revokeObjectURL(url.href)}
@@ -375,7 +377,7 @@ window.VKWorld=[[[-59.57,-80.04],[-59.87,-80.55],[-60.16,-81.0],[-62.26,-80.86],
     const type=video?'video/mp4':'application/pdf',max=25*1024*1024;
     let blob=await window.VK.fileBlob(src);
     if(!blob){
-      const u=new URL(src,location.href),base=new URL('.',location.href);
+      const u=new URL(src,document.baseURI),base=new URL('.',document.baseURI);
       if(!/^https?:$/.test(u.protocol)||!u.href.startsWith(base.href)||
         !/^(assets\/uploads|media|materiale)\//.test(u.href.slice(base.href.length))||
         !(video?/\.mp4$/i:/\.pdf$/i).test(u.pathname))throw Error();
@@ -497,7 +499,7 @@ window.VKWorld=[[[-59.57,-80.04],[-59.87,-80.55],[-60.16,-81.0],[-62.26,-80.86],
       ref.insertAdjacentHTML('beforeend',button('reference',ref.id,ref.querySelector('h4').textContent));
       if(location.hash==='#'+ref.id&&window.VKPages.key==='artikuj')requestAnimationFrame(()=>ref.scrollIntoView({block:'center'}));
     }
-    const p=new URLSearchParams(location.search),kind=p.get('lloji'),id=p.get('id');
+    const p=window.VKShareRoute?.params()||new URLSearchParams(location.search),kind=p.get('lloji'),id=p.get('id');
     if(!groups.includes(kind)||!id)return;
     const row=publicItem(kind,id);
     if(row)window.VK.readItem(kind,row.id);
@@ -511,7 +513,7 @@ window.VKWorld=[[[-59.57,-80.04],[-59.87,-80.55],[-60.16,-81.0],[-62.26,-80.86],
  'use strict';
  const get=id=>document.getElementById(id);
  const pages={muzeu:'Muzeu digjital',fjalori:'Fjalori',diaspora:'Diaspora',lajme:'Arkivi',foto:'Foto',video:'Video dhe Reels',artikuj:'Libra dhe artikuj',kishat:'Kishat 3D',materiale:'Postera & broshura',alfabeti:'Alfabeti i Vithkuqit',figurat:'Figurat e shquara',forumi:'Agoraja e Vithkuqit',investime:'Investime',promovim:'Promovim'};
- const params=new URLSearchParams(location.search);
+ const params=window.VKShareRoute?.params()||new URLSearchParams(location.search);
  const rooms=['muzeu','fjalori','diaspora'];
  const hashRoom=!params.has('faqja')&&rooms.includes(location.hash.slice(1));
  if(hashRoom)params.set('faqja',location.hash.slice(1));
