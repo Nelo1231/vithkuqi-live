@@ -139,6 +139,14 @@ css.textContent = `
 .admin{position:fixed;inset:0;z-index:400;background:var(--bg);display:none;font-size:15px}
 .admin.open{display:flex;animation:admIn .5s var(--ease)}
 body:not(.is-admin) #adminEntry{display:none!important}
+#vkCoverArrows[hidden],body:not(.is-admin) #vkCoverArrows,body:not(.front) #vkCoverArrows{display:none!important}
+#vkCoverArrows{position:absolute;z-index:90;right:clamp(12px,3vw,34px);top:clamp(94px,18vh,175px);padding:9px;border:1px solid var(--line2,#9bbbd0);border-radius:18px;background:rgba(11,34,56,.85);box-shadow:0 8px 26px #0005;backdrop-filter:blur(12px);color:#f2f8ff;display:grid;gap:6px;pointer-events:auto}
+.vk-cover-cross{display:grid;grid-template:repeat(3,32px)/repeat(3,32px);gap:4px}
+#vkCoverArrows button{margin:0;padding:0;min-width:0;min-height:0;background:rgba(213,236,255,.16);border:1px solid #a7c6df88;color:#f2f8ff;border-radius:9px;font:700 22px/1 system-ui;cursor:pointer;touch-action:manipulation}
+#vkCoverArrows button:active{background:#bddfff;color:#122d49}
+#vkCoverArrows [data-cover-act="up"]{grid-area:1/2}#vkCoverArrows [data-cover-act="left"]{grid-area:2/1}#vkCoverArrows [data-cover-act="reset"]{grid-area:2/2}#vkCoverArrows [data-cover-act="right"]{grid-area:2/3}#vkCoverArrows [data-cover-act="down"]{grid-area:3/2}
+.vk-cover-zoom{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.vk-cover-zoom button{width:32px;height:28px}.vk-cover-zoom output{font:600 11px system-ui}#vkCoverArrows small{font:600 9px system-ui;text-align:center}
 #vkAdminBar[hidden]{display:none!important}
 #vkAdminBar{position:fixed;z-index:370;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 22px);display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:8px;border:1px solid #a3b99066;border-radius:22px;background:#112320ed;box-shadow:0 12px 40px #0006;backdrop-filter:blur(16px);color:#f5f8ed}
 #vkAdminBar strong{padding:0 7px;font-size:12px;color:#d7f5b1}
@@ -307,6 +315,7 @@ function resetLiveState(){
   document.body.classList.remove('is-admin');syncAdminBar();
 }
 async function logout(){
+  await flushInlineCover();
   if(pubBusy){V.toast('Prit derisa të mbarojë publikimi.');return;}
   if(PUBLIC){
     try{await window.VKAdminVault?.endSession();}catch(e){V.toast('Sesioni nuk u mbyll. Provo përsëri.');return;}
@@ -315,7 +324,41 @@ async function logout(){
   clearTimeout(autoT);activeToken='';liveSha='';depot=null;
   setIn(false);hide();V.toast('Dole nga paneli');
 }
+let coverTimer=0,coverSaving=Promise.resolve();
+function flushInlineCover(){if(coverTimer){clearTimeout(coverTimer);coverTimer=0;coverSaving=coverSaving.catch(()=>{}).then(()=>V.saveDB());}return coverSaving;}
+function syncCoverControls(){
+  const hero=$('#hero'),state=window.VKHomeCover?.state(),eligible=!!(hero&&state&&!state.full&&isIn()&&document.body.classList.contains('is-admin')&&document.body.classList.contains('front')&&!root.classList.contains('open'));
+  let controls=$('#vkCoverArrows');
+  if(!eligible){if(controls)controls.hidden=true;return;}
+  if(!controls){
+    controls=document.createElement('div');controls.id='vkCoverArrows';controls.setAttribute('role','group');controls.setAttribute('aria-label','Pozicioni i fotografisë');
+    controls.innerHTML='<div class="vk-cover-cross"><button type="button" data-cover-act="up" aria-label="Lart">↑</button><button type="button" data-cover-act="left" aria-label="Majtas">←</button><button type="button" data-cover-act="reset" aria-label="Rikthe automatik" title="Rikthe automatik">⟳</button><button type="button" data-cover-act="right" aria-label="Djathtas">→</button><button type="button" data-cover-act="down" aria-label="Poshtë">↓</button></div><div class="vk-cover-zoom"><button type="button" data-cover-act="minus" aria-label="Zvogëlo">−</button><output aria-live="polite"></output><button type="button" data-cover-act="plus" aria-label="Zmadho">+</button></div><small>Ruaj &amp; Publiko</small>';
+    controls.onclick=e=>{const act=e.target.closest('[data-cover-act]')?.dataset.coverAct;if(act&&isIn()&&document.body.classList.contains('is-admin')&&!pubBusy)adjustInlineCover(act);};hero.append(controls);
+  }
+  controls.hidden=false;controls.querySelector('output').value=Math.round(state.zoom)+'%';
+}
+function adjustInlineCover(act){
+  const p=window.VKHomeCover?.state();if(!p||p.full||!p.source)return;
+  const C=window.VKCoverPosition;
+  let list=V.DB.covers||(V.DB.covers=[]),item=list.find(c=>!c.private&&!c.draft&&((p.itemId&&c.id===p.itemId)||c.image===p.source));
+  if(!item){item={id:'cover-'+Date.now(),title:'Kopertina e ballinës',image:p.source};list.unshift(item);}
+  let crop={focus:'Personalizuar',focusX:p.x,focusY:p.y,focusZoom:p.zoom};
+  const b=C.geometry(p.w,p.h,p.nw,p.nh,p.zoom,p.x,p.y);
+  if((['up','down'].includes(act)&&b?.overflowY<1)||(['left','right'].includes(act)&&b?.overflowX<1))crop.focusZoom=Math.min(200,p.zoom+10);
+  if(act==='left')crop.focusX=Math.min(100,p.x+5);
+  if(act==='right')crop.focusX=Math.max(0,p.x-5);
+  if(act==='up')crop.focusY=Math.min(100,p.y+5);
+  if(act==='down')crop.focusY=Math.max(0,p.y-5);
+  if(act==='plus')crop.focusZoom=Math.min(200,p.zoom+10);
+  if(act==='minus')crop.focusZoom=Math.max(100,p.zoom-10);
+  if(act==='reset')crop={focus:''};
+  for(const key of ['focus','focusX','focusY','focusZoom'])delete item[key];
+  Object.assign(item,C.serialize(crop));V.DB._v=Date.now();window.VKHomeCover.apply(item);
+  clearTimeout(coverTimer);coverTimer=setTimeout(()=>{flushInlineCover().catch(()=>V.toast('Nuk u ruajt pozicioni. Provo përsëri.'));},200);
+}
+addEventListener('vk-cover-ready',syncCoverControls);
 function syncAdminBar(){
+  syncCoverControls();
   let bar=$('#vkAdminBar');
   if(!PUBLIC||!isIn()){if(bar)bar.hidden=true;return;}
   if(!bar){
@@ -1884,6 +1927,7 @@ async function publishGH(status) {
 }
 function refreshPubBtn() { for(const b of [$('.adm-pub',root),$('#vkAdminBar [data-act="pub"]')])if(b){b.disabled=pubBusy;b.classList.toggle('busy',pubBusy);b.textContent=pubBusy?'Duke publikuar…':'Ruaj & Publiko';} }
 async function quickPublish() {
+  await flushInlineCover();
   const g = gh();
   if (!g.token) { V.toast('Lidh GitHub në këtë sesion për të publikuar'); return panel('publish'); }
   await publishGH($('#ghStatus'));
