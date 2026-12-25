@@ -17,7 +17,7 @@
 .rbook.scanned .rbook__sframe{aspect-ratio:1/1.36;padding:0}
 .rbook.scanned .scan-zoom{width:min(1750px,205vw);min-height:320px;position:relative;flex:none}
 .rbook.scanned .scan-zoom canvas{height:auto}
-.rbook.scanned [data-label]::before{content:attr(data-label);position:absolute;top:48%;left:0;right:0;text-align:center;color:#768079;font-size:14px}
+.rbook.scanned [data-label]::before{content:attr(data-label);position:absolute;top:48%;left:0;right:0;text-align:center;color:var(--vk-remap-768079,#768079);font-size:14px}
 .rbook.scanned .rbook__ctrl{justify-content:center}
 .rbook.scanned .rbook__scrub{flex:1;margin-inline:auto}
 .rbook.scanned #rbookTitle{line-height:1.2}

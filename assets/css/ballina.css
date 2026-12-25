@@ -16,14 +16,14 @@ body.front #kreu #zbulo{padding-top:clamp(16px,2.5vw,40px)}
 /* Panorama. Mbaj qendrën dhe horizontin të lirë për fotografinë. */
 #kreu #hero:not([data-fit=icon]){
  min-height:clamp(540px,91svh,1080px);padding-block:clamp(260px,53svh,610px) max(6svh,38px);
- align-items:flex-end;isolation:isolate;background:#091819
+ align-items:flex-end;isolation:isolate;background:var(--vk-remap-091819,#091819)
 }
 #kreu #hero:not([data-fit=icon]) #heroImg{
  inset:-3.2%;opacity:1;background-position:50% 9%;transform:none;
  mask-image:none;filter:saturate(1.03);transition:none
 }
 #kreu #hero:not([data-fit=icon])::after{
- background:linear-gradient(to top,#061516ed,rgba(4,18,19,.65) 14%,rgba(4,18,19,.21) 32%,transparent 48%,transparent 85%,#0914173b);
+ background:linear-gradient(to top,var(--vk-remap-061516-ed,#061516ed),var(--vk-remap-041213-a6,rgba(4,18,19,.65)) 14%,var(--vk-remap-041213-36,rgba(4,18,19,.21)) 32%,transparent 48%,transparent 85%,var(--vk-remap-091417-3b,#0914173b));
  mask-image:none
 }
 #kreu #hero:not([data-fit=icon]) .hero__content{
@@ -34,32 +34,32 @@ body.front #kreu #zbulo{padding-top:clamp(16px,2.5vw,40px)}
 #hero:not([data-fit=icon]) .cover-name{--title-size:clamp(50px,min(8vw,10.8svh),125px)}
 #kreu #hero:not([data-fit=icon]) #heroTitle{
  font-size:var(--title-size);letter-spacing:-.045em;line-height:1.05;margin:0 0 .1em;
- text-shadow:0 2px 22px #04171666;color:white
+ text-shadow:0 2px 22px var(--vk-remap-041716-66,#04171666);color:white
 }
-#kreu #hero:not([data-fit=icon]) #heroSub{font:500 clamp(15px,1.27vw,20px)/1.45 var(--sans);color:#fffcf6;text-shadow:0 1px 7px #020d10}
+#kreu #hero:not([data-fit=icon]) #heroSub{font:500 clamp(15px,1.27vw,20px)/1.45 var(--sans);color:var(--vk-remap-fffcf6,#fffcf6);text-shadow:0 1px 7px var(--vk-remap-020d10,#020d10)}
 #kreu #hero:not([data-fit=icon]) .hero__cta{margin:0}
 #kreu #hero:not([data-fit=icon]) .atlas-launch{
- min-height:48px;padding:0 20px;color:#fffef8;font:700 14px/1.2 var(--sans);
- background:linear-gradient(135deg,#ffffff1f,transparent),#0a201e78;
- border:1px solid #ffffff61;box-shadow:0 6px 24px #04151026,inset 0 1px #ffffff24;
+ min-height:48px;padding:0 20px;color:var(--vk-remap-fffef8,#fffef8);font:700 14px/1.2 var(--sans);
+ background:linear-gradient(135deg,#ffffff1f,transparent),var(--vk-remap-0a201e-78,#0a201e78);
+ border:1px solid #ffffff61;box-shadow:0 6px 24px var(--vk-remap-041510-26,#04151026),inset 0 1px #ffffff24;
  backdrop-filter:blur(17px) saturate(1.35);-webkit-backdrop-filter:blur(17px) saturate(1.35)
 }
-#hero:not([data-fit=icon]) .atlas-launch svg{color:#d2ff87}
-#kreu #hero:not([data-fit=icon]) .atlas-launch:hover{background-color:#133433b8}
+#hero:not([data-fit=icon]) .atlas-launch svg{color:var(--vk-remap-d2ff87,#d2ff87)}
+#kreu #hero:not([data-fit=icon]) .atlas-launch:hover{background-color:var(--vk-remap-133433-b8,#133433b8)}
 #heroImg .vk-horizon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #kreu #hero[data-phase=night]:not([data-fit=icon]) #heroImg{
- background-color:#495e87;background-blend-mode:multiply;filter:saturate(.8) brightness(1.28)
+ background-color:var(--vk-remap-495e87,#495e87);background-blend-mode:multiply;filter:saturate(.8) brightness(1.28)
 }
-#kreu #hero[data-phase=dusk]:not([data-fit=icon]) #heroImg{background-color:#f0bca1;background-blend-mode:multiply;filter:saturate(.91)}
+#kreu #hero[data-phase=dusk]:not([data-fit=icon]) #heroImg{background-color:var(--vk-remap-f0bca1,#f0bca1);background-blend-mode:multiply;filter:saturate(.91)}
 #kreu #hero[data-phase=night]:not([data-fit=icon])::after{
- background:radial-gradient(ellipse at 66% 35%,#bad6ff14,transparent 58%),linear-gradient(0deg,#030e18ed,#050e1d60 22%,transparent 56%)
+ background:radial-gradient(ellipse at 66% 35%,var(--vk-remap-bad6ff-14,#bad6ff14),transparent 58%),linear-gradient(0deg,var(--vk-remap-030e18-ed,#030e18ed),var(--vk-remap-050e1d-60,#050e1d60) 22%,transparent 56%)
 }
-#kreu #hero[data-phase=night] .ink-tail{color:#c4ddff}
+#kreu #hero[data-phase=night] .ink-tail{color:var(--vk-remap-c4ddff,#c4ddff)}
 html[data-sky=night][data-theme=dark] body.front:has(#kreu)::before{
- background:url(../img/osum.svg) center/cover no-repeat,radial-gradient(ellipse at 77% 30%,#27345788,transparent 72%),linear-gradient(137deg,#071420,#122626)
+ background:url(../img/osum.svg) center/cover no-repeat,radial-gradient(ellipse at 77% 30%,var(--vk-remap-273457-88,#27345788),transparent 72%),linear-gradient(137deg,var(--vk-remap-071420,#071420),var(--vk-remap-122626,#122626))
 }
 html[data-sky=night][data-theme=light] body.front:has(#kreu)::before{
- background:radial-gradient(ellipse at 73% 5%,#c6d8ef,transparent 65%),linear-gradient(136deg,#edf3ff,#dbece8)
+ background:radial-gradient(ellipse at 73% 5%,var(--vk-remap-c6d8ef,#c6d8ef),transparent 65%),linear-gradient(136deg,var(--vk-remap-edf3ff,#edf3ff),var(--vk-remap-dbece8,#dbece8))
 }
 #kreu #hero:not([data-fit=icon]) #heroImg[data-custom=true]{inset:0;background-position:50% 50%}
 #kreu #hero #heroImg{translate:none;animation:none}
@@ -72,7 +72,7 @@ body.front #kreu{padding:0}
  #kreu #hero:not([data-fit=icon]) .hero__content{flex-direction:column;align-items:flex-start;gap:18px}
  #kreu #hero:not([data-fit=icon]) .atlas-launch{min-height:44px;padding:0 16px}
  #hero:not([data-fit=icon]):not([data-festa="Viti i Ri"],[data-festa="Krishtlindje"]) #coverMark{inset:0 auto auto 100%;width:15%}
- #kreu #hero:not([data-fit=icon])::after{background:linear-gradient(0deg,#061516eb,#06151690 22%,transparent 52%)}
+ #kreu #hero:not([data-fit=icon])::after{background:linear-gradient(0deg,var(--vk-remap-061516-eb,#061516eb),var(--vk-remap-061516-90,#06151690) 22%,transparent 52%)}
 }
 @media(orientation:landscape) and (max-height:560px){
  #kreu #hero:not([data-fit=icon]){min-height:100svh;padding-block:49svh max(20px,5svh)}

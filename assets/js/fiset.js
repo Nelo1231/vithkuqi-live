@@ -335,8 +335,8 @@ function drawStory(){
       const left=x<w/2?x>=needed+16:w-x<needed+16;
       c.textAlign=left?'right':'left';
       const tx=x+(left?-11:11),max=Math.max(40,Math.min(left?tx-4:w-tx-4,235));
-      c.strokeStyle='#071612';c.lineWidth=4;c.lineJoin='round';c.strokeText(p.full,tx,y+4,max);
-      c.fillStyle='#c5dcd8';c.fillText(p.full,tx,y+4,max);
+      c.strokeStyle=window.vkPaletteColor("--vk-remap-071612","#071612");c.lineWidth=4;c.lineJoin='round';c.strokeText(p.full,tx,y+4,max);
+      c.fillStyle=window.vkPaletteColor("--vk-remap-c5dcd8","#c5dcd8");c.fillText(p.full,tx,y+4,max);
     }
   }
   seek.value=cursor;

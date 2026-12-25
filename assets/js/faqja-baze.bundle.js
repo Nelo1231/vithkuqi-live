@@ -318,9 +318,9 @@ window.VKWorld=[[[-59.57,-80.04],[-59.87,-80.55],[-60.16,-81.0],[-62.26,-80.86],
     canvas.width=w;canvas.height=h;
     const ctx=canvas.getContext('2d');
     const base=ctx.createLinearGradient(0,0,w,h);
-    base.addColorStop(0,'#296e63');base.addColorStop(.6,'#142c38');base.addColorStop(1,'#15182a');
+    base.addColorStop(0,window.vkPaletteColor("--vk-remap-296e63","#296e63"));base.addColorStop(.6,window.vkPaletteColor("--vk-remap-142c38","#142c38"));base.addColorStop(1,window.vkPaletteColor("--vk-remap-15182a","#15182a"));
     ctx.fillStyle=base;ctx.fillRect(0,0,w,h);
-    ctx.strokeStyle='#c3edff26';ctx.lineWidth=2;
+    ctx.strokeStyle=window.vkPaletteColor("--vk-remap-c3edff-26","#c3edff26");ctx.lineWidth=2;
     for(let i=0;i<30;i++){ctx.beginPath();ctx.ellipse(850,400,270+i*21,140+i*22,-.5,0,Math.PI*2);ctx.stroke()}
     let photo=false;
     if(info.image){
@@ -335,22 +335,22 @@ window.VKWorld=[[[-59.57,-80.04],[-59.87,-80.55],[-60.16,-81.0],[-62.26,-80.86],
       }catch{}
     }
     const shade=ctx.createLinearGradient(0,h*.34,0,h);
-    shade.addColorStop(0,'#02151d09');shade.addColorStop(.65,'#02151dc9');shade.addColorStop(1,'#02151df7');
+    shade.addColorStop(0,window.vkPaletteColor("--vk-remap-02151d-09","#02151d09"));shade.addColorStop(.65,window.vkPaletteColor("--vk-remap-02151d-c9","#02151dc9"));shade.addColorStop(1,window.vkPaletteColor("--vk-remap-02151d-f7","#02151df7"));
     ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
     if(info.video||info.attachment){
       const label=[info.video&&'VIDEO',info.attachment&&'PDF'].filter(Boolean).join('  ·  ');
-      ctx.save();ctx.translate(76,h*.16);ctx.font='700 34px sans-serif';ctx.fillStyle='#02151dda';
+      ctx.save();ctx.translate(76,h*.16);ctx.font='700 34px sans-serif';ctx.fillStyle=window.vkPaletteColor("--vk-remap-02151d-da","#02151dda");
       const width=ctx.measureText(label).width+119;
       if(ctx.roundRect){ctx.beginPath();ctx.roundRect(0,0,width,84,42);ctx.fill()}
       else ctx.fillRect(0,0,width,84);
-      ctx.fillStyle='#dcff94';ctx.fillText(label,85,54);
+      ctx.fillStyle=window.vkPaletteColor("--vk-remap-dcff94","#dcff94");ctx.fillText(label,85,54);
       ctx.beginPath();
       if(info.video){ctx.moveTo(34,23);ctx.lineTo(65,42);ctx.lineTo(34,61);ctx.fill()}
       else{ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=3;ctx.strokeRect(30,20,32,44);ctx.fillRect(36,33,20,3);ctx.fillRect(36,44,14,3)}
       ctx.restore();
     }
-    ctx.save();ctx.translate(w/2,h/2);ctx.strokeStyle='#dcff94';ctx.lineWidth=7;ctx.lineJoin='round';ctx.lineCap='round';
-    ctx.shadowColor='#071b1b';ctx.shadowBlur=10;
+    ctx.save();ctx.translate(w/2,h/2);ctx.strokeStyle=window.vkPaletteColor("--vk-remap-dcff94","#dcff94");ctx.lineWidth=7;ctx.lineJoin='round';ctx.lineCap='round';
+    ctx.shadowColor=window.vkPaletteColor("--vk-remap-071b1b","#071b1b");ctx.shadowBlur=10;
     ctx.beginPath();ctx.moveTo(-59,0);ctx.lineTo(-23,-59);ctx.lineTo(13,0);ctx.lineTo(51,0);ctx.lineTo(18,-50);ctx.lineTo(4,-27);ctx.stroke();
     ctx.textAlign='center';ctx.font='700 48px sans-serif';ctx.fillStyle='white';ctx.fillText('Vithkuqi___',0,60);ctx.restore();
     ctx.font='bold 66px Georgia, serif';ctx.fillStyle='white';
@@ -361,7 +361,7 @@ window.VKWorld=[[[-59.57,-80.04],[-59.87,-80.55],[-60.16,-81.0],[-62.26,-80.86],
     }
     if(lines.length>3){lines.length=3;lines[2]+='…'}
     lines.forEach((line,i)=>ctx.fillText(line,76,h*.82-80*(lines.length-1-i),w-152));
-    ctx.fillStyle='#cbf89f';ctx.font='600 33px sans-serif';ctx.fillText('@vithkuqi___',76,h*.82+66);
+    ctx.fillStyle=window.vkPaletteColor("--vk-remap-cbf89f","#cbf89f");ctx.font='600 33px sans-serif';ctx.fillText('@vithkuqi___',76,h*.82+66);
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.92));
     if(!blob)throw Error();
     return {photo,blob};
@@ -2448,7 +2448,7 @@ function setTheme(pref) {
   themePref = pref;
   const t = pref === 'auto' ? (sysLight.matches ? 'light' : 'dark') : pref;
   document.documentElement.dataset.theme = t;
-  $('meta[name=theme-color]').content = t === 'light' ? '#f3eee3' : '#0d0e0b';
+  window.VKPaletteThemeColor?.();
   $$('[data-theme-set]').forEach(b => { const on = b.dataset.themeSet === pref; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
   try { localStorage.setItem('vk_theme', pref); } catch {}
 }

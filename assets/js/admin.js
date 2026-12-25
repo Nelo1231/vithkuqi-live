@@ -140,18 +140,18 @@ css.textContent = `
 .admin.open{display:flex;animation:admIn .5s var(--ease)}
 body:not(.is-admin) #adminEntry{display:none!important}
 #vkCoverArrows[hidden],body:not(.is-admin) #vkCoverArrows,body:not(.front) #vkCoverArrows{display:none!important}
-#vkCoverArrows{position:absolute;z-index:90;right:clamp(12px,3vw,34px);top:clamp(94px,18vh,175px);padding:9px;border:1px solid var(--line2,#9bbbd0);border-radius:18px;background:rgba(11,34,56,.85);box-shadow:0 8px 26px #0005;backdrop-filter:blur(12px);color:#f2f8ff;display:grid;gap:6px;pointer-events:auto}
+#vkCoverArrows{position:absolute;z-index:90;right:clamp(12px,3vw,34px);top:clamp(94px,18vh,175px);padding:9px;border:1px solid var(--line2,var(--vk-remap-9bbbd0,#9bbbd0));border-radius:18px;background:var(--vk-remap-0b2238-d9,rgba(11,34,56,.85));box-shadow:0 8px 26px #0005;backdrop-filter:blur(12px);color:var(--vk-remap-f2f8ff,#f2f8ff);display:grid;gap:6px;pointer-events:auto}
 .vk-cover-cross{display:grid;grid-template:repeat(3,32px)/repeat(3,32px);gap:4px}
-#vkCoverArrows button{margin:0;padding:0;min-width:0;min-height:0;background:rgba(213,236,255,.16);border:1px solid #a7c6df88;color:#f2f8ff;border-radius:9px;font:700 22px/1 system-ui;cursor:pointer;touch-action:manipulation}
-#vkCoverArrows button:active{background:#bddfff;color:#122d49}
+#vkCoverArrows button{margin:0;padding:0;min-width:0;min-height:0;background:var(--vk-remap-d5ecff-29,rgba(213,236,255,.16));border:1px solid var(--vk-remap-a7c6df-88,#a7c6df88);color:var(--vk-remap-f2f8ff,#f2f8ff);border-radius:9px;font:700 22px/1 system-ui;cursor:pointer;touch-action:manipulation}
+#vkCoverArrows button:active{background:var(--vk-remap-bddfff,#bddfff);color:var(--vk-remap-122d49,#122d49)}
 #vkCoverArrows [data-cover-act="up"]{grid-area:1/2}#vkCoverArrows [data-cover-act="left"]{grid-area:2/1}#vkCoverArrows [data-cover-act="reset"]{grid-area:2/2}#vkCoverArrows [data-cover-act="right"]{grid-area:2/3}#vkCoverArrows [data-cover-act="down"]{grid-area:3/2}
 .vk-cover-zoom{display:flex;align-items:center;justify-content:space-between;gap:4px}
 .vk-cover-zoom button{width:32px;height:28px}.vk-cover-zoom output{font:600 11px system-ui}#vkCoverArrows small{font:600 9px system-ui;text-align:center}
 #vkAdminBar[hidden]{display:none!important}
-#vkAdminBar{position:fixed;z-index:370;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 22px);display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:8px;border:1px solid #a3b99066;border-radius:22px;background:#112320ed;box-shadow:0 12px 40px #0006;backdrop-filter:blur(16px);color:#f5f8ed}
-#vkAdminBar strong{padding:0 7px;font-size:12px;color:#d7f5b1}
+#vkAdminBar{position:fixed;z-index:370;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 22px);display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:8px;border:1px solid var(--vk-remap-a3b990-66,#a3b99066);border-radius:22px;background:var(--vk-remap-112320-ed,#112320ed);box-shadow:0 12px 40px #0006;backdrop-filter:blur(16px);color:var(--vk-remap-f5f8ed,#f5f8ed)}
+#vkAdminBar strong{padding:0 7px;font-size:12px;color:var(--vk-remap-d7f5b1,#d7f5b1)}
 #vkAdminBar button{font:600 12px/1.25 var(--sans);border:1px solid #ffffff28;border-radius:14px;padding:9px 10px;background:#ffffff10;color:inherit;white-space:nowrap}
-#vkAdminBar button[data-act="pub"]{background:#c8ed85;color:#133020;border-color:transparent}
+#vkAdminBar button[data-act="pub"]{background:var(--vk-remap-c8ed85,#c8ed85);color:var(--vk-remap-133020,#133020);border-color:transparent}
 @media(max-width:570px){#vkAdminBar{justify-content:center;bottom:max(9px,env(safe-area-inset-bottom))}#vkAdminBar strong{flex-basis:100%;text-align:center}#vkAdminBar button{padding:7px 9px}}
 @keyframes admIn{from{opacity:0;transform:scale(.98)}}
 .adm-login{margin:auto;width:min(400px,calc(100% - 32px));display:grid;gap:14px;text-align:center}
@@ -818,7 +818,7 @@ function list(col) {
     <div class="adm-list">${items.length ? [...items].reverse().map(it => {
       const samp = V.isSampleItem?.(it, col), sch = V.isScheduledFuture?.(it);
       return `<div class="adm-row"${samp || sch ? ' style="border-style:dashed;opacity:.88"' : ''}>
-      ${thumbOf(it)?`<img ${col==='museum'?'loading="lazy" decoding="async"':''} src="${esc(thumbOf(it))}" alt="">`:'<span></span>'}<div><b>${it.pinned?'📌 ':''}${esc(it[s.title] || '(pa titull)')}</b><span>${sch ? `<em style="color:#90b8ff;font-style:normal;font-weight:700">🕒 Skeduluar: ${esc(V.fmtSched(it.publishAt))}</em> · ` : ''}${samp ? '<em style="color:var(--ember);font-style:normal;font-weight:700">👁 Shembull (i fshehur për vizitorët)</em> · ' : ''}${esc(itemInfo(col,it))}</span></div>
+      ${thumbOf(it)?`<img ${col==='museum'?'loading="lazy" decoding="async"':''} src="${esc(thumbOf(it))}" alt="">`:'<span></span>'}<div><b>${it.pinned?'📌 ':''}${esc(it[s.title] || '(pa titull)')}</b><span>${sch ? `<em style="color:var(--vk-remap-90b8ff,#90b8ff);font-style:normal;font-weight:700">🕒 Skeduluar: ${esc(V.fmtSched(it.publishAt))}</em> · ` : ''}${samp ? '<em style="color:var(--ember);font-style:normal;font-weight:700">👁 Shembull (i fshehur për vizitorët)</em> · ' : ''}${esc(itemInfo(col,it))}</span></div>
       <button data-edit="${it.id}" title="Ndrysho">${col==='materials'?'Ndrysho / zëvendëso':'✎'}</button><button data-del="${it.id}" title="Fshi">${col==='materials'?'Fshi':'🗑'}</button></div>`;
     }).join('') : '<div class="empty">Bosh. Shto të parin!</div>'}</div>`;
   if(col==='museum')filterMuseum(main);
@@ -1463,12 +1463,12 @@ function autoHub() {
       <div class="adm-list">
         ${chSched.map(p => `<div class="adm-row" style="border-style:dashed">
           <img src="${esc(p.thumb || V.ph(p.id, ''))}" alt="">
-          <div><b>${esc(p.title)}</b><span><em style="color:#90b8ff;font-style:normal;font-weight:700">🕒 ${esc(V.fmtSched(p.publishAt))}</em> · Kronikë</span></div>
+          <div><b>${esc(p.title)}</b><span><em style="color:var(--vk-remap-90b8ff,#90b8ff);font-style:normal;font-weight:700">🕒 ${esc(V.fmtSched(p.publishAt))}</em> · Kronikë</span></div>
           <button type="button" data-chpubnow="${esc(p.id)}" title="Publiko menjëherë">🚀</button>
           <button type="button" data-chedit="${esc(p.id)}" title="Ndrysho / Riskedulo">✎</button>
         </div>`).join('')}
         ${dbSched.map(x => `<div class="adm-row" style="border-style:dashed">
-          <div><b>${esc(x.icon + ' ' + x.title)}</b><span><em style="color:#90b8ff;font-style:normal;font-weight:700">🕒 ${esc(V.fmtSched(x.publishAt))}</em> · ${esc(x.label)}</span></div>
+          <div><b>${esc(x.icon + ' ' + x.title)}</b><span><em style="color:var(--vk-remap-90b8ff,#90b8ff);font-style:normal;font-weight:700">🕒 ${esc(V.fmtSched(x.publishAt))}</em> · ${esc(x.label)}</span></div>
           <button type="button" data-dbpubnow="${esc(x.col)}|${esc(x.id)}" title="Publiko menjëherë">🚀</button>
           <button type="button" data-dbedit="${esc(x.col)}|${esc(x.id)}" title="Ndrysho">✎</button>
         </div>`).join('')}
@@ -1489,7 +1489,7 @@ function autoHub() {
     const rows = (qq ? chAll.filter(p => (p.title + ' ' + (p.body || '') + ' ' + p.date + ' ' + p.citimi).toLowerCase().includes(qq)) : chAll).slice(0, 40);
     $('#admChList', main).innerHTML = rows.length ? rows.map(p => `<div class="adm-row">
       <img src="${esc(p.thumb || V.ph(p.id, ''))}" alt="">
-      <div><b>${p.pinned ? '📌 ' : ''}${esc(p.title)}</b><span>${p.scheduled ? `<em style="color:#90b8ff;font-style:normal;font-weight:700">🕒 ${esc(V.fmtSched(p.publishAt))}</em> · ` : ''}${esc(p.date || '')} · ${esc(p.citimi || '')}</span></div>
+      <div><b>${p.pinned ? '📌 ' : ''}${esc(p.title)}</b><span>${p.scheduled ? `<em style="color:var(--vk-remap-90b8ff,#90b8ff);font-style:normal;font-weight:700">🕒 ${esc(V.fmtSched(p.publishAt))}</em> · ` : ''}${esc(p.date || '')} · ${esc(p.citimi || '')}</span></div>
       <button type="button" data-chview="${esc(p.id)}" title="Shiko në ekran të plotë">⛶</button>
       <button type="button" data-chedit="${esc(p.id)}" title="Edito titullin, fotot, citimin ose skedulo">✎</button>
     </div>`).join('') : '<div class="empty">Asnjë kronikë nuk përputhet.</div>';

@@ -102,7 +102,7 @@
       if(cell.glyph){
         ctx.save();const scale=FONT_SIZE/44;
         ctx.translate(x+2*scale,y-FONT_SIZE/2+3*scale);ctx.scale(scale,scale);
-        ctx.strokeStyle='#182f27';ctx.lineWidth=2.75;ctx.lineJoin='round';ctx.lineCap='round';
+        ctx.strokeStyle=window.vkPaletteColor("--vk-remap-182f27","#182f27");ctx.lineWidth=2.75;ctx.lineJoin='round';ctx.lineCap='round';
         ctx.stroke(new Path2D(extraPaths[cell.glyph]));ctx.restore();
       }else ctx.fillText(cell.text,x,y);
       x+=cellWidth(cell,ctx);
@@ -125,10 +125,10 @@
       canvas.height=Math.max(720,220+lines.length*170);
       ctx.font=font+', Georgia, serif';
       const gradient=ctx.createRadialGradient(900,canvas.height*.42,20,900,canvas.height*.5,Math.max(980,canvas.height*.7));
-      gradient.addColorStop(0,'#fffbed');gradient.addColorStop(1,'#e7d1a4');
+      gradient.addColorStop(0,window.vkPaletteColor("--vk-remap-fffbed","#fffbed"));gradient.addColorStop(1,window.vkPaletteColor("--vk-remap-e7d1a4","#e7d1a4"));
       ctx.fillStyle=gradient;ctx.fillRect(0,0,canvas.width,canvas.height);
-      ctx.strokeStyle='#aa8a5748';ctx.lineWidth=3;ctx.strokeRect(42,42,canvas.width-84,canvas.height-84);
-      ctx.fillStyle='#182f27';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.strokeStyle=window.vkPaletteColor("--vk-remap-aa8a57-48","#aa8a5748");ctx.lineWidth=3;ctx.strokeRect(42,42,canvas.width-84,canvas.height-84);
+      ctx.fillStyle=window.vkPaletteColor("--vk-remap-182f27","#182f27");ctx.textAlign='center';ctx.textBaseline='middle';
       const first=(canvas.height-(lines.length-1)*170)/2;
       lines.forEach((line,i)=>drawLine(ctx,line,first+i*170));
       const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b&&b.type==='image/jpeg'?resolve(b):reject(Error('JPG nuk u krijua')),'image/jpeg',.96));

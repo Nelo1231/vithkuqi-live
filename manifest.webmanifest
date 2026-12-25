@@ -7,8 +7,8 @@
   "scope": "./",
   "lang": "sq",
   "display": "standalone",
-  "theme_color": "#0b100f",
-  "background_color": "#0b100f",
+  "theme_color": "#091a2e",
+  "background_color": "#091a2e",
   "icons": [
     {
       "src": "assets/img/icon-192.png",

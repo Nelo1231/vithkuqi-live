@@ -786,7 +786,7 @@
   const tools = (id, lbl) => {
     const p = find(id);
     const schedBadge = (p && p.scheduled) ? `<span class="sched-pill" style="margin-right:auto">🕒 ${esc(V.fmtSched ? V.fmtSched(p.publishAt) : p.publishAt)}</span>` : '';
-    const pinBadge = (p && p.pinned) ? `<span class="sched-pill" style="background:rgba(255,107,58,.25);color:#ffb067;border-color:rgba(255,107,58,.5)">📌 Kryelajm</span>` : '';
+    const pinBadge = (p && p.pinned) ? `<span class="sched-pill" style="background:var(--vk-remap-ff6b3a-40,rgba(255,107,58,.25));color:var(--vk-remap-ffb067,#ffb067);border-color:var(--vk-remap-ff6b3a-80,rgba(255,107,58,.5))">📌 Kryelajm</span>` : '';
     return `<div class="vk-admin-tools notranslate" translate="no">${schedBadge}${pinBadge}<button type="button" class="vk-adm-btn vk-adm-btn--edit" data-vkig-edit="${esc(id)}">✎${lbl ? ' Edito' : ''}</button><button type="button" class="vk-adm-btn vk-adm-btn--del" data-vkig-del="${esc(id)}">✕${lbl ? ' Hiqe' : ''}</button></div>`;
   };
 
@@ -1290,21 +1290,21 @@ window.VKObjectView = async function (o, reverse) {
       const c=document.createElement('canvas'),g=c.getContext('2d');
       c.width=160;c.height=768;
       const pages=kind==='pages';
-      g.fillStyle=pages?'#e7ceb0':kind==='leather'?'#602f1d':'#704224';
+      g.fillStyle=pages?window.vkPaletteColor("--vk-remap-e7ceb0","#e7ceb0"):kind==='leather'?window.vkPaletteColor("--vk-remap-602f1d","#602f1d"):window.vkPaletteColor("--vk-remap-704224","#704224");
       g.fillRect(0,0,c.width,c.height);
       let seed=131;
       const rand=()=>((seed=seed*16807%2147483647)/2147483647);
       for(let i=0;i<(pages?200:6800);i++){
-        g.fillStyle=rand()>.55?'#fff2c523':'#13060135';
+        g.fillStyle=rand()>.55?window.vkPaletteColor("--vk-remap-fff2c5-23","#fff2c523"):window.vkPaletteColor("--vk-remap-130601-35","#13060135");
         g.fillRect(rand()*160,pages?0:rand()*768,1+rand(),pages?768:kind==='wood'?rand()*70:2);
       }
       if(kind==='leather'){
         for(const y of [35,132,216,532,616,713]){
           const band=g.createLinearGradient(0,y,0,y+18);
-          for(const [f,col] of [[0,'#230e0b'],[.19,'#ffde98'],[.55,'#a67531'],[1,'#32180f']])band.addColorStop(f,col);
+          for(const [f,col] of [[0,window.vkPaletteColor("--vk-remap-230e0b","#230e0b")],[.19,window.vkPaletteColor("--vk-remap-ffde98","#ffde98")],[.55,window.vkPaletteColor("--vk-remap-a67531","#a67531")],[1,window.vkPaletteColor("--vk-remap-32180f","#32180f")]])band.addColorStop(f,col);
           g.fillStyle=band;g.fillRect(0,y,160,18);
         }
-        g.strokeStyle='#cd9649'; g.lineWidth=3;
+        g.strokeStyle=window.vkPaletteColor("--vk-remap-cd9649","#cd9649"); g.lineWidth=3;
         g.strokeRect(23,252,114,260);g.strokeRect(30,260,100,244);
       }
       return texture(c);
