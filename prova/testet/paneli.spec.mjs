@@ -231,7 +231,7 @@ test.describe('Botimi i ndërprerë', () => {
     other(data => { data.figures.find(f => f.id === 'fg-petro').short = 'E tjetrit'; data.news.push({id:'nw-tjeter', title:'Lajm i tjetrit', date:'2026-01-02', body:'Tekst'}); });
     await publishNow(page); await expect(note(page)).toContainText('Dikush tjetër publikoi', {timeout:15000}); expect(hub.writes()).toEqual([]);
     await note(page).getByRole('button', {name:'Rifresko faqen'}).click(); await expect(note(page, 'draft')).toBeVisible({timeout:20000});
-    await expect(note(page, 'draft')).toContainText('Naum'); await note(page, 'draft').getByRole('button', {name:'Bashkoji me versionin e ri'}).click(); await toast(page, 'u bashkuan me versionin e ri');
+    await expect(note(page, 'draft')).toContainText(/faqes: Naum[^,]*\.(?:Bashkoji|$)/); await note(page, 'draft').getByRole('button', {name:'Bashkoji me versionin e ri'}).click(); await toast(page, 'u bashkuan me versionin e ri');
     await publishNow(page); await expect.poll(() => hub.live.published, {timeout:15000}).toBe(1);
     const data = hub.data(); expect([short(data), short(data, 'fg-petro'), data.news.some(n => n.id === 'nw-tjeter')]).toEqual(['E imja ' + me.pin, 'E tjetrit', true]);
     // I njëjti zë nga të dyja palët: vendos administratori, asgjë nuk zgjidhet fshehurazi.
@@ -315,5 +315,38 @@ test.describe('Worker', () => {
     // Një prezantim i ngarkuar, i hapur më vete, nuk ka origjinën e faqes.
     const csp = (await call('/kishat/prove.html')).headers.get('Content-Security-Policy'); expect(csp).toContain('sandbox'); expect(csp).not.toContain('allow-same-origin');
     expect((await call('/assets/img/prove.svg')).headers.get('Content-Security-Policy')).toContain("default-src 'none'");
+  });
+});
+
+test.describe('Paneli në telefon', () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== 'celular', 'vetëm në telefon'));
+  // Butonat më të vegjël se 44px dhe elementet që dalin nga ekrani, përveç rreshtave që rrëshqasin vetë.
+  const faults = page => page.evaluate(() => { const root = document.getElementById('admin'), main = document.getElementById('admMain'), out = [];
+    for (const el of root.querySelectorAll('button,a[href],input:not([type=hidden]),select,textarea,label.btn,summary')) {
+      const b = el.getBoundingClientRect(), box = el.matches('[type=checkbox],[type=radio]') && el.closest('label') || el; if (b.width < 2 || b.height < 2 || getComputedStyle(el).visibility === 'hidden' || el.closest('.adm-pv')) continue;
+      if (box.getBoundingClientRect().height < 43.5) out.push('i vogël: ' + (el.name || el.textContent.trim().slice(0, 30))); if (!el.closest('.adm-side,.seg') && (b.right > innerWidth + 1 || b.left < -1)) out.push('jashtë: ' + (el.name || el.textContent.trim().slice(0, 30)));
+    }
+    if (main.scrollWidth > main.clientWidth + 1) out.push('paneli rrëshqet anash'); if (document.documentElement.scrollWidth > innerWidth) out.push('faqja rrëshqet anash'); return [...new Set(out)]; });
+  for (const [width, theme] of [[390, 'dark'], [360, 'light']]) test(`skedat dhe formularët në ${width}px, ${theme}`, async ({page}) => {
+    test.setTimeout(90000);
+    await page.setViewportSize({width, height:640}); await page.addInitScript(t => localStorage.setItem('vk_theme', t), theme);
+    const me = identity(); await fakeGitHub(page, me); await signIn(page, me); await manual(page);
+    for (const name of ['care', 'agjent', 'auto', 'titles', 'editorial', 'moderim', 'settings', 'publish', 'figures', 'news', 'churches', 'daily', 'events']) {
+      if (!await admin(page).evaluate(el => el.classList.contains('open'))) await page.locator('#vkAdminBar [data-act="panel"]').click();
+      await admin(page).locator(`.adm-side [data-tab="${name}"]`).click(); await page.waitForTimeout(200); expect(await faults(page), name).toEqual([]);
+      const start = admin(page).locator('#admMain [data-new]'); if (!['figures', 'news', 'churches', 'daily', 'events'].includes(name)) continue;
+      await start.click(); await store(page); expect(await faults(page), name + ' · formulari me gabime').toEqual([]);
+      // Butonat e ruajtjes janë në fund të ekranit dhe skeda e hapur shihet.
+      const at = await page.evaluate(() => { const b = document.querySelector('#admForm .adm-actions .btn--primary').getBoundingClientRect(), on = document.querySelector('.adm-side .on').getBoundingClientRect(), pub = document.querySelector('.adm-pub').getBoundingClientRect(); return {gap:innerHeight - b.bottom, seen:on.left >= pub.right - 2 && on.left < innerWidth - 40}; });
+      expect(at.gap, name).toBeGreaterThanOrEqual(0); expect(at.gap, name).toBeLessThan(75); expect(at.seen, name).toBe(true);
+    }
+  });
+  test('tastiera nuk e mbulon butonin "Ruaj"', async ({page}) => {
+    await page.setViewportSize({width:360, height:640}); const me = identity(); await fakeGitHub(page, me); await signIn(page, me); await manual(page); await figure(page);
+    const field = form(page).locator('[name="short"]'); await field.focus();
+    const keyboard = height => page.evaluate(h => { Object.defineProperty(visualViewport, 'height', {configurable:true, value:h}); visualViewport.dispatchEvent(new Event('resize')); }, height);
+    await keyboard(340); const save = await form(page).locator('.adm-actions .btn--primary').boundingBox(), box = await field.boundingBox();
+    expect(save.y + save.height).toBeLessThanOrEqual(340); expect(box.y).toBeLessThan(save.y); expect(box.y + 40).toBeGreaterThan(0);
+    await keyboard(640); await expect(admin(page).locator('.adm-side')).toBeVisible();
   });
 });

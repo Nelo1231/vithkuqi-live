@@ -166,7 +166,7 @@ body:not(.is-admin) #adminEntry{display:none!important}
 .adm-main{flex:1;overflow:auto;padding:24px clamp(16px,3vw,40px) 80px;min-width:0}
 .adm-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px}
 .adm-bar h2{font-family:var(--serif);font-size:clamp(28px,4vw,42px);font-weight:600}
-.adm-list{display:grid;gap:8px}
+.adm-list{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
 .adm-museum-find{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
 .adm-museum-find input{flex:1 1 275px;min-width:0;max-width:100%;padding:12px 16px;border:1px solid var(--line2);border-radius:16px;background:var(--bg3);color:var(--text)}
 .adm-museum-find+.adm-list{grid-template-columns:minmax(0,1fr)}
@@ -206,7 +206,7 @@ body:not(.is-admin) #adminEntry{display:none!important}
 .adm-img .btn{cursor:pointer}
 .adm-img input[type=file]{display:none}
 .adm-img input[type=text]{flex:1;min-width:180px}
-.adm-actions{display:flex;gap:10px;flex-wrap:wrap;position:sticky;bottom:0;padding:14px 0;background:linear-gradient(transparent,var(--bg) 30%);z-index:2}
+.adm-actions{display:flex;gap:10px;flex-wrap:wrap;position:sticky;bottom:-80px;padding:14px 0 max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:2}
 .adm-pv{position:sticky;top:0;max-height:calc(100svh - 48px);overflow:auto;border-radius:22px;border:1px solid var(--line2);background:var(--bg);box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
 .adm-pv__bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;background:var(--glass);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mute)}
 .adm-pv__bar i{font-style:normal;color:var(--moss)}
@@ -228,7 +228,7 @@ body:not(.is-admin) #adminEntry{display:none!important}
 .adm-li__head button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line2)}
 .adm-li__head button:hover{background:var(--ember);color:#fff}
 .adm-lst{display:grid;gap:10px}
-.adm-card{padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--card);display:grid;gap:12px;margin-bottom:16px;max-width:820px}
+.adm-card{padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--card);display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:16px;max-width:820px}
 .adm-card h3{font-family:var(--serif);font-size:22px}
 .adm-card p,.adm-card li{color:var(--mute);font-size:14.5px}
 .adm-card ol{padding-left:20px;display:grid;gap:6px}
@@ -236,8 +236,9 @@ body:not(.is-admin) #adminEntry{display:none!important}
 .adm-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .adm-thumbs{display:flex;gap:8px;flex-wrap:wrap}
 .adm-thumbs img{width:84px;height:84px;object-fit:cover;border-radius:10px}
-.adm-err{color:var(--ember);font-weight:700;font-size:13.5px;line-height:1.45;margin:-8px 0 0;overflow-wrap:anywhere}
-.adm-form [aria-invalid=true]:not([type=hidden]){border-color:var(--ember)!important;outline-color:var(--ember)}
+.admin,.adm-note{--gabim:#ffa38f}[data-theme="light"] :is(.admin,.adm-note){--gabim:#b3261e}
+.adm-err{color:var(--gabim);font-weight:700;font-size:13.5px;line-height:1.45;margin:-8px 0 0;overflow-wrap:anywhere}
+.adm-form [aria-invalid=true]:not([type=hidden]){border-color:var(--gabim)!important;outline-color:var(--gabim)}
 .adm-kept{padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--bg3);font-size:14px;line-height:1.5;color:var(--text)}
 .adm-kept button{font-weight:700;text-decoration:underline;padding:4px}
 .adm-open{font-style:normal;font-weight:700;color:var(--ember)}
@@ -248,11 +249,12 @@ body:not(.is-admin) #adminEntry{display:none!important}
 .adm-note button{min-height:44px;padding:9px 14px;border:1px solid var(--line2);border-radius:14px;font-weight:700}
 .adm-note button:first-child:not(:only-child){background:var(--text);color:var(--bg);border-color:transparent}
 @media(pointer:coarse){
-  #vkAdminBar button,.adm-side button,.adm-kept button,.adm-tabs button,.adm-login button,.adm-main .btn,.adm-actions button{min-height:44px}
+  #vkAdminBar button,.adm-side button,.adm-login button,.adm-main :is(button,select,.btn,input:not([type=checkbox],[type=radio],[type=range],[type=color])):not(.adm-pv *),.adm-form label.chk{min-height:44px}
+  .adm-main summary{padding-block:11px}
   .adm-row button,.adm-li__head button{width:44px;height:44px}
 }
 .adm-status{font-size:13px;font-weight:700}
-.adm-status.ok{color:var(--moss)} .adm-status.err{color:var(--ember)}
+.adm-status.ok{color:var(--moss)} .adm-status.err{color:var(--gabim)}
 @media (max-width:1100px){
   .adm-edit{grid-template-columns:minmax(0,1fr)}
   .adm-tabs{display:flex;position:sticky;top:-24px;z-index:4;margin:-8px 0 14px;padding:8px 0;background:var(--bg)}
@@ -265,7 +267,14 @@ body:not(.is-admin) #adminEntry{display:none!important}
   .adm-side{width:auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px;gap:6px;scrollbar-width:none;flex:none}
   .adm-side h3,.adm-side .sp{display:none}
   .adm-side button{flex:none;white-space:nowrap;padding:9px 12px}
-  .adm-side .adm-pub{margin:0}
+  .adm-side{scroll-padding-left:176px}
+  .adm-side .adm-pub{margin:0;position:sticky;left:0;z-index:1}
+  .adm-main{scroll-padding-bottom:130px}
+  .adm-actions{gap:8px}
+  .adm-actions .btn{padding:10px 16px;font-size:14px}
+  .admin.tastiera .adm-side{display:none}
+  .admin.tastiera .adm-actions{flex-wrap:nowrap;overflow-x:auto}
+  .admin.tastiera .adm-actions .btn{flex:none}
   .adm-side small{display:none}
   .adm-grid2{grid-template-columns:1fr}
 }`;
@@ -287,6 +296,15 @@ if (PUBLIC) {
 } else if (isIn()) document.body.classList.add('is-admin');
 
 function show() { root.classList.add('open'); root.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock'); syncAdminBar(); }
+// Tastiera e telefonit nuk e mbulon butonin "Ruaj": paneli zë vetëm pjesën e dukshme të ekranit.
+{
+  const seen = window.visualViewport, fit = () => {
+    const gap = innerHeight - seen.height - seen.offsetTop, on = seen.scale < 1.05 && gap > 120 && root.classList.contains('open');
+    root.style.bottom = on ? gap + 'px' : ''; root.classList.toggle('tastiera', on);
+    if (on && root.contains(document.activeElement)) document.activeElement.scrollIntoView({block:'nearest'});
+  };
+  seen?.addEventListener('resize', fit); seen?.addEventListener('scroll', fit);
+}
 function hide() { root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock'); root.innerHTML = ''; syncAdminBar(); }
 async function open() {
   if(PUBLIC&&!isIn()) await restoreLiveSession();
@@ -706,6 +724,7 @@ function panel(tab = curTab) {
     if (b.dataset.act === 'site') return hide();
     if (b.dataset.act === 'logout') logout();
   };
+  $('.adm-side .on',root)?.scrollIntoView({block:'nearest',inline:'start'});
   if (tab === 'care') window.VKCare($('#admMain')); else if(tab==='agjent') window.VKAgentPanel($('#admMain'),V,isIn); else if (tab === 'atlas') mapPanel(); else if (tab === 'titles') window.VKTextAdmin($('#admMain')); else if (tab === 'editorial') editorialPanel(); else if (tab === 'auto') autoHub(); else if (SCHEMA[tab]) list(tab); else if (tab === 'settings') settings(); else if (tab === 'publish') publish(); else moderim();
 }
 
@@ -1808,6 +1827,7 @@ let baseMarks={};
 const isDraft=d=>!!d?.settings&&Array.isArray(d.news)&&Array.isArray(d.figures)&&Array.isArray(d.books);
 async function resumeDraft(){
  if(!activeSessionId||!liveStamp)return;
+ prepareCollections(V.DB); // vlerat që i vendos vetë paneli nuk janë ndryshime
  baseMarks=window.VKMerge.marks(V.DB);
  let restored;
  try{for(const [slot,row] of await window.VKAdminVault.readForms(activeSessionId))unsaved.set(slot,row);}catch{}
