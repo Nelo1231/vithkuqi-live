@@ -18,11 +18,11 @@
 <script defer src="assets/js/emertimet.js?v=k-ff3c8800c300"></script>
 <script defer src="data/redaksia/lagjet.js"></script>
 <script defer src="assets/js/admin-vault.js?v=k-b0595bd15305"></script>
-<script defer src="assets/js/fiset.js?v=k-f9b98648a112"></script>
+<script defer src="assets/js/fiset.js?v=k-60369b2ff304"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/icon-192.png">
 <link rel="stylesheet" href="assets/css/rete.css?v=k-40fc947a6784">
-<link rel="stylesheet" href="assets/css/lundrimi.css?v=k-4639b8da5d15">
+<link rel="stylesheet" href="assets/css/lundrimi.css?v=k-13875e087db8">
 <link rel="stylesheet" href="assets/css/levizja.css?v=k-7cd0eaae4e66">
 <script defer src="assets/js/levizja.js?v=k-d5b6df8990f8"></script>
 <link rel="stylesheet" href="assets/css/leximi.css?v=k-138a50cab332">
@@ -33,7 +33,10 @@
 <main id="familyPrivate" hidden>
 <div class="row">
 <div><small>VITHKUQ &nbsp; / &nbsp; GJENEALOGJI</small><h1>Fiset Vithkuqare</h1></div>
+<div class="row" aria-label="Veprime të regjistrit">
 <button class="primary" id="add" disabled>＋ Shto person</button>
+<button id="merge" disabled>↑ Importo fis (JSON)</button>
+</div>
 </div>
 <p id="intro">Ndiq lidhjet mes fiseve, shtëpive dhe brezave të Vithkuqit.</p>
 <section class="filters" aria-label="Kërkimi në regjistër">
@@ -68,10 +71,10 @@
 <button id="share" class="primary" hidden>↓ Shkarko për ndarje</button></div>
 </section>
 <details id="backup"><summary>Kopja private dhe rikthimi</summary>
-<p>Regjistri ruhet vetëm në këtë shfletues. Kopja private përmban të gjithë personat dhe skedarët, pa enkriptim. Mbaje në një vend të sigurt.</p>
+<p>Regjistri ruhet vetëm në këtë shfletues. Kopja private përmban të gjithë personat dhe skedarët, pa enkriptim. Mbaje në një vend të sigurt. Me Importo fis (JSON), pranë Shto person, ruan personat ekzistues.</p>
 <div class="row">
 <button id="save" disabled>↓ Shkarko kopjen private</button>
-<button id="restore" disabled>↑ Ngarko kopjen JSON</button>
+<button id="restore" disabled>↑ Zëvendëso me kopjen JSON</button>
 <button id="undo" hidden>Rikthe gjendjen para importit</button>
 <input type="file" id="file" accept=".json,application/json" hidden>
 </div></details>
@@ -108,7 +111,7 @@
 <script src="assets/js/instalo.js?v=k-2638d3bb9f99"></script>
 <div id="familyWeather" aria-hidden="true"></div>
 <script src="assets/js/rete.js?v=k-309e4252ba83"></script>
-<script src="assets/js/shenja.js?v=k-ba33523d6818"></script>
-<script src="assets/js/kthimi.js?v=k-65d2f103833e"></script>
+<script src="assets/js/shenja.js?v=k-a82e47d3298c"></script>
+<script src="assets/js/kthimi.js?v=k-69f2c7f69730"></script>
 </body>
 </html>

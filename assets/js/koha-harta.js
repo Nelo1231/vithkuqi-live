@@ -68,7 +68,8 @@
     const e = now;
     if (!e) { card.innerHTML = '<p class="kh-empty">Asnjë ngjarje në këtë grup.</p>'; return; }
     const from = record(e.source || ''), figure = e.figure && V.visibleItems('figures').find(f => f.id === e.figure), book = e.book && V.visibleItems('books').find(b => b.id === e.book);
-    const links = [];
+    const links = [], more = record(e.more || '');
+    if (more) links.push(`<a href="${esc(more.col === 'places' ? A.place(more.id) : A.item(more.col, more.id))}" ${more.col === 'places' ? '' : `data-open="${esc(more.col + '/' + more.id)}"`}>${esc(more.title)}</a>`);
     if (figure && from?.id !== figure.id) links.push(`<a href="${esc(A.item('figures', figure.id))}" data-open="figures/${esc(figure.id)}">${esc(figure.name)}</a>`);
     if (book) links.push(`<a href="${esc(A.item('books', book.id))}" data-open="books/${esc(book.id)}">${esc(book.title)}</a>`);
     if (e.xy && !(from?.col === 'places' && from.id === e.place)) links.push(`<a href="${esc(A.place(e.place))}">${esc(e.place)} në hartë</a>`);

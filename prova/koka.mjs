@@ -40,7 +40,7 @@ export function expected() {
     });
     const open = rows.filter(row => !shut(row) && !row.gone), index = A.index(kind, open);
     for (const row of rows) if (shut(row) || row.gone) hidden.push({kind, id:String(row.id), title:row.title || row.name || ''});
-    for (const row of open) all.set('/' + A.ITEMS[kind] + '/' + index.byId.get(String(row.id)), {kind, name:row.title || row.name, texts:[row.short, row.excerpt, row.summary, row.about, row.description, row.body, row.bio, row.caption, row.role, row.author, row.kind, ...(sheets.get(row.tekst) || [])].filter(Boolean), images:photos(row), row});
+    for (const row of open) all.set('/' + A.ITEMS[kind] + '/' + index.byId.get(String(row.id)), {kind, name:row.title || row.name, texts:[row.short, row.excerpt, row.summary, row.about, row.description, row.body, row.bio, row.caption, row.role, row.author, row.kind, ...(sheets.get(row.tekst) || (row.materialData?.rawText || []).flatMap(part => part.p || []))].filter(Boolean), images:photos(row), row});
   }
   const gone = new Set((db.atlasEdits || []).map(e => e.id)), key = p => p.id || 'p-' + p.u + '-' + p.v;
   const points = [...(db.atlasEdits || []).filter(e => !e.deleted), ...map.points.filter(p => !gone.has(key(p))), ...map.villages.map(v => ({...v, cat:'Fshat'})), ...A.trails(db)];
@@ -146,15 +146,17 @@ export const MOVES = [
   ['/Figurat', 301, '/figurat'], ['/FIGURAT/Naum-Veqilharxhi', 301, '/figurat/naum-veqilharxhi'], ['/figurat/Naum-Veqilharxhi', 301, '/figurat/naum-veqilharxhi'], ['/figurat/Naum%20Veqilharxhi', 301, '/figurat/naum-veqilharxhi'],
   ['/lagjet/Borisht', 301, '/lagjet/borisht'], ['/Lagjet/borisht/', 301, '/lagjet/borisht'], ['/HARTA', 301, '/harta'], ['/kishat/Kisha%20e%20Sh%C3%ABn%20Minait', 301, '/kishat/kisha-e-shen-minait'], ['/p%C3%ABrrenjt%C3%AB', 301, '/perrenjte'],
   ['/objektet/borisht', 301, '/lagjet/borisht'], ['/figurat/fg-naum/', 301, '/figurat/naum-veqilharxhi'], ['/Lajme/', 301, '/arkivi'], ['/fiset/Borisht/', 301, '/fiset/borisht'],
-  ['/figura', 404], ['/figurat/nuk-ekziston', 404], ['/lagjet/nuk-ekziston', 404], ['/xyz', 404], ['/figurat/naum-veqilharxhi/tepër', 404], ['/?lloji=figures&id=nuk-ekziston', 404]
+  ['/figura', 404], ['/figurat/nuk-ekziston', 404], ['/lagjet/nuk-ekziston', 404], ['/xyz', 404], ['/figurat/naum-veqilharxhi/tepër', 404], ['/?lloji=figures&id=nuk-ekziston', 404],
+  ['//Harta', 404], ['//figurat/', 404], ['/%2FHarta', 404], ['/%5CHarta', 404]
 ];
 export async function moves(base) {
   const bad = [];
   for (const [from, code, to] of MOVES) {
-    const reply = await ask(base + encodeURI(decodeURI(from))), got = reply.to;
+    const reply = await ask(base + from.replace(/[^\x00-\x7f]/g, encodeURIComponent)), got = reply.to;
     if (reply.status !== code && !(code === 301 && reply.status === 308) || to && got !== to) { bad.push(`${from}  ${reply.status} ${got || ''}  (pritej ${code} ${to || ''})`); continue; }
+    if (got && !/^\/(?![/\\])/.test(got)) { bad.push(from + '  del nga faqja: ' + got); continue; }
     if (got) { const next = await ask(base + got); if (next.status !== 200) bad.push(`${from}  ridrejtim i dytë: ${next.status} ${next.to}`); }
-    if (code === 404 && !/<title>/.test(reply.text)) bad.push(from + '  404 pa faqe');
+    if (code === 404 && !/^\/(?:\/|%)/.test(from) && !/<title>/.test(reply.text)) bad.push(from + '  404 pa faqe');
   }
   return bad;
 }

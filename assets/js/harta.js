@@ -211,7 +211,7 @@
   }
   function quarterView(p){
     const dlg=$('quarter');
-    dlg.replaceChildren();
+    dlg.replaceChildren();dlg.setAttribute('aria-label',p.name);
     const close=addText(dlg,'button','×','q-close');
     close.setAttribute('aria-label','Mbyll');close.onclick=()=>dlg.close();
     addText(dlg,'small',p.cat==='Toponime'?'Toponim':p.period==='current'?'Lagje aktuale':'Lagje e vjetër');
@@ -639,7 +639,7 @@
     if(editor && p.cat && !p.water)addText(box,'button','Ndrysho vendin').onclick=()=>editor.start(p);
     if(showing3D){
       terrain3D.focus(p);
-      const dlg=$('place3D');
+      const dlg=$('place3D');dlg.setAttribute('aria-label',p.name);
       const close=document.createElement('button');
       close.className='q-close';close.textContent='×';close.setAttribute('aria-label','Mbyll');
       close.onclick=()=>dlg.close();

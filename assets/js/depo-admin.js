@@ -38,6 +38,7 @@
       const ref=db._vault;
       if(ref&&!/^[a-f0-9-]{36}$/.test(ref))throw Error('Referencë arkivi e pavlefshme.');
       state=ref?(await read('arkivi/'+ref+'.json')).value:{files:{},secret:null};
+      state.originals ||= {};
       const sources=await Promise.all(['postime','materiale','evetari'].map(async name=>{
         const f=await publicApi('/contents/data/'+name+'.json?ref='+head);
         if(!f?.sha)throw Error('Mungon koleksioni '+name);
@@ -47,6 +48,10 @@
       }));
       aux=Object.fromEntries(sources);
       if(state.secret)window.VKSplit.restore(db,aux,clone(state.secret));
+      for(const row of db.materials||[]){
+        const sha=state.originals[row.id];
+        if(/^[a-f0-9]{40}$/.test(sha||''))row.pdf='privatepdf:'+sha;
+      }
       forumSha=forum.sha;
       saved=JSON.stringify(forum.value.threads);
       if(local && forum.value.threads.length && JSON.stringify(db.forum)!==saved)
@@ -79,7 +84,7 @@
       if(secret.rows)delete secret.rows.forum; // forumi.json ka kontrollin e vet të versionit.
       if(single){
         const populated=v=>v&&typeof v==='object'?Object.values(v).some(populated):v!=null;
-        if(paths.length||populated(secret)||source._vault||source.forum?.length)
+        if(paths.length||populated(secret)||source._vault||source.forum?.length||source.materials?.some(m=>/^(?:idb:|data:application\/pdf|privatepdf:)/.test(m.pdf||'')))
           throw Error('Ky ndryshim kërkon arkivin privat. Publikimi u ndal për të mbrojtur materialet e fshehura.');
         return ()=>{};
       }
@@ -117,6 +122,30 @@
         }
         remove(path);
       }
+      // PDF-të e mëdha ruhen si blob-e individuale në depon private,
+      // jo brenda një JSON-i të përbashkët që do të kalonte kufirin e GitHub.
+      const originals={};
+      for(const row of source.materials||[]){
+        if(!row.id||row.private||row.draft)continue;
+        const value=row.pdf||'';
+        let sha=state.originals?.[row.id];
+        if(value.startsWith('idb:')||value.startsWith('data:application/pdf;')){
+          say('Po arkivohet origjinali: '+(row.title||row.id));
+          const url=value.startsWith('idb:')?await readLocal(value.slice(4)):value;
+          if(!/^data:application\/pdf;base64,JVBERi0/.test(url))throw Error('PDF origjinal i pavlefshëm.');
+          const result=await request('/git/blobs',{content:url.slice(url.indexOf(',')+1),encoding:'base64'});
+          sha=result.sha;
+          if(!/^[a-f0-9]{40}$/.test(sha))throw Error('Origjinali nuk u verifikua.');
+          changes.push(entry('skedare/'+sha,sha));
+        }else if(value.startsWith('privatepdf:')&&value!=='privatepdf:'+sha){
+          throw Error('Referenca e PDF-së private nuk njihet.');
+        }
+        if(sha&&(/^(?:privatepdf:|idb:|data:application\/pdf;)/.test(value)||!value)){
+          originals[row.id]=sha;
+          const hiddenRow=secret.rows.materials?.find(x=>x.id===row.id);
+          if(hiddenRow)hiddenRow.pdf='privatepdf:'+sha;
+        }
+      }
       const embed=async obj=>{
         for(const [key,item] of Object.entries(obj)){
           if(typeof item==='string'&&item.startsWith('idb:'))obj[key]=await readLocal(item.slice(4));
@@ -124,7 +153,7 @@
         }
       };
       await embed(secret);
-      const pack={files,secret};
+      const pack={files,secret,originals};
       const content=JSON.stringify(pack,(key,v)=>{
         if(/^(?:adminHash|recoveryHash|password|token|accessToken|apiKey|privateKey|__proto__|constructor|prototype)$/i.test(key))return;
         if(typeof v==='string'&&v.startsWith('idb:'))throw Error('Ngarko skedarin e fshehur nga skedari origjinal përpara sinkronizimit.');
@@ -148,7 +177,14 @@
       await add('data/pamje-lokale.js','window.vkLocalData = '+JSON.stringify(clean)+';\n','utf-8');
       return ()=>{state=pack;source._vault=db._vault;};
     }
-    return {load,saveForum,stage,knownScan:(id,path)=>previous.get(id)===path};
+    async function original(ref){
+      const sha=ref.replace(/^privatepdf:/,'');
+      if(single||!(await canWrite())||!Object.values(state.originals||{}).includes(sha))throw Error('PDF-ja private nuk është e disponueshme.');
+      const data=await request('/git/blobs/'+sha);
+      const raw=atob(data.content.replace(/\s/g,''));
+      return new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))],{type:'application/pdf'});
+    }
+    return {load,saveForum,stage,original,knownScan:(id,path)=>previous.get(id)===path};
   }
   window.VKDepot={create};
 })();

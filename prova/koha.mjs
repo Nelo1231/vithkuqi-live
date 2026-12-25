@@ -29,6 +29,7 @@ for (const row of db.events || rows) {
   const source = texts.get(row.source);
   if (source === undefined) fail('burimi nuk ekziston: ' + row.source);
   else if (!source.includes(flat(row.quote))) fail('citimi nuk gjendet te ' + row.source);
+  if (row.more && !texts.has(row.more)) fail('burimi i dytë nuk ekziston: ' + row.more);
   // Viti i ngjarjes duhet të dalë te vetë burimi, jo vetëm te titulli ynë.
   if (source && row.year > 0 && !source.includes(String(row.year))) fail(`viti ${row.year} nuk përmendet te burimi`);
   if (row.year > 0 && !row.period.includes(String(row.year))) fail('viti dhe data e shfaqur nuk përputhen');

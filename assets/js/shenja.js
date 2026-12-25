@@ -4,12 +4,13 @@
   'use strict';
   if (window.VKMark) return;
   const PHOTO = /\.(webp|jpe?g|png|avif)(?:[?#]|$)/i;
-  const style = document.createElement('style');
-  style.textContent = `img{-webkit-touch-callout:none;-webkit-user-drag:none}
+  const css = `img{-webkit-touch-callout:none;-webkit-user-drag:none}
 .vk-dl{position:fixed;z-index:2147483000;display:flex;gap:6px;align-items:center;padding:9px 14px;border:0;border-radius:999px;
 background:#0d1f22f2;color:#fff;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 8px 28px #0007;cursor:pointer}
 .vk-dl:focus-visible{outline:2px solid #c9f27a;outline-offset:2px}`;
-  document.head.append(style);
+  // fiset.html nuk lejon stile brenda faqes (style-src 'self'); fleta e krijuar nga kodi lejohet kudo.
+  try { const sheet = new CSSStyleSheet(); sheet.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]; }
+  catch { const style = document.createElement('style'); style.textContent = css; document.head.append(style); }
 
   // E njëjta shenjë si _burime/markim.py: maja malesh, rrethi dhe "Vithkuqi", gjerësi 1300×300.
   function stamp(ctx, x, y, width) {

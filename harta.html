@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Atlasi i Vithkuqit">
 <meta name="twitter:description" content="Harta interaktive e Vithkuqit, lagjet, monumentet, rrugët dhe natyra.">
 <meta name="twitter:image" content="https://vithkuqi.com/assets/img/share.jpg">
-<link rel="stylesheet" href="assets/css/harta.bundle.css?v=k-44c5b91db126">
+<link rel="stylesheet" href="assets/css/harta.bundle.css?v=k-0698409f327b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/icon-192.png">
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
@@ -53,7 +53,7 @@
         <button id="orbit3D" title="Tërhiq me Shift ose me butonin e mesit. Në telefon rrotullo dy gishta ose rrëshqiti lart e poshtë." aria-pressed="false">⟳ Rrotullo</button>
         <span id="height3D"></span>
       </div>
-      <label id="pitchBox">Këndi <input id="pitch3D" type="range" min="0" max="76" step="1" value="51" aria-label="Këndi i kamerës"><output id="pitchAngle" for="pitch3D">51°</output></label>
+      <label id="pitchBox">Këndi <input id="pitch3D" type="range" min="0" max="76" step="1" value="51" aria-label="Këndi i kamerës"><span id="pitchAngle">51°</span></label>
       <div role="status" id="satStatus" hidden></div>
     </div>
     <div class="switch" id="layers"><button data-layer="terrain">Reliev</button><button data-layer="sat">Satelit</button><button data-layer="3d">Reliev 3D</button><button data-layer="sat3d">Satelit 3D</button></div>
@@ -87,7 +87,7 @@
         <small id="tripNote"></small>
       </div>
       <div data-view="light" hidden>
-        <label>Ora <input id="sunRange" type="range" min="0" max="23" step="1" value="14"><output id="sunLabel" for="sunRange">14:00</output></label>
+        <label>Ora <input id="sunRange" type="range" min="0" max="23" step="1" value="14"><span id="sunLabel">14:00</span></label>
         <button id="liveLight" aria-pressed="true">Drita dhe moti aktual</button>
         <p id="terrainWeather" role="status"></p>
         <div id="seasons"><button>Pranverë</button><button>Verë</button><button>Vjeshtë</button><button>Dimër</button></div>
@@ -100,12 +100,12 @@
     <div id="notice" role="status" hidden></div>
   </section>
 </main>
-<dialog id="quarter"></dialog>
-<dialog id="place3D"></dialog>
-<dialog id="comparison">
+<dialog id="quarter" aria-label="Të dhënat e vendit"></dialog>
+<dialog id="place3D" aria-label="Të dhënat e vendit"></dialog>
+<dialog id="comparison" aria-labelledby="comparisonTitle">
   <button class="q-close" id="closeComparison" aria-label="Mbyll">×</button>
   <small>Vithkuqi në fotografi</small>
-  <h2>Dikur dhe sot</h2>
+  <h2 id="comparisonTitle">Dikur dhe sot</h2>
   <div id="photoPairs"></div>
   <div id="pairImages">
     <img id="nowView" alt="Pamja e re"><img id="thenView" alt="Pamja e vjetër">
@@ -125,9 +125,9 @@
 <script defer src="assets/js/data.js"></script>
 <script defer src="data/redaksia/lagjet.js"></script>
 <script defer src="data/redaksia/figurat.js"></script>
-<script defer src="assets/js/redaksia.js?v=k-6be6ffaec209"></script>
+<script defer src="assets/js/redaksia.js?v=k-b64f28389276"></script>
 <script defer src="data/redaksia/krojet.js"></script>
 <script defer src="data/redaksia/toponimet.js"></script>
-<script defer src="assets/js/harta-fund.bundle.js?v=k-d259b8d18302"></script>
+<script defer src="assets/js/harta-fund.bundle.js?v=k-058c14e6c406"></script>
 </body>
 </html>

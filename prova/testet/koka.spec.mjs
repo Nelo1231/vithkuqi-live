@@ -1,4 +1,5 @@
 // Koka e çdo adrese (prova/koka.mjs) dhe rregullat që nuk duken nga lista: kërkimi, domenet, përmasat, titujt në shfletues.
+import {readFile} from 'node:fs/promises';
 import {test, expect, ready} from './ndihme.mjs';
 import {audit, head, MOVES, moves} from '../koka.mjs';
 
@@ -27,6 +28,18 @@ test.describe('Kokat', () => {
   test('postimet me të njëjtin titull dallohen nga data', async ({request}) => {
     const xml = await (await request.get('/sitemap.xml')).text(), [path] = /\/postime\/lagjja-saraq-\d{4}-\d\d-\d\d/.exec(xml), h = await read(request, path);
     expect(h['og:title']).toEqual(['Lagjja Saraq']); expect(h.title[0]).toMatch(/^Lagjja Saraq · \d{1,2} [a-zë]+ \d{4} · Vithkuqi___$/); expect(h.description[0].length).toBeGreaterThanOrEqual(60);
+  });
+  // Një poster i shtuar nga paneli: pa "tekst", me tekstin e nxjerrë nga PDF-ja te materialData.rawText.
+  test('posteri i ri nga paneli përshkruhet me tekstin e vet', async () => {
+    const root = new URL('../../', import.meta.url), source = await readFile(new URL('assets/js/data.js', root), 'utf8'), at = source.indexOf('{', source.indexOf('window.')), db = JSON.parse(source.slice(at, source.lastIndexOf('}') + 1));
+    const words = 'Teksti i nxjerrë nga dokumenti i provës tregon vetëm atë që shkruhet\nnë faqen e parë, pa asnjë shtesë.';
+    db.materials.unshift({id:'m-prove', kind:'Poster', title:'Poster i ri prove', about:'Poster · shqip', cover:'materiale/kopertina/poster-shen-minai.webp', materialData:{faqet:[], rawText:[{h:'Faqja 1', p:['TITULL', words]}]}});
+    const ASSETS = {fetch:async request => { const path = new URL(request.url).pathname; if (path === '/assets/js/data.js') return new Response('window.VK_DATA=' + JSON.stringify(db)); try { return new Response(await readFile(new URL('.' + (path === '/' ? '/index.html' : path), root))); } catch { return new Response(null, {status:404}); } }};
+    const {page} = await import('../../cloudflare/faqe.mjs'), open = path => page(new Request('https://vithkuqi.com' + path, {headers:{Accept:'text/html'}}), {ASSETS}, {waitUntil() {}}, path);
+    const h = head(await (await open('/dokumente/poster-i-ri-prove')).text());
+    expect(h.title).toEqual(['Poster i ri prove · Poster · Vithkuqi___']); expect(h.description).toEqual([words.replace('\n', ' ') + ' · Poster, shqip']);
+    // Edhe pa mbrojtjen e worker.mjs, "//Harta" nuk çon kurrë te një faqe tjetër.
+    for (const path of ['//Harta', '//Figurat/', '//EVIL/figurat']) expect((await open(path).catch(() => null))?.headers.get('location') || '/', path).toMatch(/^\/(?![/\\])/);
   });
   test('http dhe www çojnë te https://vithkuqi.com me një hap', async () => {
     const worker = (await import('../../cloudflare/worker.mjs')).default, env = {PRIMARY_DOMAIN_READY:'true', ASSETS:{fetch:async () => new Response(null, {status:404})}};

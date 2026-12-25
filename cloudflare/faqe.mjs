@@ -83,6 +83,12 @@ const object = text => JSON.parse(text.slice(text.indexOf('{', text.indexOf('win
 const database = (env, url) => data(env, url, '/assets/js/data.js', text => { const db = object(text); globalThis.VKEditorial?.merge(db); return db; });
 // Tekstet shqip të posterave dhe fletëpalosjeve: te data.js ato kanë vetëm formatin dhe autorin.
 const sheets = (env, url) => data(env, url, '/data/materiale.json', text => new Map(JSON.parse(text).map(m => [m.id, (m.tekst?.sq || []).flatMap(part => part.p || [])])));
+// Paragrafi i parë në prozë i një posteri ose fletëpalosjeje: himnet kapërcehen. Dokumentet e reja nga paneli e kanë tekstin te materialData.
+async function sheetText(row, env, url) {
+  if (row?.tekst) return (await sheets(env, url)).get(row.tekst)?.find(part => part.length >= 60 && !/\n.*\n/.test(part)) || '';
+  const raw = (row?.materialData?.rawText || []).flatMap(part => part.p || []).map(part => String(part).replace(/\s+/g, ' '));
+  return raw.find(part => part.length >= 60) || raw.join(' ');
+}
 const atlas = (env, url) => data(env, url, '/assets/atlas/vendet.js', object);
 
 const open = (db, section) => !['Fshehur','Së shpejti'].includes(section === 'muzeu' ? db.settings.museumStatus : section === 'forumi' ? db.settings.forumStatus || 'Fshehur' : db.settings['section_' + section]);
@@ -165,8 +171,7 @@ async function describe(route, request, env, ctx) {
     const row = found.row, path = '/' + A.ITEMS[route.kind] + '/' + found.slug;
     if (found.slug !== route.slug || route.old) return {redirect:path + (route.photo ? '?foto=' + route.photo : '')};
     const photo = Number(url.searchParams.get('foto')) || 0, parent = A.PARENT[route.kind];
-    // Fletëpalosjet e shenjtorëve nisin me himne: për to merret fjalia e parë në prozë.
-    const sheet = route.kind === 'materials' && row.tekst ? (await sheets(env, url)).get(row.tekst)?.find(part => part.length >= 60 && !/\n.*\n/.test(part)) : '';
+    const sheet = route.kind === 'materials' ? await sheetText(row, env, url) : '';
     const text = row.short || row.excerpt || row.summary || (sheet && clean(sheet, 150) + ' · ' + String(row.about || row.kind).split(' · ').slice(0, 2).join(', ')) || (route.kind === 'materials' && row.pdf && row.description) || row.about || row.description || row.body || row.bio || (route.kind === 'post' ? '' : row.caption);
     const title = clean(row.title || row.name, 110), description = summary(text || (route.kind === 'post' ? '' : [row.role || row.author || row.kind, row.year].filter(Boolean).join(' · ')), title, row.credit, route.kind === 'post' && spoken(row.date), 'Nga arkivi digjital i Vithkuqit');
     // Shumë kronika kanë të njëjtin titull: titulli i dritares merr datën, dhe numrin kur edhe data është e njëjtë. Titulli i ndarjes mbetet ai i zërit.
@@ -192,7 +197,7 @@ async function describe(route, request, env, ctx) {
     }
     const quarter = db.quarters?.[point.alias || point.name] || db.quarters?.[point.name];
     const material = (db.materials || []).find(m => point.slug && visible(m) && ['poster-', 'broshure-'].some(prefix => m.id === prefix + point.slug));
-    const history = (route.cat === 'Shtigje' ? point.notes : point.history) || quarter?.history || (material?.tekst && (await sheets(env, url)).get(material.tekst)?.find(part => part.length >= 60)) || '';
+    const history = (route.cat === 'Shtigje' ? point.notes : point.history) || quarter?.history || await sheetText(material, env, url);
     const label = route.cat === 'Shtigje' && point.kind !== 'trail' ? 'Rrugë' : LABEL[route.cat] || 'Vend';
     const kind = new RegExp('(?:^| )(?:' + label + '|Kisha|Manastiri|Kroi|Burimi|Ura|Hidrocentrali|Lagjja) ', 'i').test(point.name + ' ') ? '' : ', ' + label.toLowerCase();
     const description = summary(history, point.name + kind, 'Vendndodhja në hartën interaktive të Vithkuqit'), cover = image([point.photos?.[0]?.src, quarter?.photos?.[0]?.src, material?.cover], url);
@@ -319,7 +324,7 @@ export async function page(request, env, ctx, path) {
 }
 // Shkronja të mëdha, theksa ose hapësira (/Figurat, /lagjet/Rëmenj): një ridrejtim i vetëm te adresa e pastër.
 async function tidied(request, env, ctx, path) {
-  const tidy = path.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s_]+/g, '-').replace(/(.)\/+$/, '$1');
+  const tidy = path.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s_]+/g, '-').replace(/\/{2,}/g, '/').replace(/(.)\/$/, '$1');
   if (tidy === path || path.includes('.') || !A.parse(tidy)) return null;
   const next = await page(request, env, ctx, tidy);
   return next?.status === 200 ? move(tidy + new URL(request.url).search) : next;
