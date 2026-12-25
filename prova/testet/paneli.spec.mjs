@@ -109,6 +109,27 @@ test.describe('Formularët e panelit', () => {
     expect(hub.data().articles.some(a => a.title === 'Artikull prove ' + me.pin)).toBe(true); expect(page.vkErrors).toEqual([]);
   });
 
+  test('pozicioni dhe zmadhimi i kopertinës ruhen, botohen dhe duken njësoj që në vizatimin e parë', async ({page, browser}, info) => {
+    test.setTimeout(90000);
+    const me = identity(), hub = await fakeGitHub(page, me); await signIn(page, me); await manual(page); await tab(page, 'covers');
+    const stage = form(page).locator('.adm-cover-stage'), range = axis => form(page).locator(`[data-cover-axis="${axis}"]`); await expect(stage.locator('img')).toHaveAttribute('src', /ballina-dimer\.webp$/);
+    await range('zoom').fill('140'); await stage.scrollIntoViewIfNeeded(); const box = await stage.boundingBox(), old = Number(await range('x').inputValue());
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down(); await page.mouse.move(box.x + box.width / 2 - 40, box.y + box.height / 2, {steps:5}); await page.mouse.up();
+    expect(Number(await range('x').inputValue())).toBeGreaterThan(old); await stage.press('ArrowDown'); await expect(form(page).locator('[name="focus"]')).toHaveValue('Personalizuar');
+    const [x, y] = [Number(await range('x').inputValue()), Number(await range('y').inputValue())];
+    await store(page); await toast(page, 'U ruajt ✓'); await publishNow(page); await expect.poll(() => hub.live.published, {timeout:15000}).toBe(1);
+    expect(hub.data().covers).toEqual([expect.objectContaining({image:'assets/img/ballina-dimer.webp', focus:'Personalizuar', focusX:x, focusY:y, focusZoom:140})]);
+    // Vizitori: herën e dytë kreu nis me prerjen e zgjedhur, pa kërcim kur mbërrijnë skriptet.
+    const visitor = await browser.newPage({baseURL:new URL(page.url()).origin, viewport:page.viewportSize()}); await visitor.route(/\/assets\/js\/data\.js(?:\?|$)/, r => r.fulfill({contentType:'text/javascript; charset=utf-8', body:hub.live.text('assets/js/data.js')}));
+    const look = () => visitor.evaluate(() => { const s = getComputedStyle(document.getElementById('heroImg')); return [s.backgroundImage.split('/').pop(), s.backgroundPosition, ...s.backgroundSize.split(' ').map(v => Math.round(parseFloat(v)))]; });
+    await visitor.goto('/'); await ready(visitor); await expect.poll(async () => (await look())[1]).toBe(`${x}% ${y}%`);
+    const last = await look(), shown = await visitor.evaluate(() => { const b = document.getElementById('heroImg'); return Math.max(b.clientWidth, b.clientHeight * 1672 / 941) * 1.4; }); expect(Math.abs(last[2] - shown)).toBeLessThan(3);
+    let go; await visitor.route(/faqja-baze\.bundle\.js/, async r => { await new Promise(done => { go = done; }); await r.continue(); });
+    await visitor.goto('/', {waitUntil:'commit'}); await expect.poll(async () => (await look().catch(() => []))[1]).toBe(`${x}% ${y}%`); const first = await look(); go();
+    expect(first.slice(0, 2)).toEqual(last.slice(0, 2)); expect(Math.abs(first[2] - last[2])).toBeLessThan(last[2] * .02);
+    await visitor.close();
+  });
+
   test('gabimi del pranë fushës, fokusi shkon te i pari dhe teksti mbetet', async ({page}) => {
     const me = identity(), hub = await fakeGitHub(page, me); await signIn(page, me); await manual(page);
     await tab(page, 'news'); await admin(page).locator('[data-new]').click();

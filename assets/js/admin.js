@@ -30,7 +30,7 @@ const SCHEMA = {
   covers:{label:'Kopertina e ballinës',icon:'▧',title:'title',fields:[
     ['title','Përshkrimi i fotografisë','text'],['image','Foto e kopertinës · JPG, PNG ose WebP','image',1],
     ['iconFit','Shfaq ikonën të plotë, pa prerje','check'],
-    ['focus','Pozicioni i subjektit','select',0,['Qendër','Majtas','Djathtas','Lart','Poshtë']],
+    ['focus','Pozicioni i subjektit','select',0,['Automatike','Qendër','Majtas','Djathtas','Lart','Poshtë','Personalizuar']],
     ['theme','Festa','select',0,['Automatike','Pa festë','Krishtlindje','Viti i Ri','Theofania','Festë e fshatit']]
   ]},
   museumRooms:{label:'Dhomat e muzeut',icon:'⌂',title:'name',fields:[
@@ -186,7 +186,24 @@ body:not(.is-admin) #adminEntry{display:none!important}
 .adm-cover span{overflow-wrap:anywhere}
 .adm-cover .cover-acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 .adm-cover button:disabled{opacity:.35;cursor:default}
-.adm-form[data-covers] .adm-img img{width:100%;aspect-ratio:2.3;height:auto;object-fit:cover}
+.adm-form[data-covers] .adm-cover-stage{position:relative;flex:0 0 auto;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:17px;background:var(--bg3);border:1px solid var(--line2);cursor:grab;touch-action:none;user-select:none;margin-inline:auto}
+.adm-form[data-covers] .adm-cover-stage[data-view=phone]{width:min(100%,235px);aspect-ratio:10/19}
+.adm-form[data-covers] .adm-cover-stage[data-drag=true]{cursor:grabbing}
+.adm-form[data-covers] .adm-cover-stage[data-full=true]{cursor:default;touch-action:pan-y}
+.adm-form[data-covers] .adm-cover-stage img{display:block;position:absolute;max-width:none;max-height:none;width:100%;height:100%;border-radius:0;pointer-events:none;object-fit:cover}
+.adm-form[data-covers] .adm-cover-stage img[hidden]{display:none!important}
+.adm-cover-stage[data-empty=true]::after{content:'Ngarko një fotografi';position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.adm-cover-adjust{display:grid;gap:12px;padding:16px;border:1px solid var(--line2);border-radius:18px;background:var(--card);min-width:0}
+.adm-cover-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.adm-cover-views,.adm-cover-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.adm-cover-views button{padding:9px 12px;border:1px solid var(--line2);border-radius:14px;font-weight:700;min-height:42px}
+.adm-cover-views button[aria-pressed=true]{background:color-mix(in srgb,var(--ember) 16%,var(--bg3));border-color:var(--ember);color:var(--text)}
+.adm-cover-ranges{display:grid;gap:10px}
+.adm-form[data-covers] .adm-cover-ranges label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.adm-cover-ranges output{font-variant-numeric:tabular-nums;color:var(--ember)}
+.adm-form[data-covers] .adm-cover-ranges input{grid-column:1/-1;width:100%;min-width:0;min-height:32px;padding:0;accent-color:var(--ember);cursor:ew-resize}
+.adm-cover-adjust [data-cover-status]{font-weight:700;color:var(--text)}
+.adm-cover-adjust button:disabled,.adm-cover-adjust input:disabled{opacity:.55;cursor:default}
 .adm-form[data-covers] label,.adm-form[data-covers] select{min-width:0;max-width:100%}
 @media(max-width:660px){
   .adm-cover{grid-template-columns:82px minmax(0,1fr)}
@@ -784,13 +801,13 @@ function galleryError(item, rows) {
   return '';
 }
 
-const coverGuide = '<p class="fine">Ballina ka një fotografi të vetme. Ngarko foton dhe ruaje për ta zëvendësuar. Për ikona fetare mund të zgjedhësh pamjen e plotë.</p>';
+const coverGuide = '<p class="fine">Ballina ka një fotografi të vetme. Mund ta lëvizësh dhe zmadhosh te parapamja, pa ndryshuar origjinalin; për ikonat fetare zgjidh pamjen e plotë.</p>';
 function list(col) {
   const s = SCHEMA[col], items = V.DB[col] || [];
   if(col==='covers'){
     const current=items.find(c=>!c.private&&!c.draft&&c.image);
     const legacy=V.DB.settings.heroImage;
-    return edit(col,current?.id,current?null:{image:legacy&&legacy!=='assets/img/ballina.webp'?legacy:'assets/img/ballina-dimer.webp'});
+    return edit(col,current?.id,current?null:{image:legacy&&legacy!=='assets/img/ballina.webp'?legacy:window.VKCoverPosition.FALLBACK,focus:'Automatike'});
   }
   const main = $('#admMain');
   main.innerHTML = `<div class="adm-bar"><h2>${s.icon} ${s.label}</h2><div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -995,6 +1012,10 @@ function collect(f, fields, base) {
     else if (t === 'html') { if (k in htmls) { out[k] = htmls[k]; if (htmls[k] === '' || htmls[k]) out.file = ''; } }
     else if (el) out[k] = el.value.trim();
   });
+  if(f.hasAttribute('data-covers')&&f._coverPosition){
+    delete out.focusX;delete out.focusY;delete out.focusZoom;
+    Object.assign(out,f._coverPosition);
+  }
   return out;
 }
 
@@ -1055,16 +1076,7 @@ function wire(f, onChange, base = {}) {
     if(cover){
       txt.hidden=true;
       file.accept='image/jpeg,image/png,image/webp';
-      const position=()=>{
-        const preview=$('img',box);
-        const full=f.elements.iconFit.checked;
-        f.elements.focus.disabled=full;
-        if(!preview)return;
-        preview.style.objectFit=full?'contain':'cover';
-        preview.style.objectPosition=full?'center':({Majtas:'left',Djathtas:'right',Lart:'top','Poshtë':'bottom'})[f.elements.focus.value]||'center';
-      };
-      f.elements.iconFit.onchange=f.elements.focus.onchange=position;
-      position();
+      const editor=window.VKCoverPosition.mount(f,box,base,onChange);
       file.onchange=async()=>{
         const upload=file.files[0]; if(!upload)return;
         file.value='';
@@ -1076,11 +1088,11 @@ function wire(f, onChange, base = {}) {
           const src=await resize(upload,2200,true);
           if(!f.isConnected)return;
           if(!/^data:image\/(jpeg|png|webp);base64,/.test(src))throw new Error();
-          blobs[k]=src; txt.value='';setPrev(src);position();onChange();
+          blobs[k]=src; txt.value='';setPrev(src);editor.refresh();onChange();
         }catch{say(box,'Skedari nuk u lexua. Provo një skedar tjetër.');}
         finally{file.disabled=clear.disabled=false;}
       };
-      $('[data-clear]',box).onclick=()=>{delete blobs[k];txt.value='';setPrev('');onChange();};
+      $('[data-clear]',box).onclick=()=>{delete blobs[k];txt.value='';setPrev('');editor.refresh();onChange();};
       return;
     }
     const museum = !!f.elements.gallerySlot;

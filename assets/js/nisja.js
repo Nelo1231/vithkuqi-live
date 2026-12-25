@@ -16,12 +16,14 @@
   window.VKHeroWidth=()=>Math.max(innerWidth,innerHeight*.9*1.4)*Math.min(devicePixelRatio||1,root.dataset.compact?1.15:2);
   if(!params.has('faqja')&&!params.has('lloji')&&!['#muzeu','#fjalori','#diaspora'].includes(location.hash)&&document.querySelector('meta[name=vk-public]')){
     root.dataset.front='1';
-    let effects=true,cover='';
-    try{effects=localStorage.getItem('vkWeather')!=='off';cover=localStorage.getItem('vk_ballina')||''}catch{}
-    const width=window.VKHeroWidth(),copy=[960,1200,1672].find(n=>n>=width)||1672;
+    let effects=true,cover='',cut=[];
+    try{effects=localStorage.getItem('vkWeather')!=='off';cover=localStorage.getItem('vk_ballina')||'';cut=(localStorage.getItem('vk_ballina_prerja')||'').split(' ').map(Number)}catch{}
+    // Prerja e zgjedhur te paneli: x%, y%, zmadhimi dhe raporti i fotos.
+    if(cut.length!==4||!cut.every(Number.isFinite)||!(cut[2]>=100&&cut[3]>0))cut=null;
+    const width=window.VKHeroWidth()*(cut?cut[2]/100:1),copy=[960,1200,1672].find(n=>n>=width)||1672;
     const photo=/^(?:assets|media|materiale)\/[\w./-]+$/.test(cover)?cover:'assets/foto/ballina-dimer-a8c0-'+copy+'.webp';
     const style=document.createElement('style');
-    style.textContent='html[data-front] #kreu #hero:not([data-fit=icon]) #heroImg{background-image:url("'+photo+'")}';
+    style.textContent='html[data-front] #kreu #hero:not([data-fit=icon]) #heroImg{background-image:url("'+photo+'")'+(cut?';background-position:'+cut[0]+'% '+cut[1]+'%':'')+(cover?';inset:0':'')+'}';
     document.head.append(style);
     if(!saved){
       const hint=document.createElement('link');
@@ -36,8 +38,16 @@
     // Kreu vizatohet sapo mbërrin HTML-ja, me dritën e orës, pa pritur skriptet.
     const early=new MutationObserver(()=>{
       document.body?.classList.add('front');
-      const hero=document.getElementById('hero');
-      if(hero){hero.dataset.phase=effects?window.VKSun().phase:'day';early.disconnect()}
+      const hero=document.getElementById('hero'),view=document.getElementById('heroImg');
+      if(!hero)return;
+      hero.dataset.phase=effects?window.VKSun().phase:'day';
+      if(cut?.[2]>100){
+        if(!view)return;
+        // Matet para çdo vizatimi, deri sa ta marrë përsipër pamja.js.
+        window.VKCut=new ResizeObserver(()=>{const W=Math.max(view.clientWidth,view.clientHeight*cut[3])*cut[2]/100;view.style.backgroundSize=W+'px '+W/cut[3]+'px'});
+        window.VKCut.observe(view);
+      }
+      early.disconnect();
     });
     early.observe(root,{childList:true,subtree:true});
   }else root.dataset.faqe='1';

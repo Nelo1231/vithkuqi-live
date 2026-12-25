@@ -3,7 +3,7 @@
 importScripts('assets/js/adresat.js');
 const base=new URL(self.registration.scope);
 const prefix='vithkuq-'+base.pathname+'-shell-';
-const cacheName=prefix+'k-2b74e84d5059';
+const cacheName=prefix+'k-998f63f75c9f';
 const pages=['index.html','harta.html','fiset.html'];
 const PLACES=/^(?:harta$|(?:lagjet|kishat|manastiret|krojet|urat|toponimet|objektet|hidrocentralet|fshatrat|perrenjte|lumenjte|liqenet|rezervuaret)(?:\/|$))/;
 const SECTIONS=/^(?:arkivi|foto|video|libra|artikuj|kishat-3d|dokumente|postime|alfabeti|figurat|muzeu|fjalori|diaspora|agoraja|investime|promovim|koha|lajme|muzika|sot)(?:\/|$)/;

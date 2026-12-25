@@ -118,10 +118,10 @@
     layer.width=Math.round(w*d);layer.height=Math.round(h*d);
     const ctx=layer.getContext('2d');if(!ctx)return;
     ctx.scale(d,d);layer.hidden=false;
-    const ratio=Math.max(w/photo.naturalWidth,h/photo.naturalHeight);
-    const W=photo.naturalWidth*ratio,H=photo.naturalHeight*ratio;
     const css=getComputedStyle(bg);
-    const ox=(w-W)*parseFloat(css.backgroundPositionX)/100,oy=(h-H)*parseFloat(css.backgroundPositionY)/100;
+    const crop=window.VKCoverPosition.geometry(w,h,photo.naturalWidth,photo.naturalHeight,Number(bg.dataset.coverZoom)||100,parseFloat(css.backgroundPositionX),parseFloat(css.backgroundPositionY));
+    if(!crop){layer.hidden=true;return;}
+    const {W,H,ox,oy}=crop;
     if(!scene&&canopy===undefined)canopy=coverMask(photo);
     if(!canopy&&ridge===undefined)ridge=skyline(photo);
     const night=state.phase==='night';

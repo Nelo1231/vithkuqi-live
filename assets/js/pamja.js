@@ -2,7 +2,7 @@
   const get = id => document.getElementById(id);
   const hero=get('hero'),bg=get('heroImg'),badge=get('coverMark');
 
-  const fallback='assets/img/ballina-dimer.webp';
+  const fallback=window.VKCoverPosition.FALLBACK;
   const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Tirane',year:'numeric',month:'2-digit',day:'2-digit'});
   const usable=s=>typeof s==='string'&&/^(?:data:image\/(?:png|webp|jpeg|gif);base64,|(?:assets|media|materiale)\/[^"'()\\]+$|https:\/\/[^"'()\\]+$)/i.test(s);
   function holiday(day){
@@ -12,7 +12,13 @@
     if(d==='01-06')return 'Theofania';
     return ''
   }
-  let day='',serial=0;
+  let day='',serial=0,coverPhoto=null,coverZoom=100;
+  function sizeCover(){
+    if(!coverPhoto||coverZoom===100||hero.dataset.fit==='icon'){bg.style.backgroundSize='';return;}
+    const b=window.VKCoverPosition.geometry(bg.clientWidth,bg.clientHeight,coverPhoto.naturalWidth,coverPhoto.naturalHeight,coverZoom);
+    if(b)bg.style.backgroundSize=b.W+'px '+b.H+'px';
+  }
+  if(bg)new ResizeObserver(sizeCover).observe(bg);
   const previewTheme=new Map([
     ['krishtlindje','Krishtlindje'],['viti-ri','Viti i Ri'],
     ['theofania','Theofania'],['fshati','Festë e fshatit']
@@ -26,7 +32,8 @@
     photo.fetchPriority='high';
     // Në telefon mjafton kopja që mbush lartësinë e ekranit.
     const chosen=item.image||(usable(s.heroImage)&&s.heroImage!=='assets/img/ballina.webp'?s.heroImage:fallback);
-    photo.src=window.VKFoto.best(chosen,window.VKHeroWidth());
+    const wide=window.VKHeroWidth()*(item.iconFit?1:window.VKCoverPosition.resolve(item).zoom/100);
+    photo.src=window.VKFoto.best(chosen,wide);
     let failed=false;
     try{await photo.decode()}catch{
       if(id!==serial)return;
@@ -55,10 +62,16 @@
     }else delete hero.dataset.fit;
     const main=chosen===fallback||failed;
     bg.dataset.custom=String(!main);
-    // Hapja tjetër e nis kreun direkt me kopertinën që ka zgjedhur redaksia.
-    try{if(main||fit||photo.src.length>300)localStorage.removeItem('vk_ballina');else localStorage.setItem('vk_ballina',window.VKFoto.best(chosen,window.VKHeroWidth()))}catch{}
     bg.style.backgroundImage='url("'+photo.src+'")';
-    bg.style.backgroundPosition=fit?'center':({'Majtas':'0% 50%','Djathtas':'100% 50%','Lart':'50% 0%','Poshtë':'50% 100%','Qendër':'50% 50%'})[item.focus]||'';
+    const crop=window.VKCoverPosition.resolve(failed?{}:item,matchMedia('(max-width:650px)').matches,bg.dataset.custom==='true');
+    window.VKCut?.disconnect();
+    coverPhoto=photo;coverZoom=fit?100:crop.zoom;bg.dataset.coverZoom=String(coverZoom);
+    // Hapja tjetër e nis kreun direkt me kopertinën dhe prerjen që ka zgjedhur redaksia (nisja.js).
+    const plain=fit||photo.src.length>300,keep=(key,value)=>{try{value?localStorage.setItem(key,value):localStorage.removeItem(key)}catch{}};
+    keep('vk_ballina',!main&&!plain&&window.VKFoto.best(chosen,wide));
+    keep('vk_ballina_prerja',!plain&&!(main&&crop.automatic)&&[crop.x,crop.y,crop.zoom,(photo.naturalWidth/photo.naturalHeight).toFixed(4)].join(' '));
+    bg.style.backgroundPosition=fit?'center':crop.automatic?'':crop.x+'% '+crop.y+'%';
+    sizeCover();
     bg.setAttribute('role','img');
     bg.setAttribute('aria-label',main?'Panoramë dimërore e Vithkuqit':item.title||'Vithkuqi');
     window.VKLight.cover(photo);
