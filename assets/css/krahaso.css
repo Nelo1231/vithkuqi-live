@@ -25,7 +25,7 @@
 .cmp-side p{color:var(--mute);text-align:left;text-indent:0;margin:0}
 .cmp-controls{display:flex;align-items:center;gap:18px;margin-top:22px;font-variant-numeric:tabular-nums}
 .cmp .cmp-controls button{border:1px solid var(--line);border-radius:50%;background:var(--vk-pane);width:46px;height:46px;padding:0;color:inherit;font-size:22px;cursor:pointer}
-.cmp-controls button:hover{border-color:var(--accent)}
+@media(hover:hover){.cmp-controls button:hover{border-color:var(--accent)}}
 @media(max-width:730px){.cmp{grid-template-columns:minmax(0,1fr)}.cmp-controls{margin-top:12px}}
 @media(prefers-reduced-motion:no-preference){@supports(view-transition-name:root){::view-transition-group(root){animation-duration:.22s}}}
 html[data-compact="1"] .cmp-stage{box-shadow:none}

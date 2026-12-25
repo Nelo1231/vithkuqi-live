@@ -115,7 +115,7 @@ button[aria-pressed=true]{background:#d7ff9520;color:var(--accent)}
 [hidden]{display:none!important}
 @media(max-width:1160px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.filters{grid-template-columns:1fr 1fr}.filters label:nth-child(3),.filters button{grid-column:auto}.filters label:first-child,.filters button{grid-column:1/-1}}
-@media(max-width:550px){header{padding:15px 4%;gap:5px}header a,header span{font-size:12px;padding:7px 10px}#privacy button{width:100%}#privacy .row{width:100%}.filters{margin:14px 0}.row .primary{padding:11px 17px}#tree{padding:20px 10px}#editor label:has(input[type=file]),#editor label.consent{grid-column:1/-1}}
+@media(max-width:550px){header{padding:15px 4%;gap:5px}header a,header span{font-size:12px;padding:7px 10px}header a{display:inline-flex;align-items:center;min-height:44px}#privacy button{width:100%}#privacy .row{width:100%}.filters{margin:14px 0}.row .primary{padding:11px 17px}#tree{padding:20px 10px}#editor label:has(input[type=file]),#editor label.consent{grid-column:1/-1}}
 
 @media(max-width:460px){
  .filters{grid-template-columns:minmax(0,1fr)}

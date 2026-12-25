@@ -86,7 +86,8 @@ html[data-theme=light] body #floatTools button{background-color:#04191e73;color:
 .local-context p{white-space:pre-line}
 .local-context p,.curated p,.word-card p,#biopic p{max-width:74ch;line-height:1.7;margin:12px 0}
 .vk-tie,.sound-settings button{display:inline-flex;align-items:center;padding:11px 17px;border-radius:40px;border:1px solid var(--vk-rim);background:var(--vk-pane);color:var(--text);font:700 14px/1.35 var(--sans);margin:5px 6px 4px 0;text-decoration:none}
-.vk-tie:hover,.sound-settings button[aria-pressed=true]{background:var(--ember);color:var(--bg)}
+.sound-settings button[aria-pressed=true]{background:var(--ember);color:var(--bg)}
+@media(hover:hover){.vk-tie:hover{background:var(--ember);color:var(--bg)}}
 .sound-settings{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 #soundToggle:before{content:'♫';margin-right:.55em}
 .word-studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;padding:clamp(16px,2.6vw,46px)}
@@ -115,7 +116,7 @@ html[data-theme=light] body #floatTools button{background-color:#04191e73;color:
 @keyframes traceOrbit{to{stroke-dashoffset:-42}}
 #menu .menu__links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #menu .menu__links a{font:700 clamp(17px,1.6vw,27px)/1.24 var(--sans);letter-spacing:-.035em;display:flex;align-items:center;gap:11px;padding:14px 16px;background:var(--vk-pane);border:1px solid var(--vk-rim);border-radius:19px;text-wrap:balance}
-#menu .menu__links a small{flex:0 0 20px;font-size:11px;color:var(--tint)}
+#menu .menu__links a small{display:none}
 #menu .menu__inner{overflow:visible;max-height:none}
 #menu{overflow:auto;padding-top:94px;align-items:flex-start;padding-bottom:calc(34px + env(safe-area-inset-bottom))}
 #top .weather #weatherDetails{max-width:calc(100vw - 24px)}
@@ -132,7 +133,7 @@ body:has(#hero) :is(a,button,input,select,textarea):focus-visible{outline:2px so
 #admin .adm-form audio{max-width:100%}
 @media(prefers-reduced-motion:no-preference){
  :is(.room,.museum-card,.exhibits button,.citylist button,.vk-tie,.virtualKeys button,.adm-side button){transition:transform .35s var(--vk-curve),border-color .25s,background-color .25s}
- :is(.room,.museum-card,.exhibits button,.citylist button,.vk-tie,.virtualKeys button):hover{transform:translateY(-3px);border-color:#abddd997}
+ @media(hover:hover){:is(.room,.museum-card,.exhibits button,.citylist button,.vk-tie,.virtualKeys button):hover{transform:translateY(-3px);border-color:#abddd997}}
  .virtualKeys button:active{transform:scale(.92)}
 }
 @media(max-width:1040px){.object-grid,.citylist{grid-template-columns:repeat(2,minmax(0,1fr))}.word-studio{gap:15px}.room,.exhibits button{gap:8px;padding:16px}.room strong,.exhibits span{font-size:21px}}
@@ -153,8 +154,9 @@ body:has(#hero) :is(a,button,input,select,textarea):focus-visible{outline:2px so
  .word-card summary{padding:14px;flex-wrap:wrap;gap:8px}.word-card summary span{order:3;flex-basis:100%}
  .word-card summary b{flex:1;min-width:0;overflow-wrap:anywhere}
  #menu{padding:78px 14px 32px}#menu .menu__links{gap:7px}
- #menu .menu__links a{font-size:15px;padding:12px;min-height:53px;letter-spacing:-.02em;overflow-wrap:anywhere;border-radius:15px}
- #menu .menu__links a small{display:none}
+ #menu .menu__links a{font-size:15px;padding:12px;min-height:56px;letter-spacing:-.02em;overflow-wrap:anywhere;border-radius:15px}
+ #menu .menu__links a.coming-link{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
+ #menu .menu__links a.coming-link::after{margin:0}
  .collection-controls label input{min-width:0}
  #top .weather #weatherDetails{right:-84px}
  #vkSnowToday{max-width:94px;white-space:normal;text-align:left;text-wrap:balance}
@@ -167,7 +169,7 @@ body:has(#hero) :is(a,button,input,select,textarea):focus-visible{outline:2px so
 }
 @media(max-width:385px){
  #top .brand .ridge-logo{width:21px}#top .brand__name{font-size:15px}#top #weatherButton{padding:5px 7px}
- #top .top__actions{gap:4px}#top .vk-code{padding-inline:5px;max-width:42px}#vkSnowToday{max-width:60px;font-size:9px}
+ #top .top__actions{gap:4px}#top .vk-code{padding-inline:5px}#vkSnowToday{max-width:60px;font-size:9px}
  #top .weather #weatherDetails{width:min(260px,calc(100vw - 32px));right:-82px}
 }
 @media(orientation:landscape) and (max-height:560px){
@@ -176,10 +178,10 @@ body:has(#hero) :is(a,button,input,select,textarea):focus-visible{outline:2px so
  #top .brand,#top #weatherButton{height:40px}#top .weather #weatherDetails{max-height:calc(100dvh - 70px)}
  #menu{padding:68px max(20px,env(safe-area-inset-left)) 28px}#menu .menu__inner{grid-template-columns:1.1fr 1fr;gap:16px}
  #menu .menu__links{grid-template-columns:1fr;gap:6px}#menu .menu__links a{font-size:17px;padding:10px}
- #floatTools{right:max(12px,env(safe-area-inset-right));bottom:14px;gap:6px}#floatTools button{width:39px;height:39px}
+ #floatTools{right:max(12px,env(safe-area-inset-right));bottom:14px;gap:6px}#floatTools button{width:44px;height:44px}
  #hero{min-height:100svh;height:auto;padding-top:65px;padding-bottom:78px}
  #hero #heroTitle{font-size:clamp(48px,16svh,74px);margin-block:6px 10px}#heroSub{font-size:15px;max-width:470px}
- #hero .hero__cta{margin-top:14px}.story-foot{bottom:max(12px,env(safe-area-inset-bottom))}
+ #hero .hero__cta{margin-top:14px}
  .collection #kreu{padding-top:68px}
 }
 @media(orientation:landscape) and (max-height:355px){
@@ -211,7 +213,6 @@ body #floatTools{transition:opacity .42s ease;transform:none}
 body #floatTools.moving{transition-duration:.19s}
 body #floatTools #searchBtn{color:#f1ffd6}
 @media(prefers-reduced-motion:reduce){body #top,body #floatTools{transition:none}}
-
 
 #top .brand__name{letter-spacing:-.025em}
 #hero #heroTitle{letter-spacing:-.047em}

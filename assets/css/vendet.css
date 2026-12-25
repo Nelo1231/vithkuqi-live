@@ -31,7 +31,7 @@ dialog.vk-places {
 .vk-places input {min-width:0;flex:1;cursor:text;font-weight:400}
 .vk-places select {max-width:45%;padding-inline:8px}
 .vk-places a {display:inline-flex;align-items:center;font-size:14px;color:var(--ember);text-decoration:none}
-.vk-places :is(button,a,summary):hover {background:var(--bg3)}
+@media(hover:hover){.vk-places :is(button,a,summary):hover{background:var(--bg3)}}
 .vk-places small {color:var(--mute);font:600 13px/1.3 var(--sans)}
 .vk-place-list {
   min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
@@ -47,7 +47,7 @@ dialog.vk-places {
 .vk-place-list details[open] {background:var(--card);border-radius:20px}
 .vk-place-list article {padding:0 16px 18px}
 .vk-place-actions {display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
-.vk-place-list article p {white-space:pre-line;margin:12px 0 0;line-height:1.7;text-align:justify;text-indent:1.5em;overflow-wrap:anywhere}
+.vk-place-list article p {white-space:pre-line;margin:12px 0 0;line-height:1.7;text-indent:1.5em;overflow-wrap:anywhere}
 .vk-place-gallery {display:flex;gap:12px;overflow:auto;scroll-snap-type:x proximity}
 .vk-place-gallery figure {margin:16px 0 0;flex:0 0 88%;scroll-snap-align:start}
 .vk-place-gallery figure:only-child {flex-basis:100%}

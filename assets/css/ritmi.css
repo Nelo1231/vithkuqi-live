@@ -9,7 +9,7 @@ html[data-compact] #kreu :is(.destination,.room-art,.sot-card,.vk-kronike-card,.
 }
 html[data-compact] #kreu #hero::before{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 html[data-compact] #kreu #hero #heroImg{transition:none}
-html[data-compact] #top :is(.brand,#burger,#weatherButton,#langBtn){
+html[data-compact] #top :is(.brand,#burger,#weatherButton){
  backdrop-filter:blur(9px) saturate(1.12);-webkit-backdrop-filter:blur(9px) saturate(1.12)
 }
 .sound-settings:has(#installSite[hidden]){display:none}
@@ -41,7 +41,7 @@ body:not(.is-admin).front #kreu #forumi.unavailable{display:none!important}
 
 /* Titujt e jetëshkrimeve dhe rrëfimet historike. */
 .prose .prose__heading{font-family:var(--serif);font-size:1.25em;line-height:1.35;margin:1.65em 0 .7em;text-align:start;text-indent:0;color:var(--text);font-weight:600}
-body :is(.figd__legacy,.place-detail,.map-related-history) p:not(.meta,.fine,.eyebrow),#quarter>p:not(.q-empty){text-align:justify;text-align-last:start;hyphens:auto;overflow-wrap:break-word}
+body :is(.place-detail,.map-related-history) p:not(.meta,.fine,.eyebrow),#quarter>p:not(.q-empty){text-align:justify;text-align-last:start;hyphens:auto;overflow-wrap:break-word}
 
 /* Shkrim praktik me alfabetin e Vithkuqit. */
 #alfabeti .alpha-writer{
@@ -64,3 +64,16 @@ body :is(.figd__legacy,.place-detail,.map-related-history) p:not(.meta,.fine,.ey
 
 /* Vektorët plotësues të alfabetit në shkrimin e lirë. */
 #alphaWriterResult .alpha-writer__extra{display:inline-block;width:.773em;height:1em;vertical-align:-.12em;overflow:visible;flex:none}
+
+/* Prekja: komandat kanë të paktën 44px kudo ku përdoret gishti. Faqja e shkronjave ruan 7 kolonat e alfabetit. */
+@media(max-width:760px),(pointer:coarse){
+ body #top :is(.brand,#weatherButton,.vk-code,#burger){height:44px;min-height:44px}
+ body #top :is(.vk-code,#burger){width:44px;min-width:44px;max-width:none}
+ body #top #weatherButton{min-width:44px;justify-content:center}
+ body #floatTools button{width:46px;height:46px}
+ body :is(.chip,.seg button,.langrow button,.trail a,.archive-links a,#weatherSwitch,#motiEfekt,.koh-today,#rbookTabs button,.alpha-writer__actions .btn,.read-language select,.read__size button,.video-action #watchVillage){min-height:44px}
+ body :is(.vk-post-share,.read__size button,.rbook__psize button){min-width:44px;min-height:44px}
+ body :is(.cinema__bar,.rbook__bar,.rbook__zoombar,.viewer__bar) :is(button,a){min-width:44px;min-height:44px}
+ body :is(.cinema__nav,.rbook__nav,.turning button){width:44px;height:44px}
+ #weatherDetails a{display:inline-flex;align-items:center;min-height:44px}
+}

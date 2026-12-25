@@ -12,7 +12,6 @@
 #menu.vk-leaving .menu__inner{visibility:visible}
 #menu .menu__links a{opacity:1;transform:none;transition:background-color .2s,color .22s,border-color .2s,translate .3s var(--arrive);position:relative}
 #menu{background:radial-gradient(ellipse at 0% 0%,#54b0a225,transparent 60%),radial-gradient(ellipse at 100% 85%,#8a8db120,transparent 65%),var(--bg)}
-#menu .menu__links a small{color:var(--tint);font-variant-numeric:tabular-nums}
 #menu .menu__links a[aria-current=page]{border-color:#89eabe8a;background-color:#a5efbc18}
 #menu .menu__links a:nth-child(2n){--stagger:20ms}
 #menu .menu__links a:nth-child(-n+4){--stagger:55ms}
@@ -39,7 +38,7 @@
  #searchResults>:nth-child(-n+8){animation:vkShift .22s var(--arrive)}
  body.front #hero .hero__content,body.ready.collection .trail{animation:vkRise .62s var(--arrive) backwards}
  body.front #heroSub{animation:vkRise .6s var(--arrive) 70ms backwards}
- body.front #hero .hero__cta,body.front #hero .story-foot{animation:vkRise .62s var(--arrive) 135ms backwards}
+ body.front #hero .hero__cta{animation:vkRise .62s var(--arrive) 135ms backwards}
 
  body.front #heroTitle .ink-tail{animation:vkSignature .64s var(--arrive) .22s backwards}
  #coverMark:not([hidden]){animation:vkTag .45s var(--arrive)}
@@ -54,12 +53,8 @@
  }
  #kreu .vk-kronike-card{animation:none}
  #hero #heroImg{transition:translate .85s var(--flow),filter 1.4s ease}
- #hero .scene-track i{transition:width .56s var(--arrive)}
  @media(hover:hover){
    #menu .menu__links a:hover{border-color:color-mix(in srgb,var(--tint),transparent 52%);translate:0 -2px;background-color:#90f4e510}
-   #hero .story-controls button:hover svg{translate:2px 0}
-   #hero .story-controls #prevScene:hover svg{translate:-2px 0}
-   #hero .story-controls button svg{transition:translate .26s var(--flow)}
  }
 }
 @media(prefers-reduced-motion:reduce){
@@ -69,7 +64,6 @@
 /* Ballina ruan një plan fotografie në sfond dhe tekst në plan të parë. */
 #hero{isolation:isolate;overflow:hidden;min-height:clamp(610px,79svh,910px);height:auto;padding-block:108px 125px}
 #hero #heroImg{filter:saturate(1.04);transform:scale(1.046);mask-image:linear-gradient(black 74%,#000b 85%,transparent 96%)}
-#hero .cover-before{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;pointer-events:none}
 #hero::after{
  background:linear-gradient(90deg,#061313d6 0%,#0d1b197c 35%,#0717170a 74%),
  linear-gradient(0deg,#041410bc,transparent 41%,transparent 73%,#06111550);
@@ -86,13 +80,6 @@
 #hero #heroSub:empty{display:none}
 #hero .hero__cta{margin-top:clamp(22px,2.6vw,38px)}
 #hero .atlas-launch{background:linear-gradient(118deg,#e1ff9f,#c3f573);box-shadow:inset 0 1px 1px #fff9,0 10px 30px #1224133b;color:#0e211d}
-#hero .scene-label{max-width:min(52%,550px);min-width:0;cursor:default}
-#hero .scene-label[href]{cursor:pointer}
-#hero .scene-label:not([href]) svg{display:none}
-#hero .scene-label span{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-#hero .story-controls{font-variant-numeric:tabular-nums}
-#hero .scene-track{height:2px;border-radius:3px}
-#hero .scene-track i{box-shadow:0 0 9px #cbff7555}
 #coverMark{position:absolute;pointer-events:none;width:clamp(55px,6vw,96px);top:0;left:100%;filter:drop-shadow(0 4px 6px #0005)}
 #coverMark svg{width:100%;height:auto;display:block}
 #hero[data-festa="Viti i Ri"] #coverMark{
@@ -109,8 +96,6 @@
  #hero #heroSub{max-width:25em;font-size:clamp(16px,4.3vw,21px)}
  #hero::after{background:linear-gradient(0deg,#061515ef 2%,#0718158a 42%,#081a1420 79%,#07141353),linear-gradient(90deg,#08161147,transparent)}
  #coverMark{top:auto;bottom:100%;left:0;width:56px}
- #hero .scene-label{max-width:48%;padding:8px;gap:5px}
- #hero .scene-label span{-webkit-line-clamp:3}
 }
 @media(orientation:landscape) and (max-height:560px){
  #hero{min-height:100svh;padding-block:69px 76px;align-items:center}
@@ -121,14 +106,10 @@
  #hero #heroSub{font-size:15px;max-width:30em}
  #hero .hero__cta{margin-top:13px}
  #coverMark{left:101%;bottom:12%;top:auto;width:46px}
- #hero .scene-label{max-width:52%}
 }
 
 #menu::before{content:"";position:fixed;inset:0;pointer-events:none;background:url(../img/osum.svg) center 70% / cover;opacity:.1;z-index:-1}
 #menu .menu__links a{background-image:linear-gradient(116deg,#e7ffff09,transparent 59%),var(--vk-pane)}
-#hero .story-controls[hidden]+.scene-label{margin-left:auto}
-#hero .story-foot{align-items:center}
-#hero #sceneNumber{min-width:2ch}
 #hero .cover-name{isolation:isolate}
 #hero #coverMark{z-index:2}
 #hero #coverMark svg{overflow:visible}
@@ -150,10 +131,6 @@
  #hero[data-fit="icon"] .cover-icon{top:72px;height:calc(100% - 144px)}
  #hero[data-fit="icon"] .cover-name{--title-size:min(8.6vw,16svh)}
 }
-@media(max-width:380px){
- #hero .scene-label{font-size:10px}
- #hero .story-controls{gap:6px}
-}
 @media(prefers-reduced-motion:reduce){#hero #heroImg{translate:none!important}}
 
 @supports (transition-behavior:allow-discrete){
@@ -165,9 +142,4 @@
   #top #weatherDetails[hidden]{opacity:0;scale:.91;pointer-events:none}
   @starting-style{#top #weatherDetails:not([hidden]){opacity:0;scale:.91}}
  }
-}
-@media(max-width:520px){
- #hero .scene-label{max-height:72px}
- #hero .story-foot{gap:8px}
- #hero .story-foot .scene-label span{line-height:1.32}
 }

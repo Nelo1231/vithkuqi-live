@@ -50,8 +50,6 @@ test('dritarja e mban fokusin dhe e kthen te butoni që e hapi', async ({page, i
 });
 // Kartat që hapen me prekje duhet të kenë një lidhje ose buton të dukshëm brenda, që t'i arrijë edhe tastiera.
 for (const path of ['/', '/figurat', '/artikuj', '/dokumente', '/arkivi', '/foto', '/video', '/kishat-3d']) test('kartat hapen me tastierë: ' + path, async ({page}) => {
-  // Mangësi e njohur: app.js:631 (figurat) dhe kartat [data-book] te app.js nuk kanë buton. Hiqe këtë rresht kur rregullohet.
-  test.fail(['/', '/figurat', '/artikuj'].includes(path));
   await page.goto(path); await settled(page);
   expect(await page.evaluate(() => {
     const reach = 'a[href],button,input,select,summary,textarea,[tabindex="0"]', seen = el => el.checkVisibility({visibilityProperty:true}), out = {};
