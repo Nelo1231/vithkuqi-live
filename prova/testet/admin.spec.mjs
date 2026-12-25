@@ -6,6 +6,16 @@ const PANEL = /\/assets\/(?:js|css)\/(?:admin|admin-vault|ndarja|depo-admin|zgje
 const requests = page => { const list = []; page.on('request', r => list.push(new URL(r.url()).pathname)); return list; };
 const toast = (page, text) => expect(page.locator('#toasts')).toContainText(text, {timeout:15000});
 
+// Një PDF e vogël e vërtetë, me tekst, e ndërtuar këtu.
+function paper(text, pages = 1) {
+  const parts = [], add = body => { parts.push(body); return parts.length; }, ids = Array.from({length:pages}, (_, i) => 4 + i * 2);
+  add('<</Type/Catalog/Pages 2 0 R>>'); add(`<</Type/Pages/Count ${pages}/Kids[${ids.map(n => n + ' 0 R').join(' ')}]>>`); add('<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>');
+  for (const n of ids) { const draw = `BT /F1 24 Tf 40 300 Td (${text}) Tj ET`; add(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 420 595]/Resources<</Font<</F1 3 0 R>>>>/Contents ${n + 1} 0 R>>`); add(`<</Length ${draw.length}>>stream\n${draw}\nendstream`); }
+  let out = '%PDF-1.4\n'; const at = parts.map((body, i) => { const here = out.length; out += `${i + 1} 0 obj${body}endobj\n`; return here; }), start = out.length;
+  out += `xref\n0 ${parts.length + 1}\n0000000000 65535 f \n${at.map(n => String(n).padStart(10, '0') + ' 00000 n \n').join('')}trailer<</Size ${parts.length + 1}/Root 1 0 R>>\nstartxref\n${start}\n%%EOF`;
+  return {name:'prove.pdf', mimeType:'application/pdf', buffer:Buffer.from(out, 'latin1')};
+}
+
 test.describe('Vizitori', () => {
   test('nuk shkarkon asnjë skedar të panelit', async ({page}) => {
     const files = requests(page);
@@ -64,7 +74,7 @@ test.describe('Vizitori', () => {
       expect(await page.evaluate(m => document.body.innerHTML.includes(m), mark), path).toBe(false);
     }
     await page.keyboard.press('Control+k'); await page.locator('#searchInput').fill(mark);
-    await expect(page.locator('#searchResults')).toContainText('Asnjë rezultat');
+    await expect(page.locator('.kerko__gjendja')).toContainText('Asnjë rezultat'); await expect(page.locator('.kerko__lista')).toBeHidden();
   });
 
   test('data.js i publikuar nuk ka fjalëkalime, tokena apo zëra privatë', async ({page}) => {
@@ -183,6 +193,31 @@ test.describe('Redaktimi', () => {
     await toast(page, 'Ngarko audio ose video.'); expect(hub.writes()).toEqual([]);
   });
 
+  test('poster i ri nga një PDF: faqet, teksti, publikimi dhe origjinali në arkivin privat', async ({page}) => {
+    test.setTimeout(60000);
+    const me = identity(), hub = await fakeGitHub(page, me), file = paper('Teksti i posterit te proves', 2);
+    await signIn(page, me, '/dokumente', true); await tab(page, 'materials'); await admin(page).locator('[data-mat-new="Poster"]').click();
+    const field = form(page).locator('[data-pdffield]');
+    await field.locator('input[type=file]').setInputFiles({name:'gabim.pdf', mimeType:'application/pdf', buffer:Buffer.from('jo pdf')});
+    await toast(page, 'Zgjidh një PDF të vlefshëm deri në 95 MB.');
+    await field.locator('input[type=file]').setInputFiles(file); await expect(field).toContainText('2 faqe', {timeout:20000});
+    await form(page).locator('[name="title"]').fill('Poster prove'); await form(page).locator('[name="topic"]').fill('prove-poster');
+    await expect(page.locator('#admPv figure img')).toHaveCount(2);
+    await form(page).evaluate(f => f.requestSubmit()); await expect(form(page)).toHaveCount(0);
+    await admin(page).locator('[data-mat-pub]').click(); await toast(page, 'U publikua!');
+    const row = hub.data().materials.find(m => m.title === 'Poster prove');
+    expect(row.materialData.faqet).toHaveLength(2); expect(row.materialData.rawText[0].p.join(' ')).toContain('Teksti i posterit te proves');
+    // Faqet publikohen si skedarë; PDF-ja origjinale shkon vetëm te depoja private.
+    expect(JSON.stringify(row)).not.toMatch(/data:(?:image|application)|idb:/);
+    for (const {s, l} of row.materialData.faqet) for (const path of [s, l]) expect(hub.live.files.has(path), path).toBe(true);
+
+    expect([...hub.live.files.keys()].filter(path => hub.live.text(path)?.startsWith('%PDF-'))).toEqual([]);
+    expect([...hub.vault.files.keys()].filter(path => path.startsWith('skedare/') && hub.vault.text(path).startsWith('%PDF-')), 'origjinali në depon private').toHaveLength(1);
+    await page.evaluate(id => VK.readItem('materials', id), row.id);
+    await expect(page.locator('#modal.open h2').first()).toHaveText('Poster prove');
+    expect(page.vkErrors).toEqual([]);
+  });
+
   test('HTML-ja e shkruar në fusha del si tekst dhe nuk ekzekutohet', async ({page}) => {
     test.setTimeout(90000);
     const me = identity(), hub = await fakeGitHub(page, me); hub.fail = (method, path, repo) => method !== 'GET' && repo === 'vithkuqi-live' && 500;
@@ -192,7 +227,8 @@ test.describe('Redaktimi', () => {
     await signIn(page, me, '/', true);
     const kinds = ['figures', 'articles', 'news', 'books', 'materials', 'churches', 'promos', 'investments', 'words', 'diaspora', 'daily', 'forum', 'museumRooms', 'media'], saved = [];
     for (const kind of kinds) {
-      await tab(page, kind); await admin(page).locator('[data-new]').click();
+      await tab(page, kind); await admin(page).locator(kind === 'materials' ? '[data-mat-new="Poster"]' : '[data-new]').click();
+      if (kind === 'materials') { await form(page).locator('[data-pdffield] input[type=file]').setInputFiles(paper('prove')); await expect(form(page).locator('[data-pdffield]')).toContainText('✓ prove.pdf · 1 faqe', {timeout:20000}); }
       await form(page).evaluate((f, evil) => {
         for (const el of f.elements) if (el.name && !el.readOnly && (el.tagName === 'TEXTAREA' || el.type === 'text') && !/^(?:image|video|audio|cover|portrait|src|thumb|pdf|imageBack|video|contact)$/.test(el.name)) el.value = evil;
           else if (el.required && el.type === 'number') el.value = 40; else if (el.required && el.tagName === 'SELECT') el.selectedIndex = el.options.length - 1;
