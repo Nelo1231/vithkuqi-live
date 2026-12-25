@@ -80,7 +80,7 @@ test('kreu → figurat → figura → mbrapa hap pas hapi', async ({page}) => {
   await expect(page).toHaveTitle(/Veqilharxhi.* · Vithkuqi___/);
   await page.goBack(); await closed(page);
   await expect.poll(() => path(page)).toBe('/figurat');
-  await expect(page).toHaveTitle('Figurat e shquara · Vithkuqi___');
+  await expect(page).toHaveTitle('Figurat e shquara të Vithkuqit · Vithkuqi___');
   expect(page.vkErrors).toEqual([]);
 });
 

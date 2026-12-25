@@ -121,7 +121,7 @@ export default {
   async fetch(request,env,ctx){
     const incoming=new URL(request.url);
     // www dhe adresa e vjetër Workers çojnë te vithkuqi.com. Me ?legacy=1 kopja e vjetër mbetet e arritshme.
-    if(env.PRIMARY_DOMAIN_READY==='true'&&['GET','HEAD'].includes(request.method)&&(incoming.hostname==='www.vithkuqi.com'||
+    if(env.PRIMARY_DOMAIN_READY==='true'&&['GET','HEAD'].includes(request.method)&&(incoming.hostname==='www.vithkuqi.com'||incoming.hostname==='vithkuqi.com'&&incoming.protocol==='http:'||
       incoming.hostname==='www.vithkuqi.workers.dev'&&incoming.searchParams.get('legacy')!=='1'&&
       (/^\/(?:index|harta|fiset)\.html$/.test(incoming.pathname)||globalThis.VKAdresa.parse(incoming.pathname)))){
       return new Response(null,{status:301,headers:{Location:HOME.origin+incoming.pathname+incoming.search,'Cache-Control':'public, max-age=300'}});

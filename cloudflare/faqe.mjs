@@ -13,7 +13,7 @@ const LABEL = {Lagje:'Lagje',Kisha:'Kishë',Manastire:'Manastir',Kroje:'Krua',Ur
 const PAGE = {
   lajme:['Arkivi i Vithkuqit','Kronika, fotografi dhe video nga Vithkuqi, sipas temës dhe datës.'],
   foto:['Foto nga Vithkuqi','Fotografi nga fshati, kishat, lagjet dhe natyra e Vithkuqit.'],
-  video:['Video dhe Reels nga Vithkuqi','Pamje filmike nga fshati, kishat dhe natyra e Vithkuqit.'],
+  video:['Video dhe Reels nga Vithkuqi','Video të shkurtra dhe kronika filmike nga fshati, kishat dhe natyra e Vithkuqit.'],
   artikuj:['Libra dhe artikuj për Vithkuqin','Botime, artikuj dhe studime për historinë, gjuhën dhe trashëgiminë e Vithkuqit.'],
   kishat:['Kishat e Vithkuqit në 3D','Prezantime interaktive për arkitekturën, afresket dhe historinë e kishave.'],
   materiale:['Postera dhe broshura për Vithkuqin','Postera, fletëpalosje dhe studime për kishat, manastiret dhe figurat e Vithkuqit.'],
@@ -34,9 +34,37 @@ const SAMPLE = /^\s*Shembull\s*:|\b(lajm|tekst|numri|foto|video|kartë|artikull|
 const TEXT = ['title','name','headline','short','summary','excerpt','description','lead','body','caption'];
 export const visible = p => !!p && !p.private && !p.draft && !p.prit && (!p.visibility || p.visibility === 'Publikuar') &&
   (!p.publishAt || Date.parse(p.publishAt) <= Date.now()) && !TEXT.some(key => p[key] && SAMPLE.test(String(p[key])));
+// Tekst i thjeshtë për kokën e faqes: pa etiketa, shenja formatimi dhe adresa. Rreshtat e veçantë ndahen me "·".
+const plain = text => String(text || '').replace(/<[^>]*>/g, ' ').replace(/^#{1,4} /gm, '').replace(/#+[\p{L}\p{N}_]*/gu, ' ').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, ' ')
+  .replace(/^[\s•·–—-]+/gm, '').replace(/([\p{L}\p{N}"”»)])[ \t]*\n\s*(?=[\p{Lu}\p{N}"“«])/gu, '$1 · ').replace(/\s+/g, ' ').replace(/ ([.,;:!?])(?=\s|$)/g, '$1').trim();
 const clean = (text, size) => {
-  const flat = String(text || '').replace(/<[^>]*>/g, ' ').replace(/#[\p{L}\p{N}_]+/gu, ' ').replace(/^## /gm, '').replace(/\s+/g, ' ').trim();
-  return flat.length <= size ? flat : flat.slice(0, size - 1).replace(/\s+\S*$/, '') + '…';
+  const flat = plain(text);
+  if (flat.length <= size) return flat;
+  const cut = flat.slice(0, size).replace(/\s+\S*$/, '').replace(/[\s,;:·–—-]+$/, '');
+  return /[.!?…]$/.test(cut) ? cut : cut + '…';
+};
+const MONTH = ['janar','shkurt','mars','prill','maj','qershor','korrik','gusht','shtator','tetor','nëntor','dhjetor'];
+const spoken = value => { const [year, month, date] = A.day(value).split('-').map(Number); return date ? date + ' ' + MONTH[month - 1] + ' ' + year : ''; };
+// "1891", "03.06.1943" ose "6 dhjetor 1797" bëhen data; "rreth 1770" dhe "shek. XV" mbeten vetëm në tekst.
+const exact = value => {
+  const text = String(value || '').trim(), [, date, month, year] = /^(\d{1,2}) (\p{L}+) (\d{4})$/u.exec(text) || [], at = MONTH.indexOf(month) + 1;
+  return /^\d{4}$/.test(text) ? text : at ? `${year}-${String(at).padStart(2, '0')}-${date.padStart(2, '0')}` : A.day(text);
+};
+// "Autori · Redaksia" → personi dhe redaksia, secili më vete.
+const signed = value => String(value || '').split(' · ').filter(part => part && !/^(?:sipas|prezantim)/i.test(part)).flatMap(part => part === 'Redaksia' ? {'@type':'Organization', name:'Redaksia e Vithkuqi___'} : part.split(', ').map(name => ({'@type':'Person', name})));
+// Një tekst shumë i shkurtër merr titullin, autorin e fotos dhe datën, që pamja e ndarjes të tregojë për çfarë është.
+const summary = (text, title, ...rest) => {
+  const short = clean(text, 200);
+  if (short.length >= 60) return short;
+  const same = value => A.slug(value).replaceAll('-', ''), parts = same(short).startsWith(same(title)) ? [short] : [title, short];
+  return clean([...parts, ...rest].filter(Boolean).map(part => part.replace(/[\s.…]+$/, '')).join(' · '), 199) + '.';
+};
+// "Urat e Vithkuqit në hartën interaktive: Ura e Zotos, Ura e Liasit dhe 6 të tjera."
+const naming = (start, names) => {
+  let shown = 0, size = start.length + 20;
+  while (shown < names.length && size + names[shown].length + 2 <= 195) size += names[shown++].length + 2;
+  const rest = names.length - shown, list = names.slice(0, rest ? shown : -1).join(', ');
+  return start + (names.length ? ': ' + [list, rest ? rest + (rest === 1 ? ' tjetër' : ' të tjera') : names.at(-1)].filter(Boolean).join(' dhe ') : '') + '.';
 };
 const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
@@ -53,6 +81,8 @@ async function data(env, url, path, read) {
 }
 const object = text => JSON.parse(text.slice(text.indexOf('{', text.indexOf('window.')), text.lastIndexOf('}') + 1));
 const database = (env, url) => data(env, url, '/assets/js/data.js', text => { const db = object(text); globalThis.VKEditorial?.merge(db); return db; });
+// Tekstet shqip të posterave dhe fletëpalosjeve: te data.js ato kanë vetëm formatin dhe autorin.
+const sheets = (env, url) => data(env, url, '/data/materiale.json', text => new Map(JSON.parse(text).map(m => [m.id, (m.tekst?.sq || []).flatMap(part => part.p || [])])));
 const atlas = (env, url) => data(env, url, '/assets/atlas/vendet.js', object);
 
 const open = (db, section) => !['Fshehur','Së shpejti'].includes(section === 'muzeu' ? db.settings.museumStatus : section === 'forumi' ? db.settings.forumStatus || 'Fshehur' : db.settings['section_' + section]);
@@ -71,7 +101,7 @@ async function postRows(request, env, ctx, db) {
       visibility:o.visibility || p.visibility, publishAt:o.publishAt ?? p.publishAt, photos:media.length ? media.map(x => x.s) : p.galeri || [], thumb:o.thumb || p.foto || p.mini};
     if (!visible(row)) continue;
     const parsed = globalThis.VKTitujt.parse(row);
-    rows.push({...row, title:parsed.title, body:parsed.body});
+    rows.push({...row, title:parsed.title, body:parsed.body, credit:/^(?:Foto|Video): /.test(parsed.autoCitimi) ? parsed.autoCitimi.split(' · ')[0] : ''});
   }
   return rows;
 }
@@ -97,41 +127,82 @@ const site = () => HOME;
 // Kopjet e tjera të faqes (adresa e vjetër Workers, GitHub Pages) tregojnë të njëjtat skedarë.
 const OWN = new Set([HOME.origin, 'https://www.vithkuqi.com', 'https://www.vithkuqi.workers.dev', 'https://vithkuqi.workers.dev']);
 
+// Përmasat e kopertinës lexohen nga fillimi i skedarit, që rrjetet ta shfaqin foton që në ndarjen e parë.
+const measured = new Map();
+function dimensions(b) {
+  const v = new DataView(b.buffer, b.byteOffset, b.length), word = (at, size = 4) => String.fromCharCode(...b.subarray(at, at + size));
+  if (word(1, 3) === 'PNG') return [v.getUint32(16), v.getUint32(20)];
+  if (word(8) === 'WEBP') {
+    if (word(12) === 'VP8X') return [1 + b[24] + b[25] * 256 + b[26] * 65536, 1 + b[27] + b[28] * 256 + b[29] * 65536];
+    if (word(12) === 'VP8L') { const bits = v.getUint32(21, true); return [1 + (bits & 16383), 1 + (bits >> 14 & 16383)]; }
+    return [v.getUint16(26, true) & 16383, v.getUint16(28, true) & 16383];
+  }
+  if (v.getUint16(0) !== 0xFFD8) return null;
+  for (let at = 2; at + 9 < b.length; at += 2 + v.getUint16(at + 2)) {
+    if (b[at] !== 0xFF) return null;
+    if (b[at + 1] >= 0xC0 && b[at + 1] <= 0xCF && ![0xC4, 0xC8, 0xCC].includes(b[at + 1])) return [v.getUint16(at + 7), v.getUint16(at + 5)];
+  }
+  return null;
+}
+async function coverSize(link, env, url) {
+  if (new URL(link).origin !== HOME.origin) return null;
+  const path = new URL(link).pathname;
+  if (!measured.has(path)) try {
+    const reply = await env.ASSETS.fetch(new Request(new URL(path, url), {headers:{Range:'bytes=0-65535'}}));
+    if (!reply.ok) { await reply.body?.cancel(); return null; }
+    const reader = reply.body.getReader(), head = new Uint8Array(65536); let size = 0;
+    while (size < head.length) { const {done, value} = await reader.read(); if (done) break; const part = value.subarray(0, head.length - size); head.set(part, size); size += part.length; }
+    await reader.cancel(); measured.set(path, dimensions(head.subarray(0, size)));
+  } catch { return null; }
+  return measured.get(path);
+}
+
 async function describe(route, request, env, ctx) {
   const url = new URL(request.url), db = await database(env, url);
   if (route.kind) {
-    const found = A.index(route.kind, await rowsFor(route.kind, request, env, ctx, db)).find(route.slug);
+    const rows = await rowsFor(route.kind, request, env, ctx, db), found = A.index(route.kind, rows).find(route.slug);
     if (!found) return null;
     const row = found.row, path = '/' + A.ITEMS[route.kind] + '/' + found.slug;
     if (found.slug !== route.slug || route.old) return {redirect:path + (route.photo ? '?foto=' + route.photo : '')};
     const photo = Number(url.searchParams.get('foto')) || 0, parent = A.PARENT[route.kind];
-    const text = row.short || row.excerpt || row.summary || row.about || row.description || row.body || row.bio || row.caption;
-    const title = clean(row.title || row.name, 110), description = clean(text, 200) || [row.role || row.author || row.kind, row.year].filter(Boolean).join(' · ') || 'Nga arkivi i Vithkuqit.';
+    // Fletëpalosjet e shenjtorëve nisin me himne: për to merret fjalia e parë në prozë.
+    const sheet = route.kind === 'materials' && row.tekst ? (await sheets(env, url)).get(row.tekst)?.find(part => part.length >= 60 && !/\n.*\n/.test(part)) : '';
+    const text = row.short || row.excerpt || row.summary || (sheet && clean(sheet, 150) + ' · ' + String(row.about || row.kind).split(' · ').slice(0, 2).join(', ')) || (route.kind === 'materials' && row.pdf && row.description) || row.about || row.description || row.body || row.bio || (route.kind === 'post' ? '' : row.caption);
+    const title = clean(row.title || row.name, 110), description = summary(text || (route.kind === 'post' ? '' : [row.role || row.author || row.kind, row.year].filter(Boolean).join(' · ')), title, row.credit, route.kind === 'post' && spoken(row.date), 'Nga arkivi digjital i Vithkuqit');
+    // Shumë kronika kanë të njëjtin titull: titulli i dritares merr datën, dhe numrin kur edhe data është e njëjtë. Titulli i ndarjes mbetet ai i zërit.
+    const same = route.kind === 'post' ? rows.filter(p => p.title === row.title) : [], twins = same.filter(p => A.day(p.date) === A.day(row.date)).map(p => String(p.id)).sort();
+    const tab = route.kind === 'post' ? [title + (twins.length > 1 ? ' (' + (twins.indexOf(String(row.id)) + 1) + ')' : ''), (title.length <= 70 || same.length > 1) && spoken(row.date)].filter(Boolean).join(' · ') : route.kind === 'materials' ? title + ' · ' + (row.kind === 'Studime në PDF' ? 'Studim në PDF' : row.kind || 'Dokument') : title;
     const cover = image([row.photos?.[photo]?.src ?? row.photos?.[photo], row.portrait, row.cover, row.image, row.photo, row.thumb, row.attachments?.[0]?.image], url);
     const type = {figures:'Person',books:'Book',articles:'Article',news:'NewsArticle'}[route.kind] || 'CreativeWork';
     const facts = {'@type':type, name:title, description, image:cover};
-    if (type === 'Person') { if (/^\d{4}$/.test(row.born)) facts.birthDate = row.born; if (/^\d{4}$/.test(row.died)) facts.deathDate = row.died; }
-    else { if (/Article$/.test(type)) facts.headline = title; if (row.author) facts.author = {'@type':'Person', name:row.author}; const date = A.day(row.date) || (/^\d{4}$/.test(row.year) ? row.year : ''); if (date) facts.datePublished = date; }
-    return {path, title, description, image:cover, facts, type:type === 'Person' ? 'profile' : 'article', full:clean(row.bio || row.body || text, 1800),
+    if (type === 'Person') { const born = exact(row.born), died = exact(row.died); if (born) facts.birthDate = born; if (died) facts.deathDate = died; }
+    else { if (/Article$/.test(type)) facts.headline = title; const authors = signed(row.author); if (authors.length) facts.author = authors; const date = A.day(row.date) || (/^\d{4}$/.test(row.year) ? row.year : ''); if (date) facts.datePublished = date; }
+    return {path, title, tab, description, image:cover, facts, type:type === 'Person' ? 'profile' : 'article', full:clean(row.bio || row.body || text, 1800),
       parent:parent && PAGE[parent] ? [PAGE[parent][0], '/' + A.PAGES[parent]] : null,
       query:{...(parent ? {faqja:parent} : {}), lloji:route.kind, id:String(row.id)}};
   }
   if (route.cat) {
     const map = await atlas(env, url), list = points(db, map);
-    if (!route.slug) return PLACE_PAGE[route.cat] ? {path:route.path, title:PLACE_PAGE[route.cat], description:PLACE_PAGE[route.cat] + ' në hartën interaktive.', query:{kategoria:route.cat}, noindex:!list.some(p => p.cat === route.cat)} : null;
+    if (!route.slug) return PLACE_PAGE[route.cat] ? {path:route.path, title:PLACE_PAGE[route.cat], description:naming(PLACE_PAGE[route.cat] + ' në hartën interaktive', list.filter(p => p.cat === route.cat).map(p => p.name)), query:{kategoria:route.cat}, noindex:!list.some(p => p.cat === route.cat)} : null;
     const point = A.placeIndex(list).find(route.cat, route.slug);
-    if (!point) return null;
+    if (!point) {
+      // Një vend që ka ndërruar kategori ose emër gjendet me emrin e tij tjetër.
+      const moved = list.find(p => A.PLACES[p.cat] && [p.slug, A.slug(p.name), A.slug(p.alias)].includes(route.slug));
+      return moved ? {redirect:'/' + A.PLACES[moved.cat] + '/' + A.slug(moved.name)} : null;
+    }
     const quarter = db.quarters?.[point.alias || point.name] || db.quarters?.[point.name];
     const material = (db.materials || []).find(m => point.slug && visible(m) && ['poster-', 'broshure-'].some(prefix => m.id === prefix + point.slug));
-    const history = (route.cat === 'Shtigje' ? point.notes : point.history) || quarter?.history || material?.about || material?.description || '';
-    const description = clean(history, 200) || (route.cat === 'Shtigje' && point.kind !== 'trail' ? 'Rrugë' : LABEL[route.cat]) + ' në hartën e Vithkuqit.', cover = image([point.photos?.[0]?.src, quarter?.photos?.[0]?.src, material?.cover], url);
+    const history = (route.cat === 'Shtigje' ? point.notes : point.history) || quarter?.history || (material?.tekst && (await sheets(env, url)).get(material.tekst)?.find(part => part.length >= 60)) || '';
+    const label = route.cat === 'Shtigje' && point.kind !== 'trail' ? 'Rrugë' : LABEL[route.cat] || 'Vend';
+    const kind = new RegExp('(?:^| )(?:' + label + '|Kisha|Manastiri|Kroi|Burimi|Ura|Hidrocentrali|Lagjja) ', 'i').test(point.name + ' ') ? '' : ', ' + label.toLowerCase();
+    const description = summary(history, point.name + kind, 'Vendndodhja në hartën interaktive të Vithkuqit'), cover = image([point.photos?.[0]?.src, quarter?.photos?.[0]?.src, material?.cover], url);
     return {path:route.path, title:point.name + ' · ' + (route.cat === 'Fshat' ? 'Njësia e Vithkuqit' : 'Vithkuq'), description, image:cover, type:'article', full:clean(history, 1800),
       facts:{'@type':'Place', name:point.name, description, image:cover}, parent:[PLACE_PAGE[route.cat], '/' + A.PLACES[route.cat]], query:{vendi:point.name}};
   }
   if (route.page) return {path:route.path, title:PAGE[route.page][0], description:PAGE[route.page][1], query:{faqja:route.page}, noindex:!open(db, route.page)};
   if (route.file === 'harta') return {path:'/harta', title:'Atlasi i Vithkuqit · Harta interaktive', description:'Lagjet, kishat, manastiret, krojet, urat dhe toponimet e Vithkuqit në hartë, me reliev dhe pamje 3D.', query:{}};
   if (route.file === 'fiset') return {path:'/fiset', title:'Fiset Vithkuqare', description:'Historia familjare e Vithkuqit.', query:{}, noindex:true};
-  return {path:'/', title:'Vithkuqi___', description:'Historia, harta, arkivi, figurat dhe alfabeti i Vithkuqit.', query:{}};
+  return {path:'/', title:'Vithkuqi___', description:'Historia, harta interaktive, arkivi i fotove, figurat e shquara dhe alfabeti i Vithkuqit, në malësinë e Korçës.', query:{}, noindex:url.searchParams.has('kerko')};
 }
 
 export const secure = headers => {
@@ -146,8 +217,8 @@ const htmlHeaders = () => secure(new Headers({'Content-Type':'text/html; charset
 
 function dress(html, meta, home) {
   const link = home.origin + meta.path, cover = meta.image || home.origin + '/assets/img/share.jpg';
-  const og = {'og:type':meta.type || 'website', 'og:site_name':'Vithkuqi___', 'og:locale':'sq_AL', 'og:title':meta.title, 'og:description':meta.description, 'og:image':cover, 'og:image:alt':meta.title, 'og:url':link};
-  const twitter = {'twitter:card':'summary_large_image', 'twitter:title':meta.title, 'twitter:description':meta.description, 'twitter:image':cover};
+  const og = {'og:type':meta.type || 'website', 'og:site_name':'Vithkuqi___', 'og:locale':'sq_AL', 'og:title':meta.title, 'og:description':meta.description, 'og:image':cover, ...(meta.size ? {'og:image:width':meta.size[0], 'og:image:height':meta.size[1]} : {}), 'og:image:alt':meta.title, 'og:url':link};
+  const twitter = {'twitter:card':'summary_large_image', 'twitter:title':meta.title, 'twitter:description':meta.description, 'twitter:image':cover, 'twitter:image:alt':meta.title};
   const crumbs = [['Vithkuqi___', '/'], ...(meta.parent ? [meta.parent] : []), ...(meta.path === '/' ? [] : [[meta.title, meta.path]])];
   const graph = [{'@type':'BreadcrumbList', itemListElement:crumbs.map(([name, path], i) => ({'@type':'ListItem', position:i + 1, name, item:home.origin + path}))},
     ...(meta.facts ? [{...meta.facts, image:cover, url:link}] : meta.path === '/' ? [{'@type':'WebSite', name:'Vithkuqi___', url:link, inLanguage:'sq'}] : [])];
@@ -156,10 +227,10 @@ function dress(html, meta, home) {
     `<meta name="description" content="${esc(meta.description)}">`,
     ...Object.entries(og).map(([key, value]) => `<meta property="${key}" content="${esc(value)}">`), ...Object.entries(twitter).map(([key, value]) => `<meta name="${key}" content="${esc(value)}">`),
     `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org', '@graph':graph}).replaceAll('<', '\\u003c')}</script>`].filter(Boolean).join('\n');
-  const title = meta.path === '/' ? meta.title : meta.title + ' · Vithkuqi___';
-  const plain = meta.full ? `<noscript><article><h1>${esc(meta.title)}</h1><p>${esc(meta.full)}</p></article></noscript>` : '';
+  const title = meta.path === '/' ? meta.title : (meta.tab || meta.title) + ' · Vithkuqi___';
+  const full = meta.full ? `<noscript><article><h1>${esc(meta.title)}</h1><p>${esc(meta.full)}</p></article></noscript>` : '';
   let page = html.replace(/<meta (?:property="og:|name="(?:twitter:|robots"))[^>]+>\s*/g, '').replace(/<meta name="description"[^>]*>\s*/, '').replace(/<link rel="canonical"[^>]*>\s*/, '')
-    .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>\n${tags}`).replace(/<\/body>/, () => plain + '</body>');
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>\n${tags}`).replace(/<\/body>/, () => full + '</body>');
   // Lidhjet e shkruara në HTML marrin adresën e pastër, që edhe kërkuesit të ndjekin atë.
   page = page.replace(/href="(index|harta|fiset)\.html(?:\?(faqja|kategoria)=([^"&#]+))?(#[^"]*)?"/g, (whole, file, key, value, hash = '') => {
     const name = value && decodeURIComponent(value), to = key === 'faqja' ? A.PAGES[name] : key ? A.PLACES[name] : file === 'index' ? '' : file;
@@ -233,20 +304,30 @@ export async function page(request, env, ctx, path) {
   const url = new URL(request.url), document = /^\/(?:index|harta|fiset)\.html$/.test(path);
   // Kopja për lexim pa internet kërkon skedarin vetë, pa ridrejtim.
   if (document && (request.headers.get('Sec-Fetch-Mode') || 'navigate') !== 'navigate') return env.ASSETS.fetch(new Request(new URL(path === '/index.html' ? '/' : path.slice(0, -5), url)));
-  const old = await legacy(url, path, request, env, ctx);
+  const old = await legacy(url, path.replace(/(.)\/+$/, '$1'), request, env, ctx);
   if (old) return old;
-  if (path.length > 1 && path.endsWith('/')) return A.parse(path) ? move(path.replace(/\/+$/, '') + url.search) : null;
   const route = A.parse(path);
-  if (!route) return null;
+  if (!route) return tidied(request, env, ctx, path);
   if (route.redirect) return move(route.redirect + url.search);
+  if (route.slug && route.file === 'fiset' && path !== '/fiset/' + A.slug(route.slug)) return move('/fiset/' + A.slug(route.slug) + url.search);
   if (route.slug && route.file === 'fiset') return shellPage(request, env, url, route, {path:'/fiset', title:'Fiset Vithkuqare', description:'Regjistri familjar i Vithkuqit: fiset, brezat dhe lagjet.', query:{lagjja:route.slug}, noindex:true});
   const meta = await describe(route, request, env, ctx);
-  if (!meta) return notFound(request, env);
+  if (!meta) return await tidied(request, env, ctx, path) || notFound(request, env);
   if (meta.redirect) return move(meta.redirect + (meta.redirect.includes('?') ? '' : url.search));
+  if (path.length > 1 && path.endsWith('/')) return move(route.path + url.search);
   return shellPage(request, env, url, route, meta);
+}
+// Shkronja të mëdha, theksa ose hapësira (/Figurat, /lagjet/Rëmenj): një ridrejtim i vetëm te adresa e pastër.
+async function tidied(request, env, ctx, path) {
+  const tidy = path.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s_]+/g, '-').replace(/(.)\/+$/, '$1');
+  if (tidy === path || path.includes('.') || !A.parse(tidy)) return null;
+  const next = await page(request, env, ctx, tidy);
+  return next?.status === 200 ? move(tidy + new URL(request.url).search) : next;
 }
 async function shellPage(request, env, url, route, meta) {
   const shell = await env.ASSETS.fetch(new Request(new URL(route.file === 'index' ? '/' : '/' + route.file, url)));
   if (!shell.ok) return shell;
-  return new Response(request.method === 'HEAD' ? null : dress(await shell.text(), meta, site(url, env)), {headers:htmlHeaders()});
+  if (request.method === 'HEAD') return new Response(null, {headers:htmlHeaders()});
+  meta.size = await coverSize(meta.image || HOME.origin + '/assets/img/share.jpg', env, url);
+  return new Response(dress(await shell.text(), meta, site(url, env)), {headers:htmlHeaders()});
 }

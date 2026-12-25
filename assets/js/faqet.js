@@ -68,7 +68,8 @@
    current.classList.add('current-page');
    const heading=current.querySelector('h2');
    if(route==='foto'||route==='video')heading.textContent=pages[route];
-   document.title=pages[route]+' · Vithkuqi___';
+   // Worker-i e ka shkruar tashmë titullin e plotë të adresës.
+   if(!VKAdresa.clean||hashRoom)document.title=pages[route]+' · Vithkuqi___';
    const trail=document.createElement('nav');
    trail.className='trail';trail.innerHTML='<a href="'+VKAdresa.href('index.html')+'#'+(rooms.includes(key)?'collections':key)+'">← Kreu</a><span aria-hidden="true">/</span><span>'+pages[route]+'</span>';
    current.before(trail);
