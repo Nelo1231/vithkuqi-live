@@ -56,3 +56,12 @@ test('shfletuesi mban titullin që shkroi serveri', async ({page}) => {
   }
   expect(page.vkErrors).toEqual([]);
 });
+test('anglishtja e ndërfaqes vjen nga faqja vetë, përkthyesi merr vetëm përmbajtjen', async ({page}) => {
+  const asked = []; await page.addInitScript(() => localStorage.setItem('vk_lang', 'en'));
+  await page.route(/translate\.googleapis\.com/, route => { const lines = (new URL(route.request().url()).searchParams.get('q') || '').split('\n'); asked.push(...lines); return route.fulfill({json:[lines.map((line, i) => [line + (i < lines.length - 1 ? '\n' : '')])]}); });
+  await page.goto('/figurat'); await ready(page); await expect(page.locator('#resetPage')).toHaveText('Clear filters'); await expect(page.locator('.collection-count')).toHaveText(/^\d+ results$/);
+  await expect(page.locator('#figurat h2').first()).toHaveText(/Notable people of/);
+  await page.locator('[data-language]').selectOption('sq'); await expect(page.locator('#resetPage')).toHaveText('Pastro filtrat');
+  await page.goto('/harta'); await expect(page.locator('#q,#sidebar input[type=search]').first()).toHaveAttribute('aria-label', 'Search the map');
+  expect(asked.filter(text => /filtrat|^Kreu|^\d+ rezultat|Kërko|^Mbyll|Shiko më shumë/.test(text))).toEqual([]);
+});
