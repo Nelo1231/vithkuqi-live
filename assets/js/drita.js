@@ -37,7 +37,8 @@
   }
   // Fotot e ballinës me maskë qielli të përgatitur (_burime/maska_qiellit.py).
   const SCENES={
-    'DLdlKyvo762_slide_1.webp':{mask:'assets/img/qielli-ballina.png'}
+    'DLdlKyvo762_slide_1.webp':{mask:'assets/img/qielli-ballina.png'},
+    'ballina-dimer.webp':{mask:'assets/img/qielli-ballina-dimer.png',exact:true}
   };
   let enabled=true,clouds=0,photo,state,frame=0,scene=null,mask=null;
   try{enabled=localStorage.getItem('vkWeather')!=='off'}catch{}
@@ -191,6 +192,8 @@
     const outline=ctx.createLinearGradient(0,0,0,h*.22);
     outline.addColorStop(0,'#01040c');outline.addColorStop(1,'#01040c00');
     const masked=!!canopy||(mask?.complete&&mask.naturalWidth>0);
+    // Për maskën e saktë mos vizato yje mbi degë a male para ngarkimit.
+    if(scene?.exact&&!masked){layer.hidden=true;return}
     if(ridge&&!masked){
       ctx.beginPath();ctx.moveTo(ox,oy);
       ridge.forEach((v,i)=>ctx.lineTo(ox+W*i/(ridge.length-1),oy+H*v/100));
@@ -202,7 +205,7 @@
     if(masked){
       // Maska ndjek çdo degë dhe majë mali; buza e saj është e zbutur që të mos duket prerja.
       ctx.globalCompositeOperation='destination-in';
-      canopy ||= treeMask(photo,mask);
+      canopy ||= scene?.exact?mask:treeMask(photo,mask);
       ctx.imageSmoothingQuality='high';
       ctx.drawImage(canopy,ox,oy,W,H);
       ctx.globalCompositeOperation='source-over';
@@ -224,7 +227,7 @@
     if(next!==scene){
       scene=next;mask=null;
       if(scene?.mask){
-        const m=window.VKCanopy||new Image();
+        const m=window.VKCanopy?.src.endsWith('/'+scene.mask)?window.VKCanopy:new Image();
         m.decoding='async';m.onload=queue;if(!m.src)m.src=scene.mask;mask=m;
       }
     }

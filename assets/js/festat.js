@@ -87,6 +87,6 @@
    <path d="M40 73Q38 47 27 34M55 69Q53 59 59 46" fill="none" stroke="#ffe6a0" stroke-dasharray="2 3" stroke-width="1.5"/>
    ${burst(28,30,.97,'#ffbf44')}${burst(57,45,.61,'#ff8578')}${burst(60,13,.4,'#79efe6')}${gleam(21,65,.85)}
  `);
- const themes=new Map([['Krishtlindje',christmas],['Viti i Ri',hat],['Theofania',baptism],['Festë e fshatit',flags],['Tjetër',fireworks]]);
+ const themes=new Map([['Krishtlindje',hat],['Viti i Ri',hat],['Theofania',baptism],['Festë e fshatit',flags],['Tjetër',fireworks]]);
  window.VKFestat=theme=>themes.get(theme)||'';
 })();

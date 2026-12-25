@@ -2,7 +2,7 @@
   const get = id => document.getElementById(id);
   const hero=get('hero'),bg=get('heroImg'),badge=get('coverMark');
 
-  const fallback=window.VK_DATA?._withheld?.posts?.includes('DLdlKyvo762')?'assets/img/ballina.webp':'media/foto/DLdlKyvo762_slide_1.webp';
+  const fallback='assets/img/ballina-dimer.webp';
   const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Tirane',year:'numeric',month:'2-digit',day:'2-digit'});
   const usable=s=>typeof s==='string'&&/^(?:data:image\/(?:png|webp|jpeg|gif);base64,|(?:assets|media|materiale)\/[^"'()\\]+$|https:\/\/[^"'()\\]+$)/i.test(s);
   function holiday(day){
@@ -33,7 +33,7 @@
     }
     if(id!==serial)return;
     const waits=[window.VKWeatherReady];
-    if(window.VKLight.now().phase!=='day'&&window.VKCanopy&&photo.src.endsWith('/DLdlKyvo762_slide_1.webp')){
+    if(window.VKLight.now().phase!=='day'&&window.VKCanopy&&photo.src.endsWith('/ballina-dimer.webp')){
       waits.push(Promise.race([window.VKCanopy.decode().catch(()=>{}),new Promise(done=>setTimeout(done,350))]));
     }
     await Promise.all(waits);
@@ -54,7 +54,7 @@
     bg.style.backgroundImage='url("'+photo.src+'")';
     bg.style.backgroundPosition=fit?'center':({'Majtas':'0% 50%','Djathtas':'100% 50%','Lart':'50% 0%','Poshtë':'50% 100%','Qendër':'50% 50%'})[item.focus]||'';
     bg.setAttribute('role','img');
-    bg.setAttribute('aria-label',failed||photo.src.endsWith(fallback)?'Manastiri i Apostujve Pjetër dhe Pavël':item.title||'Vithkuqi');
+    bg.setAttribute('aria-label',failed||photo.src.endsWith(fallback)?'Panoramë dimërore e Vithkuqit':item.title||'Vithkuqi');
     window.VKLight.cover(photo);
   }
   addEventListener('vk-covers',refresh);

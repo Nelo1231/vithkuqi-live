@@ -14,10 +14,10 @@
   const params=window.VKShareRoute?.params()||new URLSearchParams(location.search);
   if(!saved&&!params.has('faqja')&&!params.has('lloji')&&!['#muzeu','#fjalori','#diaspora'].includes(location.hash)){
     const mask=new Image();
-    mask.decoding='async';mask.src='assets/img/qielli-ballina.png';
+    mask.decoding='async';mask.src='assets/img/qielli-ballina-dimer.png';
     window.VKCanopy=mask;
     const hint=document.createElement('link');
-    hint.rel='preload';hint.as='image';hint.fetchPriority='high';hint.href='media/foto/DLdlKyvo762_slide_1.webp';
+    hint.rel='preload';hint.as='image';hint.fetchPriority='high';hint.href='assets/img/ballina-dimer.webp';
     document.head.append(hint);
   }
   // Një kërkesë për vizitë. Moti dhe fotografia përgatiten paralelisht.

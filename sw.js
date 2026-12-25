@@ -2,7 +2,7 @@
 'use strict';
 const base=new URL(self.registration.scope);
 const prefix='vithkuq-'+base.pathname+'-shell-';
-const cacheName=prefix+'20261224-materials-reader';
+const cacheName=prefix+'20261225-dimer';
 const pages=['index.html','harta.html','fiset.html'];
 const onDemand=[
   'assets/js/three.min.js','assets/js/galeria3d.js','assets/img/salla-muze.webp','assets/atlas/materiale-muze.js',
@@ -10,7 +10,7 @@ const onDemand=[
 ];
 const essential=[
   'manifest.webmanifest','assets/img/vithkuq.svg','assets/img/icon-192.png','assets/img/icon-512.png',
-  'assets/img/ballina.webp','assets/img/logo.webp','assets/img/osum.svg','assets/img/vithkuqi-alfabeti.jpg',
+  'assets/img/ballina.webp','assets/img/ballina-dimer.webp','assets/img/qielli-ballina-dimer.png','assets/img/logo.webp','assets/img/osum.svg','assets/img/vithkuqi-alfabeti.jpg',
 ];
 const pathFor=url=>{
   const u=new URL(url,base);

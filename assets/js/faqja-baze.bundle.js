@@ -3032,7 +3032,8 @@ boot();
   }
   // Fotot e ballinës me maskë qielli të përgatitur (_burime/maska_qiellit.py).
   const SCENES={
-    'DLdlKyvo762_slide_1.webp':{mask:'assets/img/qielli-ballina.png'}
+    'DLdlKyvo762_slide_1.webp':{mask:'assets/img/qielli-ballina.png'},
+    'ballina-dimer.webp':{mask:'assets/img/qielli-ballina-dimer.png',exact:true}
   };
   let enabled=true,clouds=0,photo,state,frame=0,scene=null,mask=null;
   try{enabled=localStorage.getItem('vkWeather')!=='off'}catch{}
@@ -3186,6 +3187,8 @@ boot();
     const outline=ctx.createLinearGradient(0,0,0,h*.22);
     outline.addColorStop(0,'#01040c');outline.addColorStop(1,'#01040c00');
     const masked=!!canopy||(mask?.complete&&mask.naturalWidth>0);
+    // Për maskën e saktë mos vizato yje mbi degë a male para ngarkimit.
+    if(scene?.exact&&!masked){layer.hidden=true;return}
     if(ridge&&!masked){
       ctx.beginPath();ctx.moveTo(ox,oy);
       ridge.forEach((v,i)=>ctx.lineTo(ox+W*i/(ridge.length-1),oy+H*v/100));
@@ -3197,7 +3200,7 @@ boot();
     if(masked){
       // Maska ndjek çdo degë dhe majë mali; buza e saj është e zbutur që të mos duket prerja.
       ctx.globalCompositeOperation='destination-in';
-      canopy ||= treeMask(photo,mask);
+      canopy ||= scene?.exact?mask:treeMask(photo,mask);
       ctx.imageSmoothingQuality='high';
       ctx.drawImage(canopy,ox,oy,W,H);
       ctx.globalCompositeOperation='source-over';
@@ -3219,7 +3222,7 @@ boot();
     if(next!==scene){
       scene=next;mask=null;
       if(scene?.mask){
-        const m=window.VKCanopy||new Image();
+        const m=window.VKCanopy?.src.endsWith('/'+scene.mask)?window.VKCanopy:new Image();
         m.decoding='async';m.onload=queue;if(!m.src)m.src=scene.mask;mask=m;
       }
     }
@@ -3905,7 +3908,7 @@ boot();
    <path d="M40 73Q38 47 27 34M55 69Q53 59 59 46" fill="none" stroke="#ffe6a0" stroke-dasharray="2 3" stroke-width="1.5"/>
    ${burst(28,30,.97,'#ffbf44')}${burst(57,45,.61,'#ff8578')}${burst(60,13,.4,'#79efe6')}${gleam(21,65,.85)}
  `);
- const themes=new Map([['Krishtlindje',christmas],['Viti i Ri',hat],['Theofania',baptism],['Festë e fshatit',flags],['Tjetër',fireworks]]);
+ const themes=new Map([['Krishtlindje',hat],['Viti i Ri',hat],['Theofania',baptism],['Festë e fshatit',flags],['Tjetër',fireworks]]);
  window.VKFestat=theme=>themes.get(theme)||'';
 })();
 ;
@@ -3914,7 +3917,7 @@ boot();
   const get = id => document.getElementById(id);
   const hero=get('hero'),bg=get('heroImg'),badge=get('coverMark');
 
-  const fallback=window.VK_DATA?._withheld?.posts?.includes('DLdlKyvo762')?'assets/img/ballina.webp':'media/foto/DLdlKyvo762_slide_1.webp';
+  const fallback='assets/img/ballina-dimer.webp';
   const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Tirane',year:'numeric',month:'2-digit',day:'2-digit'});
   const usable=s=>typeof s==='string'&&/^(?:data:image\/(?:png|webp|jpeg|gif);base64,|(?:assets|media|materiale)\/[^"'()\\]+$|https:\/\/[^"'()\\]+$)/i.test(s);
   function holiday(day){
@@ -3945,7 +3948,7 @@ boot();
     }
     if(id!==serial)return;
     const waits=[window.VKWeatherReady];
-    if(window.VKLight.now().phase!=='day'&&window.VKCanopy&&photo.src.endsWith('/DLdlKyvo762_slide_1.webp')){
+    if(window.VKLight.now().phase!=='day'&&window.VKCanopy&&photo.src.endsWith('/ballina-dimer.webp')){
       waits.push(Promise.race([window.VKCanopy.decode().catch(()=>{}),new Promise(done=>setTimeout(done,350))]));
     }
     await Promise.all(waits);
@@ -3966,7 +3969,7 @@ boot();
     bg.style.backgroundImage='url("'+photo.src+'")';
     bg.style.backgroundPosition=fit?'center':({'Majtas':'0% 50%','Djathtas':'100% 50%','Lart':'50% 0%','Poshtë':'50% 100%','Qendër':'50% 50%'})[item.focus]||'';
     bg.setAttribute('role','img');
-    bg.setAttribute('aria-label',failed||photo.src.endsWith(fallback)?'Manastiri i Apostujve Pjetër dhe Pavël':item.title||'Vithkuqi');
+    bg.setAttribute('aria-label',failed||photo.src.endsWith(fallback)?'Panoramë dimërore e Vithkuqit':item.title||'Vithkuqi');
     window.VKLight.cover(photo);
   }
   addEventListener('vk-covers',refresh);
