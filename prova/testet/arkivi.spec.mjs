@@ -25,13 +25,19 @@ test.describe('Tokeni hap vetëm depon live', () => {
     const me = identity(), hub = await fakeGitHub(page, me, {archive:false}), before = hub.data(); await signIn(page, me);
     await open(page, 'figures', 'fg-petro'); await form(page).locator('[name="visibility"]').selectOption('Fshehur'); await publish(page, hub, 1);
     const row = hub.data().figures.find(f => f.id === 'fg-petro'); expect(row.visibility).toBe('Fshehur'); expect(ids(hub.data().figures)).toEqual(ids(before.figures));
-    await expect(notes(page)).toContainText('arkivin privat');
+    // Njoftimi nuk mbulon asgjë në panel, dhe pasi mbyllet nuk kthehet për të njëjtin zë.
+    await tab(page, 'figures'); await expect(notes(page)).toContainText('arkivin privat');
+    const [note, side, main] = await page.evaluate(() => ['#vkAdminNotes', '.adm-side', '#admMain'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return {x:r.x, y:r.y, right:r.right, bottom:r.bottom}; }));
+    for (const other of [side, main]) expect(note.x < other.right - 1 && other.x < note.right - 1 && note.y < other.bottom - 1 && other.y < note.bottom - 1).toBe(false);
+    expect(main.bottom - main.y).toBeGreaterThan(250);
     // Vizitori nuk e sheh askund.
     const visitor = await browser.newPage({baseURL:new URL(page.url()).origin}); await visitor.route(/\/assets\/js\/data\.js(?:\?|$)/, r => r.fulfill({contentType:'text/javascript; charset=utf-8', body:hub.live.text('assets/js/data.js')}));
     for (const path of ['/figurat', '/figurat/' + (await page.evaluate(() => VKAdresa.slug?.('Petro') || 'petro')), '/']) { await visitor.goto(path); await ready(visitor); await visitor.waitForTimeout(600); expect(await visitor.evaluate(name => document.body.innerText.includes(name), row.name), path).toBe(false); }
     await visitor.close();
     await again(page); await open(page, 'figures', 'fg-petro'); await form(page).locator('[name="short"]').fill('I ndrequr ndërsa ishte i fshehur'); await publish(page, hub, 2);
-    await open(page, 'figures', 'fg-petro'); await form(page).locator('[name="visibility"]').selectOption('Publikuar'); await publish(page, hub, 3);
+    await notes(page).getByRole('button', {name:'Mbyll'}).click(); await expect(notes(page)).toHaveCount(0);
+    await open(page, 'figures', 'fg-mihal-ciko'); await form(page).locator('[name="short"]').fill('Tjetër'); await publish(page, hub, 3); await page.waitForTimeout(800); await expect(notes(page)).toHaveCount(0);
+    await open(page, 'figures', 'fg-petro'); await form(page).locator('[name="visibility"]').selectOption('Publikuar'); await publish(page, hub, 4);
     const back = hub.data().figures.find(f => f.id === 'fg-petro'); expect(back.short).toBe('I ndrequr ndërsa ishte i fshehur'); expect(back.visibility || 'Publikuar').toBe('Publikuar');
   });
 

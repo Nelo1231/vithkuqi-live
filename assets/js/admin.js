@@ -8,13 +8,14 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const V = window.VK; const esc = V.esc;
 const root = $('#admin');
+let noteBox = null, closedVault = '';
 const ADMIN_NAME='Minuel Çollaku';
 
 /* ---------- Skemat ---------- */
 const SCHED_FIELD = ['publishAt', '🗓️ Skedulo publikimin për më vonë (opsionale — lëre bosh për publikim të menjëhershëm)', 'datetime-local'];
 const VISIBLE = ['Publikuar', 'Fshehur', 'Së shpejti'];
 const VISIBILITY_FIELD = ['visibility', 'Dukshmëria', 'select', 0, VISIBLE];
-const VISIBILITY_NOTE = '<p class="fine">Pas “Ruaj & Publiko”, përmbajtja e fshehur kalon në depon private. “Së shpejti” tregon vetëm titullin. Kopjet e shkarkuara, lidhjet e jashtme dhe historiku i mëparshëm i GitHub mbeten jashtë kontrollit të faqes.</p>';
+const VISIBILITY_NOTE = '<p class="fine">Pas “Ruaj & Publiko”, përmbajtja e fshehur kalon në depon private, kur tokeni e hap edhe atë. “Së shpejti” tregon vetëm titullin. Kopjet e shkarkuara, lidhjet e jashtme dhe historiku i mëparshëm i GitHub mbeten jashtë kontrollit të faqes.</p>';
 const SCHEMA = {
   daily:{label:'Postimet e ditës',icon:'◉',title:'title',fields:[
     ['title','Titulli','text',1],['kind','Lloji','select',0,['Lajm','Thirrje','Njoftim']],['date','Data','date',1],
@@ -243,6 +244,9 @@ body:not(.is-admin) #adminEntry{display:none!important}
 .adm-kept button{font-weight:700;text-decoration:underline;padding:4px}
 .adm-open{font-style:normal;font-weight:700;color:var(--ember)}
 #vkAdminNotes{position:fixed;z-index:590;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);width:min(560px,calc(100% - 20px));display:grid;gap:8px}
+.adm-col{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.adm-col #vkAdminNotes{position:static;transform:none;width:auto;flex:none;max-height:45%;overflow:auto;padding:12px clamp(12px,3vw,40px) 0}
+.adm-col .adm-note{max-height:none;box-shadow:none}
 .adm-note{display:grid;gap:10px;max-height:60dvh;overflow:auto;padding:14px 16px;border:1px solid var(--line2);border-radius:18px;background:var(--bg2);color:var(--text);box-shadow:0 20px 50px -14px rgba(0,0,0,.55);font-size:14.5px;line-height:1.5}
 .adm-note p{margin:0;overflow-wrap:anywhere}
 .adm-note div{display:flex;flex-wrap:wrap;gap:8px}
@@ -272,7 +276,7 @@ body:not(.is-admin) #adminEntry{display:none!important}
   .adm-main{scroll-padding-bottom:130px}
   .adm-actions{gap:8px}
   .adm-actions .btn{padding:10px 16px;font-size:14px}
-  .admin.tastiera .adm-side{display:none}
+  .admin.tastiera :is(.adm-side,#vkAdminNotes){display:none}
   .admin.tastiera .adm-actions{flex-wrap:nowrap;overflow-x:auto}
   .admin.tastiera .adm-actions .btn{flex:none}
   .adm-side small{display:none}
@@ -295,7 +299,7 @@ if (PUBLIC) {
   try { sessionStorage.removeItem('vk_admin'); localStorage.removeItem(TOK_KEY); } catch {}
 } else if (isIn()) document.body.classList.add('is-admin');
 
-function show() { root.classList.add('open'); root.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock'); syncAdminBar(); }
+function show() { root.classList.add('open'); root.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock'); syncAdminBar(); seatNotes(); }
 // Tastiera e telefonit nuk e mbulon butonin "Ruaj": paneli zë vetëm pjesën e dukshme të ekranit.
 {
   const seen = window.visualViewport, fit = () => {
@@ -305,7 +309,7 @@ function show() { root.classList.add('open'); root.setAttribute('aria-hidden', '
   };
   seen?.addEventListener('resize', fit); seen?.addEventListener('scroll', fit);
 }
-function hide() { root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock'); root.innerHTML = ''; syncAdminBar(); }
+function hide() { root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock'); root.innerHTML = ''; syncAdminBar(); seatNotes(); }
 async function open() {
   if(PUBLIC&&!isIn()) await restoreLiveSession();
   if(isIn()){
@@ -715,7 +719,7 @@ function panel(tab = curTab) {
     <span class="sp"></span>
     <button data-act="site">👁️ Shiko faqen</button>
     <button data-act="logout">⏻ Dil</button></aside>
-    <section class="adm-main" id="admMain"></section>`;
+    <div class="adm-col"><section class="adm-main" id="admMain"></section></div>`;
   show();
   $('.adm-side', root).onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -786,7 +790,7 @@ function list(col) {
   if(col==='covers'){
     const current=items.find(c=>!c.private&&!c.draft&&c.image);
     const legacy=V.DB.settings.heroImage;
-    return edit(col,current?.id,current?null:{image:legacy&&legacy!=='assets/img/ballina.webp'?legacy:'media/foto/DLdlKyvo762_slide_1.webp'});
+    return edit(col,current?.id,current?null:{image:legacy&&legacy!=='assets/img/ballina.webp'?legacy:'assets/img/ballina-dimer.webp'});
   }
   const main = $('#admMain');
   main.innerHTML = `<div class="adm-bar"><h2>${s.icon} ${s.label}</h2><div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1958,20 +1962,24 @@ function reason(err) {
   return /^Error$/.test(err?.name) && err.message || 'Ndodhi një gabim i papritur. Provo sërish.';
 }
 /* Njoftimi që mbetet derisa të mbyllet: çfarë ndodhi dhe hapi tjetër. */
+// Brenda panelit njoftimi ka vendin e vet mbi listë, që skedat dhe butonat të mbeten të lirë.
+function seatNotes() {
+  const main = root.classList.contains('open') && $('#admMain', root);
+  if (noteBox) main ? main.before(noteBox) : document.body.append(noteBox);
+}
 function notice(key, text, actions = []) {
-  let box = $('#vkAdminNotes');
-  if (!key) return box?.remove();
-  $(`[data-note="${key}"]`, box || document.head)?.remove();
-  if (!text) return;
-  if (!box) { box = document.createElement('div'); box.id = 'vkAdminNotes'; document.body.append(box); }
+  if (!key) { noteBox?.remove(); noteBox = null; return; }
+  if (noteBox) $(`[data-note="${key}"]`, noteBox)?.remove();
+  if (!text) { if (noteBox && !noteBox.childElementCount) { noteBox.remove(); noteBox = null; } return; }
+  if (!noteBox) { noteBox = document.createElement('div'); noteBox.id = 'vkAdminNotes'; seatNotes(); }
   const note = document.createElement('section'), p = document.createElement('p'), row = document.createElement('div');
   note.className = 'adm-note'; note.dataset.note = key; note.setAttribute('aria-label', 'Njoftim i panelit'); p.textContent = text;
-  for (const [label, run] of [...actions, ['Mbyll', () => notice(key)]]) {
+  for (const [label, run] of [...actions, ['Mbyll', () => { if (key === 'vault') closedVault = text; notice(key); }]]) {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
     b.onclick = async () => { b.disabled = true; try { await run(); } finally { b.disabled = false; } };
     row.append(b);
   }
-  note.append(p, row); box.append(note);
+  note.append(p, row); noteBox.append(note);
 }
 async function ghApi(path, opts = {}) {
   const write = !!opts.method && opts.method !== 'GET';
@@ -2205,7 +2213,9 @@ function archiveNotice() {
   if (!depot.single) return shared.length ? notice('vault', `Zëri u fsheh. ${shared.length === 1 ? 'Një skedar i tij mbetet te faqja, sepse e përdor' : shared.length + ' skedarë të tij mbeten te faqja, sepse i përdor'} edhe një zë tjetër publik.`) : notice('vault');
   const text = [held.length && `Vetëm në këtë pajisje, ende të paruajtur në GitHub: ${names(held)}.`, flagged.length && `Të fshehur nga faqja, por të lexueshëm në depon publike: ${names(flagged)}.`, pdf.length && `PDF-ja origjinale nuk u arkivua: ${names(pdf)}.`].filter(Boolean).join(' ');
   if (!text) return notice('vault');
-  notice('vault', text + ' Për t’i ruajtur privatisht, jepi tokenit edhe arkivin privat: te GitHub hap tokenin, zgjidh Edit, shto vithkuqi-privat te Repository access dhe ruaje. Tokeni mbetet i njëjti.', [['Hap tokenin te GitHub', () => window.open(TOKEN_PAGE, '_blank', 'noopener')], ['E shtova, provo sërish', relinkArchive]]);
+  const full = text + ' Për t’i ruajtur privatisht, jepi tokenit edhe arkivin privat: te GitHub hap tokenin, zgjidh Edit, shto vithkuqi-privat te Repository access dhe ruaje. Tokeni mbetet i njëjti.';
+  if (full === closedVault) return notice('vault');
+  notice('vault', full, [['Hap tokenin te GitHub', () => window.open(TOKEN_PAGE, '_blank', 'noopener')], ['E shtova, provo sërish', relinkArchive]]);
 }
 function refreshPubBtn() { for(const b of [$('.adm-pub',root),$('#vkAdminBar [data-act="pub"]')])if(b){b.disabled=pubBusy;b.classList.toggle('busy',pubBusy);b.textContent=pubBusy?'Duke publikuar…':'Ruaj & Publiko';} }
 async function quickPublish() {

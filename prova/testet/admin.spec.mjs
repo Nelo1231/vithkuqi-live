@@ -276,8 +276,11 @@ test.describe('Redaktimi', () => {
     const me = identity(), hub = await fakeGitHub(page, me), secret = 'Vetëm për arkivin ' + me.pin; await signIn(page, me);
     await tab(page, 'figures'); await admin(page).locator('[data-new]').click(); await form(page).locator('[name="name"]').fill(secret);
     await form(page).locator('[name="visibility"]').selectOption('Fshehur'); await form(page).locator('.adm-actions .btn--primary').click();
-    await toast(page, 'Ky ndryshim kërkon arkivin privat'); expect(hub.live.published).toBe(0);
-    expect(JSON.stringify(hub.log.map(x => x.body)).includes(secret)).toBe(false);
+    // Ruhet vetëm te vithkuqi-privat. Rasti pa atë leje provohet te arkivi.spec.mjs.
+    await toast(page, 'U publikua!'); const data = hub.data(), archive = JSON.parse(hub.vault.text('arkivi/' + data._vault + '.json'));
+    expect(archive.secret.rows.figures.map(f => f.name)).toEqual([secret]);
+    const open = JSON.stringify(hub.log.filter(x => /vithkuqi-live/.test(x.path)).map(x => x.body)) + [...hub.live.files.keys()].map(path => hub.live.text(path)).join('');
+    expect(open.includes(secret)).toBe(false);
   });
 
   test('me arkivin privat, zëri i fshehur ruhet atje dhe hiqet nga faqja publike', async ({page}) => {

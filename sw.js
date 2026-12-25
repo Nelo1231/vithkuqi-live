@@ -3,7 +3,7 @@
 importScripts('assets/js/adresat.js');
 const base=new URL(self.registration.scope);
 const prefix='vithkuq-'+base.pathname+'-shell-';
-const cacheName=prefix+'k-dd1caf9132d5';
+const cacheName=prefix+'k-2b74e84d5059';
 const pages=['index.html','harta.html','fiset.html'];
 const PLACES=/^(?:harta$|(?:lagjet|kishat|manastiret|krojet|urat|toponimet|objektet|hidrocentralet|fshatrat|perrenjte|lumenjte|liqenet|rezervuaret)(?:\/|$))/;
 const SECTIONS=/^(?:arkivi|foto|video|libra|artikuj|kishat-3d|dokumente|postime|alfabeti|figurat|muzeu|fjalori|diaspora|agoraja|investime|promovim|koha|lajme|muzika|sot)(?:\/|$)/;
@@ -14,7 +14,7 @@ const onDemand=[
 const PLAIN=/^(?:|(?:index|harta|fiset)(?:\.html)?)$/;
 const essential=[
   'manifest.webmanifest','assets/img/vithkuq.svg','assets/img/icon-192.png','assets/img/icon-512.png',
-  'assets/img/ballina.webp','assets/foto/ballina-dimer-a8c0-1200.webp','assets/img/qielli-ballina-dimer.webp','assets/img/logo.webp','assets/img/osum.svg','assets/img/vithkuqi-alfabeti.jpg',
+  'assets/foto/ballina-dimer-a8c0-1200.webp','assets/img/qielli-ballina-dimer.webp','assets/img/logo.webp','assets/img/osum.svg','assets/img/vithkuqi-alfabeti.jpg',
 ];
 const pathFor=url=>{
   const u=new URL(url,base);
