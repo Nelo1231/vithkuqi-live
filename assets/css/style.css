@@ -157,7 +157,7 @@ body.lock{overflow:hidden}
 
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:9px 16px;border-radius:999px;border:1px solid var(--line2);font-size:13.5px;font-weight:600;color:var(--mute);transition:all .4s var(--spring)}
+.chip{padding:9px 16px;border-radius:999px;border:1px solid var(--line2);font-size:13.5px;font-weight:600;color:var(--mute);transition:color .3s,background-color .3s,border-color .3s,transform .4s var(--spring)}
 @media(hover:hover){.chip:hover{color:var(--text);transform:translateY(-2px)}}
 .chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
 
@@ -267,7 +267,7 @@ body.is-admin .admin-x{display:flex}
 .vote__bar i:last-child{background:var(--ember)}
 .vote__labels{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-top:6px}
 .vote__btns{display:flex;gap:8px;margin-top:10px}
-.vote__btns button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line2);font-weight:700;font-size:13.5px;transition:all .4s var(--spring)}
+.vote__btns button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line2);font-weight:700;font-size:13.5px;transition:color .3s,background-color .3s,border-color .3s,transform .4s var(--spring)}
 @media(hover:hover){.vote__btns button:hover{transform:translateY(-2px)}}
 .vote__btns .yes.on{background:var(--moss);color:#111;border-color:transparent}
 @media(hover:hover){.vote__btns .yes:hover{background:var(--moss);color:#111;border-color:transparent}}
@@ -359,7 +359,7 @@ textarea{resize:vertical}
 .modal h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.4vw,56px);line-height:1.02;letter-spacing:-.025em;margin:20px 0 12px;clear:none}
 .prose{font-size:17.5px;line-height:1.75;max-width:58ch}
 .prose p{margin-bottom:1.1em}
-.prose p:first-child::first-letter{font-family:var(--serif);font-size:3.4em;float:left;line-height:.85;padding:6px 10px 0 0;color:var(--ember);font-weight:700}
+.prose p:first-child::first-letter{font-family:var(--serif);font-size:3.4em;float:left;line-height:.85;padding:6px 6px 0 0;color:var(--ember);font-weight:700}
 @media (min-width:900px){.modal{align-items:center}.modal__sheet{border-radius:var(--r2);transform:translateY(40px) scale(.96);opacity:0;transition:transform .6s var(--spring),opacity .4s}.modal.open .modal__sheet{transform:none;opacity:1}}
 
 /* SEARCH */
@@ -795,7 +795,7 @@ body.lock .top{background:var(--bg2);box-shadow:0 1px 0 var(--line)}
 @media(hover:hover){.rbook__psize button:hover{background:#1b1913;color:#efe7d4}}
 .rbook__paper h2{font-family:var(--serif);font-size:clamp(32px,5vw,52px);line-height:1.05;text-align:center;font-weight:800}
 .rbook__paper h3{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,28px);text-align:center;color:#a63a14;margin:6px 0 28px;font-weight:600}
-.rbook__pbody{font-family:var(--serif);font-size:calc(18.5px + var(--prs) * 2px);line-height:1.78;text-align:justify;hyphens:auto}
+.rbook__pbody{font-family:var(--serif);font-size:calc(18.5px + var(--prs) * 2px);line-height:1.78}
 .rbook__pbody p{margin-bottom:1.05em}
 .rbook__pbody p:first-child::first-letter{float:left;font-size:3.8em;line-height:.82;padding:6px 10px 0 0;font-weight:900;color:#a63a14}
 .rbook__psig{margin-top:32px;padding-top:20px;border-top:1px solid rgba(27,25,19,.22);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;font-family:var(--serif)}
@@ -811,7 +811,7 @@ body.lock .top{background:var(--bg2);box-shadow:0 1px 0 var(--line)}
 .rbook__marks{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
 .rbook__marks::-webkit-scrollbar{display:none}
 .rbook__marks button{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--rb-line);background:rgba(255,255,255,.04);
-  color:var(--rb-mute);font-size:12px;font-weight:700;transition:all .25s}
+  color:var(--rb-mute);font-size:12px;font-weight:700;transition:color .25s,background-color .25s,border-color .25s}
 .rbook__marks button.on{background:var(--ember);border-color:var(--ember);color:#fff}
 @media(hover:hover){.rbook__marks button:hover{background:var(--ember);border-color:var(--ember);color:#fff}}
 .rbook__scrub{display:flex;align-items:center;gap:10px;margin-left:auto;flex:1;min-width:200px;max-width:340px}

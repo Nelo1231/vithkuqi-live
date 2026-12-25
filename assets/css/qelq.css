@@ -169,7 +169,7 @@ body:has(#hero) :is(a,button,input,select,textarea):focus-visible{outline:2px so
 }
 @media(max-width:385px){
  #top .brand .ridge-logo{width:21px}#top .brand__name{font-size:15px}#top #weatherButton{padding:5px 7px}
- #top .top__actions{gap:4px}#top .vk-code{padding-inline:5px;max-width:42px}#vkSnowToday{max-width:60px;font-size:9px}
+ #top .top__actions{gap:4px}#top .vk-code{padding-inline:5px}#vkSnowToday{max-width:60px;font-size:9px}
  #top .weather #weatherDetails{width:min(260px,calc(100vw - 32px));right:-82px}
 }
 @media(orientation:landscape) and (max-height:560px){
@@ -178,7 +178,7 @@ body:has(#hero) :is(a,button,input,select,textarea):focus-visible{outline:2px so
  #top .brand,#top #weatherButton{height:40px}#top .weather #weatherDetails{max-height:calc(100dvh - 70px)}
  #menu{padding:68px max(20px,env(safe-area-inset-left)) 28px}#menu .menu__inner{grid-template-columns:1.1fr 1fr;gap:16px}
  #menu .menu__links{grid-template-columns:1fr;gap:6px}#menu .menu__links a{font-size:17px;padding:10px}
- #floatTools{right:max(12px,env(safe-area-inset-right));bottom:14px;gap:6px}#floatTools button{width:39px;height:39px}
+ #floatTools{right:max(12px,env(safe-area-inset-right));bottom:14px;gap:6px}#floatTools button{width:44px;height:44px}
  #hero{min-height:100svh;height:auto;padding-top:65px;padding-bottom:78px}
  #hero #heroTitle{font-size:clamp(48px,16svh,74px);margin-block:6px 10px}#heroSub{font-size:15px;max-width:470px}
  #hero .hero__cta{margin-top:14px}

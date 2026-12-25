@@ -64,3 +64,16 @@ body :is(.place-detail,.map-related-history) p:not(.meta,.fine,.eyebrow),#quarte
 
 /* Vektorët plotësues të alfabetit në shkrimin e lirë. */
 #alphaWriterResult .alpha-writer__extra{display:inline-block;width:.773em;height:1em;vertical-align:-.12em;overflow:visible;flex:none}
+
+/* Prekja: komandat kanë të paktën 44px kudo ku përdoret gishti. Faqja e shkronjave ruan 7 kolonat e alfabetit. */
+@media(max-width:760px),(pointer:coarse){
+ body #top :is(.brand,#weatherButton,.vk-code,#burger){height:44px;min-height:44px}
+ body #top :is(.vk-code,#burger){width:44px;min-width:44px;max-width:none}
+ body #top #weatherButton{min-width:44px;justify-content:center}
+ body #floatTools button{width:46px;height:46px}
+ body :is(.chip,.seg button,.langrow button,.trail a,.archive-links a,#weatherSwitch,#motiEfekt,.koh-today,#rbookTabs button,.alpha-writer__actions .btn,.read-language select,.read__size button,.video-action #watchVillage){min-height:44px}
+ body :is(.vk-post-share,.read__size button,.rbook__psize button){min-width:44px;min-height:44px}
+ body :is(.cinema__bar,.rbook__bar,.rbook__zoombar,.viewer__bar) :is(button,a){min-width:44px;min-height:44px}
+ body :is(.cinema__nav,.rbook__nav,.turning button){width:44px;height:44px}
+ #weatherDetails a{display:inline-flex;align-items:center;min-height:44px}
+}

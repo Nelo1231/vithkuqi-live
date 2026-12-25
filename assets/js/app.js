@@ -1390,7 +1390,7 @@ function syncSectionVisibility() {
   // Rinumëro automatikisht seksionet e dukshme (01, 02, 03…) që të mos ketë kapërcime numrash
   let sn = 0;
   $$('main > section:not([hidden])').forEach(sec => {
-    const ey = sec.querySelector('.sec__head .eyebrow, .hscroll__sticky .eyebrow');
+    const ey = sec.querySelector('.sec__head .eyebrow');
     if (!ey) return;
     const m = ey.textContent.match(/^(\d{2})(\s*—\s*[\s\S]*)$/);
     if (m) ey.textContent = String(++sn).padStart(2, '0') + m[2];
@@ -1435,7 +1435,7 @@ document.addEventListener('click', async e => {
     return;
   }
   if ((el = t.closest('[data-news]'))) { if (el.tagName === 'A') e.preventDefault(); openNews(el.dataset.news); return; }
-  if ((el = t.closest('[data-media]'))) { if (!hsDragged) openMedia(el.dataset.media); return; }
+  if ((el = t.closest('[data-media]'))) { openMedia(el.dataset.media); return; }
   if ((el = t.closest('[data-article]'))) { openArticle(el.dataset.article); return; }
   if ((el = t.closest('[data-book]'))) { openBook(el.dataset.book); return; }
   if ((el = t.closest('[data-thread]'))) { openThread(el.dataset.thread); return; }
@@ -1575,8 +1575,6 @@ function cursor() {
 }
 
 /* Galeria Bento nuk bllokon scroll-in vertikal */
-let hsActive = false, hsDragged = false;
-function setupHScroll() {}
 
 /* ---------- Scroll: header, progres, parallax, nav aktive ---------- */
 const top = $('#top'), prog = $('#progress');
@@ -1773,9 +1771,9 @@ async function boot() {
   observe(); onScroll();
   window.VKCopy?.refresh();
   window.dispatchEvent(new Event("vk-ready"));
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { setupHScroll(); curSec = ''; onScroll(); moveSeg(); }, 150); });
-  addEventListener('orientationchange', () => setTimeout(() => { setupHScroll(); onScroll(); }, 300));
-  document.fonts?.ready.then(() => { setupHScroll(); moveSeg(); curSec = ''; onScroll(); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { curSec = ''; onScroll(); moveSeg(); }, 150); });
+  addEventListener('orientationchange', () => setTimeout(onScroll, 300));
+  document.fonts?.ready.then(() => { moveSeg(); curSec = ''; onScroll(); });
 }
 
 /* API për panelin e adminit */

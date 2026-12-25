@@ -47,7 +47,7 @@ dialog.vk-places {
 .vk-place-list details[open] {background:var(--card);border-radius:20px}
 .vk-place-list article {padding:0 16px 18px}
 .vk-place-actions {display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
-.vk-place-list article p {white-space:pre-line;margin:12px 0 0;line-height:1.7;text-align:justify;text-indent:1.5em;overflow-wrap:anywhere}
+.vk-place-list article p {white-space:pre-line;margin:12px 0 0;line-height:1.7;text-indent:1.5em;overflow-wrap:anywhere}
 .vk-place-gallery {display:flex;gap:12px;overflow:auto;scroll-snap-type:x proximity}
 .vk-place-gallery figure {margin:16px 0 0;flex:0 0 88%;scroll-snap-align:start}
 .vk-place-gallery figure:only-child {flex-basis:100%}

@@ -76,7 +76,7 @@
 @media(max-width:1020px){#pillnav{display:none}#hero .hero__content{max-width:70%}.destinations{grid-template-columns:repeat(3,1fr)}.destination{aspect-ratio:1.6}#newsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){
  #top{height:66px;gap:8px;padding-inline:17px}#top .brand{gap:7px}#top .brand__name{font-size:20px}.ridge-logo{width:33px}
- #top .top__actions{gap:7px}#top .iconbtn,#top .burger{width:36px;height:36px}
+ #top .top__actions{gap:7px}
  #weatherButton{font-size:12px;gap:5px;padding-right:4px}#weatherButton svg:first-child{width:19px}#weatherButton svg:last-child{display:none}#weatherDetails{right:-76px}
  #hero{height:clamp(490px,65svh,620px);margin-top:66px;align-items:end;padding-bottom:98px}
  #heroImg{inset:0;background-position:52% 40%;transform:scale(1.085)}

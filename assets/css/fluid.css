@@ -119,13 +119,12 @@ body:has(#viewport) .filters{padding:14px}
  #floatTools button{width:46px;height:46px}
 }
 @media(max-width:760px){
- #top .brand{padding:4px 10px;gap:5px;height:41px}
+ #top .brand{padding:4px 10px;gap:5px}
  #top .brand__name{font-size:17px}
  #top .ridge-logo{width:27px}
  #top #weatherButton{gap:4px;padding:6px 8px}
  #top #weatherButton svg:last-child{display:none}
  #top .top__actions{gap:5px}
- #top .vk-code{min-height:36px}
  #top #weatherDetails{right:-90px}
  body #top{gap:3px;padding-inline:12px}
  #hero{height:clamp(540px,73svh,680px);padding-top:65px}
