@@ -23,7 +23,8 @@
   }
   // Fotot e ballinës me maskë qielli të përgatitur (_burime/maska_qiellit.py).
   // Degët e pemëve janë tashmë në maskë: e përgatit prova/fotot.mjs, që telefoni të mos lexojë çdo piksel.
-  const SCENE={mask:'assets/img/qielli-ballina-dege.webp'};
+  // exact: maska e ka tashmë çdo degë e majë mali, ndaj pa të nuk vizatohet asgjë.
+  const SCENES=[[/^dldlkyvo762_slide_1/i,{mask:'assets/img/qielli-ballina-dege.webp'}],[/^ballina-dimer/i,{mask:'assets/img/qielli-ballina-dimer.webp',exact:true}]];
   let enabled=true,clouds=0,photo,state,frame=0,scene=null,mask=null;
   try{enabled=localStorage.getItem('vkWeather')!=='off'}catch{}
   const hero=document.getElementById('hero'),bg=document.getElementById('heroImg');
@@ -131,6 +132,8 @@
     const outline=ctx.createLinearGradient(0,0,0,h*.22);
     outline.addColorStop(0,'#01040c');outline.addColorStop(1,'#01040c00');
     const masked=!!canopy||(mask?.complete&&mask.naturalWidth>0);
+    // Për maskën e saktë mos vizato yje mbi degë a male para ngarkimit.
+    if(scene?.exact&&!masked){layer.hidden=true;return}
     if(ridge&&!masked){
       ctx.beginPath();ctx.moveTo(ox,oy);
       ridge.forEach((v,i)=>ctx.lineTo(ox+W*i/(ridge.length-1),oy+H*v/100));
@@ -160,11 +163,11 @@
   window.VKLight={now,stars,cover(img){
     photo=img;ridge=undefined;canopy=undefined;
     const name=decodeURIComponent(img.src.split(/[?#]/)[0].split('/').pop()||'');
-    const next=/^dldlkyvo762_slide_1/i.test(name)?SCENE:null;
+    const next=SCENES.find(([re])=>re.test(name))?.[1]||null;
     if(next!==scene){
       scene=next;mask=null;
       if(scene?.mask){
-        const m=window.VKCanopy||new Image();
+        const m=window.VKCanopy?.src.endsWith('/'+scene.mask)?window.VKCanopy:new Image();
         m.decoding='async';m.onload=queue;if(!m.src)m.src=scene.mask;mask=m;
       }
     }

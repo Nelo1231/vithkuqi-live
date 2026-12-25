@@ -14,9 +14,9 @@ const css = (...names) => names.map(name => `assets/css/${name}.css`);
 // Renditja ka rëndësi: skedarët janë skripte klasike dhe disa presin objektet e atyre para tyre.
 export const BUNDLES = {
   'assets/css/faqja.bundle.css': css('fontet', 'style', 'moti', 'kronika', 'vithkuq', 'gjuha', 'libra', 'sot', 'muzika', 'leximi', 'fluid', 'qelq', 'turi',
-    'lundrimi', 'levizja', 'ballina', 'shpernda', 'shpernda-postime', 'vendet', 'ritmi', 'rete', 'koha', 'krahaso', 'kerko', 'galeri-vk'),
-  'assets/css/harta.bundle.css': ['assets/leaflet/leaflet.css', ...css('fontet', 'harta', 'gjuha', 'fluid', 'rete', 'lundrimi', 'levizja', 'leximi')],
-  'assets/js/faqja-koka.bundle.js': js('adresat', 'dielli', 'nisja'),
+    'lundrimi', 'levizja', 'ballina', 'shpernda', 'shpernda-postime', 'vendet', 'ritmi', 'rete', 'koha', 'krahaso', 'kerko', 'galeri-vk', 'paleta'),
+  'assets/css/harta.bundle.css': ['assets/leaflet/leaflet.css', ...css('fontet', 'harta', 'gjuha', 'fluid', 'rete', 'lundrimi', 'levizja', 'leximi', 'paleta')],
+  'assets/js/faqja-koka.bundle.js': js('adresat', 'dielli', 'paleta-init', 'nisja'),
   'assets/js/faqja-hyrje.bundle.js': js('emertimet', 'gjuha'),
   'assets/js/faqja-baze.bundle.js': js('data/fotot.js', 'foto', 'assets/vendor/thumbhash.js', 'libra', 'trashegimi', 'assets/atlas/vendet.js', 'shpernda', 'faqet', 'app', 'sot', 'muzika', 'drita', 'moti', 'festat', 'pamja', 'planimetria'),
   'assets/js/faqja-media.bundle.js': js('titujt', 'insta', 'objekti-muze', 'koleksione', 'vendet', 'turi'),

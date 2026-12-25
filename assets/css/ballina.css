@@ -76,7 +76,7 @@ body.front #kreu{padding:0}
  #hero:not([data-fit=icon]) .cover-name{--title-size:min(14vw,75px)}
  #kreu #hero:not([data-fit=icon]) .hero__content{flex-direction:column;align-items:flex-start;gap:18px}
  #kreu #hero:not([data-fit=icon]) .atlas-launch{min-height:44px;padding:0 16px}
- #hero:not([data-fit=icon]):not([data-festa="Viti i Ri"]) #coverMark{inset:0 auto auto 100%;width:15%}
+ #hero:not([data-fit=icon]):not([data-festa="Viti i Ri"],[data-festa="Krishtlindje"]) #coverMark{inset:0 auto auto 100%;width:15%}
  #kreu #hero:not([data-fit=icon])::after{background:linear-gradient(0deg,#061516eb,#06151690 22%,transparent 52%)}
 }
 @media(orientation:landscape) and (max-height:560px){

@@ -54,6 +54,11 @@ async function sky() {
   const info = await sharp(matte, {raw:{width:w, height:h, channels:4}}).webp({quality:40, alphaQuality:80, effort:6}).toFile(join(root, 'assets/img/qielli-ballina-dege.webp'));
   console.log(`qielli-ballina-dege.webp ${info.width}×${info.height}`, Math.round(info.size / 1024) + ' KB');
 }
+/* Panorama dimërore: maska është e saktë, ndaj vetëm kalon nga PNG në WebP. */
+async function winter() {
+  const info = await sharp(join(root, 'assets/img/qielli-ballina-dimer.png')).webp({quality:40, alphaQuality:90, effort:6}).toFile(join(root, 'assets/img/qielli-ballina-dimer.webp'));
+  console.log(`qielli-ballina-dimer.webp ${info.width}×${info.height}`, Math.round(info.size / 1024) + ' KB');
+}
 /* ---------- Fotot në disa madhësi ---------- */
 const table = {}, SHARE_MAX = 580000; // WhatsApp nuk e shfaq kopertinën mbi 600 KB
 const name = path => path.split('/').pop().replace(/\.\w+$/, '').replace(/[^\w-]+/g, '-').toLowerCase() + '-' + createHash('sha256').update(path).digest('hex').slice(0, 4);
@@ -79,7 +84,8 @@ async function photo(path, widths, quality = 78) {
   if (original > SHARE_MAX) { const share = Math.max(0, ...made.filter(w => w >= 600 && readFileSync(join(out, `${name(path)}-${w}.webp`)).length < SHARE_MAX)); if (share) table[path].push(share); else console.warn('Pa kopje për ndarjen', path); }
 }
 const data = JSON.parse(readFileSync(join(root, 'assets/js/data.js'), 'utf8').replace(/^[\s\S]*?window\.VK_DATA\s*=/, '').trim().replace(/;$/, ''));
-const jobs = [['media/foto/DLdlKyvo762_slide_1.webp', [960, 1200, 1440], 70], ['assets/img/ballina.webp', [960]]];
+// Dy të parat mbushin kreun: gjerësitë e ballinës dimërore janë edhe te assets/js/nisja.js.
+const jobs = [['assets/img/ballina-dimer.webp', [960, 1200, 1672], 70], ['media/foto/DLdlKyvo762_slide_1.webp', [960, 1200, 1440], 70], ['assets/img/ballina.webp', [960]]];
 const local = src => typeof src === 'string' && /^(?:assets|media|materiale)\/[^?#]+\.(?:webp|png|jpe?g|avif)$/i.test(src);
 const add = (src, widths) => { if (local(src) && !jobs.some(job => job[0] === src)) jobs.push([src, widths]); };
 for (const f of data.figures || []) { add(f.portrait, [360, 720]); for (const p of f.photos || []) add(p.src, [360, 720]); }
@@ -101,7 +107,8 @@ async function relief() {
   const info = await sharp(join(root, 'assets/atlas/reliev-12.webp')).resize({width:1536}).webp({quality:74, effort:6, smartSubsample:true}).toFile(join(root, 'assets/atlas/reliev-12-1536.webp'));
   console.log('reliev-12-1536.webp', Math.round(info.size / 1024) + ' KB');
 }
-if (!only || only === 'pamjet') { await clouds(); await sky(); await relief(); }
+if (!only || only === 'pamjet') { await clouds(); await sky(); await winter(); await relief(); }
+if (only === 'dimri') await winter();
 if (!only || only === 'fotot' || only === 'reja') {
   const ready = only === 'reja' ? JSON.parse(readFileSync(join(root, 'data/fotot.js'), 'utf8').replace(/^[\s\S]*?VKFotoTabela=/, '').trim().replace(/;$/, '')) : {};
   const queue = jobs.filter(([path]) => { const row = ready[path]; if (row && find(path) && (row[5] || !heavy(path)) && row[3].every(w => existsSync(join(out, `${row[2]}-${w}.webp`)))) table[path] = row; return !table[path]; });

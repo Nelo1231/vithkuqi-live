@@ -1,0 +1,127 @@
+/* Vithkuqi: paleta e parazgjedhur e panoramës dimërore.
+   Ndryshimi i ngjyrave bëhet te Settings; pamja ditë/natë mbetet e pavarur. */
+html:root[data-palette=river]{
+ --vk-color:#b5ddff;--vk-ink:#174f80;--vk-night:#091a2e;--vk-day:#f1f7ff;--vk-light:#659fd5;
+ --bg:#091a2e;--bg2:#132b43;--bg3:#1e3b56;--panel:var(--bg2);--card:#11273d;
+ --text:#f6faff;--mute:#bbd0e4;--faint:#9db8d2;--sub:var(--mute);
+ --line:#d3e9ff26;--line2:#c2dfff44;
+ --acid:var(--vk-color);--accent:var(--vk-color);--ember:var(--vk-color);
+ --ember2:#91bfea;--moss:#a5d1f9;--sky:#a6ccff;
+ --tint:#bce6ff;--blush:#a4cef8;--mist:#d2e8ff;
+ --paper:#f7fbff;--paperInk:#17324a;--glass:#132b43e3;
+ --vk-pane:linear-gradient(140deg,#25476490,#0c2237bb);
+ --vk-float:linear-gradient(145deg,#335c7ee6,#0c2238ee);
+ --vk-rim:#bedfff36;--vk-depth:inset 0 1px 1px #e3f5ff25,0 14px 36px -22px #020b1eab;
+ --vk-sheen:linear-gradient(142deg,#e4f2ff25,transparent 48%,#c8e5ff16),#0b203a75;
+ --vk-glow:#4a83c349;--glaze:var(--vk-float);
+ --vk-rgb:115,176,228;--vk-ink-deep:#0b233c;
+ color-scheme:dark
+}
+html:root[data-palette=river][data-theme=light]{
+ --bg:#f1f7ff;--bg2:#e8f2fc;--bg3:#d9e9f8;--card:#fcfdff;--panel:var(--bg2);
+ --text:#102d49;--mute:#385774;--faint:#466078;--sub:var(--mute);
+ --line:#153e691a;--line2:#184d7e36;--ember:#17588b;--ember2:#2a6393;
+ --moss:#246495;--sky:#306eaa;--tint:#1b5c8c;--blush:#235f94;--mist:#315c92;
+ --accent:var(--vk-ink);--glass:#eaf4ffea;--vk-rim:#31638b36;--vk-pane:linear-gradient(135deg,#ffffffec,#e0edf9cf);
+ --vk-depth:inset 0 1px 1px #fff9,0 14px 38px -22px #385d9b62;
+ --vk-glow:#92bde849;--paper:#fcfdff;--paperInk:#142f49;
+ color-scheme:light
+}
+/* Glaze, content cards, controls and signatures all reflect the same palette;
+   the actual photographs, weather, map layers and commemorative graphics are untouched. */
+html:root[data-palette=river][data-theme] body:has(#kreu)::before,
+html:root[data-palette=river][data-theme] body.front:has(#kreu)::before,
+html:root[data-palette=river][data-theme][data-sky=night] body.front:has(#kreu)::before{
+ background:radial-gradient(ellipse at 11% 15%,var(--vk-glow),transparent 62%),
+ radial-gradient(ellipse at 97% 85%,var(--vk-glow),transparent 66%),var(--bg)
+}
+html[data-palette=river] #menu{background:radial-gradient(ellipse at 15% 0%,var(--vk-glow),transparent 69%),var(--bg)}
+html[data-palette=river] #menu .menu__links a[aria-current=page]{
+ border-color:color-mix(in srgb,var(--ember) 65%,transparent);
+ background-color:color-mix(in srgb,var(--ember) 13%,transparent)
+}
+html[data-palette=river] #menu .menu__links a:hover{background-color:color-mix(in srgb,var(--ember) 9%,transparent)}
+html[data-palette=river][data-theme=dark] :is(#lajme,#figurat,#biblioteka){background:radial-gradient(ellipse 76% 320px at 6% 0%,var(--vk-glow),transparent),linear-gradient(135deg,var(--bg2),var(--bg) 76%)}
+html[data-palette=river] :is(#newsGrid .vk-kronike-card,.fig__card,.acard,.ref-card,.mat,.word-card,.book-showcase,.museum-card,.room-page .collection-controls,.forum__new){
+ background:var(--vk-pane);border-color:var(--vk-rim);box-shadow:var(--vk-depth)
+}
+html[data-palette=river] #top #pillnav a.on,
+html[data-palette=river] #stage :is(#layers,#navigation3D) [aria-pressed=true]{
+ background:color-mix(in srgb,var(--vk-color) 20%,#0c2238);color:#f6fbff;border-color:#c8e7ff73
+}
+html[data-palette=river] body #top :is(.brand,#pillnav a,#weatherButton,.vk-code,#burger),
+html[data-palette=river] body #floatTools button:not(#searchBtn),
+html[data-palette=river] body #top #weatherDetails{
+ background:var(--vk-float);border-color:#c4e5ff45;color:#f7fbff;
+ text-shadow:0 1px 5px #091a2edb
+}
+html[data-palette=river] :is(.btn--primary,.chip.on,#floatTools #searchBtn,.atlas-launch:hover){
+ background:linear-gradient(145deg,#e4f3ff,#a5d1fa);
+ color:var(--vk-ink-deep);border-color:#a5d1fa
+}
+html[data-palette=river] #heroTitle .ink-tail{color:#cde8ff}
+html[data-palette=river] #kreu #hero:not([data-fit=icon]) .atlas-launch{
+ background:linear-gradient(135deg,#e4f2ff20,transparent),#102b477e;
+ color:#f7fbff;border-color:#e2f1ff75
+}
+html[data-palette=river] #kreu #hero:not([data-fit=icon]) .atlas-launch svg{color:#c9e7ff}
+html[data-palette=river] #kreu #hero:not([data-fit=icon]) .atlas-launch:hover{background-color:#254f79bd}
+html[data-palette=river] #kreu #hero:not([data-fit=icon]){background:#0b1f35}
+html[data-palette=river] #kreu #hero:not([data-fit=icon])::after{
+ background:linear-gradient(to top,#091a2eed,rgba(9,26,46,.65) 14%,rgba(12,36,58,.21) 32%,transparent 48%,transparent 85%,#112d493b)
+}
+html[data-palette=river] #kreu #hero[data-phase=night]:not([data-fit=icon])::after{
+ background:radial-gradient(ellipse at 66% 35%,#bad6ff14,transparent 58%),linear-gradient(0deg,#071629ed,#0a1d3260 22%,transparent 56%)
+}
+@media(max-width:650px){
+ html[data-palette=river] #kreu #hero:not([data-fit=icon])::after{
+  background:linear-gradient(0deg,#091a2eeb,#102d4990 22%,transparent 52%)
+ }
+}
+html[data-palette=river] #kreu :is(.destination,.room){
+ --ink:#bce2ff;--rgb:126,190,242;border-color:var(--vk-rim);
+ background:radial-gradient(ellipse at 75% 22%,rgba(var(--rgb),.19),transparent 73%),var(--vk-pane);
+ box-shadow:var(--vk-depth)
+}
+html[data-palette=river] #kreu :is(.destination:nth-child(2),.room-word){--ink:#aaccf6;--rgb:108,160,234}
+html[data-palette=river] #kreu :is(.destination:nth-child(3),.room-world){--ink:#d6eaff;--rgb:167,211,252}
+html[data-palette=river] #kreu .destination:nth-child(4){--ink:#9adcf5;--rgb:99,188,227}
+html[data-palette=river] #kreu :is(.destination:nth-child(5),.room-art){--ink:#b9d3fa;--rgb:136,170,226}
+html[data-palette=river] #kreu .destination:nth-child(6){--ink:#cce8ff;--rgb:157,205,244}
+html[data-palette=river] #kreu .destination:after{background:linear-gradient(10deg,#0b203c60,transparent 53%)}
+html[data-palette=river][data-theme=light] #kreu :is(.room,.destination) :is(.ilustrim,svg){color:color-mix(in srgb,var(--ink) 42%,#153e71)}
+html[data-palette=river] .exhibits button{background:var(--bg2)}
+html[data-palette=river] .exhibits button:after{background:linear-gradient(0deg,#0a2037f5,#102d492e)}
+html[data-palette=river][data-theme=light] .vk-share svg{color:var(--ember)}
+/* Atlas and family tree use the same navy / ice tokens, without tinting map data. */
+html[data-palette=river] body:has(#map),
+html[data-palette=river] body:has(#familySoon){background:var(--bg);color:var(--text)}
+html[data-palette=river] body:has(#map) :is(aside,.finder label,#notice,dialog,#quarter,#timeDock,#photoPairs),
+html[data-palette=river] body:has(#familySoon) :is(dialog,#privacy,#backup,.person,#editor){
+ background:var(--bg2);color:var(--text);border-color:var(--vk-rim)
+}
+html[data-palette=river] body:has(#map) :is(.finder label,#periods,#categories button,#listToggle),
+html[data-palette=river] body:has(#familySoon) :is(button:not(.primary),input,textarea,select){
+ background-color:var(--bg3);color:var(--text);border-color:var(--line2)
+}
+html[data-palette=river] body:has(#map) :is(#categories button[aria-pressed=true],#timeDock button[aria-pressed=true],#photoPairs button[aria-pressed=true]),
+html[data-palette=river] body:has(#familySoon) button[aria-pressed=true]{
+ background:color-mix(in srgb,var(--vk-color) 15%,var(--bg2));color:var(--accent);border-color:var(--accent)
+}
+html[data-palette=river] #stage .switch [aria-pressed=true],
+html[data-palette=river] body:has(#map) #levels [aria-pressed=true],
+html[data-palette=river] #stage #enter,
+html[data-palette=river] body:has(#familySoon) .primary{
+ background:linear-gradient(138deg,#e5f3ff,#afd8ff);color:var(--vk-ink-deep)
+}
+html[data-palette=river] #map .leaflet-popup-content-wrapper,
+html[data-palette=river] #map .leaflet-popup-tip{background:var(--bg2);color:var(--text)}
+html[data-palette=river] .place-pin.cluster i{background:var(--bg2);border-color:var(--vk-color);color:var(--vk-color);box-shadow:0 0 0 4px #9bcaff26,0 2px 8px #0006}
+html[data-palette=river] .place-pin.cluster:hover i{background:var(--vk-color);color:var(--vk-ink-deep)}
+html[data-palette=river] body:has(#familySoon) #viewport{
+ background:radial-gradient(#87b8e552 .9px,transparent 1.1px) 0 0/22px 22px,var(--bg2)
+}
+html[data-palette=river] body:has(#familySoon) #story{
+ background:radial-gradient(ellipse at 50% 40%,var(--bg3),var(--bg) 75%);color:var(--text)
+}
+html[data-palette=river] body:has(#familySoon) :is(#storyYear,#storyClan){color:var(--vk-color)}

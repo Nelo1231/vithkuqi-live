@@ -2,9 +2,8 @@
 (()=>{
   const root=document.documentElement;
   try{
-    const theme=localStorage.getItem('vk_theme'),palette=localStorage.getItem('vk_palette');
+    const theme=localStorage.getItem('vk_theme');
     if(theme==='light'||(theme==='auto'&&matchMedia('(prefers-color-scheme:light)').matches))root.dataset.theme='light';
-    if(['river','iris','rose','amber','mint'].includes(palette))root.dataset.palette=palette;
   }catch{}
   // Ora dimërore e Tiranës mjafton për stinën, pa ngarkuar të dhënat e kalendarit.
   const month=new Date(Date.now()+3600000).getUTCMonth()+1;
@@ -19,8 +18,8 @@
     root.dataset.front='1';
     let effects=true,cover='';
     try{effects=localStorage.getItem('vkWeather')!=='off';cover=localStorage.getItem('vk_ballina')||''}catch{}
-    const width=window.VKHeroWidth(),copy=[960,1200,1440].find(n=>n>=width)||1440;
-    const photo=/^(?:assets|media|materiale)\/[\w./-]+$/.test(cover)?cover:'assets/foto/dldlkyvo762_slide_1-f38c-'+copy+'.webp';
+    const width=window.VKHeroWidth(),copy=[960,1200,1672].find(n=>n>=width)||1672;
+    const photo=/^(?:assets|media|materiale)\/[\w./-]+$/.test(cover)?cover:'assets/foto/ballina-dimer-a8c0-'+copy+'.webp';
     const style=document.createElement('style');
     style.textContent='html[data-front] #kreu #hero:not([data-fit=icon]) #heroImg{background-image:url("'+photo+'")}';
     document.head.append(style);
@@ -30,7 +29,7 @@
       document.head.append(hint);
       if(!cover){
         const mask=new Image();
-        mask.decoding='async';mask.src='assets/img/qielli-ballina-dege.webp';
+        mask.decoding='async';mask.src='assets/img/qielli-ballina-dimer.webp';
         window.VKCanopy=mask;
       }
     }
