@@ -16,12 +16,12 @@
 @media(hover:hover){#pillnav a:hover{color:var(--acid)}}
 #pillnav a.on:after{content:'';position:absolute;height:2px;background:var(--acid);left:0;right:0;bottom:0}
 #top .top__actions{gap:12px}
-#top .iconbtn,#top .burger,.story-controls button{display:flex;align-items:center;justify-content:center;border:1px solid #ffffff40;color:white;background:#ffffff07;width:42px;height:42px;border-radius:50%}
+#top .iconbtn,#top .burger{display:flex;align-items:center;justify-content:center;border:1px solid #ffffff40;color:white;background:#ffffff07;width:42px;height:42px;border-radius:50%}
 #top .burger span{background:#fff;height:1.6px}
 #top .burger,#top .iconbtn{backdrop-filter:none}
 .weather{position:relative}
 #weatherButton{display:flex;align-items:center;gap:8px;font:650 14px var(--sans);white-space:nowrap;padding:10px 8px 10px 0}
-#weatherButton svg,.story-foot svg,.hero__cta svg,.place-line svg,.destination svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#weatherButton svg,.hero__cta svg,.destination svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #weatherButton svg:first-child{color:var(--acid);width:24px;height:24px}
 #weatherButton svg:last-child{width:14px}
 #weatherDetails{position:absolute;right:0;top:100%;width:245px;max-width:75vw;padding:16px;background:#16201f;box-shadow:0 12px 28px #0004;gap:10px}
@@ -31,8 +31,6 @@
 #heroImg:after,#heroImg:before{display:none}
 #hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0a1111 0%,#0a1111 22%,#0a1111ed 25%,#091110b5 35%,#09111028 64%,#0911100a),linear-gradient(0deg,#07100feb,#07100f22 30%,transparent 72%,#07100f26);z-index:0}
 #hero .hero__content{transform:none;margin:0;position:relative;z-index:3;max-width:52%;padding:0}
-.place-line{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:750;line-height:1.45;letter-spacing:2px;text-transform:uppercase;color:#eaf1e9}
-.place-line svg,.scene-label svg{color:var(--acid);width:17px;height:18px;flex:none}
 #heroTitle{font:800 clamp(86px,9.7vw,166px)/1.04 var(--sans);letter-spacing:-.075em;margin:13px 0 18px -.048em;color:#fcfdf9;text-shadow:none}
 #heroSub{font-size:clamp(16px,1.28vw,20px);letter-spacing:-.015em;max-width:440px;line-height:1.58;color:#e0e6e3;font-weight:500}
 #hero .hero__cta{display:flex;align-items:center;gap:28px;margin-top:30px;transform:none}
@@ -42,21 +40,13 @@
 .watch span svg{width:17px}
 @media(hover:hover){
   .atlas-launch:hover{background:#e1ffa2;transform:translateY(-2px)}
-  .watch:hover,.scene-label:hover{color:var(--acid)}
+  .watch:hover{color:var(--acid)}
 }
-.story-foot{position:absolute;bottom:30px;left:var(--gut);right:var(--gut);display:flex;align-items:center;justify-content:space-between;z-index:4}
-.story-controls,.scene-label{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px}
-@media(hover:hover){.story-controls button:hover,#top button.iconbtn:hover,#top button.burger:hover{background:#ffffff25}}
-.story-controls svg{width:18px}
-.story-controls span{font:600 12px var(--sans);font-variant-numeric:tabular-nums}
-.story-controls span:last-child{color:#b4bdbb}
-#sceneNumber{margin-left:12px}
-.scene-track{width:104px;height:2px;background:#ffffff45}
-.scene-track i{display:block;background:var(--acid);width:20%;height:100%;transition:width .28s}
-.discover,.sec,.vk-facebook{max-width:1860px;margin:auto;padding-left:var(--gut);padding-right:var(--gut)}
+@media(hover:hover){#top button.iconbtn:hover,#top button.burger:hover{background:#ffffff25}}
+.discover,.sec{max-width:1860px;margin:auto;padding-left:var(--gut);padding-right:var(--gut)}
 .discover{padding-top:40px;padding-bottom:48px;border-bottom:1px solid var(--line)}
 .discover-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
-.discover h2,.sec .sec__title,.vk-facebook h2{font:750 clamp(29px,2.45vw,46px)/1.18 var(--sans);letter-spacing:-.045em}
+.discover h2,.sec .sec__title{font:750 clamp(29px,2.45vw,46px)/1.18 var(--sans);letter-spacing:-.045em}
 .discover-head a{color:var(--ember);font-size:14px;font-weight:700}
 .discover-head a span{font-size:19px;margin-left:6px}
 .destinations{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
@@ -92,16 +82,14 @@
  #heroImg{inset:0;background-position:52% 40%;transform:scale(1.085)}
  #hero:after{background:linear-gradient(0deg,#07100f 0%,#06100fc7 36%,#06100f26 80%),linear-gradient(90deg,#09111059,transparent)}
  #hero .hero__content{max-width:100%}#heroTitle{font-size:clamp(60px,17.3vw,98px);margin:10px 0 13px}
- #heroSub{font-size:15px;max-width:370px}.place-line{font-size:10px;letter-spacing:1.35px}
+ #heroSub{font-size:15px;max-width:370px}
  #hero .hero__cta{gap:17px;margin-top:23px}.atlas-launch,.watch{font-size:13px;gap:8px}.atlas-launch{padding:0 17px;min-height:47px}.watch span{width:34px;height:34px}
- .story-foot{bottom:23px;gap:15px}.story-controls{gap:7px}.story-controls button{width:36px;height:36px}.scene-track{width:38px}#sceneNumber{margin-left:3px}.story-controls span{font-size:10px}
- .scene-label{font-size:10px;max-width:48%;line-height:1.35;gap:5px}.scene-label svg{width:14px}
  .discover{padding-block:28px 34px}.discover h2{font-size:24px}.discover-head a{font-size:12px}.discover-head a span{margin-left:1px;font-size:15px}.discover-head{margin-bottom:18px}
  .destinations{grid-template-columns:repeat(2,1fr);gap:12px}.destination{aspect-ratio:1.24;padding:13px;border-radius:13px}
  .destination svg{width:16px;height:16px;top:10px;left:10px;padding:6px}
  .sec{padding-block:45px}#newsGrid{grid-template-columns:1fr}
 }
-@media(max-width:365px){:root{--gut:15px}#hero .hero__cta{gap:10px}.discover h2{font-size:21px}.scene-track{display:none}}
+@media(max-width:365px){:root{--gut:15px}#hero .hero__cta{gap:10px}.discover h2{font-size:21px}}
 
 #menuLinks a{font-family:var(--sans);font-size:clamp(23px,min(3.25vw,5.35vh),54px);font-weight:650;letter-spacing:-.05em}
 #menuLinks a small{letter-spacing:.03em}
@@ -112,7 +100,7 @@
 .archive-actions,#vkLoadMoreWrap{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:24px}
 .archive-actions>span,#archiveCount,.figure-credit{font-size:13px;color:var(--mute)}
 #newsChips .chip small{margin-left:5px;font-size:11px;opacity:.92}
-#newsChips,#matChips,#figChips,#artikujChips{display:flex;flex-wrap:wrap;overflow:visible;row-gap:8px}
+#newsChips,#matChips,#figChips{display:flex;flex-wrap:wrap;overflow:visible;row-gap:8px}
 #figQuery{border-radius:24px;background:var(--bg);border:1px solid var(--line);font:inherit;padding:12px 18px;margin:10px 0;color:var(--text);width:min(400px,100%)}
 .reference-list{margin:18px 0;display:grid;gap:9px;font-size:14px}
 .reference-list a{color:var(--ember);text-decoration:underline;text-underline-offset:3px}

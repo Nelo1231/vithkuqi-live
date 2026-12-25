@@ -6,7 +6,7 @@
 }
 body #top #pillnav,body:has(#map) header #levels,#stage :is(#layers,#navigation3D,.tools),
 #vkTour .tour-pane:not(.tour-load),#rbookTabs,
-body :is(.viewer__bar,.cinema__bar,.rbook__bar,.rbook__zoombar,.story-controls){
+body :is(.viewer__bar,.cinema__bar,.rbook__bar,.rbook__zoombar){
  background:transparent!important;box-shadow:none!important;border:0!important;
  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
@@ -15,7 +15,7 @@ body #top #pillnav,#stage #layers,#stage #navigation3D,body:has(#map) header #le
  padding:0;gap:6px
 }
 body #top :is(.brand,#pillnav a,#weatherButton,.vk-code,#burger),
-body #floatTools :is(button,#searchBtn),body .story-foot :is(button,.scene-label),
+body #floatTools :is(button,#searchBtn),
 body:has(#map) header :is(.home,.vk-code,#levels button),
 #stage :is(#layers button,#navigation3D button,#height3D,#pitchBox,.tools button,#listToggle,#toolsToggle,#exploreTime,#enter),
 body #vkTour :is(.turn,[data-do=inspect],.tour-room b),body:has(#tree)>header>a,

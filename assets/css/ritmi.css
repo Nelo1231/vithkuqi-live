@@ -9,7 +9,7 @@ html[data-compact] #kreu :is(.destination,.room-art,.sot-card,.vk-kronike-card,.
 }
 html[data-compact] #kreu #hero::before{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 html[data-compact] #kreu #hero #heroImg{transition:none}
-html[data-compact] #top :is(.brand,#burger,#weatherButton,#langBtn){
+html[data-compact] #top :is(.brand,#burger,#weatherButton){
  backdrop-filter:blur(9px) saturate(1.12);-webkit-backdrop-filter:blur(9px) saturate(1.12)
 }
 .sound-settings:has(#installSite[hidden]){display:none}

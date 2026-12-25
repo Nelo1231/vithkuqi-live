@@ -181,7 +181,7 @@ body:has(#hero) :is(a,button,input,select,textarea):focus-visible{outline:2px so
  #floatTools{right:max(12px,env(safe-area-inset-right));bottom:14px;gap:6px}#floatTools button{width:39px;height:39px}
  #hero{min-height:100svh;height:auto;padding-top:65px;padding-bottom:78px}
  #hero #heroTitle{font-size:clamp(48px,16svh,74px);margin-block:6px 10px}#heroSub{font-size:15px;max-width:470px}
- #hero .hero__cta{margin-top:14px}.story-foot{bottom:max(12px,env(safe-area-inset-bottom))}
+ #hero .hero__cta{margin-top:14px}
  .collection #kreu{padding-top:68px}
 }
 @media(orientation:landscape) and (max-height:355px){
@@ -213,7 +213,6 @@ body #floatTools{transition:opacity .42s ease;transform:none}
 body #floatTools.moving{transition-duration:.19s}
 body #floatTools #searchBtn{color:#f1ffd6}
 @media(prefers-reduced-motion:reduce){body #top,body #floatTools{transition:none}}
-
 
 #top .brand__name{letter-spacing:-.025em}
 #hero #heroTitle{letter-spacing:-.047em}
