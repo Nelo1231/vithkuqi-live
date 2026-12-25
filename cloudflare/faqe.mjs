@@ -163,10 +163,12 @@ async function coverSize(link, env, url) {
   return measured.get(path);
 }
 
+// Adresa që ndryshuan kur dy postime morën titullin e vërtetë: lidhja e vjetër çon te i njëjti postim.
+const RENAMED = {'anest-shore8':'cooun1bolwo', 'pamje-nga-kanionet-e-osumit-2023-06-25':'ct6l5uemfdo'};
 async function describe(route, request, env, ctx) {
   const url = new URL(request.url), db = await database(env, url);
   if (route.kind) {
-    const rows = await rowsFor(route.kind, request, env, ctx, db), found = A.index(route.kind, rows).find(route.slug);
+    const rows = await rowsFor(route.kind, request, env, ctx, db), index = A.index(route.kind, rows), found = index.find(route.slug) || (route.kind === 'post' && index.find(RENAMED[route.slug] || ''));
     if (!found) return null;
     const row = found.row, path = '/' + A.ITEMS[route.kind] + '/' + found.slug;
     if (found.slug !== route.slug || route.old) return {redirect:path + (route.photo ? '?foto=' + route.photo : '')};

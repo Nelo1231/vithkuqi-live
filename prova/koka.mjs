@@ -139,6 +139,7 @@ export async function audit(base) {
 
 // Format e vjetra dhe adresat e gabuara: [nga, kodi, ku çon].
 export const MOVES = [
+  ['/postime/anest-shore8', 301, '/postime/pamje-dimerore-ne-vithkuq-2023-02-04'], ['/postime/ct64vy0pegt', 301, '/postime/pamje-nga-kanionet-e-osumit-ct64vy0pegt'], ['/postime/pamje-nga-kanionet-e-osumit-2023-06-25', 301, '/postime/pamje-nga-kanionet-e-osumit-ct6l5uemfdo'],
   ['/index.html', 301, '/'], ['/harta.html', 301, '/harta'], ['/fiset.html', 301, '/fiset'], ['/?faqja=figurat', 301, '/figurat'], ['/index.html?faqja=lajme', 301, '/arkivi'], ['/?faqja=biblioteka', 301, '/artikuj'],
   ['/?faqja=figurat&lloji=figures&id=fg-naum', 301, '/figurat/naum-veqilharxhi'], ['/index.html?lloji=figures&id=fg-naum', 301, '/figurat/naum-veqilharxhi'], ['/f/fg-naum', 301, '/figurat/naum-veqilharxhi'], ['/figurat/fg-naum', 301, '/figurat/naum-veqilharxhi'],
   ['/harta.html?vendi=Borisht', 301, '/lagjet/borisht'], ['/harta?vendi=borisht', 301, '/lagjet/borisht'], ['/harta.html?kategoria=Kisha', 301, '/kishat'], ['/fiset.html?lagjja=Borisht', 301, '/fiset/borisht'],
