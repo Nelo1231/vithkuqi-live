@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 25.12.2026, 9:26:00 m.d. */
+/* Vithkuqi___ — publikuar 25.12.2026, 9:26:43 m.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1246,41 +1246,7 @@ window.VK_DATA = {
    "link": ""
   }
  ],
- "investments": [
-  {
-   "id": "i1",
-   "title": "Shembull: Restaurimi i çezmave të fshatit",
-   "category": "Trashëgimi",
-   "status": "Aktive",
-   "description": "Thirrje shembull për investim. Përshkruaj projektin, qëllimin dhe si mund të kontribuojnë njerëzit.",
-   "goal": 10000,
-   "raised": 3500,
-   "image": "",
-   "contact": ""
-  },
-  {
-   "id": "i2",
-   "title": "Shembull: Shtigje turistike me sinjalistikë",
-   "category": "Turizëm",
-   "status": "Aktive",
-   "description": "Projekt shembull.",
-   "goal": 6000,
-   "raised": 4800,
-   "image": "",
-   "contact": ""
-  },
-  {
-   "id": "i3",
-   "title": "Shembull: Ndriçim publik me panele diellore",
-   "category": "Infrastrukturë",
-   "status": "Përfunduar",
-   "description": "Projekt shembull i përfunduar — për pasqyrim transparence.",
-   "goal": 4000,
-   "raised": 4000,
-   "image": "",
-   "contact": ""
-  }
- ],
+ "investments": [],
  "ledger": [
   {
    "id": "l1",
@@ -1545,7 +1511,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798230360304,
+ "_published": 1798230403473,
  "_withheld": {},
  "words": [
   {
