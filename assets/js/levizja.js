@@ -110,10 +110,10 @@
 (()=>{
  'use strict';
  const root=document.documentElement,group=document.getElementById('paletteSeg');
- const names=new Map([['forest','Pyll'],['river','Osum'],['iris','Vjollcë'],['rose','Trëndafil'],['amber','Qelibar'],['mint','Mente']]);
+ const names=new Map([['forest','Pyll'],['river','Blu & bardhë'],['iris','Vjollcë'],['rose','Trëndafil'],['amber','Qelibar'],['mint','Mente']]);
  const key='vk_palette';
  function apply(value){
-   const choice=names.has(value)?value:'forest';
+   const choice=names.has(value)?value:(window.VK_DEFAULT_PALETTE||'river');
    if(choice==='forest')delete root.dataset.palette;
    else root.dataset.palette=choice;
    for(const b of group?.querySelectorAll('button[data-swatch]')||[]){

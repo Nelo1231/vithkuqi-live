@@ -2,9 +2,8 @@
 (()=>{
   const root=document.documentElement;
   try{
-    const theme=localStorage.getItem('vk_theme'),palette=localStorage.getItem('vk_palette');
+    const theme=localStorage.getItem('vk_theme');
     if(theme==='light'||(theme==='auto'&&matchMedia('(prefers-color-scheme:light)').matches))root.dataset.theme='light';
-    if(['river','iris','rose','amber','mint'].includes(palette))root.dataset.palette=palette;
   }catch{}
   const month=Number(new Intl.DateTimeFormat('en',{month:'numeric',timeZone:'Europe/Tirane'}).format(new Date()));
   root.dataset.season=['winter','spring','summer','autumn'][Math.floor(month%12/3)];
