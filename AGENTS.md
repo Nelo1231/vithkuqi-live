@@ -30,6 +30,7 @@ Rreshti i parë është koment, pastaj `window.VK_DATA = { … };` me JSON të v
 
 ## Kodi
 
+- Te `/fiset`, "Udhëtimi i brezave" (`fiset.js`) mban në qendër djalin e parëlindur; kur s'ka djem, vajzën e parëlindur. Gjinia vjen vetëm nga fusha "Gjinia", kurrë nga emri. Viti që mungon përdoret vetëm për vendin në vizatim dhe nuk shfaqet.
 - Ndrysho skedarët burimorë te `assets/js/` dhe `assets/css/`, kurrë `*.bundle.js` ose `*.bundle.css`. Pastaj ekzekuto `node cloudflare/bashko.mjs`: bashkon bundle-t dhe vendos versionet `?v=k-…` në faqe dhe te `sw.js`.
 - Biblioteka të rënda (3D, PDF, galeria, kërkimi) ngarkohen vetëm kur duhen, nga `assets/vendor/`. Lista e skedarëve të vonuar shkruhet te `data-skedare="…"` në HTML. Asnjë skript nuk merret nga një CDN: CSP-ja e ndalon.
 - Adresat vijnë nga `assets/js/adresat.js` (`VKAdresa`). Titujt, përshkrimet, kopertinat për ndarje, `sitemap.xml` dhe ridrejtimet i jep Worker-i: `cloudflare/faqe.mjs`.
