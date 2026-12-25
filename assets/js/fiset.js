@@ -518,7 +518,7 @@ $('file').onchange=async()=>{
      if(people.length&&!confirm('Të zëvendësohen personat aktualë me '+incoming.length+' persona? Gjendja aktuale do të ruhet për rikthim.'))return;
      await commit(incoming,true,people.length>0);$('clear').click();warn('Kopja u ngarkua.');
    }
- }catch(e){warn(e.message);}
+ }catch(e){warn(e instanceof SyntaxError||e instanceof TypeError?'Skedari nuk lexohet. Zgjidh kopjen private të regjistrit.':e.message);}
  finally{$('file').value='';importMode='restore';}
 };
 $('undo').onclick=async()=>{

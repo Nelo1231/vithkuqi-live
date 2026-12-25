@@ -195,7 +195,7 @@ function renderSettings() {
   const s = DB.settings;
   $('#heroSub').textContent = s.heroSub?.startsWith('Fshati që i dha shqipes një alfabet. Tani') ? 'Fshati që i dha shqipes një alfabet.' : s.heroSub || '';
   $('#footTag').textContent = s.footer || '';
-  $$('[data-ig]').forEach(a => a.href = s.instagram || '#');
+  $$('[data-ig]').forEach(a => a.href = web(s.instagram) || '#');
   $('#statFollowers').dataset.count = s.followers || 0;
   // foto e profilit (logo) dhe foto e ballinës
   $('#brandMark').innerHTML = s.logo && s.logo !== 'assets/img/logo.webp' ? `<img src="${esc(s.logo)}" alt="">` : BRAND_SVG;
@@ -1184,7 +1184,7 @@ function openThread(id) {
       <input name="author" placeholder="Emri yt" maxlength="40" required value="${isAdmin() ? 'Admin' : ''}">
       <textarea name="body" rows="3" placeholder="${t.type === 'pyetje' ? 'Shkruaj përgjigjen…' : 'Shkruaj komentin…'}" maxlength="1500" required></textarea>
       <button class="btn btn--primary" style="justify-self:start"><span>Dërgo</span><i>↗</i></button>
-    </form>` : `<p class="fine">Për pyetje ose mendime, na shkruani në <a href="${esc(DB.settings.instagram || '#')}" target="_blank" rel="noopener" style="color:var(--ember)">Instagram</a>.</p>`}</div>`);
+    </form>` : `<p class="fine">Për pyetje ose mendime, na shkruani në <a href="${esc(web(DB.settings.instagram) || '#')}" target="_blank" rel="noopener" style="color:var(--ember)">Instagram</a>.</p>`}</div>`);
 }
 
 async function saveUser() { await Store.set('vk_user', USER); }

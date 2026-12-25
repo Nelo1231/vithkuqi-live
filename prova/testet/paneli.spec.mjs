@@ -64,7 +64,7 @@ test.describe('Përmbajtja te vizitori', () => {
     test.setTimeout(110000);
     const urls = /^(?:link|url|src|image|cover|portrait|thumb|video|audio|pdf|attachment|instagramUrl|instagram|tiktok|youtube|contact|logo|heroImage|flipbook|imageBack|credit|v|s|foto|mini)$/;
     for (const evil of ['javascript:window.__prove=1', 'data:text/html,<script>window.__prove=1</script>']) {
-      const posts = JSON.parse(readFileSync(root + 'data/postime.json', 'utf8')).slice(0, 12), change = (at, text, key) => urls.test(key) && at !== 'settings.instagram' ? evil : text; // settings.instagram ndalet te ruajtja dhe te botimi (provat më poshtë)
+      const posts = JSON.parse(readFileSync(root + 'data/postime.json', 'utf8')).slice(0, 12), change = (at, text, key) => urls.test(key) ? evil : text;
       for (const p of posts) each(p, change);
       await page.unrouteAll({behavior:'ignoreErrors'}); await page.route(url => url.host !== new URL(page.url() === 'about:blank' ? 'http://localhost' : page.url()).host && !/^localhost/.test(url.host) && /^https?:$/.test(url.protocol), r => r.abort());
       await serve(page, each(extras(open(raw())), change), posts);

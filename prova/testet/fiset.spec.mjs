@@ -27,6 +27,7 @@ test('importi shton fisin, nuk e dyfishon dhe ndalet te një skedar i gabuar', a
   await pick(file([person('a1', 'Tjetër', {group:'Fis tjetër'})])); await expect(notice).toContainText('Importi u ndal pa ndryshime');
   await pick(file([person('b1', 'Pa prind', {parent1:'nuk-ekziston'})])); await expect(notice).not.toContainText('U shtuan 1');
   await pick({name:'gabim.json', mimeType:'application/json', buffer:Buffer.from('{"version":9}')}); await expect(notice).toContainText('Zgjidh kopjen private');
+  await pick({name:'prishur.json', mimeType:'application/json', buffer:Buffer.from('jo json')}); await expect(notice).toContainText('Skedari nuk lexohet');
   await pick(file([person('c1', '<img src=x onerror="window.__prove=1">', {group:'Fisi C'})])); await expect(notice).toContainText('U shtuan 1 persona');
   await page.locator('#clear').click(); await expect(cards).toHaveCount(3);
   expect(await page.evaluate(() => [window.__prove, document.querySelectorAll('#tree img[src="x"]').length])).toEqual([undefined, 0]);

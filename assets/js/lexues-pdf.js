@@ -56,7 +56,8 @@
       const ratio = Math.min(1, max / Math.max(canvas.width, canvas.height));
       small.width = Math.max(1, Math.round(canvas.width * ratio)); small.height = Math.max(1, Math.round(canvas.height * ratio));
       small.getContext('2d').drawImage(canvas, 0, 0, small.width, small.height);
-      return small.toDataURL('image/webp', quality);
+      const webp = small.toDataURL('image/webp', quality);
+      return webp.startsWith('data:image/webp') ? webp : small.toDataURL('image/jpeg', quality); // Safari nuk shkruan WebP dhe do të kthente një PNG shumë të rëndë
     };
     try {
       if (!pdf.numPages || pdf.numPages > 16) throw Error('Për posterat dhe broshurat lejohen deri në 16 faqe.');

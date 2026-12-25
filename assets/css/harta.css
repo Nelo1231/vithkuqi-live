@@ -432,3 +432,9 @@ dialog{
   @keyframes vkPanelIn{from{opacity:0;transform:var(--lift)}}
  }
 }
+/* Telefoni: zona e prekjes është më e madhe se butoni i vizatuar; pamja mbetet e njëjtë. */
+@media(pointer:coarse){
+ #levels button{min-height:37px}
+ :is(#levels,#stage #layers,#stage .tools) button{position:relative}
+ :is(#levels,#stage #layers,#stage .tools) button::after{content:"";position:absolute;inset:-5px -3px}
+}
