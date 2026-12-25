@@ -55,6 +55,7 @@ body.editingWater #stage .tools{top:var(--gt)}
 .edit-node::before{content:'';width:13px;height:13px;border:3px solid #102a2c;border-radius:50%;background:#75edff;box-shadow:0 0 0 1px #dfffff,0 2px 8px #00131d99}
 .edit-node.source::before{background:#ceff7b}
 .edit-node.chosen::before{box-shadow:0 0 0 3px #fff,0 0 0 6px #156680ab}
+@media(pointer:coarse){#stage :is(#atlasAdd,.water-panel,#pinForm,#pinMsg) button,:is(#pinForm,.water-panel) :is(input:not([type=checkbox]),select){min-height:44px}}
 @media(max-width:940px){
  #sidebar.open+#stage #atlasAdd,body.quietMap #atlasAdd{display:none}
  :is(#pinForm,.water-panel) :is(input,select,textarea){font-size:16px}

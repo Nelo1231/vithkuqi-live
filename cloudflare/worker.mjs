@@ -5,10 +5,12 @@ import { stats } from './stats.mjs';
 import { forum } from './forum.mjs';
 import videos from './videos.json' with {type:'json'};
 
+// Edhe gabimet mbajnë kokat e sigurisë të faqes.
+const bare=(status,headers={})=>new Response(null,{status,headers:secure(new Headers(headers))});
 // Each MP4 is stored byte-for-byte in parts below the static asset limit.
 export async function movie(request, assets, file, bucket) {
-  const headers = new Headers({'Content-Type':'video/mp4','Accept-Ranges':'bytes',
-    'Cache-Control':'public, max-age=3600', 'ETag':file.tag});
+  const headers = secure(new Headers({'Content-Type':'video/mp4','Accept-Ranges':'bytes',
+    'Cache-Control':'public, max-age=3600', 'ETag':file.tag}));
   if (file.download) headers.set('Content-Disposition','attachment; filename="'+file.name+'"');
   let start=0, end=file.size-1, status=200;
   const range=request.headers.get('Range');
@@ -20,7 +22,7 @@ export async function movie(request, assets, file, bucket) {
         start=Number(match[1]);
         if(match[2])end=Math.min(end,Number(match[2]));
       }
-      if(start>end)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+file.size}});
+      if(start>end)return bare(416,{'Content-Range':'bytes */'+file.size});
       headers.set('Content-Range','bytes '+start+'-'+end+'/'+file.size);
       status=206;
     }
@@ -86,7 +88,7 @@ export function pieces(request,reply){
   const range=/^bytes=(\d+)-(\d*)$/i.exec((request.headers.get('Range')||'').trim()),same=request.headers.get('If-Range');
   if(reply.status===206||!range||!reply.body||same&&same!==reply.headers.get('ETag'))return new Response(reply.body,{status:reply.status,headers});
   const start=Number(range[1]),end=Math.min(size-1,range[2]?Number(range[2]):size-1);
-  if(start>end){reply.body.cancel();return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}})}
+  if(start>end){reply.body.cancel();return bare(416,{'Content-Range':'bytes */'+size})}
   headers.set('Content-Range','bytes '+start+'-'+end+'/'+size);headers.set('Content-Length',String(end-start+1));
   const reader=reply.body.getReader();let position=0;
   return new Response(new ReadableStream({
@@ -111,6 +113,9 @@ function dressed(reply,url,path){
     if(/^k-[a-f0-9]{12}$/.test(url.searchParams.get("v")||"")||/^\/assets\/fonts\/[\w-]+-\d+\.\d+\.\d+[\w-]*\.woff2$/.test(path))headers.set('Cache-Control','public, max-age=31536000, immutable');
     else if(/\.(?:webp|avif|png|jpe?g|gif|svg|woff2|mp3|pdf)$/i.test(path))headers.set('Cache-Control','public, max-age=86400, stale-while-revalidate=604800');
   }
+  // Një prezantim i ngarkuar ose një SVG e hapur më vete nuk merr origjinën e faqes: aty ruhet sesioni i administratorit.
+  if(/^\/kishat\//i.test(path))headers.set('Content-Security-Policy','sandbox allow-scripts allow-pointer-lock allow-downloads');
+  else if(/\.svg$/i.test(path))headers.set('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox");
   return new Response(reply.body,{status:reply.status,statusText:reply.statusText,headers});
 }
 export default {
@@ -128,15 +133,15 @@ export default {
     }
     const raw=incoming.pathname;
     let path;
-    try { path=decodeURIComponent(raw); } catch { return new Response(null,{status:400}); }
-    const missing=()=>new Response(null,{status:404,headers:{'Cache-Control':'no-store'}});
+    try { path=decodeURIComponent(raw); } catch { return bare(400); }
+    const missing=()=>bare(404,{'Cache-Control':'no-store'});
     if (/[%\\]|\/\/|(?:^|\/)\.{1,2}(?:\/|$)/.test(path) || /^\/parts(?:\/|$)/i.test(path)) return missing();
     const hidden=[...excludedVisitIds,...String(env.IG_HIDDEN||'').split(',').map(id=>id.trim()).filter(Boolean)];
     if (/^\/(media|assets\/atlas)\//i.test(path) && hidden.some(id=>path.includes(id))) return missing();
     if (path==='/data/postime.json' && request.method!=='GET') return missing();
     if(path==='/api/stats')return stats(request,env);
     if(path==='/api/forum'||path.startsWith('/api/forum/'))return forum(request,env);
-    if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});
+    if(!['GET','HEAD'].includes(request.method))return bare(405,{Allow:'GET, HEAD','Cache-Control':'no-store'});
     if(path==='/sitemap.xml'||path==='/robots.txt'){
       try{return path==='/robots.txt'?robots(request,env):await sitemap(request,env,ctx)}catch{return missing()}
     }
@@ -145,8 +150,8 @@ export default {
     if(Object.hasOwn(videos,path))return movie(request,env.ASSETS,videos[path],env.VIDEOS);
     if(path==='/data/postime.json'&&request.method==='GET'){
       const base=await env.ASSETS.fetch(new Request(new URL(path,request.url)));
-      if(base.ok)return posts(request,env,base,ctx);
-      return base;
+      const live=base.ok?await posts(request,env,base,ctx):base;
+      return new Response(live.body,{status:live.status,headers:secure(new Headers(live.headers))});
     }
     const reply=await env.ASSETS.fetch(request);
     return reply.status===404?notFound(request,env):dressed(/\.pdf$/i.test(path)?pieces(request,reply):reply,new URL(request.url),path);

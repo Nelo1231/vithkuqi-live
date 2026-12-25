@@ -13,7 +13,8 @@
         headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',
           ...(payload?{'Content-Type':'application/json'}:{})},
         body:payload?JSON.stringify(payload):undefined
-      });
+      }).catch(()=>{throw Object.assign(Error('Nuk ka lidhje me GitHub.'),{status:0})});
+      if(r.status===401||r.status>=500)throw Object.assign(Error('GitHub '+r.status),{status:r.status});
       if(!r.ok)throw Error([409,422].includes(r.status)?
         'Ka ndryshime në server. Rifresko panelin përpara se të shkruash përsëri.':
         'Depoja private nuk u hap ('+r.status+'). Kontrollo lejen Contents për vithkuqi-privat.');
@@ -181,7 +182,8 @@
         await add('data/'+name+'.json',JSON.stringify(data),'utf-8');
       }
       await add('data/pamje-lokale.js','window.vkLocalData = '+JSON.stringify(clean)+';\n','utf-8');
-      return ()=>{state=pack;source._vault=db._vault;};
+      // PDF-ja që tani është në arkiv nuk ngarkohet më në botimin tjetër.
+      return ()=>{state=pack;source._vault=db._vault;return originals;};
     }
     async function original(ref){
       const sha=ref.replace(/^privatepdf:/,'');
@@ -193,4 +195,67 @@
     return {load,saveForum,stage,original,knownScan:(id,path)=>previous.get(id)===path};
   }
   window.VKDepot={create};
+})();
+
+/* Drafti i nisur mbi një version më të vjetër bashkohet zë për zë me versionin e ri live.
+   "Shenjat" janë përmbledhja e çdo zëri kur nisi redaktimi: tregojnë kush e ndryshoi, pa ruajtur një kopje të dytë. */
+window.VKMerge=(()=>{
+  'use strict';
+  const skip=/^(?:_.*|forum)$/, SEP='\u0001', deep=key=>key==='ig'?2:1;
+  function mark(value){
+    const text=JSON.stringify(value)??'';
+    let a=0xdeadbeef,b=0x41c6ce57;
+    for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}
+    a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);
+    return (4294967296*(2097151&b)+(a>>>0)).toString(36);
+  }
+  // Një listë ndahet sipas id-ve (ose vlerave të shkurtra), një objekt sipas çelësave. Çdo gjë tjetër merret e plotë.
+  function parts(value){
+    if(Array.isArray(value)){
+      const keys=value.map(x=>x&&typeof x==='object'?x.id:typeof x==='string'?x:null);
+      return keys.every(k=>typeof k==='string'&&k)&&new Set(keys).size===keys.length?new Map(value.map((x,i)=>[keys[i],x])):null;
+    }
+    return value&&typeof value==='object'?new Map(Object.entries(value)):null;
+  }
+  function marks(db){
+    const out={};
+    const walk=(value,at,depth)=>{
+      const rows=depth>0&&parts(value);
+      if(!rows){out[at]=mark(value);return;}
+      out[at]='';for(const [key,row] of rows)walk(row,at+SEP+key,depth-1);
+    };
+    for(const [key,value] of Object.entries(db))if(!skip.test(key))walk(value,key,deep(key));
+    return out;
+  }
+  // keep: 'mine' ose 'live' për zërat që i ndryshuan të dyja palët.
+  function merge(mine,live,base,keep='mine'){
+    const changed=[],clashes=[];
+    const name=(row,at)=>row?.title||row?.name||row?.customTitle||at.split(SEP).slice(-1)[0];
+    function pick(m,t,at,depth){
+      const a=depth>0?parts(m):null,b=depth>0?parts(t):null;
+      if((a||m===undefined)&&(b||t===undefined)&&(a||b)&&(!a||!b||Array.isArray(m)===Array.isArray(t))){
+        const list=Array.isArray(m??t),out=[];
+        for(const key of new Set([...(b?.keys()||[]),...(a?.keys()||[])])){
+          const value=pick(a?.get(key),b?.get(key),at+SEP+key,depth-1);
+          if(value!==undefined)out.push([key,value]);
+        }
+        return list?out.map(([,value])=>value):Object.fromEntries(out);
+      }
+      const was=Object.hasOwn(base,at),mine=m===undefined?was:!was||mark(m)!==base[at],theirs=t===undefined?was:!was||mark(t)!==base[at];
+      if(!mine||m!==undefined&&t!==undefined&&mark(m)===mark(t)||m===undefined&&t===undefined)return t;
+      const row={at,name:String(name(m??t,at)).slice(0,80)};
+      changed.push(row);
+      if(!theirs)return m;
+      clashes.push(row);
+      return keep==='mine'?m:t;
+    }
+    const db={...live};
+    for(const key of new Set([...Object.keys(live),...Object.keys(mine)])){
+      if(skip.test(key))continue;
+      const value=pick(mine[key],live[key],key,deep(key));
+      if(value===undefined)delete db[key];else db[key]=value;
+    }
+    return {db,changed,clashes};
+  }
+  return {marks,merge};
 })();

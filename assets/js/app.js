@@ -76,7 +76,7 @@ function ph(seed, label = '') {
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${c}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='400' height='400' fill='url(#g)'/><circle cx='${sx}' cy='${110 + (h % 50)}' r='${34 + (h % 22)}' fill='${a}' opacity='.9'/><path d='M0 ${y1} 70 ${y1 - 60} 140 ${y1 - 10} 220 ${y1 - 90} 300 ${y1 - 20} 400 ${y1 - 70} V400 H0Z' fill='${b}' opacity='.7'/><path d='M0 ${y2} 90 ${y2 - 40} 170 ${y2 + 10} 260 ${y2 - 50} 340 ${y2} 400 ${y2 - 25} V400 H0Z' fill='${b}'/>${txt ? `<text x='200' y='366' text-anchor='middle' font-family='Georgia,serif' font-size='16' fill='${a}' opacity='.9'>${esc(txt)}</text>` : ''}</svg>`;
   return 'data:image/svg+xml,' + encodeURIComponent(svg);
 }
-const img = (src, seed, label) => src || ph(seed, label);
+const img = (src, seed, label) => src ? esc(src) : ph(seed, label), web = u => /^(?!(?:https?|mailto|tel):)[a-z][\w+.-]*:/i.test(String(u ?? '').replace(/[\0- ]/g, '')) ? '' : u; // lidhjet javascript: dhe data: nuk dalin
 
 function toast(msg) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
@@ -96,7 +96,7 @@ function embed(src, poster) {
   if (yt) return `<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
   if (/^data:video|\.(mp4|webm|mov)(\?|$)/i.test(src)) return `<video src="${esc(src)}" controls autoplay playsinline poster="${poster}"></video>`;
   if (/^data:image|\.(jpe?g|png|webp|gif|avif)(\?|$)/i.test(src)) return `<img src="${esc(src)}" alt="">`;
-  return `<img src="${poster}" alt=""><p style="padding:16px;text-align:center"><a class="btn btn--primary btn--sm" href="${esc(src)}" target="_blank" rel="noopener"><span>Hap lidhjen</span><i>↗</i></a></p>`;
+  return `<img src="${poster}" alt=""><p style="padding:16px;text-align:center"><a class="btn btn--primary btn--sm" href="${esc(web(src))}" target="_blank" rel="noopener"><span>Hap lidhjen</span><i>↗</i></a></p>`;
 }
 
 /* ---------- Modal ---------- */
@@ -692,7 +692,7 @@ function renderBooks() {
 
 const bookDetail = b => {
   const ev = isEvetari(b);
-  const href = b.link || (ev ? 'materiale/libra/evetari-1844.pdf' : '');
+  const href = web(b.link) || (ev ? 'materiale/libra/evetari-1844.pdf' : '');
   return `<div class="bookd">
     ${VKFoto.open(bookCoverOf(b), `<img ${coverAttrs(b, '(max-width:760px) 60vw, 320px')} alt="" style="border-radius:4px 12px 12px 4px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6);aspect-ratio:2/3;object-fit:cover;width:100%;height:auto">`, {caption:[b.title,b.author,b.year].filter(Boolean).join(' · ')})}
     <div><div class="meta"><span data-bind="author">${esc(b.author)}</span>${b.year ? `<span>· ${esc(b.year)}</span>` : ''}</div><h2 style="margin-top:8px" data-bind="title">${esc(b.title)}</h2><div class="prose" data-bind="description">${paras(b.description)}</div>
@@ -1270,7 +1270,7 @@ function investCard(x, i = 0) {
         <div class="meter"><i data-pct="${pct}"></i></div>
         <div class="meter__nums"><span>${money(x.raised)} · ${pct}%</span><span>nga ${money(x.goal)}</span></div>
         <div class="icard__actions">
-          ${x.status !== 'Përfunduar' ? `<a class="btn btn--primary btn--sm" href="${esc(/^\S+@\S+$/.test(contact) ? 'mailto:' + contact : contact)}" target="_blank" rel="noopener"><span>Kontribuo</span><i>→</i></a>` : ''}
+          ${x.status !== 'Përfunduar' ? `<a class="btn btn--primary btn--sm" href="${esc(/^[^\s:]+@\S+$/.test(contact) ? 'mailto:' + contact : web(contact))}" target="_blank" rel="noopener"><span>Kontribuo</span><i>→</i></a>` : ''}
           <button class="btn btn--ghost btn--sm" data-share="${esc(x.title)}"><span>Shpërndaje</span></button>
         </div>
       </div></article>`;
@@ -1281,7 +1281,7 @@ const promoCard = (p, i = 0) => `
       ${samplePill(p, 'promos')}${adminX('promos', p.id)}
       <div class="media-fill"><img loading="lazy" src="${img(p.image, p.id, '')}" alt=""></div>
       <div class="pcard__body"><span class="meta" data-bind="category">${esc(p.category)}</span><h3 data-bind="name">${esc(p.name)}</h3><p data-bind="description">${esc(p.description)}</p>
-      <div class="pcard__links">${p.link ? `<a class="btn btn--ghost btn--sm" href="${esc(p.link)}" target="_blank" rel="noopener"><span>Shiko</span><i>↗</i></a>` : ''}${p.phone ? `<a class="btn btn--primary btn--sm" href="tel:${esc(p.phone.replace(/\s/g, ''))}"><span>Telefono</span></a>` : ''}</div></div>
+      <div class="pcard__links">${web(p.link) ? `<a class="btn btn--ghost btn--sm" href="${esc(web(p.link))}" target="_blank" rel="noopener"><span>Shiko</span><i>↗</i></a>` : ''}${p.phone ? `<a class="btn btn--primary btn--sm" href="tel:${esc(p.phone.replace(/\s/g, ''))}"><span>Telefono</span></a>` : ''}</div></div>
     </article>`;
 function renderPromo() {
   const list = visibleItems('promos');

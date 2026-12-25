@@ -609,7 +609,7 @@
     const p = find(id);
     const schedBadge = (p && p.scheduled) ? `<span class="sched-pill" style="margin-right:auto">🕒 ${esc(V.fmtSched ? V.fmtSched(p.publishAt) : p.publishAt)}</span>` : '';
     const pinBadge = (p && p.pinned) ? `<span class="sched-pill" style="background:rgba(255,107,58,.25);color:#ffb067;border-color:rgba(255,107,58,.5)">📌 Kryelajm</span>` : '';
-    return `<div class="vk-admin-tools notranslate" translate="no">${schedBadge}${pinBadge}<button type="button" class="vk-adm-btn vk-adm-btn--edit" data-vkig-edit="${esc(id)}">✎${lbl ? ' Edito' : ''}</button><button type="button" class="vk-adm-btn vk-adm-btn--del" data-vkig-del="${esc(id)}">✕${lbl ? ' Hiqe' : ''}</button></div>`;
+    return `<div class="vk-admin-tools notranslate" translate="no">${schedBadge}${pinBadge}<button type="button" class="vk-adm-btn vk-adm-btn--edit" data-vkig-edit="${esc(id)}">✎${lbl ? ' Redakto' : ''}</button><button type="button" class="vk-adm-btn vk-adm-btn--del" data-vkig-del="${esc(id)}">✕${lbl ? ' Hiqe' : ''}</button></div>`;
   };
 
   function publicCredit(p){
@@ -650,7 +650,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           ${shareButton(p)}
           ${slides.length && !p.is_video ? `<button type="button" class="btn btn--ghost btn--sm" data-cinema-open="${esc(p.id)}" data-cinema-idx="0"><span>⛶ Ekran i plotë${slides.length > 1 ? ` (${slides.length})` : ''}</span></button>` : ''}
-          ${isAdmin() ? `<button type="button" class="btn btn--ghost btn--sm" data-vkig-edit="${esc(p.id)}"><span>✎ Edito / Skedulo</span></button>` : ''}
+          ${isAdmin() ? `<button type="button" class="btn btn--ghost btn--sm" data-vkig-edit="${esc(p.id)}"><span>✎ Redakto / Skedulo</span></button>` : ''}
         </div>
       </div>
       <h2>${esc(p.title)}</h2>
@@ -699,7 +699,7 @@
           <select name="cat">${cats.map(c => `<option ${p.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
         </label>
         <label>Data e shfaqur (dd.mm.vvvv)
-          <input name="dt" value="${esc(p.date || '')}" placeholder="p.sh. 10.12.2026">
+          <input name="dt" value="${esc(p.date || '')}" placeholder="p.sh. 10.12.2026" pattern="(0?[1-9]|[12][0-9]|3[01])\\.(0?[1-9]|1[0-2])\\.[12][0-9]{3}" title="Shkruaje datën si 10.12.2026">
         </label>
       </div>
       <div class="vkig-edit__grid">
@@ -812,8 +812,8 @@
       g.ov[p.id] = rec;
       const own=(g.custom||[]).find(item=>item.id===p.id);
       if(own)own.visibility=rec.visibility;
+      try { await save(rec.publishAt && isFuture(rec.publishAt) ? '🗓️ Kronika u skedulua ✓' : 'U ruajt ✓'); } catch { if (isNew) g.custom = g.custom.filter(x => x.id !== p.id); return V.toast('Kronika nuk u ruajt. Teksti mbeti këtu; provo sërish.'); }
       V.closeModal();
-      await save(rec.publishAt && isFuture(rec.publishAt) ? '🗓️ Kronika u skedulua ✓' : 'U ruajt ✓');
     };
   }
 
@@ -967,7 +967,7 @@
         <div class="vkig-queue__list">${pending.slice(0, 40).map(p => `<div class="vkig-queue__item">
           ${p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy">` : ''}
           <div><small>${esc(p.source)} · ${esc(p.date || '')}</small><strong>${esc(p.title)}</strong>${p.body ? `<p>${esc(cut(p.body, 160))}</p>` : ''}
-          <div class="vkig-queue__btns"><button type="button" class="vk-adm-btn" data-vkig="${esc(p.id)}">👁 Lexo</button><button type="button" class="vk-adm-btn vk-adm-btn--edit" data-vkig-edit="${esc(p.id)}">✎ Edito</button><button type="button" class="vk-adm-btn vk-adm-btn--ok" data-vkig-ok="${esc(p.id)}">✓ Verifiko & publiko</button><button type="button" class="vk-adm-btn vk-adm-btn--del" data-vkig-no="${esc(p.id)}">✕ Hidhe</button></div></div></div>`).join('')}</div></section>`);
+          <div class="vkig-queue__btns"><button type="button" class="vk-adm-btn" data-vkig="${esc(p.id)}">👁 Lexo</button><button type="button" class="vk-adm-btn vk-adm-btn--edit" data-vkig-edit="${esc(p.id)}">✎ Redakto</button><button type="button" class="vk-adm-btn vk-adm-btn--ok" data-vkig-ok="${esc(p.id)}">✓ Verifiko & publiko</button><button type="button" class="vk-adm-btn vk-adm-btn--del" data-vkig-no="${esc(p.id)}">✕ Hidhe</button></div></div></div>`).join('')}</div></section>`);
     }
     if (isAdmin() && (ig().del.length || Object.keys(ig().ov).length)) {
       ng.insertAdjacentHTML('beforeend', `<div class="vkig-note notranslate" data-vk-injected="1">${ig().del.length} postime të hequra · ${Object.keys(ig().ov).length} të redaktuara · <button type="button" class="vk-adm-btn" data-vkig-reset>↺ Rikthe origjinalet</button></div>`);

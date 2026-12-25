@@ -17,11 +17,12 @@ window.VKShtegAdmin = tools => {
   }
   async function file(blob) {
     if (!blob) return;
-    if (blob.size > 12_000_000) return status('Skedari është mbi 12 MB.');
+    if (blob.size > 12_000_000) return status('Skedari është mbi 12 MB. Eksporto vetëm këtë shteg dhe provo sërish.');
+    if (!blob.size) return status('Skedari është bosh.');
     try {
       const found = S.read(await blob.text());
       if (take(found.points, found.name) && found.parts > 1) limit('Skedari ka ' + found.parts + ' vija të ndara. U mor më e gjata.');
-    } catch (error) { status(error instanceof SyntaxError ? 'Skedari nuk lexohet. Duhet GPX, KML ose GeoJSON.' : error.message); }
+    } catch (error) { status([SyntaxError, TypeError, RangeError].some(kind => error instanceof kind) || error?.name === 'NotReadableError' ? 'Skedari nuk lexohet. Duhet GPX, KML ose GeoJSON.' : error.message); }
   }
 
   let watch = null, lock = null, rows = read(), used = false;

@@ -127,6 +127,8 @@
  async function restore(copy){
    guard();
    if(!copy?.data)throw Error('Nuk u gjet versioni.');
+   // Id-ja hyn në adresa dhe në butona: një kopje me id të çuditshme nuk është bërë nga ky panel.
+   for(const [name,rows] of Object.entries(copy.data))if(Array.isArray(rows)&&rows.some(row=>row&&typeof row==='object'&&row.id!=null&&!/^[^\s"'<>&\\]{1,1000}$/.test(row.id)))throw Error('Kopja ka një identifikues të pavlefshëm te '+name+'. Nuk u ndryshua asgjë.');
    const stored=await V.Store.get('vk_data');
    if((stored?._v||0)>(V.DB._v||0))throw Error('Faqja ndryshoi në një skedë tjetër. Rifreskoje.');
    if(!confirm('Të rikthehet përmbajtja lokale? Do të ruhet një kopje para rikthimit. Llogaria dhe pema familjare mbeten siç janë.'))return;
