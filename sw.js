@@ -1,8 +1,9 @@
 // Vetëm dosja publike mund të krijojë kopjen e leximit pa internet.
 'use strict';
+importScripts('assets/js/adresat.js');
 const base=new URL(self.registration.scope);
 const prefix='vithkuq-'+base.pathname+'-shell-';
-const cacheName=prefix+'k-dd1a9a59540b';
+const cacheName=prefix+'k-43eecaad1b70';
 const pages=['index.html','harta.html','fiset.html'];
 const PLACES=/^(?:harta$|(?:lagjet|kishat|manastiret|krojet|urat|toponimet|objektet|hidrocentralet|fshatrat|perrenjte|lumenjte|liqenet|rezervuaret)(?:\/|$))/;
 const SECTIONS=/^(?:arkivi|foto|video|libra|artikuj|kishat-3d|dokumente|postime|alfabeti|figurat|muzeu|fjalori|diaspora|agoraja|investime|promovim|koha|lajme|muzika|sot)(?:\/|$)/;
@@ -29,6 +30,16 @@ const pathFor=url=>{
   return null;
 };
 const local=file=>new URL(file,base).href;
+// Pa Worker-in, /figurat/emri kërkon skedarët te /figurat/. Forma e vjetër me ? hapet nga rrënja dhe gjen të njëjtin zë.
+const plain=url=>{
+  const u=new URL(url),A=self.VKAdresa,r=A.parse('/'+u.pathname.slice(base.pathname.length)),q=u.searchParams;
+  if(!r||!(r.kind||r.page||r.cat||r.slug))return null;
+  if(r.kind){if(A.PARENT[r.kind])q.set('faqja',A.PARENT[r.kind]);q.set('lloji',r.kind);q.set('id',r.slug);}
+  else if(r.page)q.set('faqja',r.page);
+  else if(r.cat)q.set(r.slug?'vendi':'kategoria',r.slug||r.cat);
+  else q.set('lagjja',r.slug);
+  return local(r.file+'.html?'+q)+u.hash;
+};
 const verified=async(file,resp)=>{
   if(!resp.ok||resp.status!==200||resp.redirected||resp.type==='opaque'||/no-store|private/i.test(resp.headers.get('cache-control')||''))return false;
   const content=await resp.clone().arrayBuffer();
@@ -99,7 +110,11 @@ self.addEventListener('fetch',e=>{
         // Faqja e një zëri ka titullin dhe adresën e vet: mos e ruaj në vend të kreut.
         if(response.ok&&saved&&(req.mode!=='navigate'||PLAIN.test(new URL(req.url).pathname.slice(base.pathname.length))))await cache.put(local(name),response.clone()).catch(()=>{});
         return response;
-      }catch(error){if(!saved)throw error;}
+      }catch(error){
+        if(!saved)throw error;
+        const to=req.mode==='navigate'&&plain(req.url);
+        if(to)return Response.redirect(to,302);
+      }
     }
     if(!saved)return fetch(req);
     return saved;

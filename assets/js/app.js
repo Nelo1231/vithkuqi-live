@@ -1017,7 +1017,7 @@ async function openRealBook(tab = 'book', startPage = 1) {
   rb.data = D;
   closeModal();
   $('#rbookTitle').textContent = D.title;
-  $('#rbookDl').hidden=!(canDl()&&D.pdf); if(!$('#rbookDl').hidden)$('#rbookDl').href=D.pdf;
+  $('#rbookDl').hidden=!(canDl()&&D.pdf); if(!$('#rbookDl').hidden)$('#rbookDl').href=D.pdf,$('#rbookDl').download='Evetari-1844-Naum-Veqilharxhi.pdf';
   $('#rbookMarks').innerHTML = (D.bookmarks || []).map(m => `<button type="button" data-bpage="${m.page}">${esc(m.label)}</button>`).join('');
   rb.page = startPage || 1;
   rb.spread = Math.floor(rb.page / 2);
