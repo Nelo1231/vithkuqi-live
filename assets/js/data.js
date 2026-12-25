@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 23.12.2026, 4:25:17 m.d. */
+/* Vithkuqi___ — publikuar 25.12.2026, 9:25:04 m.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -9,14 +9,13 @@ window.VK_DATA = {
   "tiktok": "https://www.tiktok.com/@vithkuqi__",
   "youtube": "https://youtube.com/@vithkuqi__",
   "logo": "assets/img/logo.webp",
-  "heroImage": "assets/img/ballina.webp",
   "email": "",
   "phone": "",
   "followers": 500,
   "currency": "€",
   "visitorPosts": false,
   "forumStatus": "Fshehur",
-  "publicSite": "https://www.vithkuqi.workers.dev/",
+  "publicSite": "https://vithkuqi.com/",
   "museumStatus": "Së shpejti",
   "section_fjalori": "Së shpejti",
   "section_diaspora": "Fshehur",
@@ -117,9 +116,30 @@ window.VK_DATA = {
    "kind": "Poster",
    "about": "Poster A1 · shqip & anglisht · Minuel Çollaku",
    "date": "2024-01-01",
-   "cover": "materiale/kopertina/poster-apostujt-pjeter-pavel.webp",
+   "cover": "assets/uploads/1bote2k6bev.webp",
    "description": "The Monastery of the Holy Apostles Peter and Paul",
-   "tekst": "poster-apostujt-pjeter-pavel"
+   "visibility": "Publikuar",
+   "topic": "apostujt-pjeter-pavel",
+   "publishAt": "",
+   "materialData": {
+    "faqet": [
+     {
+      "s": "assets/uploads/uyj987f61j.webp",
+      "l": "assets/uploads/1cj60qt1rq9z.webp"
+     }
+    ],
+    "tekst": {
+     "sq": [
+      {
+       "h": "Faqja 1",
+       "p": [
+        "The iconostasis is crafted using the flat carving technique on wood and measures 9.0x4.90 \nmeters. It was carved in 1773 by Dhimitër Konicioti. It features floral and secular motifs, \nas well as scenes from city life. The decorations are deeply chiseled and belong to the \nRococo style. Above the arch of the doors, the Apostles Peter and Paul are depicted \npresenting the church as a gift, while beside them, two lions are fighting against two \nhydras. \nIconostasis \nVithkuq, 2024 \nMinuel Çollaku \nManastiri i \nApostujve \nTë SHENJTë \nPjetër dhe Pavël \nManastiri i Apostujve të shenjtë Pjetër dhe Pavël gjendet mbi një kodër në verilindje të \nfshatit Vithkuq. Ai është ndërtuar mbi rrënojat e një tempulli të vjetër pagan. Në atë \nvend ruhen ende rrënojat e një kalaje ilire. Për ndërtimin e kompleksit, Haxhi Athanas \nBimara (përgjegjës i doganave të Venedikut), nga lagjja Borisht e qytetit të Vithkuqit, \nshpenzoi 7550 akçe, ku me 25 akçe mund të ndërtohej një shtëpi. Për ndërtimin e \nKatolikonit u shpenzuan 500000 aspra të cilat i solli nga Hungaria Igumeni i manastirit, \nTarasi. Për ikonostasin u shpenzuan 600 groshë, ku me 4 groshë mund të ndërtohej një \nshtëpi dhe u pagua nga tregtarët e Voskopojës. Për pikturimin e afreskëve u shpenzuan \n700 groshë. Kisha u pikturua nga vëllezërit Kostandin dhe Athanas Zografi. Nga \nkompleksi i manastirit ka mbetur vetëm kisha e Shën Pjetrit dhe Pavlit, sepse konakët e \nmanastirit janë shkatërruar gjatë Luftës së Dytë Botërore. Në mes të konakëve gjendet \nnjë oborr rreth 200 m². Në katin e parë gjendej një hajat me kolona prej guri dhe me \nqemerë prej çmërsi. Anash hajatit, në formën e shkronjës “U”, kishte 40 qeli banimi. \nKonakët ishin trekatësh, të ndërtuar me gurë dhe shquheshin për një trajtim të pasur \narkitektonik. Arkadat e katit të dytë qenë prej druri. Kati i tretë u ndërtua në vitet 1907- \n1908 nga Shoqata “Vllazëria Vithkuqare” me qendër në SHBA. Në pjesën e brendshme \ntë kishës gjenden rreth 2000 afreske, të cilat ruhen edhe sot në gjendje shumë të mirë. \nManastiri zotëronte prona të shumta si: toka, bagëti, rrënjë ulliri në Nartë të Vlorës etj. \nManastiri ka pasur rreth 5 dyqane në Korçë. Në pronësi të manastirit ishte edhe mulliri i \nfshatit dhe dërstila. Të ardhurat e manastirit ishin 700 lira në vit. Sipas dëshmive të \nbanorëve të Vithkuqit, gjatë ndërtimit të manastirit janë konsumuar rreth 25 kv piper, \nnjë sasi mjaft e madhe që tregon volumin e konsiderueshëm të punës dhe numrin e madh \ntë punëtorëve të angazhuar në procesin e ndërtimit të kësaj vepre monumentale. \nManastiri u ndërtua në disa periudha kohore. Fermanin për ndërtimin e kësaj vepre e \nmori Haxhi Athanas Bimara në Stamboll në vitin 1709. Përurimi u bë në mënyrë \npanagjirike në vitin 1710 nga mitropoliti i Kosturit, Dhionisi, duke bashkëmeshuar me \nMitropolitin e Prespës, Joasafin. \nFaza e dytë e ndërtimit u realizua në vitin 1736. Në këtë vit u ndërtua kishëza e \nAnargjendëve Kozma dhe Damian. Në brendësi të kishëzës ndodhet edhe Qimitiri në të \ncilin ruhen eshtrat e banorëve të Vithkuqit dhe të murgjërve të manastirit. \nNë fazën e tretë, që përkon me vitet 1759-1764, u ndërtua kisha e Aposjtujve Pjetër dhe \nPavël. Kisha u ndërtua nga kryemjeshtri Gjikë Lena dhe mjeshtërit:   Dhimo Dukasi, \nHari Venetiku, Dine Krekasi, Mërkur Saraqi, Zoto Lihasi, Bitri Maxhari, Vaso \nSumbulla, Kule Deti dhe Pepo Rredhi. Lidhur me ndërtimin kishës qendrore qarkullon \nnjë legjendë që flet për murosjen e gruas së Ustabashit në themelet e kishës së \nmanastirit. Këtë të dhënë, shkrimtari Viktor Eftimiu e ka përjetësuar në dramën \n“Ustabash Gjikë Thana Lena Vithkuqari” e cila është përkthyer në gjuhën shqipe nga \nIlo Mitkë Qafëzezi. \nKisha është e tipit bazilikal me kupolë, me përmasa të brendshme 14.70x8.0 m. Në \ngjendjen e sotme përbëhet nga naosi dhe një portik përpara hyrjes veriore. Në anën \nperëndimore ruhen gjurmët e narteksit. Dy radhë kolonash e ndajnë naosin në tre nefe \ngjatësore, nga të cilat nefi qendror është më i lartë dhe më i gjerë se dy nefet anësore. \nNaosi përshkohet nga një nef tërthor, i cili ndërpritet me nefin qendror gjatësor, duke \nkrijuar një bërthamë katrore të mbuluar me kupolë mbi një tambur të lartë. Kolonat \nlidhen me harqe ndërmjet tyre, si dhe me muret e jashtme, duke krijuar në nefet anësore, \nbërthama të vogla katrore, të mbuluara me kupola. Mirëpo, nefi qendror ka një hapësirë \nmë të vazhdueshme e të rrjedhshme, të mbuluar me qemer cilindrik, i cili ka një \nshkallëzim të lehtë në rritje, duke ardhur nga pjesët anësore drejt kupolës në pjesën \nqendrore. Ndërtimi i brendshëm struktural është pasqyruar dhe në pamjet e jashtme. \nVolumi kryesor gjatësor i mbuluar me çati dyujëse, ndërpritet nga volumi i ngritur i nefit \ntërthor, në kryqëzimin e të cilëve ngrihet tamburi i lartë që mban kupolën. Ndërsa në \nanën veriore shkëputet volumi i portikut dhe në anën lindore tri volumet e apsidave. \nKisha është ndërtuar me gurë të lidhur me llaç gëlqereje. Punimi i muraturës është i \npastër,   por   pa   elemente   të   shumta   dekorative.   Dallohen   për   një   përpunim   më   të \nkujdesshëm, dritaret dhe sidomos apsidat e gjallëruara me nike të cekëta e të harkuara. \nIkonostasi është punuar me teknikën e gdhendjes së rrafshët në dru dhe ka përmasa \n9.0x4.90 metra dhe u gdhend në vitin 1773 prej Dhimitër Koniciotit. Në të gjenden \nmotive floreale, laike, si dhe skena nga jeta e qytetit. Zbukurimet janë të daltuara thellë \ndhe i përkasin stilit rokoko. Mbi harkun e dyerve paraqiten Apostujt Pjetri dhe Pavli, të \ncilët sjellin kishën si dhuratë, ndërsa përkrah tyre dy luanë luftojnë kundër dy hidrave. \nThe church is of the basilica type with a dome, with internal dimensions of 14.70x8.0 \nmeters. In its current state, it consists of the nave and a portico in front of the northern \nentrance. On the western side, traces of the narthex are preserved. Two rows of columns \ndivide the nave into three longitudinal aisles, with the central aisle being higher and wider \nthan the two side aisles. The nave is intersected by a transverse aisle, which interrupts the \ncentral longitudinal aisle, creating a square core covered by a dome on a high drum. The \ncolumns are connected by arches between them and with the outer walls, creating small \nsquare cores in the side aisles, covered with domes. However, the central aisle has a more \ncontinuous and flowing space, covered with a cylindrical vault that slightly ascends from \nthe side parts towards the dome in the central part. The internal structural construction is \nreflected in the exterior views. The main longitudinal volume, covered with a gable roof, \nis interrupted by the raised volume of the transverse aisle, at the intersection of which the \nhigh drum holding the dome rises. On the northern side, the volume of the portico \ndetaches, and on the eastern side, the three volumes of the apses are present. The church \nis built with stones bonded with lime mortar. The masonry work is clean but without \nmany decorative elements. The windows, and especially the apses, stand out for their \ncareful treatment, enlivened with shallow and arched niches. \n13 \nKisha e Apostujve Pjetër dhe Pavël Historiku   Ikonostasi \nThe monastery of the Holy Apostles Peter and Paul is located on a hill northeast of the \nvillage of Vithkuq. It is built on the ruins of an old pagan temple. The ruins of an Illyrian \nCastle are still preserved there. For the construction of the complex, Haxhi Athanas \nBimara   (head   of   Venice   customs),   from   the   Borisht   neighborhood   of   the   city   of \nVithkuqi, spent 7550 akce, where a house could be built with 25 akce. 500,000 ASPs were \nspent on the construction of the Catholicon, which was brought from Hungary by the \nmonastery's Igumen, Taras. 600 grand were spent on the iconostasis, where a house \ncould be built with 4 grand and paid for by the merchants of Voskopoja. For the \npainting of the frescoes were spent 700 Groves. The church was painted by the brothers \nConstantine and Athanas Zografi. Of the monastery complex remains only the Church \nof St. Peter and Paul, because the monastery's guest houses were destroyed during World \nWar II. In the middle of the guest houses there is a yard of about 200 m2. On the first \nfloor there was a porch with stone columns and vaults of madness. On the side of the \nporch, in The Shape of the letter “U”, there were 40 living cells. The guest houses were \nthree-story, built of stone and distinguished for a rich architectural treatment. The \nsecond floor arcades were of wood. The third floor was built in 1907-1908 by the \nAssociation “Vithkuqare Brotherhood” based in the USA. In the interior of the church \nthere are about 2000 frescoes, which are still preserved today in very good condition. The \nmonastery owned numerous properties such as: Land, Cattle, olive roots in Narta of \nVlora etc. The monastery had about 5 shops in Korca. In the monastery was also the \nvillage mill and durstila. The monastic income was 700 liras per year. According to the \ntestimonies of the inhabitants of Vithkuqi, during the construction of the monastery, \nabout 25 kv of Pepper was consumed, a large amount indicating the considerable volume \nof work and the large number of workers engaged in the process of construction of this \nmonumental work. \nThe monastery was built in several periods of time. Fermanin for the construction of this \nwork was taken by Haji Athanas Bimara in Istanbul in 1709. It was inaugurated in a \npanagitically   in   1710   by   Metropolitan   of   Kostur,   Dhionis,   co-consecrating   with \nMetropolitan of Prespa, Joasaf. \nThe second phase of construction was completed in 1736. In this year the chapel of the \nanarchists Kozma and Damian was built. Inside the chapel there is also Qimitiri in which \nthe remains of the inhabitants of Vithkuq and the monks of the monastery are preserved. \nIn the third phase, which coincides with the years 1759-1764, the Church of the \nApostles Peter and Paul was built. The church was built by gjika Lena and Masters: \nDhimo Dukasi, Hari Venetian, Dine Krekas, Mercury Saraqi, Zoto Lihasi, Bitri \nMaxhari, Vaso Sulula, Kule Sea and Pepo Rodhi. Regarding the construction of the \nCentral Church, there is a legend circulating about the wallowing of the wife of \nUstabashi in the foundations of the monastery church. This data, the writer Viktor \nEftimiu has immortalized in the drama” Ustabash Gjika Thana Lena Vithkuqari \" \nwhich is translated into Albanian by Ilo Mitka Qafzezi. \nThe history \nNë katin e dytë të konakëve përmbi kubenë ndodhej një sallë, e cila përdorej për \nbibliotekë. Sipas Ilo Mitkë Qafëzezit, në bibliotekën e manastirit ruheshin dorëshkrime të \nçmuara për historinë e Vithkuqit, të Korçës dhe të Voskopojës. Mes dorëshkrimeve \ngjendej edhe \"Traktati logjik\", i shkruar nga Teodor Kavalioti në vitin 1743. Në \nbibliotekë   ruheshin   librat   e   Joan   Gojartit,   Kryepeshkopit   të   Kostandinopojës,   në \ndymbëdhjetë vëllime, shtypur në Venecia në vitin 1776, në dy gjuhë, në greqishte dhe në \nlatinishte, dy libra të peshkopit të Athinës, Dionis Aeropagitit, një histori   kishtare, e \nshkruar   prej   mitropolitit   të   Athinës,   Meletit,   shtypur   në   Venecia,   në   vitin   1783, \nkatekizmat e Kirilit të Aleksandrisë, shtypur në Lipsi, në vitin 1758, si edhe të gjithë \nlibrat e shtypur në Shtypshkronjën e Voskopojës, në vitin 1744 dhe shumë vepra të tjera. \nBiblioteka \nOn the second floor of the quarters above the dome, there was a hall used as a library. \nAccording to Ilo Mitkë Qafëzezi, the monastery's library preserved valuable manuscripts \nregarding the history of Vithkuq, Korça, and Voskopoja. Among the manuscripts was \nthe \"Logical Treatise,\" written by Theodor Kavalioti in 1743. The library also housed the \nbooks of Joan Gojarti, the Archbishop of Constantinople, in twelve volumes, printed in \nVenice in 1776, in two languages, Greek and Latin; two books by the Bishop of Athens, \nDionysius the Areopagite; a church history written by the Metropolitan of Athens, \nMeletius, printed in Venice in 1783, the catechisms of Cyril of Alexandria, printed in \nLeipzig in 1758, as well as all the books printed at the Voskopoja Printing House in 1744 \nand many other works. \nLibrary \nChurch of Apostles Peter and Paul \nThe Monastery of the holy \nApostles Peter and Paul \nReferencat Thomo P.,“Kishat Pasbizantine në Shqipërinë e jugut’’, Tiranë , 1998, fq.52. \nLlukani A.,“Kodiku nr.2 i Vithkuqit”, Vithkuq, 1943, fq.20-34. \nLabi M., “Kishat e manastiret e Vithkuqit”, (Sipas kodikëve të Muzeut Historik Kombëtar), Tiranë, 2015, fq 6. \nRrëmbeci A., “Kodiku i Mitropolisë së Korçës dhe Selasforit (shek. XVII-XIX): Të dhëna për kulturën në zonën e Korçës”, \nMonumentet 52 / 2011-2014, fq 117-120. \nIkonat janë pjesë e Muzeut të Artit Mesjetar Korçë. \n**Ikonostasi montazh \nBotuar në librin “Ikonostaset e Shqipërisë” fq 96-97 \nAkademia e Shkencave e Shqipërisë \nAutor: Andrea Llukani & Ylli Drishti, Tiranë, 2024 \nAutor i montazhit: Minuel Çollaku"
+       ]
+      }
+     ]
+    }
+   },
+   "pages": 1
   },
   {
    "id": "poster-kryeengjejt",
@@ -207,9 +227,40 @@ window.VK_DATA = {
    "kind": "Fletëpalosje",
    "about": "Fletëpalosje · shqip & anglisht · Minuel Çollaku",
    "date": "2026-01-01",
-   "cover": "materiale/kopertina/broshure-apostujt-pjeter-pavel.webp",
+   "cover": "assets/uploads/1anauua4k5r.webp",
    "description": "The Monastery of the Holy Apostles Peter and Paul",
-   "tekst": "broshure-apostujt-pjeter-pavel"
+   "visibility": "Publikuar",
+   "topic": "apostujt-pjeter-pavel",
+   "publishAt": "",
+   "materialData": {
+    "faqet": [
+     {
+      "s": "assets/uploads/1fgk2qua8ez.webp",
+      "l": "assets/uploads/va2a3eziqv.webp"
+     },
+     {
+      "s": "assets/uploads/11bu29o9mjb.webp",
+      "l": "assets/uploads/3q1i4i10uwz.webp"
+     }
+    ],
+    "tekst": {
+     "sq": [
+      {
+       "h": "Faqja 1",
+       "p": [
+        "Vithkuq, 2026 \nMinuel Çollaku \n@Vithkuqi___ \nManastiri i \nApostujve \nPjetër dhe Pavël \nThe history   The iconostasis is crafted using the flat carving technique on \nwood and measures 9.0x4.90 meters. It was carved in 1773 by \nDhimitër Konicioti. It features floral and secular motifs, as \nwell   as   scenes   from   city   life.   The   decorations   are   deeply \nchiseled and belong to the Rococo style. Above the arch of the \ndoors, the Apostles Peter and Paul are depicted presenting the \nchurch as a gift, while beside them, two lions are fighting \nagainst two hydras. \nIconostasis \nOn the second floor of the quarters above the dome, there was a \nhall used as a library. According to Ilo Mitkë Qafëzezi, the \nmonastery's library preserved valuable manuscripts regarding \nthe   history   of   Vithkuq,   Korça,   and   Voskopoja.   Among   the \nmanuscripts   was   the   \"Logical   Treatise,\"   written   by   Theodor \nKavalioti in 1743. The library also housed the books of Joan \nGojarti, the Archbishop of Constantinople, in twelve volumes, \nprinted in Venice in 1776, in two languages, Greek and Latin; two \nbooks by the Bishop of Athens, Dionysius the Areopagite; a \nchurch history written by the Metropolitan of Athens, Meletius, \nprinted in Venice in 1783; the catechisms of Cyril of Alexandria, \nprinted in Leipzig in 1758; as well as all the books printed at the \nVoskopoja Printing House in 1744 and many other works. \nLibrary \nThe   church   is   of   basilica   type   with   a   dome,   with   internal \ndimensions of 14.70x8.0 m. In its current state, it consists of a \nnaos and a portico in front of the northern entrance. Traces of \nthe narthex are preserved on the western side. Two rows of \ncolumns divide the naos into three longitudinal naves, with the \ncentral nave being taller and wider than the two side naves. The \ninternal structural construction is reflected in the external views. \nThe main longitudinal volume covered with a pitched roof is \ninterrupted by the raised volume of the apse, at the intersection \nof which rises a tall drum that supports the dome. The church is \nconstructed with stones bonded with lime mortar. The masonry \nwork   is   clean   but   without   many   decorative   elements.   The \nwindows and especially the apses stand out for their more \ncareful   craftsmanship,   embellished   with   carved   and   arched \nniches. \nChurch of Apostles \nPeter and Paul \nT h e M o n a s t e r y o f t h e \nA p o s t l e s P e t e r a n d P a u l \nThe Monastery of the Holy Apostles Peter and Paul is located \nnortheast of Vithkuq, built on the ruins of a pagan temple and \nan Illyrian fortress. Haxhi Athanas Bimara, a customs official \nin Venice, financed the initial construction in 1709 with 7,550 \nakçe. For the construction of the Catholicon, 500,000 aspra \nwere provided by the abbot Tarasi. The iconostasis, funded by \nmerchants from Voskopoja with 600 groschen, was crafted in \nwood, while the frescoes were painted by the Zografi brothers \nfor 700 grosh. The monastery consisted of a complex with \nthree-story dormitories containing 40 cells and a portico with \nstone columns. The third floor was built in 1907-1908 by the \n\"Vithkuqi Brotherhood\"   Society based in the USA, though \nunfortunately, the dormitories were destroyed during World \nWar II. In the inner courtyard was an area of approximately \n200 m². The monastery held land, livestock, olive groves in \nNartë near Vlorë, and five shops in Korçë, with an annual \nincome of 700 liras. \nThe construction occurred in several phases. The first phase, \nfrom   1709-1710,   was   inaugurated   by   the   metropolitan   of \nKostur. The second phase, in 1736, included the building of \nthe Church of the Holy Anargyroi Cosmas and Damian, which \nincorporated   a   cemetery   for   the   remains   of   residents   and \nmonks. The third phase, between 1759 and 1764, involved the \nconstruction of the Church of the Apostles Peter and Paul by \nmaster builder Gjikë Lena and a group of craftsmen, and it \nwas painted by the Zografi Brothers."
+       ]
+      },
+      {
+       "h": "Faqja 2",
+       "p": [
+        "Historiku \nNë katin e dytë të konakëve përmbi kubenë ndodhej një sallë, e \ncila përdorej për bibliotekë. Sipas Ilo Mitkë Qafëzezit, në bibli- \notekën   e   manastirit   ruheshin   dorëshkrime   të   çmuara   për \nhistorinë e Vithkuqit, të Korçës dhe të Voskopojës. Mes dorë- \nshkrimeve gjendej edhe \"Traktati logjik\", i shkruar nga Teodor \nKavalioti në vitin 1743. Në bibliotekë ruheshin librat e Joan \nGojartit,   Kryepeshkopit   të   Kostandinopojës,   në   dymbëdhjetë \nvëllime, shtypur në Venecia në vitin 1776, në dy gjuhë, në \ngreqishte dhe në latinishte, dy libra të peshkopit të Athinës, \nDionis   Aeropagitit,   një   histori   kishtare,   e   shkruar   prej \nmitropolitit të Athinës, Meletit, shtypur në Venecia, në vitin 1783, \nkatekizmat e Kirilit të Aleksandrisë, shtypur në Lipsi, në vitin \n1758. Si edhe të gjithë librat e shtypur në Shtypshkronjën e \nVoskopojës, në vitin 1744 si dhe shumë vepra të tjera. \nBiblioteka \nIkonostasi është punuar me teknikën e gdhendjes së rrafshët në \ndru dhe ka përmasa 9.0x4.90 metra dhe u gdhend në vitin 1773 \nprej Dhimitër Koniciotit. Në të gjenden motive floreale, laike, \nsi dhe skena nga jeta e qytetit. Zbukurimet janë të daltuara \nthellë   dhe   i   përkasin   stilit   rokoko.   Mbi   harkun   e   dyerve \nparaqiten Apostujt Pjetri dhe Pavli, të cilët sjellin kishën si \ndhuratë, ndërsa përkrah tyre dy luanë luftojnë kundër dy \nhidrave. \nIkonostasi   Kisha e Apostujve \nPjetër dhe Pavël \nKisha   është   e   tipit   bazilikal   me   kupolë,   me   përmasa   të \nbrendshme 14.70x8.0 m. Në gjendjen e sotme përbëhet nga \nnaosi   dhe   një   portik   përpara   hyrjes   veriore.   Në   anën \nperëndimore ruhen gjurmët e narteksit. Dy radhë kolonash e \nndajnë naosin në tre nefe gjatësore, nga të cilat nefi qendror \nështë më i lartë dhe më i gjerë se dy nefet anësore.   Ndërtimi i \nbrendshëm   struktural   është   pasqyruar   dhe   në   pamjet   e \njashtme. Volumi kryesor gjatësor i mbuluar me çati dyujëse, \nndërpritet nga volumi i ngritur i nefit tërthor, në kryqëzimin e \ntë cilëve ngrihet tamburi i lartë që mban kupolën. Kisha është \nndërtuar   me   gurë   të   lidhur   me   llaç   gëlqereje.   Punimi   i \nmuraturës   është   i   pastër,   por   pa   ele-mente   të   shumta \ndekorative. Dallohen për një përpunim më të kujdesshëm, \ndritaret dhe sidomos apsidat e gjallëruara me nike të cekëta e \ntë harkuara. \nManastiri i Apostujve të Shenjtë Pjetër dhe Pavël ndodhet në \nverilindje të Vithkuqit, mbi rrënojat e një tempulli pagan dhe \nkalaje ilire. Haxhi Athanas Bimara, përgjegjës i doganave të \nVenedikut, financoi ndërtimin fillestar në vitin 1709 me 7,550 \nakçe. Për ndërtimin e Katolikonit u përdorën 500,000 aspra \nnga   igumeni   Tarasi.   Ikonostasi,   financuar   nga   tregtarët   e \nVoskopojës me 600 groshë, i punuar në dru, ndërsa afresket u \npikturuan nga vëllezërit Zografi për 700 groshë.   Manastiri \npërbëhej nga një kompleks me konakë trekatësh që përfshinte \n40 qeli dhe një hajat me kolona prej guri. Kati i tretë u ndërtua \nnë vitet 1907-1908 nga Shoqata   \"Vllazëria Vithkuqare\"   me \nqendër në SHBA, por fatkeqësisht konakët u shkatërruan gjatë \nLuftës së Dytë Botërore. Në oborrin e brendshëm ndodhej një \nsipërfaqe prej rreth 200 m². Manastiri zotëronte toka, bagëti, \nrrënjë ulliri në Nartë të Vlorës dhe pesë dyqane në Korçë, me \ntë ardhura vjetore prej 700 lira. \nPunimet u zhvilluan në disa faza. Faza e parë në 1709-1710, e \ncila u përurua nga mitropoliti i Kosturit. Faza e dytë, në 1736, \npërfshiu   ndërtimin   e   kishës   së   Anargjendëve   Kozma   dhe \nDamian, e cila përfshinte një qimitir për eshtrat e banorëve dhe \ntë murgjërve. Faza e tretë, midis 1759 dhe 1764, u ndërtua \nkisha e Apostujve Pjetër dhe Pavël nga kryemjeshtri Gjikë \nLena dhe një grup mjeshtërish, dhe u pikturua   nga Vëllezërit \nZografi."
+       ]
+      }
+     ]
+    }
+   },
+   "pages": 2
   },
   {
    "id": "broshure-kryeengjejt",
@@ -327,7 +378,7 @@ window.VK_DATA = {
    "id": "fg-jakovi",
    "name": "Shën Jakovi nga Vithkuqi",
    "born": "shek. XV",
-   "died": "1519",
+   "died": "1 nëntor 1519",
    "year": 1480,
    "category": "Shenjtor",
    "role": "Oshënardëshmor",
@@ -355,15 +406,15 @@ window.VK_DATA = {
    "id": "fg-nikodhimi",
    "name": "Shën Nikodhimi nga Vithkuqi",
    "born": "fundi i shek. XVII",
-   "died": "1709 / 1714",
+   "died": "10 korrik 1709 (datim i diskutuar)",
    "year": 1680,
    "category": "Shenjtor",
    "role": "Dëshmor i ri · Nikollë Dede",
    "portrait": "assets/img/figurat/shen-nikodhimi.webp",
    "short": "Nga Vithkuqi në Berat, jeta e rrobaqepësit Nikollë Dede lidhet me historinë e shenjtit që fshati kremton çdo 10 korrik.",
-   "bio": "Nikollë Dede, i njohur në traditën e Kishës si Shën Nikodhimi, lindi në Vithkuq dhe shkoi i ri në Berat, ku punoi si rrobaqepës. Sipas jetës së shenjtit, pasi mbeti i ve për të tretën herë, ndërroi besimin. Njëri prej djemve të tij gjeti strehë në Malin e Shenjtë. Nikolla shkoi atje për ta marrë dhe pikërisht atje vendosi të bëhej murg. Në qethjen murgërore mori emrin Nikodhim.\n\nU kthye në Berat për të dëshmuar besimin e tij përpara pashait. Sinaksari rrëfen se i mbijetoi hedhjes nga Tabja e kalasë dhe u paraqit sërish para autoriteteve. Pas tri ditësh mundimesh, iu pre koka.\n\nBurimet japin vite të ndryshme për martirizimin. Shërbesa e hartuar nga Grigor Voskopojari e vendos në korrik të vitit 1709, ndërsa fletëpalosja «Shën Nikodhimi» e Minuel Çollakut shënon vitin 1714. Në rrëfime të tjera haset edhe viti 1722. Shërbesa u shtyp në Voskopojë në vitet 1741–1742.\n\nNë Berat ruhet kujtimi i psaltit Lili Koçi, që më 1967 fshehu në murin e shtëpisë kokën e shenjtit. I biri, Llazari, e nxori më 10 korrik 1991. Tetë vjet më pas, po më 10 korrik, në Dukas u vendos guri i parë i kishës së Shën Nikodhimit. Kjo është edhe dita e panairit të Vithkuqit.",
+   "bio": "## Jetëshkrimi i plotë\n\nShën Nikodhimi lindi në Vithkuq të Korçës, dikur një qytet shumë i madh. Familja e tij ishte shpresëtare. I riu mësoi zanatin e rrobaqepësit dhe më pas shkoi në qytetin e Beratit për të ushtruar profesionin e vet.\n\nAi quhej Nikollë Dede.\n\nU martua dhe pas pak kohësh i vdiq gruaja. U martua përsëri, por i vdiq edhe gruaja e dytë. Mori një grua të tretë, e cila gjithashtu i vdiq pas pak kohësh. I shtyrë nga pasioni që e kishte skllavëruar, donte të merrte edhe një grua të katërt, ndonëse ishte i krishterë dhe kjo gjë nuk lejohej.\n\nKur vendosi të martohej, mësoi se një turk kishte marrë si skllave një vajzë të krishterë shumë të bukur.\n\nPër t’u marrë vesh me aganë turk, i dërgoi një mbles nga ana e tij, që t’i jepte vajzën dhe të kryenin martesën civile. Turku, duke dashur t’ua transmetonte të krishterëve fenë e tij të nëmur, ndonëse donte ta mbante skllaven për vete, vendosi t’ia jepte vetëm me kusht që ai të mohonte Krishtin.\n\nNikolla, i dehur nga dashuria trupore, nuk e quajti aspak pengesë një gjë të tillë dhe e pranoi propozimin e turkut. Kur doli para gjykatësit, bëri pohimin e turpshëm se ishte turk, mysliman, duke përbuzur kështu Perëndinë dhe shpirtin e vet.\n\nNë këtë mënyrë, ai ra viktimë e pasionit të ulët të epshit. Në këtë gjendje jetoi për shumë kohë, duke shijuar kënaqësitë e një jete mëkatare, pa menduar aspak se nga ç’majë e njohjes së Perëndisë kishte rënë dhe në ç’humnerë të thellë të mohimit të Perëndisë kishte përfunduar.\n\nPasi u konvertua vetë në Islam, konvertoi me dhunë edhe fëmijët e tij, përveç djalit të madh, i cili u largua fshehurazi për në Malin e Shenjtë dhe u vesh murg.\n\nNikolla u nis drejt vendit ku kishte shkuar i biri, me qëllim që ta merrte me dhunë. Por, pasi arriti atje, sytë iu hapën dhe filloi të kuptonte se çfarë mëkati kishte bërë.\n\nPasi erdhi në vete e mendoi se sa keq kishte përfunduar, psherëtiu thellë në shpirt, vajtoi me dhimbje për shkretimin e shpirtit të tij dhe thoshte:\n\n«Ah, mjerë unë! Përse rashë në një mjerim të tillë dhe u verbova aq shumë, saqë mohova besimin tim?\nSi u errësua kaq shumë mendja ime?\nSi zgjodha errësirën në vend të dritës?\nSi u largova nga drita e Krishtit?\nSi e mohova me dashje thirrjen e besimtarëve dhe u bëra skllav e rob i vullnetit të djallit?\nMjerë unë! Çfarë shfajësimi do të gjej për të dhënë kur të vijë Zoti për të më gjykuar? Kush do të më shpëtojë nga gjyqi që është përgatitur për mua, mëkatarin?\nÇ’dobi do të më sjellë kënaqësia e kotë atëherë kur Mbreti Qiellor do të më dëbojë nga fytyra e Tij?\nCili do të më shpëtojë kur të dëgjoj vendimin e frikshëm të Gjyqtarit të drejtë, Krishtit të Perëndisë?\nOh, çfarë mjerimi i dhimbshëm! Oh, çfarë e keqe më gjeti mua!»\n\nLot të nxehtë i rridhnin ndërsa thoshte këto fjalë dhe pendohej për çfarë kishte bërë.\n\nNë Malin e Shenjtë gjeti Atë Savën, një atë shpirtëror të dëgjuar, të cilit i rrëfeu të gjitha mëkatet e tij. Më pas shkoi në skitin e Shën Anës, ku ia dorëzoi veten Atë Filotheut, një murg i virtytshëm i asaj kohe. Ai e kishte qelinë pranë kishës qendrore, qeli që ruhet deri më sot me emrin e Ngjitjes së Zotit në Qiell.\n\nNë këtë qeli, pasi u njoh me rregullat e jetës murgërore dhe i zbatoi ato në praktikë, mori nga jerondi i tij, Filotheu, skimën murgërore, duke marrë emrin Nikodhim e duke lënë emrin Nikollë, me të cilin e quanin më parë.\n\nNikodhimi nisi të përparonte në virtyt, duke u ushtruar me zell në çdo virtyt. Lutej vazhdimisht, kreshmonte dhe bënte agripni, duke pasur gjithmonë përulësinë e lumur të tagrambledhësit.\n\nRuante vazhdimisht në zemër ndjenjën e pendimit për ç’kishte bërë dhe kjo e bënte të vajtonte me dërrmim në shpirt sa herë që kujtonte rënien e vet.\n\nPër ushqim hante pak bukë dhe pinte pak ujë. Kështu, duke u ushtruar dita-ditës në virtyt, çrrënjosi të gjitha rrënjët e së keqes dhe të pasioneve.\n\nSepse ai që përbuz dhe mundon trupin e vet, duke mos i dhënë rehatinë për të cilën ka nevojë, ai që nuk gjen kënaqësi në egoizëm dhe në lavdidashje, si është e mundur që të mos përparojë e të mos fitojë virtytin?\n\nNikodhimi vazhdoi të përpiqej në këtë mënyrë për tre vjet, derisa arriti në atë pikë sa nuk i bënin përshtypje as ngacmimet e demonëve. Fitoi një qëndrueshmëri të madhe, për të cilën lavdërohej nga shumë vetë.\n\nNdërsa vazhdonte t’i shtonte, t’i dyfishonte e t’i trefishonte virtytet e fituara dhe e shihte veten të ecte në këtë rrugë, vendosi t’i kërkonte Perëndisë dhe Nënës së Perëndisë që të bëhej i denjë ta mbaronte jetën e tij duke pranuar martirizimin e duke fituar kurorën e martirit.\n\nNdërsa shenjtori lutej natë e ditë, Perëndia i tërëmirë, që plotëson dëshirat e besimtarëve shpresëtarë, u përgjigjet lutjeve të tyre dhe i shpëton, nuk heshti ndaj kërkesës së shërbëtorit të Tij, por ia plotësoi dëshirën, si i shumëmëshirshëm që është.\n\nNjë natë, teksa po lutej dhe po qëndronte zgjuar, e zuri për pak gjumi dhe pa një vegim. Iu shfaq në gjumë Hyjlindësja, e cila shkëlqente më shumë se dielli, shoqërohej nga dy engjëj dhe mbante në dorë një kupë kristali. Ajo i tha Nikodhimit:\n\n«A e di se cila jam unë?»\n\nNikodhimi ra me fytyrë përdhe nga frika dhe i tha:\n\n«Po, Zonjë, e di se je Nëna e Zotit dhe Perëndisë sonë, Jisu Krishtit, mbrojtësja dhe ndërmjetuesja jonë.»\n\nAtëherë e Tërëshenjta i tha:\n\n«Lutja jote u dëgjua, sepse unë iu luta Birit tim dhe Perëndisë që të të falen të gjitha mëkatet. Prandaj lufto, duke bërë një jetë të pëlqyeshme për Perëndinë, që të fitosh lumturinë e përjetshme.»\n\nNikodhimi, i mbushur me një gëzim të pafund, e nderoi përsëri Hyjlindësen dhe iu lut që ta bënte të denjë të martirizohej deri në dhënien e jetës, për të imituar vuajtjet e Zotit, si ndreqje e mëkatit të mohimit që kishte bërë.\n\nE Tërëshenjta i tha:\n\n«Le të bëhet ashtu siç dëshiron. Shko, pra, aty ku më parë mohove besimin dhe poho besimin e mirë. Hiri i Atij që lindi nga unë qoftë me ty.\nMos ki frikë nga torturat e të pafeve dhe mos ngurro aspak në këtë vendim që ke marrë, sepse hiri im do të të fuqizojë.»\n\nPasi i tha këto fjalë, i dha kupën për të pirë dhe i tha përsëri:\n\n«Hape gojën dhe prano këtë kupë të martirizimit, në emrin e Atit, të Birit dhe të Shpirtit të Shenjtë.»\n\nAi, sapo e shijoi, ndjeu një shije shumë të hidhur.\n\nHyjlindësja, kur e pa se u hidhërua, i tha:\n\n«Kupa e martirizimit është e hidhur tani për tani, por shija e parajsës është e ëmbël dhe s’mbaron kurrë.»\n\nNikodhimi, i gëzuar shpirtërisht, e falënderoi Hyjlindësen, iu fal me nderim dhe e falënderoi për bamirësinë e mëshirën e saj, kurse Hyjlindësja u ngjit lart në qiell.\n\nNdërsa Nikodhimi po flinte, u rrëmbye përsëri nga një engjëll, që i tregoi ferrin dhe ata që mundoheshin në të. I tregoi edhe profetin e fundit të myslimanëve, pseudoprofetin Muhamed, që mundohej i lidhur me zinxhirë zjarri në flakët e ferrit, së bashku me krerët e herezive që mundoheshin aty.\n\nPastaj engjëlli e çoi lart në parajsë, ku i tregoi gëzimin dhe harenë e të drejtëve, si edhe lavdinë e parajsës.\n\nDuke e quajtur këtë një bekim, Nikodhimi u zgjua duke lavdëruar Perëndinë dhe Hyjlindësen. Vajtonte me lot të nxehtë, duke menduar për humbjen e mëkatarëve dhe të pafeve, ndërsa, nga ana tjetër, gëzohej për lavdinë e të drejtëve. Prandaj rendi për të takuar atin e tij shpirtëror dhe i tregoi gjithçka që i kishte ndodhur.\n\nAtë Filotheu, me urtësinë që e karakterizonte, i tha se duhej të kishte kujdes, sepse, ndërsa shpirti është i gatshëm, trupi është i dobët. Për këtë arsye, shpirti gëzohet në të gjitha punët e mira shpirtërore, kurse trupi dridhet nga frika kur mendon të këqijat dhe mundimet që e presin.\n\n«Shko, pra, bir, me paqe në rrugën që të ka shfaqur Zoti, i Cili të fton në rrugën e shpëtimit. Ndiqe atë me gatishmëri, sepse vegimi që more nuk të erdhi nga njerëzit, por nga Perëndia dhe Nëna e Tij e Tërëshenjtë, me qëllim që çdo ngurrim e frikë të largohen prej teje.\nShko, pra, duke ruajtur porosinë hyjnore, sepse Perëndia do të të ngrejë mbi të gjithë armiqtë e dukshëm dhe të padukshëm.»\n\nJerondi, pasi i tha këto fjalë inkurajimi, u lut së bashku me etërit e tjerë të skitit të Shën Anës dhe e dërgoi me paqe.\n\nNikodhimi, duke kreshmuar dhe duke u vetëpërmbajtur, u nis dhe shkoi pa mundim në atdheun e tij, i fuqizuar nga hiri i Perëndisë.\n\nZoti ynë iu shfaq gjatë rrugës dhe, duke e mbështetur për ato që do të ngjanin, i tregoi të gjitha mundimet që e prisnin dhe vendin ku do të martirizohej.\n\nShumë vetë e njohën menjëherë, sapo arriti në Berat. Kur shkoi në punishten e tij, shumë vetë, ndër ta edhe kolegët me të cilët kishte punuar dikur, flisnin shumë për të. Turqit, kur e panë, nisën të pyesnin njëri-tjetrin:\n\n«A nuk është ky ai i krishteri që mohoi besimin e tij para disa kohësh?\nTani si guxon të shfaqet para nesh si i krishterë?»\n\nNikodhimi u përgjigj:\n\n«Unë jam ai për të cilin flisni dhe unë e kam mohuar besimin tim, i shtyrë nga marrëzia dhe i mashtruar si një i marrë. Por tani mos më quani më mohues, as ndjekës të fesë suaj, sepse jetoj dhe do të jetoj vetëm për Krishtin, Perëndinë tim, dhe për Të do të vdes nga mirënjohja për mirësinë e Tij.»\n\nAta, kur i dëgjuan këto fjalë, nuk duruan dot më dhe e kapën, duke biseduar se si ta torturonin sa më mizorisht. Siç e kishin zakon, e tërhoqën me dhunë te qeveritari i qytetit.\n\nQeveritari, kur e dëgjoi të mbronte dhe të pohonte Krishtin, i tha:\n\n«Si e pohon Krishtin si Perëndi, kur Ai është njeri?»\n\nNikodhimi i tha:\n\n«Pohoj dhe besoj se Krishti është Biri i Shenjtë i Perëndisë, Perëndi i vërtetë prej Perëndie të vërtetë, Perëndi i përkryer dhe njeri i përkryer, Krijues dhe Bërës i të gjithave dhe Gjyqtar i të gjallëve e i të fjeturve.»\n\nTë gjithë ata që ishin të pranishëm u tërbuan nga inati dhe filluan ta godisnin e ta keqtrajtonin, duke u përpjekur ta torturonin sa më shumë martirin.\n\nPastaj e nxorën nga pallati, duke thirrur nga tërbimi, dhe e hodhën nga kalaja, por Nikodhimi nuk pësoi asgjë.\n\nTë pabesët nuk erdhën në vete kur panë me sytë e tyre këtë mrekulli, por e kapën përsëri dhe, pasi e shtrinë përdhe, filluan ta rrihnin me dru e ta godisnin me gjithë fuqinë që kishin. Shenjtori i duronte goditjet me burrëri dhe në heshtje, saqë ata që e godisnin mendonin se goditjet i duronte dikush tjetër dhe jo Nikodhimi.\n\nNga plagët e shumta që kishte në trup, gjaku i rridhte si rrëke dhe dheu përreth skuqej i gjithi. Barbarët, kur panë se të gjitha torturat ishin të kota dhe se ata vetë po torturoheshin nga burrëria e Nikodhimit, e mbyllën përsëri në burg.\n\nDitën e fundit e nxorën përsëri nga burgu dhe e pyetën se mos vallë kishte ndryshuar mendje. Por, pasi e panë të palëkundur, vendosën që t’i prisnin kokën.\n\nShenjtori filloi të këndonte himne lavdërimi për Perëndinë, kurse xhelatët po e çonin drejt vendit të ekzekutimit. Kur po e çonin për ta vrarë, çfarë të këqijash nuk i thanë dhe çfarë torturash i lanë pa i bërë! E godisnin pa pushim, i binin me shqelma, e shanin dhe e torturonin derisa arritën në vendin që ishte caktuar për ekzekutimet.\n\nKur mbërritën, i pari i eskortës i bëri shenjë njërit prej xhelatëve që t’i priste kokën me shpatë. Xhelati nuk ngurroi dhe, me një goditje, i dha fund jetës së martirit këtu mbi dhé, ditën e dhjetë të muajit korrik. Kur trupi i tij ra përdhe, engjëjt zbritën me një gëzim të madh dhe e çuan shpirtin e tij në qiell.\n\nSi të mos gëzoheshin engjëjt, teksa kryenin një shërbim të tillë? Sepse ata që, siç na thotë Zoti, gëzohen për pendimin e një mëkatari, si të mos dëfrenin nga gëzimi kur panë martirizimin e Nikodhimit, i cili vuajti dhe vdiq për Krishtin?\n\nEngjëjt lavdëronin Perëndinë dhe i jepnin fuqi e guxim Nikodhimit.\n\nPor edhe besimtarët e Beratit, pasi i dhanë para qeveritarit, morën trupin e martirit dhe e varrosën në kishën e Hyjlindëses.\n\n## Kujtimi dhe nderimi i shenjtit\n\nViti i martirizimit jepet ndryshe në burime: shërbesa e botuar në Voskopojë më 1742 e vendos më 10 korrik 1709. Në tradita të tjera hasen vitet 1714 dhe 1722. Festa në Vithkuq kremtohet çdo 10 korrik.\n\nNë Berat ruhet kujtimi i psaltit Lili Koçi, që më 1967 fshehu në murin e shtëpisë kokën e shenjtit. I biri, Llazari, e nxori më 10 korrik 1991. Më 10 korrik 1999, në Dukas u vendos guri i parë i kishës së Shën Nikodhimit.",
    "quote": "O oshënar dhe atlet, Nikodhim i shenjtë ti, që nga Vithkuqi je.",
-   "legacy": "Festa: 10–11 korrik. Kisha e Shën Nikodhimit në Vithkuq (1999) është e vetmja në Shqipëri kushtuar këtij shenjti.",
+   "legacy": "Festa: 10 korrik. Kisha e Shën Nikodhimit në Vithkuq (1999) është e vetmja në Shqipëri kushtuar këtij shenjti.",
    "photos": [
     {
      "src": "media/foto/DalBL42IKDU.webp",
@@ -380,9 +431,9 @@ window.VK_DATA = {
    "credit": "Ikonë e Shën Nikodhimit të Vithkuqit"
   },
   {
-   "born": "shek. XVIII",
+   "born": "",
    "died": "",
-   "year": 1730,
+   "year": 1709,
    "portrait": "",
    "photos": [],
    "credit": "",
@@ -394,19 +445,20 @@ window.VK_DATA = {
    "category": "Filantrop",
    "role": "Dhurues nga lagjja Borisht",
    "short": "Nga Borishti i Vithkuqit, Haxhi Athanasi financoi punimet e para në Manastirin e Apostujve Pjetër dhe Pavël më 1709.",
-   "bio": "Në kodikun e manastirit, fillimet e ndërtimit lidhen me një dhurues nga lagjja Borisht. Në vitin 1709, pasi u sigurua leja për ndërtimin, Haxhi Athanasi vuri në dispozicion të mjeshtërve fondet për të nisur punën në kodrën pranë lagjes së vet.\n\nArkivi vendas e njeh si Haxhi Athanas Bimara dhe e lidh veprimtarinë e tij me doganat e Venedikut. Në përshkrimin e botuar nga «Religious Routes», mbështetur në kodikun e manastirit, mbiemri jepet në trajtën Rimaraj.\n\nKisha e kësaj faze të parë u përurua më 1710. Gati gjysmë shekulli më pas, në kohën e igumenit Tarasi, nisi ndërtimi i kishës së madhe që i jep sot emrin kompleksit."
+   "bio": "Në kodikun e manastirit, fillimet e ndërtimit lidhen me një dhurues nga lagjja Borisht. Në vitin 1709, pasi u sigurua leja për ndërtimin, Haxhi Athanasi vuri në dispozicion të mjeshtërve fondet për të nisur punën në kodrën pranë lagjes së vet.\n\nArkivi vendas e njeh si Haxhi Athanas Bimara dhe e lidh veprimtarinë e tij me doganat e Venedikut. Në përshkrimin e botuar nga «Religious Routes», mbështetur në kodikun e manastirit, mbiemri jepet në trajtën Rimaraj.\n\nKisha e kësaj faze të parë u përurua më 1710. Gati gjysmë shekulli më pas, në kohën e igumenit Tarasi, nisi ndërtimi i kishës së madhe që i jep sot emrin kompleksit.",
+   "activeYears": "Veprimtaria dokumentohet më 1709–1710"
   },
   {
    "id": "fg-evstrat",
    "name": "Jani Strati (Evstrat Vithkuqari)",
-   "born": "rreth 1755",
+   "born": "mesi i shek. XVIII",
    "died": "1822",
    "year": 1755,
    "category": "Studiues",
    "role": "Drejtor i Akademisë së Voskopojës · Gramatikan & leksikograf i shqipes",
    "portrait": "",
    "short": "Mësues në Vithkuq e Voskopojë, Jani Strati e ndihmoi William Martin Leake të mësonte shqipen dhe të përgatiste një fjalor tregjuhësh.",
-   "bio": "Në «Historikun e Vithkuqit» emri i tij del edhe si Jano Strati. Në shkrimet për gjuhën shqipe njihet si Jan Evstrat Vithkuqari. Lindi në Vithkuq rreth vitit 1755. Gojëdhëna vendase e lidh shtëpinë e tij të lindjes me lagjen Stratanj. Studioi në Voskopojë dhe dha mësim në vendlindje. Sipas historianëve Petraq Pepo dhe Vangjel Prifti, pas vdekjes së Theodhor Kavaljotit drejtoi shkollën e Voskopojës.\n\nPuna si mësues e çoi në Përmet, Gjirokastër, Artë dhe Janinë. Atje njohu udhëtarin dhe studiuesin anglez William Martin Leake. Në mësimet me të, Strati i shpjegoi fjalët dhe ndërtimin e shqipes. Të dy bashkëpunuan për një fjalor shqip, anglisht e greqisht, duke u mbështetur edhe te puna e Dhanil Voskopojarit.\n\nMë 1814 Leake botoi në Londër «Researches in Greece». Lexuesit mund të gjenin në të një përshkrim të gramatikës shqipe dhe një fjalor me rreth dy mijë fjalë.\n\nVitet e fundit Strati i kaloi në Konstandinopojë. Ndër punët që la në dorëshkrim përmendet edhe një analizë e papërfunduar e gjuhës së «Iliadës» së Homerit.",
+   "bio": "Në «Historikun e Vithkuqit» emri i tij del edhe si Jano Strati. Në shkrimet për gjuhën shqipe njihet si Jan Evstrat Vithkuqari. Lindi në Vithkuq rreth vitit 1755. Gojëdhëna vendase e lidh shtëpinë e tij të lindjes me lagjen Stratanj. Sipas traditës vendase, studioi në Voskopojë dhe dha mësim në vendlindje. Sipas historianëve Petraq Pepo dhe Vangjel Prifti, pas vdekjes së Theodhor Kavaljotit drejtoi shkollën e Voskopojës.\n\nPuna si mësues e çoi në Përmet, Gjirokastër, Artë dhe Janinë. Atje njohu udhëtarin dhe studiuesin anglez William Martin Leake. Në mësimet me të, Strati i shpjegoi fjalët dhe ndërtimin e shqipes. Të dy bashkëpunuan për një fjalor shqip, anglisht e greqisht, duke u mbështetur edhe te puna e Dhanil Voskopojarit.\n\nMë 1814 Leake botoi në Londër «Researches in Greece». Lexuesit mund të gjenin në të një përshkrim të gramatikës shqipe dhe një fjalor me rreth dy mijë fjalë.\n\nVitet e fundit Strati i kaloi në Konstandinopojë. Dorëshkrimet e tij mbi gjuhën dhe frazeologjinë homerike janë identifikuar në Bibliotekën Britanike, në njësitë Add MS 19058 dhe Add MS 19059.",
    "quote": "",
    "legacy": "Pionier i gramatikës shqipe dhe i leksikografisë shumëgjuhëshe që e prezantoi shqipen në qarqet shkencore evropiane.",
    "credit": "",
@@ -416,14 +468,14 @@ window.VK_DATA = {
   {
    "id": "fg-cepi",
    "name": "Dhaskal Kostë (Kostandin) Cepi",
-   "born": "shek. XVIII",
-   "died": "shek. XIX",
+   "born": "1768",
+   "died": "pas vitit 1828 (data e panjohur)",
    "year": 1768,
    "category": "Studiues",
    "role": "Mësues i shqipes dhe kronikan i shkatërrimit të Vithkuqit",
    "portrait": "",
    "short": "Dhaskal Kostë Cepit i atribuohet kronika e rrënimit të Vithkuqit, e shkruar në murin e kishës së Shën Mëhillit.",
-   "bio": "Në dalje të Grekasit, në kishën e Kryeengjëjve Mikael dhe Gabriel, historia e qytetit u shkrua edhe në mur. Kronika që i atribuohet Kostë Cepit përshkruante shkatërrimin e Vithkuqit nga këndvështrimi i një bashkëkohësi. Vendasit e njohin këtë kishë edhe me emrin Shën Mëhilli.\n\nKosta mori mësimet e para nga Savë Jeromonaku, nxënës i Theodhor Kavaljotit. Më pas vazhdoi shkollimin në Voskopojë dhe u kthye në Vithkuq si mësues. Prej këtij zanati i mbeti edhe emri me të cilin e kujtojmë, Dhaskal Kostë.\n\nPetraq Pepo dhe Vangjel Prifti, në «Historikun e Vithkuqit», e renditin ndër të shkolluarit që lëvruan shkrimin e shqipes. Përveç kronikave, ai përgatiti përkthime, pjesë mësimore për besimin e krishterë dhe tekste për nxënësit e tij.",
+   "bio": "Në dalje të Grekasit, në kishën e Kryeengjëjve Mikael dhe Gabriel, historia e qytetit u shkrua edhe në mur. Kronika që i atribuohet Kostë Cepit përshkruante shkatërrimin e Vithkuqit nga këndvështrimi i një bashkëkohësi. Vendasit e njohin këtë kishë edhe me emrin Shën Mëhilli.\n\nKosta mori mësimet e para nga Savë Jeromonaku, nxënës i Theodhor Kavaljotit. Më pas vazhdoi shkollimin në Voskopojë dhe u kthye në Vithkuq si mësues. Prej këtij zanati i mbeti edhe emri me të cilin e kujtojmë, Dhaskal Kostë.\n\nPetraq Pepo dhe Vangjel Prifti, në «Historikun e Vithkuqit», e renditin ndër të shkolluarit që lëvruan shkrimin e shqipes. Përveç kronikave, ai përgatiti përkthime, pjesë mësimore për besimin e krishterë dhe tekste për nxënësit e tij.\n\nNjë mbishkrim i datës 13 korrik 1828 dëshmon se Kostandin Cepi ishte ende gjallë në atë kohë. Data e vdekjes së tij nuk është përcaktuar me siguri.",
    "quote": "",
    "legacy": "Dëshmitar dhe kronikan i qytetit të vjetër të Vithkuqit dhe lëvrues i hershëm i shqipes së shkruar në trevën e Korçës.",
    "materials": [
@@ -435,13 +487,13 @@ window.VK_DATA = {
    "id": "fg-petro",
    "name": "Petro Korçari (Petro Vithkuqari)",
    "born": "rreth 1770",
-   "died": "1812",
+   "died": "data e vdekjes e pasqaruar",
    "year": 1770,
    "category": "Arkitekt",
    "role": "Kryearkitekti i Pashallëkut të Janinës",
    "portrait": "",
    "short": "Kryemjeshtri i Ali Pashë Tepelenës njihet me dy emra që ruajnë lidhjen e tij me krahinën, Petro Korçari dhe Petro Vithkuqari.",
-   "bio": "Në fillim të shekullit XIX, Ali Pashë Tepelena ndërmori punime të mëdha në qytetet dhe në pikat bregdetare të pashallëkut të tij. Mes mjeshtërve që drejtuan punimet përmendet Petro Korçari, i lindur rreth vitit 1770.\n\nNë shkrimet për të hasen dy përcaktime të prejardhjes. Dhimitër Shuteriqi e lidh me trevën e Korçës. Në historikun vendas, mbështetur në dokumentet e Pashallëkut të Janinës, ai identifikohet si Petro Vithkuqari.\n\nVeprimtaria e tij si kryemjeshtër lidhet me zgjerimin e kalasë së Gjirokastrës, me punimet në Tepelenë dhe me fortifikimet e sarajet e Janinës. Atij i atribuohet edhe puna në kalanë trekëndore të Porto Palermos. Në traditën për jetën e tij, viti 1812 shënon fundin e kësaj periudhe ndërtimesh dhe të jetës së mjeshtrit.",
+   "bio": "Në fillim të shekullit XIX, Ali Pashë Tepelena ndërmori punime të mëdha në qytetet dhe në pikat bregdetare të pashallëkut të tij. Mes mjeshtërve që drejtuan punimet përmendet Petro Korçari, i lindur rreth vitit 1770.\n\nNë shkrimet për të hasen dy përcaktime të prejardhjes. Dhimitër Shuteriqi e lidh me trevën e Korçës. Në historikun vendas, mbështetur në dokumentet e Pashallëkut të Janinës, ai identifikohet si Petro Vithkuqari.\n\nVeprimtaria e tij si kryemjeshtër lidhet me zgjerimin e kalasë së Gjirokastrës, me punimet në Tepelenë dhe me fortifikimet e sarajet e Janinës. Atij i atribuohet edhe puna në kalanë trekëndore të Porto Palermos. Në disa jetëshkrime viti 1812 jepet si viti i vdekjes. Megjithatë, një dokument i Pashallëkut të Janinës i datës 22 korrik 1818 e përmend Petron si mjeshtër ndërtimesh dhe flet për shtëpinë e tij në Vithkuq. Për këtë arsye, data e vdekjes mbetet e pasqaruar.",
    "quote": "",
    "legacy": "Fortesat që projektoi dhe ngriti, përfshirë Kalanë e Gjirokastrës (pasuri e UNESCO-s), qëndrojnë edhe sot.",
    "credit": ""
@@ -449,8 +501,8 @@ window.VK_DATA = {
   {
    "id": "fg-gjergj-sina",
    "name": "Gjergj Sina",
-   "born": "1782",
-   "died": "1856",
+   "born": "20 nëntor 1782",
+   "died": "18 maj 1856",
    "year": 1782,
    "category": "Filantrop",
    "role": "Bankier dhe sipërmarrës",
@@ -484,13 +536,13 @@ window.VK_DATA = {
    "id": "fg-naum",
    "name": "Naum Panajot Bredhi (Veqilharxhi)",
    "born": "6 dhjetor 1797",
-   "died": "1846",
+   "died": "1846–1854 (e pasigurt)",
    "year": 1797,
    "category": "Rilindas",
    "role": "Ideologu i parë i Rilindjes Kombëtare · Autori i Ëvetarit (1844)",
    "portrait": "assets/img/figurat/naum-veqilharxhi-portret.webp",
    "short": "Naum Bredhi nga Vithkuqi krijoi një alfabet për shqipen. Me shkronjat e tij u shtypën dy abetaret e viteve 1844 dhe 1845.",
-   "bio": "Më 1844, një libërth me titullin «Fort i shkurtër e i përdorshim ëvetar shqip» u dha lexuesve një mënyrë të re për të mësuar shkrim e këndim në gjuhën e tyre. Autori kishte punuar për afro njëzet vjet për të krijuar shkronjat me të cilat u shtyp abetarja.\n\nNaum Panajot Bredhi, i njohur si Veqilharxhi, lindi më 6 dhjetor 1797 në Vithkuq. Në Bredhas, pranë Qafës së Bredhit, vendasit tregojnë vendin e shtëpisë së familjes. Gjyshi i tij, Llazar Bredhi, kujtohet për përpjekjet që shqipja të përdorej në kishë e në shkollë.\n\nNë vitet e trazirave familja u shpërngul në Principatat Rumune. Në Brailë, Naumi punoi si jurist dhe mori pjesë në jetën e bashkësisë shqiptare. Rreth vitit 1824 nisi punën për alfabetin që sot njihet me emrin e vendlindjes së tij.\n\nNjë vit pas librit të parë botoi «Farë i ri ëvetar shqip për djelm nismëtarë». Në parathënie u drejtohej vetë të rinjve që do të mësonin me të. Kopjet mbërritën edhe në Vithkuq, Korçë, Berat e Përmet. Në Vithkuq, ndër fëmijët që mësuan shkronjat e tij ishte Spiro Dine.\n\nNë Qarkoren dhe në letrën e vitit 1846, Veqilharxhi shtjelloi idenë që përshkon të dyja abetaret. Një popull ka nevojë për shkolla dhe libra në gjuhën e vet. Në biografinë e ruajtur nga arkivi i Vithkuqit, vdekja e tij vendoset më 1846 në Konstandinopojë.\n\nSot në qendër të Vithkuqit ngrihet busti i tij, ndërsa shkronjat e alfabetit të Vithkuqit mund të përdoren edhe në shkrimin digjital përmes standardit Unicode.",
+   "bio": "Më 1844, një libërth me titullin «Fort i shkurtër e i përdorshim ëvetar shqip» u dha lexuesve një mënyrë të re për të mësuar shkrim e këndim në gjuhën e tyre. Autori kishte punuar për afro njëzet vjet për të krijuar shkronjat me të cilat u shtyp abetarja.\n\nNaum Panajot Bredhi, i njohur si Veqilharxhi, lindi më 6 dhjetor 1797 në familjen vithkuqare Bredhi, me rrënjë të dokumentuara në Vithkuq prej disa brezash. Ai vetë e dëshmoi prejardhjen vithkuqare në Ëvetar. Sipas traditës vendase, vendlindja e tij është Vithkuqi. Në Bredhas, pranë Qafës së Bredhit, vendasit tregojnë vendin e shtëpisë së familjes. Gjyshi i tij, Llazar Bredhi, kujtohet për përpjekjet që shqipja të përdorej në kishë e në shkollë.\n\nNë vitet e trazirave familja u shpërngul në Principatat Rumune. Në Brailë, Naumi punoi si jurist dhe mori pjesë në jetën e bashkësisë shqiptare. Rreth vitit 1824 nisi punën për alfabetin që sot njihet me emrin e Vithkuqit.\n\nNjë vit pas librit të parë botoi «Farë i ri ëvetar shqip për djelm nismëtarë». Në parathënie u drejtohej vetë të rinjve që do të mësonin me të. Kopjet mbërritën edhe në Vithkuq, Korçë, Berat e Përmet. Në Vithkuq, ndër fëmijët që mësuan shkronjat e tij ishte Spiro Dine.\n\nNë Qarkoren dhe në letrën e vitit 1846, Veqilharxhi shtjelloi idenë që përshkon të dyja abetaret. Një popull ka nevojë për shkolla dhe libra në gjuhën e vet. Vdekja e tij tradicionalisht vendoset më 1846. Letërkëmbimi dëshmon se ishte gjallë në prill të atij viti, ndërsa një dokument i vitit 1854 e shënon si të ndarë nga jeta; data e saktë nuk është dokumentuar.\n\nSot në qendër të Vithkuqit ngrihet busti i tij, ndërsa shkronjat e alfabetit të Vithkuqit mund të përdoren edhe në shkrimin digjital përmes standardit Unicode.",
    "quote": "Vetëm të mësuarit e gjuhës së tij e nderon njeriun… Unë sakrifikova njëzet vjet që t’ju krijoj veglën, e ju tani e tutje të vini pëlhurën.",
    "legacy": "Ëvetari i vitit 1844 shënon hapjen zyrtare të Rilindjes Kombëtare Shqiptare, ndërsa Alfabeti i Vithkuqit është i koduar në Unicode.",
    "photos": [
@@ -518,8 +570,8 @@ window.VK_DATA = {
   {
    "id": "fg-simon-sina",
    "name": "Simon Sina",
-   "born": "1810",
-   "died": "1876",
+   "born": "15 gusht 1810",
+   "died": "15 prill 1876",
    "year": 1810,
    "category": "Filantrop",
    "role": "Bankier, diplomat dhe mecenat",
@@ -558,8 +610,8 @@ window.VK_DATA = {
    "category": "Rilindas",
    "role": "Rilindas, atdhetar, poet dhe folklorist · Autori i “Valët e Detit” (1908)",
    "portrait": "assets/img/figurat/spiro-dine.webp",
-   "short": "Në Egjipt, Spiro Dine mblodhi këngë, vajtime e rrëfenja nga bashkatdhetarët e tij. Më 1908 i botoi në Sofje te «Valët e detit».",
-   "bio": "Si fëmijë në Vithkuq, Spiro Dine mësoi nga Than Xheka shkronjat e Naum Veqilharxhit. Në shënimet e arkivit të fshatit, lindja e tij vendoset më 1844, ndonëse në disa botime haset edhe viti 1846.\n\nMë 1866, me nxitjen e Thimi Mitkos, shkoi në Egjipt. Mes shqiptarëve që kishin marrë rrugën e mërgimit, Dine gjeti një pasuri këngësh e tregimesh që secili i kishte sjellë nga vendlindja. Një pjesë të materialit ia dha Mitkos për «Bletën shqiptare», botuar më 1878.\n\nNë Shibin el-Kom, më 1881, ai organizoi degën e Shoqërisë së të Shtypurit Shkronja Shqip. Letërkëmbimi me Jeronim De Radën dhe me rilindas të tjerë e lidhte punën e shqiptarëve të Egjiptit me atë të bashkësive të tjera në mërgim.\n\n«Valët e detit» u shtyp në Sofje më 1908. Në 856 faqet e vëllimit, këngët e dasmës, vajtimet, proverbat, rrëfenjat dhe gojëdhënat që mblodhi ndër vite bashkëjetojnë me vjershat e vetë autorit. Spiro Dine u nda nga jeta në Egjipt më 12 prill 1922.",
+   "short": "Rilindas, atdhetar dhe folklorist, Spiro Dine mblodhi trashëgiminë gojore shqiptare dhe e botoi në vëllimin «Valët e detit» më 1908.",
+   "bio": "## Jeta dhe veprimtaria atdhetare\n\nSpiro Risto Dine lindi në Vithkuq të Korçës më 1844; në disa botime biografike haset edhe viti 1846. U formua në një mjedis ku po zgjohej ndërgjegjja kombëtare shqiptare. Që në fëmijëri mësoi shkronjat e alfabetit të Naum Veqilharxhit nga Than Xheka, sipas kujtimeve të ruajtura në Vithkuq.\n\nMë 1866, me nxitjen e bashkatdhetarit të tij Thimi Mitko, u largua për në Egjipt, ku gjeti një bashkësi të gjallë shqiptarësh në mërgim. U angazhua në Lëvizjen Kombëtare Shqiptare dhe kontribuoi në organizimin e veprimtarive atdhetare. Në Shibin el-Kom, më 1881, organizoi një degë të Shoqërisë së të Shtypurit Shkronja Shqip. Letërkëmbimi me Jeronim De Radën dhe rilindas të tjerë e lidhi veprimtarinë e shqiptarëve të Egjiptit me bashkësitë e tjera në mërgim.\n\nPërkushtimi ndaj çështjes kombëtare u shpreh edhe në punën e tij si mbledhës i folklorit, poet dhe shkrimtar. Ai mblodhi e sistemoi dëshmi të trashëgimisë gojore, një pjesë të të cilave ia dha Thimi Mitkos për «Bletën shqiptare», botuar më 1878.\n\n## «Valët e detit», një vepër monumentale\n\nVepra e tij kryesore, «Valët e detit», u botua në Sofje më 1908. Vëllimi prej 856 faqesh përfaqëson një nga përpjekjet më të rëndësishme të Rilindjes për dokumentimin dhe sistemimin e pasurisë folklorike shqiptare. Ai përmban këngë popullore, vajtime, rrëfenja, proverba e anekdota, krahas krijimeve poetike të vetë autorit. Kjo ndërthurje i jep librit karakter të dyfishtë: është një përmbledhje burimore e folklorit dhe një dëshmi e mendimit poetik të Dines.\n\nNjë pjesë e rëndësishme e lëndës u mblodh mes shqiptarëve të mërguar në Egjipt, të cilët ruanin kujtimet dhe traditat e krahinave të tyre. Vëllimi merr kështu një vlerë të veçantë jo vetëm dokumentare, por edhe etnografike, për studimin e diasporës dhe rolit të saj në ruajtjen e kulturës kombëtare.\n\n## Ndikimi dhe trashëgimia\n\nVepra e Spiro Dines i përket traditës së mbledhjes së folklorit që u zhvillua gjatë Rilindjes nga Zef Jubani, Thimi Mitko dhe rilindas të tjerë, traditë që u pasurua më pas nga mbledhësit dhe studiuesit e brezave vijues. Dine e trajtoi trashëgiminë popullore si një pasuri kulturore dhe një mënyrë për ruajtjen e gjuhës e të identitetit kombëtar.\n\nAi u nda nga jeta në Egjipt më 12 prill 1922. «Valët e detit» mbetet edhe sot një dëshmi e rëndësishme e kulturës shqiptare, e çmuar nga studiuesit dhe lexuesit e traditës popullore.",
    "quote": "",
    "legacy": "“Valët e Detit” (1908) mbetet një nga monumentet më të çmuara të folkloristikës dhe letërsisë së Rilindjes Kombëtare Shqiptare.",
    "photos": [
@@ -576,9 +628,9 @@ window.VK_DATA = {
   {
    "id": "fg-mihal-turtulli",
    "name": "Dr. Mihal Turtulli",
-   "born": "1847",
-   "died": "1935",
-   "year": 1847,
+   "born": "1856",
+   "died": "3 janar 1935",
+   "year": 1856,
    "category": "Rilindas",
    "role": "Mjek okulist, diplomat në Konferencën e Paqes (1919) & anëtar i Këshillit të Lartë të Shtetit",
    "portrait": "assets/img/figurat/mihal-turtulli.webp",
@@ -596,8 +648,8 @@ window.VK_DATA = {
   {
    "id": "fg-thoma-turtulli",
    "name": "Thoma Turtulli",
-   "born": "1862",
-   "died": "1937",
+   "born": "1862 / 1865",
+   "died": "19 nëntor 1937",
    "year": 1862,
    "category": "Filantrop",
    "role": "Filantrop i madh me origjinë nga Vithkuqi · Themelues i institucioneve publike të Korçës",
@@ -605,7 +657,7 @@ window.VK_DATA = {
    "portraitCaption": "Thoma Turtulli me të shoqen, Athinën · US Albania Media Group.",
    "portraitSource": "https://usalbanianmediagroup.com/thoma-turtulli-njeriu-qe-i-dhuroi-korces-biblioteken-kinemane-spitalin-e-jetimoren/",
    "short": "Në Korçë, emri i Thoma Turtullit lidhet me bibliotekën, spitalin, liceun dhe kinemanë «Majestic». Familja e tij e kishte prejardhjen nga Vithkuqi.",
-   "bio": "Në korrik të vitit 1930 përfundoi godina që Thoma Turtulli i dhuroi bibliotekës së Korçës. Biblioteka kishte filluar punën më herët. Me dhurimin e tregtarit ajo fitoi një shtëpi të vetën, ku lexuesit dhe librat e qytetit mund të mblidheshin në të njëjtin vend.\n\nPak vite më vonë aty do të punonte edhe një tjetër korçar me rrënjë në Vithkuq. Nga viti 1937 deri më 1941, bibliotekën që mbante emrin e Turtullit e drejtoi Anastas Mio.\n\nDhurimet e Thomait prekën disa anë të jetës së qytetit. Më 1927 u hap kinemaja «Majestic». Turtulli ndihmoi për godinën e Liceut Kombëtar dhe për spitalin e Korçës, të ngritur më 1934.\n\nNë kujtesën e familjes dhe në arkivin e Vithkuqit ruhet edhe kontributi i Athina Turtullit. Ajo dha fonde për shkollën industriale, ndërsa familja ndihmoi jetimë, nxënës dhe të rinj që nuk kishin mundësi të vazhdonin shkollimin.",
+   "bio": "Në korrik të vitit 1930 përfundoi godina që Thoma Turtulli i dhuroi bibliotekës së Korçës. Biblioteka kishte filluar punën më herët. Me dhurimin e tregtarit ajo fitoi një shtëpi të vetën, ku lexuesit dhe librat e qytetit mund të mblidheshin në të njëjtin vend.\n\nPak vite më vonë aty do të punonte edhe një tjetër korçar me rrënjë në Vithkuq. Nga viti 1937 deri më 1941, bibliotekën që mbante emrin e Turtullit e drejtoi Anastas Mio.\n\nDhurimet e Thomait prekën disa anë të jetës së qytetit. Më 1927 u hap kinemaja «Majestic». Turtulli ndihmoi për godinën e Liceut Kombëtar dhe për spitalin e Korçës, të ngritur më 1934.\n\nNë kujtesën e familjes dhe në arkivin e Vithkuqit ruhet edhe kontributi i Athina Turtullit. Ajo dha fonde për shkollën industriale, ndërsa familja ndihmoi jetimë, nxënës dhe të rinj që nuk kishin mundësi të vazhdonin shkollimin.\n\nDatëlindja jepet si 1862 ose 1865 në botime të ndryshme. Thoma Turtulli u nda nga jeta më 19 nëntor 1937.",
    "quote": "",
    "legacy": "Modeli më i lartë i filantropisë shqiptare në arsim, kulturë dhe shëndetësi publike.",
    "credit": ""
@@ -620,23 +672,23 @@ window.VK_DATA = {
    "role": "Themelues i Komitetit të Manastirit & pjesëmarrës në Kongresin e Manastirit (1908)",
    "portrait": "assets/img/figurat/aleksander-baltadori.webp",
    "short": "Vithkuqari Aleksandër Baltadori ishte ndër veprimtarët e Manastirit që punuan për shkollën shqipe dhe për një alfabet të përbashkët.",
-   "bio": "Më 1951, gjuhëtari Aleksandër Xhuvani kujtoi një njohje të hershme në Manastir. Që në vitin 1900 kishte takuar atje Aleksandër Baltadorin, të cilin e përshkruante si një njeri të ndershëm, të lidhur fort me besimin orthodhoks dhe me çështjen shqiptare.\n\nBaltadori kishte lindur në Vithkuq në gjysmën e dytë të shekullit XIX. Në Manastir punoi krah mësuesve dhe veprimtarëve që kërkonin të zgjeronin përdorimin e shqipes në shkollë e në jetën publike.\n\nNë nëntor 1905 u bashkua me Bajo Topullin, Gjergj Qiriazin, Nuçi Naçin e bashkëpunëtorë të tjerë në themelimin e komitetit të fshehtë «Për lirinë e Shqipërisë». Tri vjet më pas, veprimtaria e tij u lidh me Kongresin e Manastirit për alfabetin e shqipes.\n\nPërndjekjet dhe fundi i jetës së Baltadorit njihen edhe nga dëshmia e Xhuvanit, e ruajtur në materialet e arkivit vendas. Ai vdiq në burgun e Selanikut më 1921.",
+   "bio": "Më 1951, gjuhëtari Aleksandër Xhuvani kujtoi një njohje të hershme në Manastir. Që në vitin 1900 kishte takuar atje Aleksandër Baltadorin, të cilin e përshkruante si një njeri të ndershëm, të lidhur fort me besimin orthodhoks dhe me çështjen shqiptare.\n\nBaltadori kishte lindur në Vithkuq në gjysmën e dytë të shekullit XIX. Në Manastir punoi krah mësuesve dhe veprimtarëve që kërkonin të zgjeronin përdorimin e shqipes në shkollë e në jetën publike.\n\nNë nëntor 1905 u bashkua me Bajo Topullin, Gjergj Qiriazin, Nuçi Naçin e bashkëpunëtorë të tjerë në themelimin e komitetit të fshehtë «Për lirinë e Shqipërisë». Tri vjet më pas, veprimtaria e tij u lidh me Kongresin e Manastirit për alfabetin e shqipes.\n\nPërndjekjet dhe fundi i jetës së Baltadorit njihen edhe nga dëshmia e Xhuvanit, e ruajtur në materialet e arkivit vendas. Sipas dëshmisë së ruajtur në Vithkuq, vdiq në burgun e Selanikut më 1921; data e saktë nuk është dokumentuar në burimet e arritura.",
    "quote": "Një nga patriotët shqiptarë që asht përpjekë e ka lëftue për idenë kombëtare, për nji Shqipëri të lirë e të pavarur… Më në fund vdiq në burgun e Selanikut për kauzën e shqiptarizmit. — Prof. Dr. Aleksandër Xhuvani (1951)",
    "legacy": "Bashkëthemelues i Komitetit “Për lirinë e Shqipërisë” dhe dëshmor i alfabetit e pavarësisë kombëtare."
   },
   {
    "id": "fg-grigor-cilka",
    "name": "Grigor Cilka",
-   "born": "1875",
-   "died": "1919",
-   "year": 1875,
+   "born": "1872 / 1875",
+   "died": "1918 / 1919",
+   "year": 1872,
    "category": "Rilindas",
    "role": "Mësues dhe klerik protestant",
    "portrait": "assets/img/figurat/grigor-cilka.jpg",
    "portraitCaption": "Grigor Cilka me Katerinën dhe të bijën, Eleni. New York Tribune, 26 prill 1903 · Wikimedia Commons.",
    "portraitSource": "https://commons.wikimedia.org/wiki/File:Grigor_Cilka_with_wife_Katerina_Stefanova-Cilka_and_their_baby.jpg",
-   "short": "Nga Vithkuqi në Manastir e Korçë, Grigor Cilka punoi për shkollimin e vajzave dhe për përdorimin e shqipes në mësim.",
-   "bio": "Grigor Cilka lindi në Vithkuq dhe u shpërngul në Manastir. Klerik protestant dhe mësues, ai u bë pjesë e rrethit të arsimtarëve që punonin për shkollën shqipe në një kohë kur mungonin edhe tekstet e përbashkëta për nxënësit.\n\nNë Korçë dha mësim në Shkollën e Vashave. Aty, në klasat e shkollës së ngritur nga familja Qiriazi, vajzat mësonin të lexonin e të shkruanin në gjuhën amtare.\n\nNë nëntor 1908 Cilka mori pjesë në Kongresin e Manastirit. Për një mësues si ai, marrëveshja për shkronjat kishte një pasojë të drejtpërdrejtë në klasë. Një libër i botuar në një qytet mund të përdorej më lehtë edhe në shkollat e qyteteve të tjera.",
+   "short": "Klerik protestant dhe veprimtar i çështjes kombëtare, Grigor Cilka punoi për përhapjen e shqipes dhe mori pjesë në Kongresin e Manastirit.",
+   "bio": "Grigor Cilka ishte klerik protestant dhe veprimtar i lëvizjes kombëtare shqiptare, me lidhje familjare me Vithkuqin dhe Manastirin. Burimet japin vite të ndryshme për lindjen (1872 ose 1875) dhe vdekjen (1918 ose 1919).\n\nNë Korçë shërbeu si pastor dhe predikonte në mjediset e Shkollës së Vashave, ku bashkëshortja e tij, Katerina, punoi si mësuese. Nuk dokumentohet si mësues i kësaj shkolle.\n\nNë nëntor 1908 Cilka mori pjesë në Kongresin e Manastirit. Për lëvizjen arsimore shqiptare, marrëveshja për alfabetin kishte rëndësi të veçantë, sepse mundësonte përdorimin e një shkrimi të përbashkët në libra dhe shkolla.",
    "sources": [
     {
      "title": "Xhelal Zejneli · Kongresi i Manastirit",
@@ -706,7 +758,7 @@ window.VK_DATA = {
    "id": "fg-vangjush-mio",
    "name": "Vangjush Mio",
    "born": "1891",
-   "died": "1957",
+   "died": "30 dhjetor 1957",
    "year": 1891,
    "category": "Art & Kulturë",
    "role": "Piktor i peizazhit, fotograf dhe skenograf",
@@ -714,7 +766,7 @@ window.VK_DATA = {
    "portraitCaption": "Vangjush Mio në studio, vitet 1930. Foto nga Kristaq Sotiri · Wikimedia Commons.",
    "portraitSource": "https://commons.wikimedia.org/wiki/File:Vangjush_Mio_(in_his_studio).jpg",
    "short": "Piktori i peizazheve korçare e pa Vithkuqin edhe përmes aparatit fotografik. Në arkivin e tij ruhen pamje të Grekasit, Dukasit dhe Saraqit.",
-   "bio": "Nga lëmi i Kolacit, Vangjush Mio fotografoi Grekasin. Nga Miçuçi, në të njëjtën pamje përfshiu shtëpitë e Dukasit e të Saraqit dhe kishën e vjetër të Shën Parashqevisë. Kështu i identifikon arkivi i Vithkuqit disa prej fotografive të vitit 1930. Ato na lejojnë të krahasojmë si shtriheshin lagjet atëherë dhe si duken sot.\n\nVithkuqi ishte vendi i të parëve të piktorit. Sipas studiuesit Nazmi Seitaj, gjyshi i tij, Anastas Mihali, u shpërngul prej këtej në Korçë, ku Vangjushi lindi më 5 mars 1891. Seitaj e lidh edhe mbiemrin Mio me emrin Mihali.\n\nNë Bukuresht, krahas studimeve për pikturë, Mio përgatiti skenografi për «Besën» e Sami Frashërit dhe «Vdekjen e Pirros» të Mihal Gramenos. Më 1950, kur nisi punën teatri profesionist i Korçës, ai iu kthye skenës si skenograf. Regjisor ishte i vëllai, Sokrati.",
+   "bio": "Nga lëmi i Kolacit, Vangjush Mio fotografoi Grekasin. Nga Miçuçi, në të njëjtën pamje përfshiu shtëpitë e Dukasit e të Saraqit dhe kishën e vjetër të Shën Parashqevisë. Kështu i identifikon arkivi i Vithkuqit disa prej fotografive të vitit 1930. Ato na lejojnë të krahasojmë si shtriheshin lagjet atëherë dhe si duken sot.\n\nVithkuqi ishte vendi i të parëve të piktorit. Sipas studiuesit Nazmi Seitaj, gjyshi i tij, Anastas Mihali, u shpërngul prej këtej në Korçë, ku Vangjushi lindi më 5 mars 1891. Seitaj e lidh edhe mbiemrin Mio me emrin Mihali.\n\nNë Bukuresht, krahas studimeve për pikturë, Mio përgatiti skenografi për «Besën» e Sami Frashërit dhe «Vdekjen e Pirros» të Mihal Gramenos. Më 1950, kur nisi punën teatri profesionist i Korçës, ai iu kthye skenës si skenograf. Regjisor ishte i vëllai, Sokrati.\n\nNë botime të ndryshme, datëlindja jepet më 3 ose 5 mars 1891. Vangjush Mio u nda nga jeta më 30 dhjetor 1957.",
    "sources": [
     {
      "title": "Nazmi Seitaj · Familja Mihali dhe Vithkuqi",
@@ -762,14 +814,14 @@ window.VK_DATA = {
   {
    "id": "fg-gjergj-deti",
    "name": "Atë Gjergj Deti",
-   "born": "1900",
-   "died": "1949",
+   "born": "rreth 1900",
+   "died": "1949 (e pakonfirmuar)",
    "year": 1900,
    "category": "Klerik",
-   "role": "Famullitar i Vithkuqit dhe kryetar i këshillit kishtar",
+   "role": "Prift i enorisë së Vithkuqit dhe kryetar i këshillit kishtar",
    "portrait": "",
    "short": "Në Kodikun e Vithkuqit, famullitari Gjergj Deti la të dhëna për kishat, ikonat dhe lagjet ku ndodheshin ato.",
-   "bio": "Më 7 janar 1943, Atë Gjergj Deti nënshkroi inventarin e kishës së Shën Minait si kryetar i këshillit kishtar. Për të treguar se ku ndodhej kisha, ai përdori emrat e dy lagjeve. E vendosi në zemër të Liasit, në veriperëndim të Grekasit.\n\nNë faqet e kodikut renditen ikonat e ikonostasit dhe përmenden figurat e dymbëdhjetë apostujve. Këto shënime na ndihmojnë të përfytyrojmë edhe brendësinë e kishës në kohën kur ai shërbente atje.\n\nNë një regjistrim të 13 janarit 1945, famullitari shënoi se kisha e Shën Thanasit ishte djegur më 28 gusht 1943. Në kodik nënshkrimi i tij del edhe në trajtën «Atë Gjergji Deti».\n\nSipas dëshmisë së përcjellë nga redaksia e Vithkuqit, ai lindi më 1900 dhe u vra nga regjimi komunist më 1949. Datat e jetës dhe rrethanat e vdekjes presin ende konfirmim nga dokumentet arkivore.",
+   "bio": "Më 7 janar 1943, Atë Gjergj Deti nënshkroi inventarin e kishës së Shën Minait si kryetar i këshillit kishtar. Për të treguar se ku ndodhej kisha, ai përdori emrat e dy lagjeve. E vendosi në zemër të Liasit, në veriperëndim të Grekasit.\n\nNë faqet e kodikut renditen ikonat e ikonostasit dhe përmenden figurat e dymbëdhjetë apostujve. Këto shënime na ndihmojnë të përfytyrojmë edhe brendësinë e kishës në kohën kur ai shërbente atje.\n\nNë një regjistrim të 13 janarit 1945, prifti i enorisë shënoi se kisha e Shën Thanasit ishte djegur më 28 gusht 1943. Në kodik nënshkrimi i tij del edhe në trajtën «Atë Gjergji Deti».\n\nSipas dëshmive vendase, ai lindi rreth vitit 1900 dhe u vra gjatë regjimit komunist më 1949. Datat e jetës dhe rrethanat e vdekjes presin ende konfirmim nga dokumentet arkivore.\n\nKujtimet e Mustafa Bakiasit, i cili studioi në Vithkuq më 1939, e përmendin priftin Gjergj Deti si njeri të afërt me banorët dhe familjet e fshatit. Më 19 mars 1945, këshilli manastirial e ngarkoi të drejtonte fushatën e rimëkëmbjes së Manastirit të Shën Pjetrit, të dëmtuar gjatë luftës.",
    "sources": [
     {
      "title": "Andrea Llukani · Kodiku i kishave të Vithkuqit, regjistrimi i Shën Minait",
@@ -791,8 +843,8 @@ window.VK_DATA = {
   {
    "id": "fg-sokrat-mio",
    "name": "Sokrat Mio",
-   "born": "1902",
-   "died": "1992",
+   "born": "16 mars 1902",
+   "died": "14 gusht 1992",
    "year": 1902,
    "category": "Art & Kulturë",
    "role": "Regjisor teatri",
@@ -800,7 +852,7 @@ window.VK_DATA = {
    "portraitCaption": "Sokrat Mio · Albanian Heritage.",
    "portraitSource": "https://www.albanianheritage.al/2023/10/18/sokrat-mio-2/",
    "short": "Sokrat Mio drejtoi aktorët e parë të teatrit profesionist të Korçës. Skenografinë e përgatiti i vëllai, Vangjushi.",
-   "bio": "Sokrati lindi në Korçë, në familjen Mio me prejardhje nga Vithkuqi. Vëllai i madh, Anastasi, shkruante për gjuhën shqipe, ndërsa Vangjushi iu kushtua pikturës. Sokrati zgjodhi teatrin dhe shkoi për studime në Paris.\n\nPas kthimit në Shqipëri mori pjesë në krijimin e Teatrit Popullor në Tiranë. Më 1950 u kthye në qytetin ku kishte lindur, në kohën kur po formohej trupa profesioniste e Korçës.\n\nNë fillimet e teatrit «Andon Zako Çajupi», të dy vëllezërit punuan për të njëjtën shfaqje. Si regjisor, Sokrati përgatiti me aktorët rolet dhe lëvizjet në skenë. Si skenograf, Vangjushi krijoi mjedisin ku zhvillohej veprimi.",
+   "bio": "Sokrati lindi në Korçë, në familjen Mio me prejardhje nga Vithkuqi. Vëllai i madh, Anastasi, shkruante për gjuhën shqipe, ndërsa Vangjushi iu kushtua pikturës. Sokrati zgjodhi teatrin dhe shkoi për studime në Paris.\n\nPas kthimit në Shqipëri mori pjesë në krijimin e Teatrit Popullor në Tiranë. Më 1950 u kthye në qytetin ku kishte lindur, në kohën kur po formohej trupa profesioniste e Korçës.\n\nNë fillimet e teatrit «Andon Zako Çajupi», të dy vëllezërit punuan për të njëjtën shfaqje. Si regjisor, Sokrati përgatiti me aktorët rolet dhe lëvizjet në skenë. Si skenograf, Vangjushi krijoi mjedisin ku zhvillohej veprimi.\n\nStudimet për teatër i përfundoi në Paris më 1934. Kontributi i tij në teatrin profesionist të Korçës dhe në skenën shqiptare u nderua me titullin «Artist i Merituar».",
    "sources": [
     {
      "title": "Gazeta Telegraf · Vëllezërit Mio",
@@ -851,7 +903,7 @@ window.VK_DATA = {
    "photos": [],
    "alias": "",
    "short": "Baritoni Mihal Ciko këndoi në skenën e Operës dhe në koncertet që grupi korçar jepte në Vithkuq e Dardhë.",
-   "bio": "Mihal Ciko lindi në Korçë më 29 gusht 1902. E nisi udhën e këngëtarit në Bukuresht dhe më pas studioi në Milano. Në Shqipëri punoi në Radio Tirana dhe mori pjesë në themelimin e Teatrit të Operës dhe Baletit.\n\nNë historikun e teatrit ai përmendet si interpretuesi i parë në skenën e Operës shqiptare i rolit të Alfios në «Cavalleria rusticana» të Pietro Mascagnit.\n\nNjë kujtim i të birit, violinistit e dirigjentit Zhani Ciko, e sjell baritonin më pranë Vithkuqit. Kur grupi korçar nisej për koncerte në Vithkuq e në Dardhë, Mihali merrte me vete edhe të birin e vogël. Për Zhanin, ato udhëtime ishin ndër takimet e para me muzikën e të atit përpara një publiku.",
+   "bio": "Mihal Ciko lindi në Korçë më 1902. Burimet japin data të ndryshme, 16 ose 29 gusht. E nisi udhën e këngëtarit në Bukuresht dhe më pas studioi në Milano. Në Shqipëri punoi në Radio Tirana dhe mori pjesë në themelimin e Teatrit të Operës dhe Baletit.\n\nNë historikun e teatrit ai përmendet si interpretuesi i parë në skenën e Operës shqiptare i rolit të Alfios në «Cavalleria rusticana» të Pietro Mascagnit.\n\nNjë kujtim i të birit, violinistit e dirigjentit Zhani Ciko, e sjell baritonin më pranë Vithkuqit. Kur grupi korçar nisej për koncerte në Vithkuq e në Dardhë, Mihali merrte me vete edhe të birin e vogël. Për Zhanin, ato udhëtime ishin ndër takimet e para me muzikën e të atit përpara një publiku.\n\nAi u nda nga jeta në janar 1986; në burime të ndryshme jepet data 23 ose 24 janar.",
    "sources": [
     {
      "title": "Teatri Kombëtar i Operës dhe Baletit",
@@ -877,11 +929,11 @@ window.VK_DATA = {
    "born": "1934",
    "died": "",
    "year": 1934,
-   "category": "Shenjtor",
+   "category": "Art & Kulturë",
    "role": "Violinist dhe mësues muzike",
    "portrait": "assets/uploads/1woamc24ljz.jpg",
-   "short": "Violinist dhe mësues muzike, i lindur më 1934. Mësimet e para të violinës i mori nga Iro Filipidhou (Cico).",
-   "bio": "Vaskë Kolaci lindi më 1934. Mësimet e para të violinës i mori nga Iro Filipidhou (Cico). Më pas vijoi studimet si nxënës i jashtëm në Liceun Artistik në Tiranë.\n\nSi violinist dhe mësues muzike, Kolaci përmendet në kujtimet e nxënësve të tij për mësimet e violinës.",
+   "short": "Violinist dhe pedagog i muzikës, Vaskë Kolaci ishte ndër themeluesit e shkollës artistike «Tefta Tashko Koço» në Korçë.",
+   "bio": "Vaskë Kolaci lindi më 1934. Mësimet e para të violinës i mori nga pedagogia Iro Filipidhou (Cico). Në vitin 1962 përfundoi Liceun Artistik në Tiranë si nxënës i jashtëm.\n\nU bë ndër themeluesit e shkollës artistike «Tefta Tashko Koço» në Korçë, ku punoi si pedagog dhe mori pjesë në jetën muzikore të qytetit. Nga viti 1952 deri më 1974 ishte aktiv në ansamblin e Korçës. Në vitin 1975 regjimi komunist e internoi bashkë me familjen, duke ndërprerë veprimtarinë e tij artistike.\n\nKontributi i tij në përgatitjen e muzikantëve të rinj kujtohet me respekt nga nxënësit dhe kolegët e tij.",
    "quote": "",
    "legacy": "",
    "credit": "",
@@ -892,7 +944,7 @@ window.VK_DATA = {
    "id": "fg-gjike-kurtiqi",
    "name": "Gjikë Kurtiqi",
    "year": 1943,
-   "born": "03.06.1943",
+   "born": "3 qershor 1943",
    "died": "",
    "role": "Fabulist dhe gazetar",
    "category": "Art & Kulturë",
@@ -902,7 +954,7 @@ window.VK_DATA = {
    "photos": [],
    "alias": "Gjika",
    "short": "Fabulisti Gjikë Kurtiqi ia kushtoi vendlindjes dy vëllime, «Vithkuqi i 100 krojeve dhe 24 kishave» dhe «Vithkuqi, larg dhe afër».",
-   "bio": "Gjikë Kurtiqi lindi më 3 qershor 1943 në Vithkuq. Në shkollën «Naum Veqilharxhi» të fshatit përfundoi shtatëvjeçaren. Shumë vite më pas iu kthye vendlindjes si autor, duke mbledhur në dy libra emra vendesh, kujtime dhe histori njerëzish.\n\nMë 2008 doli në Tiranë «Vithkuqi i 100 krojeve dhe 24 kishave». Vëllimi i dytë, «Vithkuqi, larg dhe afër», vijoi rrëfimin për vendin e të parëve dhe për lidhjet që vithkuqarët ruajtën me të edhe pasi u larguan.\n\nKurtiqi punoi në Ministrinë e Kulturës dhe në Teatrin e Kukullave. Botoi revistën «Finoku» dhe drejtoi si kryeredaktor «Kushtrim brezash». Në vëllimin «Mozaik» përmblodhi poezi, epigrame e fabula.\n\nMe Tatjana Kurtiqin shkroi «A e gjeni?», një libër që i fton fëmijët të luajnë me fjalët përmes vjershave, gjëzave dhe fabulave.",
+   "bio": "Gjikë Kurtiqi lindi më 3 qershor 1943 në Vithkuq. Në shkollën «Naum Veqilharxhi» të fshatit përfundoi shtatëvjeçaren. Shumë vite më pas iu kthye vendlindjes si autor, duke mbledhur në dy libra emra vendesh, kujtime dhe histori njerëzish.\n\nMë 2008 doli në Tiranë «Vithkuqi i 100 krojeve dhe 24 kishave». Vëllimi i dytë, «Vithkuqi, larg dhe afër», vijoi rrëfimin për vendin e të parëve dhe për lidhjet që vithkuqarët ruajtën me të edhe pasi u larguan.\n\nKurtiqi punoi në Ministrinë e Kulturës dhe në Teatrin e Kukullave. Botoi gazetën «Finoku» dhe drejtoi si kryeredaktor «Kushtrim brezash». Në vëllimin «Mozaik» përmblodhi poezi, epigrame e fabula.\n\nMe Tatjana Kurtiqin shkroi «A e gjeni?», një libër që i fton fëmijët të luajnë me fjalët përmes vjershave, gjëzave dhe fabulave.",
    "sources": [
     {
      "title": "Orakujt e Tomorrit · Çifti vithkuqar",
@@ -926,7 +978,7 @@ window.VK_DATA = {
    "id": "fg-zhani-ciko",
    "name": "Zhani Ciko",
    "year": 1945,
-   "born": "1945",
+   "born": "8 dhjetor 1945",
    "died": "",
    "role": "Violinist dhe dirigjent",
    "category": "Art & Kulturë",
@@ -936,7 +988,7 @@ window.VK_DATA = {
    "photos": [],
    "alias": "",
    "short": "Në kujtimet e dirigjentit Zhani Ciko, Vithkuqi shfaqet që në fëmijëri, kur shoqëronte të atin në koncertet e grupit korçar.",
-   "bio": "Zhani Ciko lindi më 8 dhjetor 1945 në Tiranë. I ati, Mihali, ishte bariton, ndërsa e ëma, Evanthia, mësuese. Në një intervistë për jetën e tij në muzikë, Zhani kujton udhëtimet me të atin në Vithkuq e në Dardhë. Mihali këndonte me grupin korçar dhe e merrte djalin me vete.\n\nInstrumenti që zgjodhi Zhani ishte violina. Përvoja si interpretues u pasua nga puna me orkestrën dhe nga mësimdhënia për brezat e rinj të muzikantëve.\n\nMë vonë drejtoi Teatrin Kombëtar të Operës dhe Baletit në Tiranë. Në historinë e këtij institucioni takohen dy breza të familjes Ciko. Mihali ishte ndër këngëtarët e themelimit të teatrit, ndërsa Zhani u kthye në të si dirigjent dhe drejtues.",
+   "bio": "Zhani Ciko lindi më 8 dhjetor 1945. I ati, Mihali, ishte bariton, ndërsa e ëma, Evanthia, mësuese. Në një intervistë për jetën e tij në muzikë, Zhani kujton udhëtimet me të atin në Vithkuq e në Dardhë. Mihali këndonte me grupin korçar dhe e merrte djalin me vete.\n\nInstrumenti që zgjodhi Zhani ishte violina. Përvoja si interpretues u pasua nga puna me orkestrën dhe nga mësimdhënia për brezat e rinj të muzikantëve.\n\nMë vonë drejtoi Teatrin Kombëtar të Operës dhe Baletit në Tiranë. Në historinë e këtij institucioni takohen dy breza të familjes Ciko. Mihali ishte ndër këngëtarët e themelimit të teatrit, ndërsa Zhani u kthye në të si dirigjent dhe drejtues.",
    "sources": [
     {
      "title": "MAPO · Profili i Zhani Cikos",
@@ -955,14 +1007,14 @@ window.VK_DATA = {
   {
    "id": "fg-koco-qirjo",
    "name": "Koço Qirjo",
-   "born": "16.10.1943",
-   "died": "18.08.2026",
-   "year": 1950,
+   "born": "16 tetor 1943",
+   "died": "18 gusht 2026",
+   "year": 1943,
    "category": "Art & Kulturë",
    "role": "“Bilbili i Vithkuqit” · Këngëtar popullor, kronikan dhe veprimtar i komunitetit",
    "portrait": "assets/img/figurat/koco-qirjo.webp",
    "short": "Vithkuqarët e kujtojnë si «bilbili i Vithkuqit». Me zërin dhe me kamerën e tij, Koço Qirjo ruajti këngët, vendet dhe njerëzit e fshatit.",
-   "bio": "Në festat e Vithkuqit, Koço Qirjon mund ta gjeje mes këngëtarëve ose pas kamerës. Ai këndonte këngët që njihnin bashkëfshatarët e tij dhe merrte pjesë në takimet e festivalet e Vithkuqit e të Korçës.\n\nNë regjistrimet e tij gjetën vend edhe ditët e zakonshme. Koçoja filmonte të njëjtat vise në stinë të ndryshme, ndalej te një çezmë, te një kishë a në një lagje të vjetër. Për këdo që sot kërkon një vend të përmendur nga prindërit a gjyshërit, këto pamje i japin emrit një vend të dallueshëm në peizazh.\n\nNë përkujtimin që botoi «Së bashku për Vithkuqin», miqtë e tij sollën ndër mend pikërisht këto dy gjëra që u mungonin në takimet e fshatit, zërin e këngëtarit dhe dorën që regjistronte çastet e përbashkëta.",
+   "bio": "Në festat e Vithkuqit, Koço Qirjon mund ta gjeje mes këngëtarëve ose pas kamerës. Ai këndonte këngët që njihnin bashkëfshatarët e tij dhe merrte pjesë në takimet e festivalet e Vithkuqit e të Korçës.\n\nNë regjistrimet e tij gjetën vend edhe ditët e zakonshme. Koçoja filmonte të njëjtat vise në stinë të ndryshme, ndalej te një çezmë, te një kishë a në një lagje të vjetër. Për këdo që sot kërkon një vend të përmendur nga prindërit a gjyshërit, këto pamje i japin emrit një vend të dallueshëm në peizazh.\n\nBashkëfshatarët e kujtojnë për zërin e tij dhe për kujdesin me të cilin dokumentonte çastet e përbashkëta. U nda nga jeta më 18 gusht 2026.",
    "quote": "Bilbil i këngës, jehonë e trojeve vithkuqare — u le brezave përkëdheljet në fytyrën e bukur të Vithkuqit tonë.",
    "legacy": "Zëri i këngës së Vithkuqit dhe qindra kronika pamore që ruajnë kujtesën e gjallë të fshatit.",
    "visibility": "Publikuar",
@@ -971,8 +1023,8 @@ window.VK_DATA = {
   {
    "id": "fg-tatjana-kurtiqi",
    "name": "Tatjana Prifti Kurtiqi",
-   "year": 1988,
-   "born": "09.10.1950",
+   "year": 1950,
+   "born": "9 tetor 1950",
    "died": "",
    "role": "Shkrimtare dhe gazetare",
    "category": "Art & Kulturë",
@@ -1001,7 +1053,7 @@ window.VK_DATA = {
      "url": "https://www.bksh.al/uploads/_/originals/75db1862-83f1-431f-a18a-370c02b2aa3c.pdf#page=37"
     }
    ],
-   "activeYears": "Botimi i «Një tufë manushaqe», 1988",
+   "activeYears": "",
    "visibility": "Publikuar",
    "publishAt": "",
    "quote": "",
@@ -1076,7 +1128,7 @@ window.VK_DATA = {
    "date": "2026-11-05",
    "cover": "materiale/evetari/f-07.webp",
    "excerpt": "Shfleto abetaren e parë të shqipes (1844) dhe lexo të plotë «Parathënien për djemtë e rinj shqiptarë!» të Naum Veqilharxhit.",
-   "body": "Në vitin 1844 Naum Panajot Bredhi (Veqilharxhi), bir i Vithkuqit, botoi Ëvetarin — abetaren e parë të gjuhës shqipe me një alfabet origjinal prej 33 shkronjash të krijuar posaçërisht për fonetikën e saj, pas njëzet vjetësh pune. Një vit më pas (1845), i inkurajuar nga pritja entuziaste në Shqipëri, e ribotoi të zgjeruar bashkë me manifestin e parë iluminist të Rilindjes Kombëtare: «Parathënie — Për djemtë e rinj shqiptarë!».\n\nSot alfabeti i Vithkuqit është pjesë zyrtare e standardit botëror Unicode, ndërsa faksimilja e plotë e Ëvetarit të parë (1844, 18 faqe) mund të shfletohet këtu në faqe si libër real.\n\n«Unë prandaj sakrifikoj kaq shumë kohë, aty e njëzet vjet që t’ju krijoj vetëm veglën e ju tani e tutje të vini pëlhurën... Prandaj ushqeni shpresë të mëdha e të ndritshme që me pak kohë të hyjmë në radhë të botës së mësuar e të qytetëruar, që them të rrëfejmë se dora jonë s’është e tharë, dhe kështu të nderojmë veten tonë, sepse vetëm të mësuarit e gjuhës së tij e nderon njeriun.»",
+   "body": "Në vitin 1844 Naum Panajot Bredhi (Veqilharxhi), me prejardhje nga Vithkuqi, botoi Ëvetarin — abetaren e parë të gjuhës shqipe me një alfabet origjinal prej 33 shkronjash të krijuar posaçërisht për fonetikën e saj, pas njëzet vjetësh pune. Një vit më pas (1845), i inkurajuar nga pritja entuziaste në Shqipëri, e ribotoi të zgjeruar bashkë me manifestin e parë iluminist të Rilindjes Kombëtare: «Parathënie — Për djemtë e rinj shqiptarë!».\n\nSot alfabeti i Vithkuqit është pjesë zyrtare e standardit botëror Unicode, ndërsa faksimilja e plotë e Ëvetarit të parë (1844, tetë faqet e abetares, pa fletët bosh e shtesat e skanimit) mund të shfletohet këtu në faqe si libër real.\n\n«Unë prandaj sakrifikoj kaq shumë kohë, aty e njëzet vjet që t’ju krijoj vetëm veglën e ju tani e tutje të vini pëlhurën... Prandaj ushqeni shpresë të mëdha e të ndritshme që me pak kohë të hyjmë në radhë të botës së mësuar e të qytetëruar, që them të rrëfejmë se dora jonë s’është e tharë, dhe kështu të nderojmë veten tonë, sepse vetëm të mësuarit e gjuhës së tij e nderon njeriun.»",
    "tags": "histori, alfabet, ëvetari, rilindja"
   },
   {
@@ -1194,7 +1246,6 @@ window.VK_DATA = {
    "link": ""
   }
  ],
- "forum": [],
  "investments": [
   {
    "id": "i1",
@@ -1283,15 +1334,24 @@ window.VK_DATA = {
   }
  ],
  "quarters": {
-  "Cilia": {"history":"Në jugperëndim të Rusasit shtrihej një lagje tjetër, Prençka, e njohur edhe si Cilia. Nga ndërtesa e ish-muzeut deri te Shkëmbi i Maces, përballë Korijes së Shën e Premtes, rriteshin arra, mollë, gorrica, dardha, thana e kumbulla. Më vonë u mbollën edhe kumbulla të zeza tropojane.\n\nPrençka e merrte ujin nga Kroi i Vashës. Historiku përmend gjurmët e një ujësjellësi prej «tylyni» pranë burimit dhe praninë e bakrit në këtë zonë. Banorët e Prençkës, ashtu si ata të Rusasit, i kishin varrezat te Shën e Premtja.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».","photos":[]},
-  "Qyran": {"history":"Lagjja shtrihej në perëndim të Urës së Zotos, rrëzë kodrës së Shën Pjetrit. Pozicioni në hartë është orientues.","photos":[]},
-  "Palaja": {"history":"Lagjja shtrihej në lindje të Saraqit, pranë Bregut të Çupave dhe poshtë pyllit të Shën Kollit. Pozicioni në hartë është orientues.","photos":[]},
+  "Cilia": {
+   "history": "Në jugperëndim të Rusasit shtrihej Prençka, e njohur edhe si Cilia. Nga ndërtesa e ish-muzeut deri te Shkëmbi i Maces, përballë Korijes së Shën e Premtes, rriteshin arra, mollë, gorrica, dardha, thana e kumbulla. Më vonë u mbollën edhe kumbulla të zeza tropojane.\n\nPrençka e merrte ujin nga Kroi i Vashës. Historiku përmend gjurmët e një ujësjellësi prej «tylyni» pranë burimit dhe praninë e bakrit dhe të bronzit në këtë zonë. Banorët e Prençkës, ashtu si ata të Rusasit, i kishin varrezat te Shën e Premtja.",
+   "photos": []
+  },
+  "Qyran": {
+   "history": "Qyrani shtrihej në perëndim të Urës së Zotos, rrëzë kodrës së Shën Pjetrit, në bregun e majtë të Osumit. Këtu dalloheshin gërmadhat e lagjes së vjetër. Banorët e Qyranit shfrytëzonin ujërat e lumit.\n\nGjatë hapjes së një rruge dhe ndërtimit të një furre gëlqereje në Qyran, dolën në dritë themelet e një kishe të vjetër. Emri i saj nuk u përcaktua. Përreth themeleve u zbuluan më pas disa varre.\n\n«Historiku i Vithkuqit» i daton objektet e gjetura në varre në shekujt III–II para erës sonë. Në kohën e hartimit të tij, ato ruheshin në Muzeun e Vithkuqit dhe në Muzeun Historik të Korçës.",
+   "photos": []
+  },
+  "Palaja": {
+   "history": "Palaja ishte një lagje e vjetër në lindje të Saraqit, pranë Bregut të Çupave.\n\nMes Saraqit dhe Palajës ngrihet kodra e gjelbëruar që vithkuqarët e quajnë Bregu i Çupave. Mbi shtëpitë e Palajës ndodhej Manastiri i Shën Kollit. Më lart fillonte pylli me pisha. Në rrëzë të tij lagjja kishte vetëm një burim, prandaj merrte ujë edhe nga Saraqi e nga Budere.\n\nNë kopshtet e Palajës rriteshin arra, mollë e kumbulla dhe në disa parcela mbilleshin bimë foragjere. Historiku përmend edhe kërkimet gjeologjike që treguan praninë e bakrit pranë kishës së Shën Kollit. Banorët e Palajës i kishin varrezat te kisha e Shën Marisë.",
+   "photos": []
+  },
   "Bredhas": {
-   "history": "Në rrugën nga Vithkuqi për në Shtyllë, pak para Qafës së Bredhit, hapet një shesh i vogël. Këtu shtrihej Bredhasi. Nga veriu dhe verilindja, trualli bie thikë drejt Osumit, rreth 200 deri në 300 metra më poshtë, aty ku lumi formon pellgun e Dobërdolit.\n\nMes rrënojave, vendasit kanë përcaktuar vendin e shtëpisë së familjes Bredhi. Këtu lindi Naum Panajot Bredhi, i njohur si Veqilharxhi. Në oborr u gjet edhe pusi nga i cili familja merrte ujin e pijshëm.\n\nUji ishte i pakët në këtë lartësi. Kroi i Kanellave, sipër rrugës, nuk u mjaftonte banorëve. Nga burimet e qafës ata e sillnin ujin përmes një kanali të mbuluar me pllaka guri. Historiku përcjell dëshmitë e fshatarëve që kishin dalluar pjesë të kanalit mes rrënojave. Varrezat e Bredhasit ishin te kisha e Shën Mëhillit.\n\nNë vitin 2018, pranë rrugës, u ngrit një memorial për Naum Veqilharxhin. Prej andej mund të orientohesh drejt vendit ku ngrihej dikur shtëpia e tij.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Në rrugën nga Vithkuqi për në Shtyllë, pak para Qafës së Bredhit, hapet një shesh i vogël. Këtu shtrihej Bredhasi. Nga veriu dhe verilindja, trualli bie thikë drejt Osumit, rreth 200 deri në 300 metra më poshtë, aty ku lumi formon pellgun e Dobërdolit.\n\nMes rrënojave, vendasit kanë përcaktuar vendin e shtëpisë së familjes Bredhi. Me këtë shtëpi lidhet familja e Naum Panajot Bredhit, i njohur si Veqilharxhi. Në oborr u gjet edhe pusi nga i cili familja merrte ujin e pijshëm.\n\nUji ishte i pakët në këtë lartësi. Kroi i Kanellave, sipër rrugës, nuk u mjaftonte banorëve. Nga burimet e qafës ata e sillnin ujin përmes një kanali të mbuluar me pllaka guri. Historiku përcjell dëshmitë e fshatarëve që kishin dalluar pjesë të kanalit mes rrënojave. Varrezat e Bredhasit ishin te kisha e Shën Mëhillit.\n\nNë vitin 2018, pranë rrugës, u ngrit një memorial për Naum Veqilharxhin. Prej andej mund të orientohesh drejt vendit ku ngrihej dikur shtëpia e tij.",
    "photos": []
   },
   "Kanellat": {
-   "history": "Në perëndim të Osumit, në jug të Bredhasit, vendasit e njohin këtë vend me emrin Kanellat. Më në perëndim shtrihet Ara e Madhe.\n\nEmrin e Kanellave e mban edhe kroi sipër rrugës për në Shtyllë. Sipas historikut të Bredhasit, uji i tij ishte aq i pakët sa banorëve u duhej ta sillnin pjesën tjetër nga burimet e Qafës së Bredhit.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Në perëndim të Osumit, në jug të Bredhasit, vendasit e njohin këtë vend me emrin Kanellat. Më në perëndim shtrihet Ara e Madhe.\n\nEmrin e Kanellave e mban edhe kroi sipër rrugës për në Shtyllë. Sipas historikut të Bredhasit, uji i tij ishte aq i pakët sa banorëve u duhej ta sillnin pjesën tjetër nga burimet e Qafës së Bredhit.",
    "photos": []
   },
   "Matrënga": {
@@ -1299,15 +1359,15 @@ window.VK_DATA = {
    "photos": []
   },
   "Nano": {
-   "history": "Në veriperëndim të Manastirit të Shën Pjetrit, në bregun e majtë të Osumit, shtrihej lagjja Nano. Nga ana e Borishtit, pika më e lehtë për t’u dalluar mbi të është Shkëmbi i Dërrasës, i shënuar në hartën vendase edhe si Drrasa.\n\nPranë shkëmbit del burimi me të njëjtin emër. Prej tij banorët e Nanos merrnin ujin e pijshëm. Në perëndim të lagjes ndodhej kisha e Shën Kostandinit. Sipas historikut, pranë saj mund të kenë qenë edhe varrezat e Nanos.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Në veriperëndim të Manastirit të Shën Pjetrit, në bregun e majtë të Osumit, shtrihej lagjja Nano. Nga ana e Borishtit, pika më e lehtë për t’u dalluar mbi të është Shkëmbi i Dërrasës, i shënuar në hartën vendase edhe si Drrasa.\n\nPranë shkëmbit del burimi me të njëjtin emër. Prej tij banorët e Nanos merrnin ujin e pijshëm. Në perëndim të lagjes ndodhej kisha e Shën Kostandinit. Sipas historikut, pranë saj mund të kenë qenë edhe varrezat e Nanos.",
    "photos": []
   },
   "Borisht": {
-   "history": "Nga bregu i Osumit, në hyrje të Leshnjës, deri në Qafën e Ujkut, lugina e Borishtit ishte e mbrojtur nga erërat. Uji i bollshëm, pemishtet dhe shtrirja e rrënojave u kanë lënë vendasve kujtimin e një prej lagjeve më të mëdha të Vithkuqit. Emri i lagjes ruhet edhe te Kroi i Borishtit.\n\nNë veriperëndim kalonte rruga e karvanëve për në Voskopojë. Historiku përmend pjesë të kalldrëmit pranë lagjes dhe përtej Qafës së Ujkut. Në këtë anë të Vithkuqit gjendej edhe kisha e vjetër e Shën Thanasit, pranë së cilës mendohet se ishin varrezat e banorëve.\n\nNë kodikun e kishave, Atë Gjergj Deti shënoi se Shën Thanasi u dogj më 28 gusht 1943. Pranë rrënojave, familja e Thanas Jorgji Hanxharës ngriti më vonë një kishëz me të njëjtin emër.\n\nMbi lagje ngrihet Manastiri i Apostujve Pjetër dhe Pavël. Nga Borishti ishte Haxhi Athanasi, që financoi punimet e para më 1709. Pranë manastirit gjendet kisha e shenjtorëve Kozma dhe Damian. Vendasit e quajnë edhe Qimitiri, sepse aty ruhen eshtra të vithkuqarëve.\n\nDeri në fillimet e Luftës së Dytë Botërore, më 29 qershor në manastir mbahej Panairi i Shën Pjetrit. Në vitin 2024 në këtë monument kulture u kryen punime restaurimi.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Nga bregu i Osumit, në hyrje të Leshnjës, deri në Qafën e Ujkut, lugina e Borishtit ishte e mbrojtur nga erërat. Uji i bollshëm, pemishtet dhe shtrirja e rrënojave u kanë lënë vendasve kujtimin e një prej lagjeve më të mëdha të Vithkuqit. Emri i lagjes ruhet edhe te Kroi i Borishtit.\n\nNë veriperëndim kalonte rruga e karvanëve për në Voskopojë. Historiku përmend pjesë të kalldrëmit pranë lagjes dhe përtej Qafës së Ujkut. Në këtë anë të Vithkuqit gjendej edhe kisha e vjetër e Shën Thanasit, pranë së cilës mendohet se ishin varrezat e banorëve.\n\nNë kodikun e kishave, Atë Gjergj Deti shënoi se Shën Thanasi u dogj më 28 gusht 1943. Pranë rrënojave, familja e Thanas Jorgji Hanxharës ngriti më vonë një kishëz me të njëjtin emër.\n\nMbi lagje ngrihet Manastiri i Apostujve Pjetër dhe Pavël. Nga Borishti ishte Haxhi Athanasi, që financoi punimet e para më 1709. Pranë manastirit gjendet kisha e shenjtorëve Kozma dhe Damian. Vendasit e quajnë edhe Qimitiri, sepse aty ruhen eshtra të vithkuqarëve.\n\nPanairi tradicional i Shën Pjetrit kremtohet më 29 qershor. Tradita e kremtimit dokumentohet në kodik edhe në vitin 1936, para Luftës së Dytë Botërore. Manastiri është monument kulture dhe ka qenë objekt punimesh restaurimi në vitet e fundit.",
    "photos": []
   },
   "Lias": {
-   "history": "Aty ku ujërat e Fejasit bashkohen me Osumin, në jug të Qafës së Bredhit, shtrihej Liasi. Mes rrënojave qëndron kisha e Shën Minait. Në inventarin e 7 janarit 1943, Atë Gjergj Deti e vendos në zemër të lagjes. Sipas një gojëdhëne, këtu ka pasur dikur një manastir.\n\nPranë Shën Minait dallohej lëmi i kishës së vjetër të Shën Marisë. Emrin e saj e ruan kroi aty afër. Në mes të lagjes rridhte edhe një çezmë më e madhe, Kroi i Dhosit. Ndër pemët e shumta të oborreve mbizotëronin arrat.\n\nNë rrëfimet e të moshuarve, Liasi kujtohet si lagje tregtarësh të kamur. Kur përshkruanin veshjet e tyre, ata ndaleshin te gajtanët dhe fijet e argjendit në kostumet e grave, madje edhe te rubiet e argjendit me të cilat burrat stolisnin çizmet.\n\nUra mbi Osum mori emrin e Liasit. Me Tatacin fqinj, banorët ndanin edhe vendin e varrimit pranë kishës së Shën Kostandinit.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Aty ku ujërat e Fejasit bashkohen me Osumin, në jug të Qafës së Bredhit, shtrihej Liasi. Mes rrënojave qëndron kisha e Shën Minait. Në inventarin e 7 janarit 1943, Atë Gjergj Deti e vendos në zemër të lagjes. Sipas një gojëdhëne, këtu ka pasur dikur një manastir.\n\nPranë Shën Minait dallohej lëmi i kishës së vjetër të Shën Marisë. Emrin e saj e ruan kroi aty afër. Në mes të lagjes rridhte edhe një çezmë më e madhe, Kroi i Dhosit. Ndër pemët e shumta të oborreve mbizotëronin arrat.\n\nNë rrëfimet e të moshuarve, Liasi kujtohet si lagje tregtarësh të kamur. Kur përshkruanin veshjet e tyre, ata ndaleshin te gajtanët dhe fijet e argjendit në kostumet e grave, madje edhe te rubiet e argjendit me të cilat burrat stolisnin çizmet.\n\nUra mbi Osum mori emrin e Liasit. Me Tatacin fqinj, banorët ndanin edhe vendin e varrimit pranë kishës së Shën Kostandinit.",
    "photos": [
     {
      "src": "media/foto/C-Ba-FEOncM_slide_1.webp",
@@ -1316,7 +1376,7 @@ window.VK_DATA = {
    ]
   },
   "Tatac": {
-   "history": "Përballë hidrocentralit të Vithkuqit, në bregun e majtë të Osumit, Tataci ngjitej në shpatet e Kushgjinit. Në krye të lagjes, mes kishës së Ungjillëzimit, të njohur edhe si Shën Vangjelizmoi, dhe kishës së Shën Kostandinit, dilte Burimi i Tatacit. Aty mbushnin ujë banorët.\n\nPoshtë lagjes, në hartën vendase, shënohet Ura e Tatacit. Një tjetër kalim i rëndësishëm për banorët ishte ura e gurtë e Liasit. Ajo i lidhte me pjesën tjetër të Vithkuqit deri në tërmetin e vitit 1960, kur u rrënua. Historiku përmend themelet që dalloheshin ende pas tërmetit.\n\nTe Shën Kostandini varroseshin banorët e Tatacit dhe të Liasit. Përmasat e mëdha të disa varreve kanë sjellë hamendësimin se ato u përkisnin fiseve të tëra. Në gojëdhënat e fshatit kujtohen si varret e tregtarëve të pasur të Liasit.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Përballë hidrocentralit të Vithkuqit, në bregun e majtë të Osumit, Tataci ngjitej në shpatet e Kushgjinit. Në krye të lagjes, mes kishës së Ungjillëzimit, të njohur edhe si Shën Vangjelizmoi, dhe kishës së Shën Kostandinit, dilte Burimi i Tatacit. Aty mbushnin ujë banorët.\n\nPoshtë lagjes, në hartën vendase, shënohet Ura e Tatacit. Një tjetër kalim i rëndësishëm për banorët ishte ura e gurtë e Liasit. Ajo i lidhte me pjesën tjetër të Vithkuqit deri në tërmetin e vitit 1960, kur u rrënua. Historiku përmend themelet që dalloheshin ende pas tërmetit.\n\nTe Shën Kostandini varroseshin banorët e Tatacit dhe të Liasit. Përmasat e mëdha të disa varreve kanë sjellë hamendësimin se ato u përkisnin fiseve të tëra. Në gojëdhënat e fshatit kujtohen si varret e tregtarëve të pasur të Liasit.",
    "photos": [
     {
      "src": "media/foto/DHnXWx7ouNl_slide_1.webp",
@@ -1325,11 +1385,11 @@ window.VK_DATA = {
    ]
   },
   "Matkas": {
-   "history": "Në «Historikun e Vithkuqit» kjo lagje del me emrin Shurbas. Vendasit e kanë quajtur edhe Matkas, sepse shtëpitë shtriheshin mes dy vendeve që mbanin këta emra. Në hartë Matkasi gjendet mes Mëllezës dhe Çërmëçit, në perëndim të Grekasit, poshtë burimeve të Fejasit.\n\nDy punime të shekullit XX ndryshuan pamjen e këtij vendi. Më 1934 këtu u punua për kanalin e hidrocentralit të Vithkuqit. Gjashtë vjet më pas u ndërtua depoja e ujit që furnizonte Korçën dhe një pjesë të Grekasit.\n\nBanorët e lagjes i kishin varrezat te kisha e Shën Mëhillit.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Në «Historikun e Vithkuqit» kjo lagje del me emrin Shurbas. Vendasit e kanë quajtur edhe Matkas, sepse shtëpitë shtriheshin mes dy vendeve që mbanin këta emra. Në hartë Matkasi gjendet mes Mëllezës dhe Çërmëçit, në perëndim të Grekasit, poshtë burimeve të Fejasit.\n\nDy punime të shekullit XX ndryshuan pamjen e këtij vendi. Më 1934 këtu u punua për kanalin e hidrocentralit të Vithkuqit. Gjashtë vjet më pas u ndërtua depoja e ujit që furnizonte Korçën dhe një pjesë të Grekasit.\n\nBanorët e lagjes i kishin varrezat te kisha e Shën Mëhillit.",
    "photos": []
   },
   "Stratanj": {
-   "history": "Përgjatë rrjedhës së Fejasit, mbi Lias, shtrihej Stratanji. Në fund të lagjes dalin shkëmbinjtë e çërmëçit, prej të cilëve nxirrej gur për ndërtim. Emrin e gurit e mbajnë edhe përroi dhe ura aty pranë. Nëpër kopshte rriteshin arra, kumbulla e thana.\n\nUji vinte në lëvizje mullinjtë e blojës, dërstilat dhe batanet e Stratanjit e të Shores fqinje. Në mullinj bluhej drithi, ndërsa në batane rrihej pëlhura e leshit. Prej kësaj pune mbeti emri Vendi i Batanit.\n\nHistoriku i vitit 1981 përmend dy sëpata guri të gjetura mes rrënojave dhe të ruajtura atëherë në Muzeun e Vithkuqit. Banorët e Stratanjit i kishin varrezat te Shën Mëhilli.\n\nSipas traditës gojore, këtu lindi mësuesi dhe gjuhëtari Jan Evstrat Vithkuqari. Puna e çoi nga Vithkuqi e Voskopoja deri në Janinë, ku i mësoi shqipen William Martin Leake dhe bashkëpunoi me të për një fjalor në tri gjuhë.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Përgjatë rrjedhës së Fejasit, mbi Lias, shtrihej Stratanji. Në fund të lagjes dalin shkëmbinjtë e çërmëçit, prej të cilëve nxirrej gur për ndërtim. Emrin e gurit e mbajnë edhe përroi dhe ura aty pranë. Nëpër kopshte rriteshin arra, kumbulla e thana.\n\nUji vinte në lëvizje mullinjtë e blojës, dërstilat dhe batanet e Stratanjit e të Shores fqinje. Në mullinj bluhej drithi, ndërsa në batane rrihej pëlhura e leshit. Prej kësaj pune mbeti emri Vendi i Batanit.\n\nHistoriku i vitit 1981 përmend dy sëpata guri të gjetura mes rrënojave dhe të ruajtura atëherë në Muzeun e Vithkuqit. Banorët e Stratanjit i kishin varrezat te Shën Mëhilli.\n\nSipas traditës gojore, këtu lindi mësuesi dhe gjuhëtari Jan Evstrat Vithkuqari. Puna e çoi nga Vithkuqi e Voskopoja deri në Janinë, ku i mësoi shqipen William Martin Leake dhe bashkëpunoi me të për një fjalor në tri gjuhë.",
    "photos": []
   },
   "Caushkat": {
@@ -1337,11 +1397,11 @@ window.VK_DATA = {
    "photos": []
   },
   "Turkat": {
-   "history": "Turkat gjenden pranë kishës së Kryeengjëjve Mikael dhe Gabriel, që vendasit e quajnë edhe Shën Mëhilli. Në hartën vendase, Caushkat mbeten në perëndim dhe vendi i njohur si Varri i Pagëzimit në lindje.\n\nNë historikun e Shores përmendet edhe Sheshi Turkas. Gojëdhëna për ndërtimin e një xhamie lidhet me atë shesh.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Turkat gjenden pranë kishës së Kryeengjëjve Mikael dhe Gabriel, që vendasit e quajnë edhe Shën Mëhilli. Në hartën vendase, Caushkat mbeten në perëndim dhe vendi i njohur si Varri i Pagëzimit në lindje.\n\nNë historikun e Shores përmendet edhe Sheshi Turkas. Gojëdhëna për ndërtimin e një xhamie lidhet me atë shesh.",
    "photos": []
   },
   "Grekas (Krekas)": {
-   "history": "Në Grekas, shtëpitë ngjiten grupe-grupe në shpatin shkëmbor poshtë Goricës së Fshatit. Edhe sot lagjja njihet me emrin Krekas. Në historikun e vitit 1981 haset edhe emërtimi Thanë. Bashkë me Dukasin dhe Saraqin, Grekasi është një nga tri lagjet e sotme të Vithkuqit.\n\nÇdo grup shtëpish mbante emrin e një fisi. Mes tyre kujtohen Shorellarët, Dunllarët, Detllarët, Stratanjtë, Kotranjtë, Xhekallarët e Kitallarët. Rrugicat me kalldrëm lidhnin oborret me dy kalimet kryesore, rrugën e Nasto Kroit dhe atë që i binte lagjes nga fundi në krye.\n\nBanorët merrnin ujë te Nasto Kroi, Kroi i Dhosit dhe Kroi i Pogonecit. Kur nuk mjaftonin këto burime, një kanal i mbuluar me pllaka guri sillte ujë nga Fejasi. Në copat e dheut mes shkëmbinjve rriteshin arra, mollë, dardha, thana dhe kumbulla.\n\nNë dalje të Grekasit ngrihet kisha e Shën Mëhillit, pranë së cilës ishin varrezat e lagjes. Për të parë si renditeshin shtëpitë në vitin 1930, në arkivin e Vithkuqit ruhen dy pamje të Vangjush Mios, njëra nga lëmi i Kolacit dhe tjetra nga spitali.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Në Grekas, shtëpitë ngjiten grupe-grupe në shpatin shkëmbor poshtë Goricës së Fshatit. Edhe sot lagjja njihet me emrin Krekas. Në historikun e vitit 1981 haset edhe emërtimi Thanë. Bashkë me Dukasin dhe Saraqin, Grekasi është një nga tri lagjet e sotme të Vithkuqit.\n\nÇdo grup shtëpish mbante emrin e një fisi. Mes tyre kujtohen Shorellarët, Dunllarët, Detllarët, Stratanjtë, Kotranjtë, Xhekallarët e Kitallarët. Rrugicat me kalldrëm lidhnin oborret me dy kalimet kryesore, rrugën e Nasto Kroit dhe atë që i binte lagjes nga fundi në krye.\n\nBanorët merrnin ujë te Nasto Kroi, Kroi i Dhosit dhe Kroi i Pogonecit. Kur nuk mjaftonin këto burime, një kanal i mbuluar me pllaka guri sillte ujë nga Fejasi. Në copat e dheut mes shkëmbinjve rriteshin arra, mollë, dardha, thana dhe kumbulla.\n\nNë dalje të Grekasit ngrihet kisha e Shën Mëhillit, pranë së cilës ishin varrezat e lagjes. Për të parë si renditeshin shtëpitë në vitin 1930, në arkivin e Vithkuqit ruhen dy pamje të Vangjush Mios, njëra nga lëmi i Kolacit dhe tjetra nga spitali.",
    "photos": [
     {
      "src": "media/foto/DCM2kwSuLPT.webp",
@@ -1370,11 +1430,11 @@ window.VK_DATA = {
    ]
   },
   "Skënderas": {
-   "history": "Në të djathtë të Osumit, në perëndim të Urës së Zotos, dikur shtriheshin livadhet e Shën Pjetrit. Këtu ishte Skënderasi. Në fund të lagjes, një urë e gurtë lidhte banorët me Kovaçasin dhe me pjesën tjetër të Vithkuqit.\n\nKodra në veriperëndim të lagjes dhe burimi që del në shpatin e saj mbajnë të dy emrin Skënderas. Prej burimit familjet merrnin ujin e pijshëm.\n\nNë anën e Shën Pjetrit, pranë Osumit, gjendej lagjja Qyran. Atje i kishin varrezat edhe banorët e Skënderasit.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Në të djathtë të Osumit, në perëndim të Urës së Zotos, dikur shtriheshin livadhet e Shën Pjetrit. Këtu ishte Skënderasi. Në fund të lagjes, një urë e gurtë lidhte banorët me Kovaçasin dhe me pjesën tjetër të Vithkuqit.\n\nKodra në veriperëndim të lagjes dhe burimi që del në shpatin e saj mbajnë të dy emrin Skënderas. Prej burimit familjet merrnin ujin e pijshëm.\n\nNë anën e Shën Pjetrit, pranë Osumit, gjendej lagjja Qyran. Atje i kishin varrezat edhe banorët e Skënderasit.",
    "photos": []
   },
   "Kushtanjkat": {
-   "history": "Përroi i Kushtanjkave përshkon pjesën e Vithkuqit mes kodrës së Shën Gjergjit dhe Osumit. Në të majtë të tij shtrihej lagjja që historiku e quan Kushtanjka, në kufi me Koligjergjasin.\n\nKjo anë ishte më e ngrohtë dhe në kopshtet e saj rriteshin dendur pemët frutore. Për ujë të pijshëm, të dyja lagjet mbështeteshin në ujësjellësin e Grekasit. Në veri, mbi kodër, ngrihet kisha e Shën Gjergjit. Pranë saj ishin edhe varrezat e banorëve.\n\nNë fototekën e Vangjush Mios, arkivi i fshatit ka identifikuar një pamje të Kushtanjkave të viteve 1930–1935.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Përroi i Kushtanjkave përshkon pjesën e Vithkuqit mes kodrës së Shën Gjergjit dhe Osumit. Në të majtë të tij shtrihej lagjja që historiku e quan Kushtanjka, në kufi me Koligjergjasin.\n\nKjo anë ishte më e ngrohtë dhe në kopshtet e saj rriteshin dendur pemët frutore. Për ujë të pijshëm, të dyja lagjet mbështeteshin në ujësjellësin e Grekasit. Në veri, mbi kodër, ngrihet kisha e Shën Gjergjit. Pranë saj ishin edhe varrezat e banorëve.\n\nNë fototekën e Vangjush Mios, arkivi i fshatit ka identifikuar një pamje të Kushtanjkave të viteve 1930–1935.",
    "photos": [
     {
      "src": "media/foto/C-qgf6aOwYR_slide_2.webp",
@@ -1383,43 +1443,43 @@ window.VK_DATA = {
    ]
   },
   "Shore": {
-   "history": "Përtej kishës së Shën Mëhillit, në perëndim të Grekasit, fillonin kopshtet me thana, arra e kumbulla të Shores. Emrin e lagjes e ruajnë Gorica e Shores dhe Burimi i Kol’ Shores. Më vonë në këtë truall kaloi kanali i hidrocentralit të Vithkuqit dhe u ndërtuan depot e ujit.\n\nMe Sheshin Turkas lidhet një gojëdhënë e fshatit. Të moshuarit rrëfenin se aty Mirahor Iliaz Beu deshi të ngrinte një xhami. Çfarë ndërtonin muratorët ditën, vithkuqarët e prishnin natën. Sipas rrëfimit, ndërtesa mbeti e papërfunduar.\n\nNga vitet e kooperativës ka mbetur një tjetër dëshmi. Duke punuar tokën në thellësi pranë vendit të quajtur Shoret, banorët ndeshën furra pjekjeje dhe objekte të vjetra poçarie. Historiku përshkruan gjetjet pa i datuar.\n\nVarrezat e Shores ndodheshin pranë kishës së Shën Mëhillit.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Përtej kishës së Shën Mëhillit, në perëndim të Grekasit, fillonin kopshtet me thana, arra e kumbulla të Shores. Emrin e lagjes e ruajnë Gorica e Shores dhe Burimi i Kol’ Shores. Më vonë në këtë truall kaloi kanali i hidrocentralit të Vithkuqit dhe u ndërtuan depot e ujit.\n\nMe Sheshin Turkas lidhet një gojëdhënë e fshatit. Të moshuarit rrëfenin se aty Mirahor Iliaz Beu deshi të ngrinte një xhami. Çfarë ndërtonin muratorët ditën, vithkuqarët e prishnin natën. Sipas rrëfimit, ndërtesa mbeti e papërfunduar.\n\nNga vitet e kooperativës ka mbetur një tjetër dëshmi. Duke punuar tokën në thellësi pranë vendit të quajtur Shoret, banorët ndeshën furra pjekjeje dhe objekte të vjetra poçarie. Historiku përshkruan gjetjet pa i datuar.\n\nVarrezat e Shores ndodheshin pranë kishës së Shën Mëhillit.",
    "photos": []
   },
   "Gjik Zaode": {
-   "history": "Gjik Zaode është emri që ruhet në hartën vendase për vendin në jug të Urës së Çërmëçit. Në perëndim të tij gjendet Batani dhe në lindje Kaplëkura.\n\nEmri i Batanit na kujton punishtet që shfrytëzonin ujërat e Fejasit për të rrahur pëlhurën e leshit në këtë anë të Vithkuqit.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Gjik Zaode është emri që ruhet në hartën vendase për vendin në jug të Urës së Çërmëçit. Në perëndim të tij gjendet Batani dhe në lindje Kaplëkura.\n\nEmri i Batanit na kujton punishtet që shfrytëzonin ujërat e Fejasit për të rrahur pëlhurën e leshit në këtë anë të Vithkuqit.",
    "photos": []
   },
   "Kaplëkurë": {
-   "history": "Rreth kishës së Shën Mëhillit shtrihej Kaplëkura, e quajtur në historikun e vitit 1981 edhe Kaplëkuras. Ujin e pijshëm banorët e merrnin nga burimi i Kaplëkurës. Mund të ketë qenë pikërisht ky burim që i dha emrin lagjes.\n\nPranë kishës hapet Sheshi i Shën Mëhillit, që disa e quajnë edhe Luadhi i Shën Mëhillit. Pak më lart gjendet një vend me dy emra, Gurët e Pishës dhe Vendi i Pazarit.\n\nTë moshuarit kujtonin një ditë të javës kur këtu mblidheshin tregtarë nga Voskopoja, Korça, Kolonja dhe fshatrat përreth. Dita e tregut të Vithkuqit ishte zgjedhur që të mos përkonte me pazaret e Korçës dhe të Kolonjës. Kështu tregtarët mund të sillnin mallrat e tyre në të tria tregjet.\n\nMes arrave, thanave e kumbullave, kisha ishte edhe vendi ku banorët kishin varrezat. Në traditën gojore Shën Mëhilli kujtohet si selia e dikurshme e Mitropolisë së Vithkuqit.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Rreth kishës së Shën Mëhillit shtrihej Kaplëkura, e quajtur në historikun e vitit 1981 edhe Kaplëkuras. Ujin e pijshëm banorët e merrnin nga burimi i Kaplëkurës. Mund të ketë qenë pikërisht ky burim që i dha emrin lagjes.\n\nPranë kishës hapet Sheshi i Shën Mëhillit, që disa e quajnë edhe Luadhi i Shën Mëhillit. Pak më lart gjendet një vend me dy emra, Gurët e Pishës dhe Vendi i Pazarit.\n\nTë moshuarit kujtonin një ditë të javës kur këtu mblidheshin tregtarë nga Voskopoja, Korça, Kolonja dhe fshatrat përreth. Dita e tregut të Vithkuqit ishte zgjedhur që të mos përkonte me pazaret e Korçës dhe të Kolonjës. Kështu tregtarët mund të sillnin mallrat e tyre në të tria tregjet.\n\nMes arrave, thanave e kumbullave, kisha ishte edhe vendi ku banorët kishin varrezat. Në traditën gojore Shën Mëhilli kujtohet si selia e dikurshme e Mitropolisë së Vithkuqit.",
    "photos": []
   },
   "Cicpemë": {
-   "history": "Midis Kaplëkurës dhe Grekasit, pranë Gurëve të Pishës, në hartë shënohet Cicpemë. Në veri të saj ndodhet kisha e Shën Mëhillit.\n\nGurët e Pishës ndihmojnë për ta gjetur këtë vend edhe në rrëfimet e vjetra. Në kujtimet e banorëve të Kaplëkurës ata përmenden me një emër të dytë, Vendi i Pazarit.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Midis Kaplëkurës dhe Grekasit, pranë Gurëve të Pishës, në hartë shënohet Cicpemë. Në veri të saj ndodhet kisha e Shën Mëhillit.\n\nGurët e Pishës ndihmojnë për ta gjetur këtë vend edhe në rrëfimet e vjetra. Në kujtimet e banorëve të Kaplëkurës ata përmenden me një emër të dytë, Vendi i Pazarit.",
    "photos": []
   },
   "Kallogjerkas": {
-   "history": "Kallogjerkasi shënohet në lindje të Grekasit, në jugperëndim të kishës së Shën Gjergjit. Për këtë anë të Vithkuqit, në fund të Grekasit, historiku i vitit 1981 përshkruan lagjen Koligjergjas.\n\nNë qendër të Koligjergjasit gjendej dikur kisha e Shën Janit. Pranë shtëpisë së Nuçi Tonës, një copë tokë njihej si Ara e Argjendarit. Vendasit rrëfenin se aty kishte pasur një punishte ku mjeshtrit tërhiqnin argjendin në fije aq të holla sa me to qëndiseshin kostumet e grave të reja.\n\nKoligjergjasi nuk kishte burime të veta. Bashkë me Kushtanjkën fqinje e merrte ujin e pijshëm nga ujësjellësi i Grekasit. Të dyja lagjet i kishin varrezat te kisha e Shën Gjergjit.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Kallogjerkasi shënohet në lindje të Grekasit, në jugperëndim të kishës së Shën Gjergjit. Për këtë anë të Vithkuqit, në fund të Grekasit, historiku i vitit 1981 përshkruan lagjen Koligjergjas.\n\nNë qendër të Koligjergjasit gjendej dikur kisha e Shën Janit. Pranë shtëpisë së Nuçi Tonës, një copë tokë njihej si Ara e Argjendarit. Vendasit rrëfenin se aty kishte pasur një punishte ku mjeshtrit tërhiqnin argjendin në fije aq të holla sa me to qëndiseshin kostumet e grave të reja.\n\nKoligjergjasi nuk kishte burime të veta. Bashkë me Kushtanjkën fqinje e merrte ujin e pijshëm nga ujësjellësi i Grekasit. Të dyja lagjet i kishin varrezat te kisha e Shën Gjergjit.",
    "photos": []
   },
   "Palasë": {
-   "history": "Palasa ndodhet pranë Urës së Zotos, në anën jugore të Osumit. Në lindje të saj ngrihet mali i Drenjës.\n\nUra shërben si pikë orientimi edhe për lagjen e vjetër Qyran. Në perëndim të urës, rrëzë kodrës së Shën Pjetrit, në bregun e majtë të Osumit, dalloheshin gërmadhat e saj. Banorët e Qyranit shfrytëzonin ujërat e lumit.\n\nGjatë hapjes së një rruge dhe ndërtimit të një furre gëlqereje në Qyran, dolën në dritë themelet e një kishe të vjetër. Emri i saj nuk u përcaktua. Përreth themeleve u zbuluan më pas disa varre.\n\n«Historiku i Vithkuqit» i daton objektet e gjetura në varre në shekujt III–II para erës sonë. Në kohën e hartimit të tij, ato ruheshin në Muzeun e Vithkuqit dhe në Muzeun Historik të Korçës.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Palasa ndodhet pranë Urës së Zotos, në anën jugore të Osumit. Në lindje të saj ngrihet mali i Drenjës.\n\nUra e Zotos shërben si pikë orientimi edhe për lagjen historike të Qyranit, në perëndim të saj.",
    "photos": []
   },
   "Rusas": {
-   "history": "Në lindje të Dukasit, aty ku sot ndodhet qendra administrative e Vithkuqit, shtrihej Rusasi. Në mes të lagjes ngrihej kisha e Shën e Premtes, e njohur edhe si Shën Parashqevia. Banorët kujtonin pikturat e saj dhe pusin në oborr. Kisha e vjetër u rrënua gjatë Luftës së Dytë Botërore. Pranë saj ishin varrezat e lagjes.\n\nPa burime të veta, Rusasi e merrte ujin nga Turmasi përmes ujësjellësit të Dukasit. Një pjesë e familjeve mbështeteshin edhe te puset e oborreve. Mes tyre përmendej shpesh Pusi i Mio Rusit. Një tjetër pus doli në dritë kur u hapën themelet e shkollës së re «Naum Veqilharxhi».\n\nNë jugperëndim të Rusasit shtrihej një lagje tjetër, Prençka, e njohur edhe si Cilia. Nga ndërtesa e ish-muzeut deri te Shkëmbi i Maces, përballë Korijes së Shën e Premtes, rriteshin arra, mollë, gorrica, dardha, thana e kumbulla. Më vonë u mbollën edhe kumbulla të zeza tropojane.\n\nPrençka e merrte ujin nga Kroi i Vashës. Historiku përmend gjurmët e një ujësjellësi prej «tylyni» pranë burimit dhe praninë e bakrit në këtë zonë. Banorët e Prençkës, ashtu si ata të Rusasit, i kishin varrezat te Shën e Premtja.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Në lindje të Dukasit, aty ku sot ndodhet qendra administrative e Vithkuqit, shtrihej Rusasi. Në mes të lagjes ngrihej kisha e Shën e Premtes, e njohur edhe si Shën Parashqevia. Banorët kujtonin pikturat e saj dhe pusin në oborr. Kisha e vjetër u rrënua gjatë Luftës së Dytë Botërore. Pranë saj ishin varrezat e lagjes.\n\nPa burime të veta, Rusasi e merrte ujin nga Turmasi përmes ujësjellësit të Dukasit. Një pjesë e familjeve mbështeteshin edhe te puset e oborreve. Mes tyre përmendej shpesh Pusi i Mio Rusit. Një tjetër pus doli në dritë kur u hapën themelet e shkollës së re «Naum Veqilharxhi».\n\nNë jugperëndim të Rusasit shtrihej Prençka (Cilia). Të dyja lagjet i kishin varrezat pranë kishës së Shën e Premtes.",
    "photos": []
   },
   "Kovaças": {
-   "history": "Një tenxhere bakri e vitit 1744 dhe një havan i vitit 1750 ruanin të dhëna për mjeshtrit e Vithkuqit. Në tenxhere ishte shënuar vendi i prodhimit, Vithkuqi. Në havan, krahas vitit, lexohej mbiemri Pema, emri i një fisi të vjetër të fshatit. Autorët e historikut i përshkruajnë të dyja në koleksionin e atëhershëm të Muzeut të Vithkuqit.\n\nNë veri të Saraqit, përgjatë rrugës nga Korça për në Vithkuq e Shtyllë, shtriheshin shtëpitë dhe punishtet e Kovaçasit. Kovaçët përpunonin hekur, bakër e bronz. Nga duart e tyre dilnin enë kuzhine dhe vegla për bujqit, blegtorët e zejtarët.\n\nUji vinte nga Kroi i Madh i Miroçkasit. Një ujësjellës me tuba qeramike kalonte përroin e Kovaçasit me anë të një sifoni dhe e çonte ujin deri në qendër të lagjes. Në verë, kur burimet pakësoheshin, ndihmonte edhe Pusi i Shën Marisë, i thellë dhe me një gropë të madhe të mbushur me gurë.\n\nNë pemishte rriteshin mollë, dardha, ftonj e kumbulla të zeza tropojane. Poshtë lagjes, tek Arat e Gjata, mbillej jonxhë e perime. Mbi të ngrihet kisha e Shën Marisë, e quajtur edhe Zonja e Madhe. Pranë saj gjendeshin varrezat e Kovaçasit dhe të disa lagjeve fqinje.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Një tenxhere bakri e vitit 1744 dhe një havan i vitit 1750 ruanin të dhëna për mjeshtrit e Vithkuqit. Në tenxhere ishte shënuar vendi i prodhimit, Vithkuqi. Në havan, krahas vitit, lexohej mbiemri Pema, emri i një fisi të vjetër të fshatit. Autorët e historikut i përshkruajnë të dyja në koleksionin e atëhershëm të Muzeut të Vithkuqit.\n\nNë veri të Saraqit, përgjatë rrugës nga Korça për në Vithkuq e Shtyllë, shtriheshin shtëpitë dhe punishtet e Kovaçasit. Kovaçët përpunonin hekur, bakër e bronz. Nga duart e tyre dilnin enë kuzhine dhe vegla për bujqit, blegtorët e zejtarët.\n\nUji vinte nga Kroi i Madh i Miroçkasit. Një ujësjellës me tuba qeramike kalonte përroin e Kovaçasit me anë të një sifoni dhe e çonte ujin deri në qendër të lagjes. Në verë, kur burimet pakësoheshin, ndihmonte edhe Pusi i Shën Marisë, i thellë dhe me një gropë të madhe të mbushur me gurë.\n\nNë pemishte rriteshin mollë, dardha, ftonj e kumbulla të zeza tropojane. Poshtë lagjes, tek Arat e Gjata, mbillej jonxhë e perime. Mbi të ngrihet kisha e Shën Marisë, e quajtur edhe Zonja e Madhe. Pranë saj gjendeshin varrezat e Kovaçasit dhe të disa lagjeve fqinje.",
    "photos": []
   },
   "Janolli": {
-   "history": "Mbi Dukas, pranë përroit dhe Bregut të Xhoxhit, shtrihej Janolli. Përballë, nga veriperëndimi, ngrihet Gorica e Fshatit. Në anën tjetër, drejt juglindjes, ndodhet Korija e Madhe.\n\nTë moshuarit e kujtonin Janollin si lagjen e blegtorëve që mbanin tufa të mëdha dhensh e dhish. Pranë burimeve të Turmasit punonin baxhot ku qumështi kthehej në djathë e kaçkavall. Mjeshtrit e lagjes njiheshin edhe për regjen e lëkurëve.\n\nNga të njëjtat burime familjet merrnin ujin e pijshëm. Varrezat e Janollit ishin te kisha e Shën e Premtes, pranë qendrës së fshatit.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Mbi Dukas, pranë përroit dhe Bregut të Xhoxhit, shtrihej Janolli. Përballë, nga veriperëndimi, ngrihet Gorica e Fshatit. Në anën tjetër, drejt juglindjes, ndodhet Korija e Madhe.\n\nTë moshuarit e kujtonin Janollin si lagjen e blegtorëve që mbanin tufa të mëdha dhensh e dhish. Pranë burimeve të Turmasit punonin baxhot ku qumështi kthehej në djathë e kaçkavall. Mjeshtrit e lagjes njiheshin edhe për regjen e lëkurëve.\n\nNga të njëjtat burime familjet merrnin ujin e pijshëm. Varrezat e Janollit ishin te kisha e Shën e Premtes, pranë qendrës së fshatit.",
    "photos": []
   },
   "Dukas": {
-   "history": "Vithkuqarët e quajnë Dukasin edhe «lagjja e mesit». Këtu gjendet qendra e fshatit. Bashkë me Grekasin dhe Saraqin, Dukasi është një nga tri lagjet e sotme të Vithkuqit.\n\nMes përrenjve të Kushtanjkave dhe të Cilisë, kurrizi i kodrës sheshohet. Në të dyja anët e rrugës me kalldrëm radhiten shtëpitë me kopshte e pemë frutore. Uji i burimeve të Turmasit vinte në çezmat e lagjes përmes një kanali me pllaka guri, të cilin më vonë e zëvendësuan tubat.\n\nNë Dukas ndodhej edhe Muzeu i Vithkuqit. Prej ndërtesës së tij, në drejtim të Shkëmbit të Maces, fillonte lagjja e vjetër Prençka, e quajtur edhe Cilia. Në Rusasin fqinj, pranë kishës së Shën e Premtes, ishin varrezat e Dukasit.\n\nNë një fotografi që arkivi vendas e daton më 1930, Vangjush Mio i përfshiu Dukasin dhe Saraqin në të njëjtën pamje nga Miçuçi. Mes shtëpive dallohet kisha e vjetër e Shën Parashqevisë.\n\nNëntë vjet më vonë, në shtator 1939, nxënësi Mustafa Bakiasi erdhi në Vithkuq për të nisur klasën e pestë. Në kujtimet e fëmijërisë ai përmend familjen e Traqi Panaritit, që e priti në shtëpinë e vet në Dukas.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Vithkuqarët e quajnë Dukasin edhe «lagjja e mesit». Këtu gjendet qendra e fshatit. Bashkë me Grekasin dhe Saraqin, Dukasi është një nga tri lagjet e sotme të Vithkuqit.\n\nMes përrenjve të Kushtanjkave dhe të Cilisë, kurrizi i kodrës sheshohet. Në të dyja anët e rrugës me kalldrëm radhiten shtëpitë me kopshte e pemë frutore. Uji i burimeve të Turmasit vinte në çezmat e lagjes përmes një kanali me pllaka guri, të cilin më vonë e zëvendësuan tubat.\n\nNë Dukas ndodhej edhe Muzeu i Vithkuqit. Prej ndërtesës së tij, në drejtim të Shkëmbit të Maces, fillonte lagjja e vjetër Prençka, e quajtur edhe Cilia. Në Rusasin fqinj, pranë kishës së Shën e Premtes, ishin varrezat e Dukasit.\n\nNë një fotografi që arkivi vendas e daton më 1930, Vangjush Mio i përfshiu Dukasin dhe Saraqin në të njëjtën pamje nga Miçuçi. Mes shtëpive dallohet kisha e vjetër e Shën Parashqevisë.\n\nNëntë vjet më vonë, në shtator 1939, nxënësi Mustafa Bakiasi erdhi në Vithkuq për të nisur klasën e pestë. Në kujtimet e fëmijërisë ai përmend familjen e Traqi Panaritit, që e priti në shtëpinë e vet në Dukas.",
    "photos": [
     {
      "src": "media/foto/DCBWN0TueSj.webp",
@@ -1436,19 +1496,19 @@ window.VK_DATA = {
    ]
   },
   "Miroçkas": {
-   "history": "Pranë Urës së Llambit, në perëndim të Buderes, ndodhet Miroçkasi. Këtu buron Kroi i Madh, prej të cilit merrnin ujë edhe banorët e Kovaçasit.\n\nPër ta çuar ujin në anën tjetër të përroit, mjeshtrit vendës lidhën tubat e qeramikës në formë sifoni. Kështu uji zbriste në shtratin e përroit dhe ngjitej sërish në bregun tjetër, deri në mes të Kovaçasit.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Pranë Urës së Llambit, në perëndim të Buderes, ndodhet Miroçkasi. Këtu buron Kroi i Madh, prej të cilit merrnin ujë edhe banorët e Kovaçasit.\n\nPër ta çuar ujin në anën tjetër të përroit, mjeshtrit vendës lidhën tubat e qeramikës në formë sifoni. Kështu uji zbriste në shtratin e përroit dhe ngjitej sërish në bregun tjetër, deri në mes të Kovaçasit.",
    "photos": []
   },
   "Budere": {
-   "history": "Budere shtrihet në lindje të Miroçkasit, pranë Bregut të Çupave dhe në perëndim të pishave të Shën Kollit. Burimi i Buderes u shërbente edhe familjeve të Palajës, një lagje e vjetër në lindje të Saraqit.\n\nMes Saraqit dhe Palajës ngrihet kodra e gjelbëruar që vithkuqarët e quajnë Bregu i Çupave. Mbi shtëpitë e Palajës ndodhej Manastiri i Shën Kollit. Më lart fillonte pylli me pisha. Në rrëzë të tij lagjja kishte vetëm një burim, prandaj merrte ujë edhe nga Saraqi e nga Budere.\n\nNë kopshtet e Palajës rriteshin arra, mollë e kumbulla dhe në disa parcela mbilleshin bimë foragjere. Historiku përmend edhe kërkimet gjeologjike që treguan praninë e bakrit pranë kishës së Shën Kollit. Banorët e Palajës i kishin varrezat te kisha e Shën Marisë.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Budere shtrihet në lindje të Miroçkasit, pranë Bregut të Çupave dhe në perëndim të pishave të Shën Kollit. Burimi i Buderes u shërbente edhe familjeve të Palajës, një lagje e vjetër në lindje të Saraqit.",
    "photos": []
   },
   "Melas": {
-   "history": "A e mori lagjja emrin nga kroi apo kroi nga lagjja? Në historikun e vitit 1981 pyetja mbetet e hapur. Në krye të Melasit, uji i bollshëm i kroit shërbente për ujitje dhe për të furnizuar me ujë të pijshëm disa shtëpi të Saraqit, mes tyre ato të Bidallarëve dhe të Bendollarëve.\n\nNë shpatin që zbret drejt përroit, toka vende-vende sheshohet. Mes gërmadhave të lagjes rriteshin arra, mollë, kumbulla, thana, lajthi e gorrica.\n\nNë fund të Melasit, një urë guri me hark kalon mbi përrua dhe lidh këtë anë me lagjet e tjera të Vithkuqit. Historiku e daton urën në shekullin XVIII. Varrezat e Melasit ndodheshin pranë kishës së Shën Marisë.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "A e mori lagjja emrin nga kroi apo kroi nga lagjja? Në historikun e vitit 1981 pyetja mbetet e hapur. Në krye të Melasit, uji i bollshëm i kroit shërbente për ujitje dhe për të furnizuar me ujë të pijshëm disa shtëpi të Saraqit, mes tyre ato të Bidallarëve dhe të Bendollarëve.\n\nNë shpatin që zbret drejt përroit, toka vende-vende sheshohet. Mes gërmadhave të lagjes rriteshin arra, mollë, kumbulla, thana, lajthi e gorrica.\n\nNë fund të Melasit, një urë guri me hark kalon mbi përrua dhe lidh këtë anë me lagjet e tjera të Vithkuqit. Historiku e daton urën në shekullin XVIII. Varrezat e Melasit ndodheshin pranë kishës së Shën Marisë.",
    "photos": []
   },
   "Saraq": {
-   "history": "Kur vjen nga Korça, Saraqi shtrihet në të majtë të rrugës. Në këtë anë të butë e me ujë të bollshëm, kopshtet e shtëpive mbusheshin me arra, kumbulla, thana, mollë, ftonj, dardha, gorrica, qershi, vishnja e lajthi. Saraqi, Grekasi dhe Dukasi janë tri lagjet e sotme të Vithkuqit.\n\nNë Saraq orientoheshe edhe nga emrat e fiseve. Kishte mëhallë të Jankallarëve, Sumbullorëve, Theodhoranjve e Kurtiqëve. Mëhalla e Pemallarëve u njoh më vonë si ajo e Bendollarëve, ndërsa e Peshallinjve si ajo e Priftallarëve. Rruga e lagjes ndahet në dy degë që lidhin mëhallët kryesore.\n\nNë krye të Saraqit është Kroi i Kurtiqit, në mes të tij Kroi i Kondit. Banorët kujtojnë edhe Kroin e Galecit. Nga lart zbrisnin ujërat e Miçuçit dhe të Kroit të Arrës së Thatë. Ato ujitnin kopshtet dhe vinin në punë dy mullinj bloje, atë të Shën Kollit në mes të lagjes dhe atë të Llambi Lipit në fund të saj.\n\nPranë shtëpive të Guri Kondit dhe Llambi Lipit punonte edhe një sharrë uji. Varrezat e banorëve të Saraqit ndodheshin te kisha e Shën Marisë në Kovaças. Në pamjet që Vangjush Mio fotografoi nga Miçuçi më 1930 dallohen grupet e shtëpive të lagjes.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Kur vjen nga Korça, Saraqi shtrihet në të majtë të rrugës. Në këtë anë të butë e me ujë të bollshëm, kopshtet e shtëpive mbusheshin me arra, kumbulla, thana, mollë, ftonj, dardha, gorrica, qershi, vishnja e lajthi. Saraqi, Grekasi dhe Dukasi janë tri lagjet e sotme të Vithkuqit.\n\nNë Saraq orientoheshe edhe nga emrat e fiseve. Kishte mëhallë të Jankallarëve, Sumbullorëve, Theodhoranjve e Kurtiqëve. Mëhalla e Pemallarëve u njoh më vonë si ajo e Bendollarëve, ndërsa e Peshallinjve si ajo e Priftallarëve. Rruga e lagjes ndahet në dy degë që lidhin mëhallët kryesore.\n\nNë krye të Saraqit është Kroi i Kurtiqit, në mes të tij Kroi i Kondit. Banorët kujtojnë edhe Kroin e Galecit. Nga lart zbrisnin ujërat e Miçuçit dhe të Kroit të Arrës së Thatë. Ato ujitnin kopshtet dhe vinin në punë dy mullinj bloje, atë të Shën Kollit në mes të lagjes dhe atë të Llambi Lipit në fund të saj.\n\nPranë shtëpive të Guri Kondit dhe Llambi Lipit punonte edhe një sharrë uji. Varrezat e banorëve të Saraqit ndodheshin te kisha e Shën Marisë në Kovaças. Në pamjet që Vangjush Mio fotografoi nga Miçuçi më 1930 dallohen grupet e shtëpive të lagjes.",
    "photos": [
     {
      "src": "media/foto/DB-ulqGOaGc.webp",
@@ -1469,23 +1529,23 @@ window.VK_DATA = {
    ]
   },
   "Miçuç": {
-   "history": "Nga Miçuçi, sipër Saraqit, hapet pamja drejt shtëpive të fshatit. Sipas arkivit vendas, pikërisht këtu qëndroi Vangjush Mio më 1930 kur fotografoi Saraqin dhe Dukasin.\n\nShtëpitë e Miçuçit ishin ngritur në një shesh të vogël mbi një masiv çërmëçi. Shkëmbi i madh, që mban emrin e lagjes, ka pamjen e një kalaje. Nga hija e arrave zbret në faqen e tij ujëvara që vendasit e quajnë Çurga.\n\nKroi i Miçuçit dhe Kroi i Arrës së Thatë jepnin ujë me bollëk. Në tokën sipër shkëmbit rriteshin arra, kumbulla, thana, qershi e mollë. Varrezat e lagjes ishin pranë kishës së Shën Marisë.\n\nEdhe pasi shtëpitë u rrënuan, banorët vazhduan ta quanin këtë vend Parku i Miçuçit. Historiku kujton se në vitet 1932–1938 vinin shpesh për të pushuar këtu familje të kamura nga Korça.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Nga Miçuçi, sipër Saraqit, hapet pamja drejt shtëpive të fshatit. Sipas arkivit vendas, pikërisht këtu qëndroi Vangjush Mio më 1930 kur fotografoi Saraqin dhe Dukasin.\n\nShtëpitë e Miçuçit ishin ngritur në një shesh të vogël mbi një masiv çërmëçi. Shkëmbi i madh, që mban emrin e lagjes, ka pamjen e një kalaje. Nga hija e arrave zbret në faqen e tij ujëvara që vendasit e quajnë Çurga.\n\nKroi i Miçuçit dhe Kroi i Arrës së Thatë jepnin ujë me bollëk. Në tokën sipër shkëmbit rriteshin arra, kumbulla, thana, qershi e mollë. Varrezat e lagjes ishin pranë kishës së Shën Marisë.\n\nEdhe pasi shtëpitë u rrënuan, banorët vazhduan ta quanin këtë vend Parku i Miçuçit. Historiku kujton se në vitet 1932–1938 vinin shpesh për të pushuar këtu familje të kamura nga Korça.",
    "photos": []
   },
   "Xhajmas": {
-   "history": "Në jug të Saraqit, në të djathtë të rrugës për në Makërzë, Rehovë, Lubonjë, Qafëzez e Kolonjë, gjenden rrënojat e Xhajmasit. Në pjesët e sheshta të shpatit mbillej grurë, misër, jonxhë e perime. Në kopshte rriteshin arra, thana, kumbulla e qershi.\n\nMjeshtrit vendës ndërtuan një ujësjellës me tuba qeramike për ta sjellë ujin nga burimet e Skivanit. Gërryerja e tokës nxori në dritë pjesë të tij përgjatë rrugës për në Skivan dhe pranë kishës së Shën Ilias, të njohur edhe si Shëndëlliu.\n\nNdër gjetjet e Xhajmasit përmenden gurë të mëdhenj me fytyra njerëzish të gdhendura në ta. Vendoseshin në qemeret e portave. Një prej këtyre gurëve, i datuar në shekullin XVIII, ruhej në Muzeun e Vithkuqit kur u hartua historiku.\n\nNë gojëdhënat e fshatit, shtëpitë e mëdha dy e trikatëshe të Xhajmasit njiheshin si «Sarajet e Vithkuqit». Varrezat e lagjes ndodheshin te kisha e Shën Marisë.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Në jug të Saraqit, në të djathtë të rrugës për në Makërzë, Rehovë, Lubonjë, Qafëzez e Kolonjë, gjenden rrënojat e Xhajmasit. Në pjesët e sheshta të shpatit mbillej grurë, misër, jonxhë e perime. Në kopshte rriteshin arra, thana, kumbulla e qershi.\n\nMjeshtrit vendës ndërtuan një ujësjellës me tuba qeramike për ta sjellë ujin nga burimet e Skivanit. Gërryerja e tokës nxori në dritë pjesë të tij përgjatë rrugës për në Skivan dhe pranë kishës së Shën Ilias, të njohur edhe si Shëndëlliu.\n\nNdër gjetjet e Xhajmasit përmenden gurë të mëdhenj me fytyra njerëzish të gdhendura në ta. Vendoseshin në qemeret e portave. Një prej këtyre gurëve, i datuar në shekullin XVIII, ruhej në Muzeun e Vithkuqit kur u hartua historiku.\n\nNë gojëdhënat e fshatit, shtëpitë e mëdha dy e trikatëshe të Xhajmasit njiheshin si «Sarajet e Vithkuqit». Varrezat e lagjes ndodheshin te kisha e Shën Marisë.",
    "photos": []
   },
   "Arra e thatë": {
-   "history": "Në jug të Vithkuqit, midis vendit të quajtur Arra e Thatë dhe Xhajmasit, buron kroi me të njëjtin emër.\n\nNë kujtimet e Saraqit, uji i Kroit të Arrës së Thatë përmendet bashkë me atë të Miçuçit. Pasi zbrisnin nga lartësitë mbi lagje, këto ujëra shërbenin për ujitjen e kopshteve dhe vinin në lëvizje mullinjtë e Shën Kollit dhe të Llambi Lipit.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Në jug të Vithkuqit, midis vendit të quajtur Arra e Thatë dhe Xhajmasit, buron kroi me të njëjtin emër.\n\nNë kujtimet e Saraqit, uji i Kroit të Arrës së Thatë përmendet bashkë me atë të Miçuçit. Pasi zbrisnin nga lartësitë mbi lagje, këto ujëra shërbenin për ujitjen e kopshteve dhe vinin në lëvizje mullinjtë e Shën Kollit dhe të Llambi Lipit.",
    "photos": []
   },
   "Makërza": {
-   "history": "Makërza shënohet në skajin juglindor të hartës së Vithkuqit, mes Skivanit dhe vendit të quajtur Çorrë.\n\nNë përshkrimin e Xhajmasit, Makërza përmendet si një nga vendet në udhën që dilte nga ana e Saraqit dhe vazhdonte për në Rehovë, Lubonjë, Qafëzez e Kolonjë.\n\nSipas «Historikut të Vithkuqit» (1981) dhe shënimeve të botuara te «Së bashku për Vithkuqin».",
+   "history": "Makërza shënohet në skajin juglindor të hartës së Vithkuqit, mes Skivanit dhe vendit të quajtur Çorrë.\n\nNë përshkrimin e Xhajmasit, Makërza përmendet si një nga vendet në udhën që dilte nga ana e Saraqit dhe vazhdonte për në Rehovë, Lubonjë, Qafëzez e Kolonjë.",
    "photos": []
   }
  },
- "_published": 1798039517440,
+ "_published": 1798230304492,
  "_withheld": {},
  "words": [
   {
@@ -1615,7 +1675,7 @@ window.VK_DATA = {
   "figures/fg-koci/short": "105-fe1104b2",
   "figures/fg-koci/bio": "788-62da1b20",
   "figures/fg-nikodhimi/short": "119-451190d4",
-  "figures/fg-nikodhimi/bio": "1158-a0c34c71",
+  "figures/fg-nikodhimi/bio": "12106-60f35e17",
   "figures/fg-bimara/short": "116-f8245ff3",
   "figures/fg-bimara/bio": "628-407c77d8",
   "figures/fg-tarasi/short": "97-7ddf4c7c",
@@ -1623,41 +1683,41 @@ window.VK_DATA = {
   "figures/fg-save/short": "110-515a1e9f",
   "figures/fg-save/bio": "680-ce38c85b",
   "figures/fg-evstrat/short": "133-8547af50",
-  "figures/fg-evstrat/bio": "1029-d3220bb2",
+  "figures/fg-evstrat/bio": "1089-7b6bb2e1",
   "figures/fg-than-lena/short": "98-fcb70fd8",
   "figures/fg-than-lena/bio": "577-a7948eeb",
   "figures/fg-gjike-lena/short": "121-6c1a698b",
   "figures/fg-gjike-lena/bio": "615-5a52275",
   "figures/fg-cepi/short": "111-323f5013",
-  "figures/fg-cepi/bio": "738-62d803ac",
+  "figures/fg-cepi/bio": "887-12b02bed",
   "figures/fg-petro/short": "125-250e193c",
-  "figures/fg-petro/bio": "750-f020923c",
+  "figures/fg-petro/bio": "901-6b1ef885",
   "figures/fg-gjergj-sina/short": "115-7ad08ac9",
   "figures/fg-gjergj-sina/bio": "708-3c4b12ea",
   "figures/fg-naum/short": "121-99debee0",
-  "figures/fg-naum/bio": "1444-424fbb89",
+  "figures/fg-naum/bio": "1728-9de228ce",
   "figures/fg-simon-sina/short": "94-bb17e772",
   "figures/fg-simon-sina/bio": "745-a7676641",
-  "figures/fg-dine/short": "127-cfd6f0fa",
-  "figures/fg-dine/bio": "940-25e9eef3",
+  "figures/fg-dine/short": "132-4211fb0a",
+  "figures/fg-dine/bio": "2401-ddefee6b",
   "figures/fg-mihal-turtulli/short": "150-f371f467",
   "figures/fg-mihal-turtulli/bio": "887-a65d6726",
   "figures/fg-thoma-turtulli/short": "146-1c86fa73",
-  "figures/fg-thoma-turtulli/bio": "848-48ca3eaf",
+  "figures/fg-thoma-turtulli/bio": "955-63205dd8",
   "figures/fg-baltadori/short": "132-66f1920",
-  "figures/fg-baltadori/bio": "867-cb99cc35",
-  "figures/fg-grigor-cilka/short": "116-d4907430",
-  "figures/fg-grigor-cilka/bio": "634-1cd93061",
+  "figures/fg-baltadori/bio": "960-65f97269",
+  "figures/fg-grigor-cilka/short": "138-45004e55",
+  "figures/fg-grigor-cilka/bio": "617-204217d1",
   "figures/fg-anastas-mio/short": "115-578e28dd",
   "figures/fg-anastas-mio/bio": "720-f994dfa6",
   "figures/fg-vangjush-mio/short": "139-36959d1",
-  "figures/fg-vangjush-mio/bio": "809-d0f7255",
+  "figures/fg-vangjush-mio/bio": "920-2c9d4699",
   "figures/fg-gjergj-deti/short": "108-6162987f",
-  "figures/fg-gjergj-deti/bio": "808-84a4222",
+  "figures/fg-gjergj-deti/bio": "1085-ef4fb954",
   "figures/fg-sokrat-mio/short": "114-80cd587b",
-  "figures/fg-sokrat-mio/bio": "619-28279361",
+  "figures/fg-sokrat-mio/bio": "787-1f62a6e4",
   "figures/fg-mihal-ciko/short": "105-9590ece3",
-  "figures/fg-mihal-ciko/bio": "662-46509c11",
+  "figures/fg-mihal-ciko/bio": "786-574f6b08",
   "figures/fg-jorgji-kroi/short": "129-3ec6ead",
   "figures/fg-jorgji-kroi/bio": "612-698955ae",
   "figures/fg-dune/short": "140-3f5e3fcf",
@@ -1665,45 +1725,50 @@ window.VK_DATA = {
   "figures/fg-emil-lafe/short": "121-c1c814ed",
   "figures/fg-emil-lafe/bio": "732-2d63305a",
   "figures/fg-gjike-kurtiqi/short": "129-45c1fb96",
-  "figures/fg-gjike-kurtiqi/bio": "777-b2a00290",
+  "figures/fg-gjike-kurtiqi/bio": "776-52e70cd8",
   "figures/fg-zhani-ciko/short": "123-484a2d60",
-  "figures/fg-zhani-ciko/bio": "670-aae64321",
+  "figures/fg-zhani-ciko/bio": "660-48c188f7",
   "figures/fg-koco-qirjo/short": "136-196751f1",
-  "figures/fg-koco-qirjo/bio": "712-74a3c959",
+  "figures/fg-koco-qirjo/bio": "645-9faea445",
   "figures/fg-tatjana-kurtiqi/short": "110-d20d992b",
   "figures/fg-tatjana-kurtiqi/bio": "637-25750aaf",
-  "quarters/p-5392-2813/history": "1023-14dec236",
-  "quarters/p-4722-3914/history": "422-a57fb9f2",
+  "quarters/p-5392-2813/history": "950-330dd5fa",
+  "quarters/p-4722-3914/history": "327-710e8814",
   "quarters/p-8098-3962/history": "329-26a9f5c5",
-  "quarters/p-14902-3501/history": "543-11a750b2",
-  "quarters/p-18278-3279/history": "1260-d1278d1e",
-  "quarters/p-6506-4919/history": "950-19cf7c62",
-  "quarters/p-9492-4638/history": "881-b7890159",
-  "quarters/p-5057-6415/history": "636-ebfa4681",
-  "quarters/p-5901-6996/history": "952-daaa488e",
+  "quarters/p-14902-3501/history": "448-82f6e754",
+  "quarters/p-18278-3279/history": "1241-53a7f27a",
+  "quarters/p-6506-4919/history": "855-89a92084",
+  "quarters/p-9492-4638/history": "786-825c4707",
+  "quarters/p-5057-6415/history": "541-9e30b91f",
+  "quarters/p-5901-6996/history": "857-428532d0",
   "quarters/p-6990-7229/history": "220-d81f2e90",
-  "quarters/p-7667-7522/history": "408-ba4fb354",
-  "quarters/p-9923-7780/history": "1128-a6b5e32",
-  "quarters/p-15645-6864/history": "569-53b3683f",
-  "quarters/p-15944-7379/history": "641-7691916f",
-  "quarters/p-4489-7780/history": "885-8c894e30",
-  "quarters/p-6200-7828/history": "368-5bd55e87",
-  "quarters/p-7218-8127/history": "948-f481e6ad",
-  "quarters/p-8223-8187/history": "388-efea2855",
-  "quarters/p-12012-7714/history": "755-384e9356",
-  "quarters/p-17219-7840/history": "804-2fb17c47",
-  "quarters/p-14645-9186/history": "1205-a33ca37b",
-  "quarters/p-15585-9641/history": "1231-9b710336",
-  "quarters/p-10605-9677/history": "647-bec4a9e7",
-  "quarters/p-11419-9880/history": "1170-62b7c1cf",
-  "quarters/p-15106-10844/history": "444-3cee0545",
-  "quarters/p-16213-11017/history": "839-507a29a",
-  "quarters/p-12808-11640/history": "730-c615084a",
-  "quarters/p-13101-12112/history": "1222-897c24da",
-  "quarters/p-13664-13698/history": "856-25f3c12e",
-  "quarters/p-15028-13902/history": "974-8b7bcefb",
-  "quarters/p-14250-14512/history": "438-2ddbb5c9",
-  "quarters/p-18344-14889/history": "355-230c05d1"
+  "quarters/p-7667-7522/history": "313-bbd6839a",
+  "quarters/p-9923-7780/history": "1033-8cd434d4",
+  "quarters/p-15645-6864/history": "474-55492109",
+  "quarters/p-15944-7379/history": "546-7590ae39",
+  "quarters/p-4489-7780/history": "790-cf94ff96",
+  "quarters/p-6200-7828/history": "273-e9e7e661",
+  "quarters/p-7218-8127/history": "853-361e72db",
+  "quarters/p-8223-8187/history": "293-36e9a6d3",
+  "quarters/p-12012-7714/history": "660-973bf3a8",
+  "quarters/p-17219-7840/history": "199-1dc680d1",
+  "quarters/p-14645-9186/history": "714-8a29934f",
+  "quarters/p-15585-9641/history": "1136-73b9e208",
+  "quarters/p-10605-9677/history": "552-f40a9841",
+  "quarters/p-11419-9880/history": "1075-a63b219",
+  "quarters/p-15106-10844/history": "349-3594fec3",
+  "quarters/p-16213-11017/history": "203-e5279c58",
+  "quarters/p-12808-11640/history": "635-8ddbc07c",
+  "quarters/p-13101-12112/history": "1127-e209e34c",
+  "quarters/p-13664-13698/history": "761-b78fddf0",
+  "quarters/p-15028-13902/history": "879-c033ddb5",
+  "quarters/p-14250-14512/history": "343-db0b1b77",
+  "quarters/p-18344-14889/history": "260-413af2af",
+  "figures/fg-vaske-kolaci/short": "119-2b4c18f8",
+  "figures/fg-vaske-kolaci/bio": "584-f736ad76",
+  "quarters/p-10468-11161/history": "509-90d41264",
+  "quarters/lagje-qyran/history": "586-6e38ea1a",
+  "quarters/lagje-palaja/history": "618-ba83d35c"
  },
  "ig": {
   "ov": {},
@@ -2461,5 +2526,20 @@ window.VK_DATA = {
     ]
    ]
   }
- ]
+ ],
+ "routeEdits": [],
+ "covers": [
+  {
+   "image": "assets/img/ballina-dimer.webp",
+   "id": "e8qtguytop2",
+   "title": "",
+   "iconFit": false,
+   "theme": "",
+   "focus": "Personalizuar",
+   "focusX": 44,
+   "focusY": 28,
+   "focusZoom": 100
+  }
+ ],
+ "forum": []
 };
