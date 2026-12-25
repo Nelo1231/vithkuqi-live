@@ -30,8 +30,10 @@ test.describe('Vizitori', () => {
     expect(y[0]).toBeLessThan(y[1]); expect(y[1]).toBeLessThan(y[2]);
     await expect(page.locator('#sot .sot-format')).toHaveText('2 foto'); await expect(page.locator('.sot-koka time')).toHaveText(/^e \S+, \d+ [a-zë]+$/);
     await expect(page.locator('#sot :is(.posto,.sot-ndrysho,[data-aedit])')).toHaveCount(0);
+    await expect(page.locator('#sot .sot-copy p, #sot .sot-copy .sot-meta')).toHaveCount(0);
+    await expect(page.locator('#sot .sot-photo')).toHaveCSS('object-fit','contain');
     await page.locator('#sotGrid [data-daily="i-pare"]').click();
-    await expect(page.locator('.sot-detail h2')).toHaveText('Prove i-pare'); await expect(page.locator('.sot-detail .foto-hap')).toHaveCount(2); await expect(page.locator('.sot-album figcaption')).toHaveText('Dytë');
+    await expect(page.locator('.sot-detail h2')).toHaveText('Prove i-pare'); await expect(page.locator('.sot-detail .prose')).toHaveText('Teksti i proves.'); await expect(page.locator('.sot-detail .foto-hap')).toHaveCount(2); await expect(page.locator('.sot-album figcaption')).toHaveText('Dytë');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0); expect(page.vkErrors).toEqual([]);
   });
 

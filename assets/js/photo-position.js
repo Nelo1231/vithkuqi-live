@@ -55,7 +55,6 @@ const style=document.createElement('style');style.textContent=
  '.vk-photo-wrap{position:relative;overflow:hidden;min-width:0;width:100%;line-height:0}'+
  '.vkig-gal>.vk-photo-wrap{flex:0 0 100%;scroll-snap-align:center}'+
  '#sot .sot-card .vk-photo-wrap+.sot-format{position:absolute;top:0;left:0;z-index:2}'+
- '#sot .sot-grid[data-count="1"] .vk-photo-wrap{min-height:230px;max-height:370px}'+
  '.vk-photo-controls{position:absolute;z-index:12;right:5px;top:5px;display:grid;grid-template:repeat(3,27px)/repeat(3,27px);gap:2px;padding:4px;border-radius:10px;background:rgba(11,34,56,.90);border:1px solid #bddfff88;box-shadow:0 3px 12px #0005}'+
  'body:not(.is-admin) .vk-photo-controls,.vk-photo-controls[hidden]{display:none!important}'+
  '.vk-photo-controls button{padding:0;margin:0;min-width:0;min-height:0;width:27px;height:27px;border-radius:6px;border:1px solid #aacde088;background:#ffffff23;color:#f2f8ff;font:700 18px/1 system-ui;cursor:pointer;touch-action:manipulation}'+
@@ -97,7 +96,7 @@ function refresh(){
  for(const [col,field,selector,photo,idOf] of specs)for(const card of document.querySelectorAll(selector)){
    const id=idOf(card),key=col+'/'+field+'/'+id,im=card.querySelector(photo),r=row(db,key);
    if(!im||!r||!matchesSource(im,r)||!livePost(key,im)){const old=card.querySelector('.vk-photo-controls');if(old)old.hidden=true;continue;}
-   if(getComputedStyle(im).objectFit!=='cover')continue; // mos prek skanimet dhe ikonat e plota
+   if(col!=='daily'&&getComputedStyle(im).objectFit!=='cover')continue; // postimet e plota mund të pozicionohen nga administratori
    let host=im.parentElement;
    const v=position(db,key),publicRow=editing&&row(published,key),enabled=!!(publicRow&&sameSource(publicRow.item[publicRow.field],r.item[field]));
    if(((col==='daily'&&host===card)||(col==='post'&&(host===card||host.classList.contains('vkig-gal'))))&&(v||enabled)){const wrap=document.createElement('div');wrap.className='vk-photo-wrap';im.before(wrap);wrap.append(im);host=wrap;}

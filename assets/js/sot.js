@@ -145,9 +145,9 @@
     const edit=admin()?'<div class="sot-ndrysho"><small>'+stay(p)+'</small><span><button type="button" data-aedit="daily" data-id="'+id+'" aria-label="Redakto: '+esc(p.title)+'">Redakto</button>'+
       '<button type="button" data-adel="daily" data-id="'+id+'" aria-label="Fshi: '+esc(p.title)+'">Fshi</button></span></div>':'';
     return '<article class="sot-card" data-kind="'+esc(p.kind||'Lajm')+'"'+(p.pinned?' data-pin':'')+'>'+
-      (teaser?'':preview(p))+'<div class="sot-copy">'+meta(p)+
+      (teaser?'':preview(p))+'<div class="sot-copy">'+(admin()?meta(p):'')+
       '<h3>'+(teaser?esc(p.title):'<button class="sot-read" type="button" data-daily="'+id+'">'+esc(p.title)+'</button>')+'</h3>'+
-      (teaser||!p.body?'':'<p>'+esc(p.body)+'</p>')+edit+'</div></article>';
+      edit+'</div></article>';
   }
   /* Vizitori sheh vetëm postimet e sotme. Administratori ka kutinë për të postuar dhe, me një prekje, të gjitha ditët:
      të kaluarat, të planifikuarat dhe të fshehurat, me filtër sipas llojit dhe datës. */

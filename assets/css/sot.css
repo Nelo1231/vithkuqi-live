@@ -18,7 +18,7 @@
 #sot .sot-card[data-kind="Thirrje"]{--sot-accent:var(--blush)}
 #sot .sot-card[data-kind="Njoftim"]{--sot-accent:var(--mist)}
 #sot .sot-card[data-pin]{border-color:color-mix(in srgb,var(--sot-accent) 44%,transparent)}
-#sot .sot-photo{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--bg2)}
+#sot .sot-photo{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:var(--bg2)}
 #sot .sot-format{display:inline-flex;align-self:start;margin:14px 0 0 14px;padding:4px 10px;border-radius:2em;font:700 12px/1.5 var(--sans);color:var(--sot-accent);border:1px solid var(--vk-rim)}
 #sot .sot-photo+.sot-format{position:absolute;top:0;left:0;margin:12px;color:#fff;background:#0b1420b8;border-color:#ffffff38}
 #sot .sot-photo[hidden]+.sot-format{position:static;margin-bottom:0;background:none;color:var(--sot-accent)}
@@ -34,14 +34,13 @@
 #sot .sot-read::after{content:'';position:absolute;inset:0;border-radius:inherit}
 #sot .sot-read:focus-visible{outline:none}
 #sot .sot-read:focus-visible::after{outline:3px solid var(--ember);outline-offset:-4px;border-radius:20px}
-#sot .sot-copy p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--mute);font-size:15px;line-height:1.55}
 @media(hover:hover){#sot .sot-card:has(.sot-read:hover){border-color:var(--ember)}}
 @media(max-width:1020px){#sot .sot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:651px){
  #sot .sot-photo{height:clamp(170px,16vw,280px);aspect-ratio:auto}
  .sot-detail .sot-photo{height:auto}
  #sot .sot-grid[data-count="1"] .sot-card:has(.sot-photo:not([hidden])){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
- #sot .sot-grid[data-count="1"] :is(.sot-photo,.vk-photo-wrap){height:100%;min-height:220px;max-height:330px;aspect-ratio:auto}
+ #sot .sot-grid[data-count="1"] :is(.sot-photo,.vk-photo-wrap){height:auto;max-height:500px;aspect-ratio:auto}
  #sot .sot-grid[data-count="1"] .sot-copy{justify-content:center;padding:clamp(16px,2vw,30px)}
  #sot .sot-grid[data-count="1"] .sot-copy h3{font-size:clamp(22px,2vw,34px)}
 }
