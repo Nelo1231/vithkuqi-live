@@ -51,7 +51,7 @@ test.describe('me gisht', () => {
 
   for (const width of [360, 412]) test('dritarja e ndarjes ka butona të barabartë në një rresht: ' + width, async ({page}) => {
     await page.setViewportSize({width, height: 820}); await open(page, '/artikuj/gjetje-rasti-nga-vithkuqi');
-    await page.locator('#modal [data-share]').first().click(); await expect(page.locator('#shareSheet')).toBeVisible();
+    await page.locator('#modal [data-share]').first().click(); await expect(page.locator('#shareSheet')).toBeVisible(); await page.locator('#shareSheet').evaluate(el => Promise.all(el.getAnimations({subtree:true}).map(x => x.finished))); // përmasat maten pas hapjes
     const rows = await page.locator('#shareSheet .sh-choices').evaluateAll(lists => lists.map(list => { const w = list.clientWidth, sum = {}; const items = [...list.children].map(e => { const r = e.getBoundingClientRect(), text = document.createRange(); text.selectNodeContents(e.lastChild); sum[Math.round(r.top)] = (sum[Math.round(r.top)] || 0) + r.width; return {name: e.textContent, height: Math.round(r.height), lines: text.getClientRects().length, gap: text.getBoundingClientRect().left - e.querySelector('svg').getBoundingClientRect().right}; }); return {items, full: Object.values(sum).every(x => x > w - 12)}; }));
     for (const row of rows) { expect(row.full).toBe(true); for (const item of row.items) { expect(item.height, item.name).toBe(rows[0].items[0].height); expect(item.height).toBeGreaterThanOrEqual(44); expect(item.lines, item.name).toBe(1); expect(item.gap, item.name).toBeLessThan(12); } }
   });
