@@ -1829,6 +1829,52 @@ async function publicFile(key) {
   return file;
 }
 /* Publikimi përdor Git Data API: të gjithë skedarët (deri 100 MB secili) shkojnë në NJË commit */
+/* Publikimi i prerjes është një ndryshim vetëm numerik i një kopertine tashmë publike.
+   Kjo rrugë nuk kopjon DB-në lokale, nuk hap arkivin privat dhe nuk nxjerr media të reja. */
+async function publishPublicCoverCrop(headSha,head,branch,say){
+  if(!PUBLIC||!isIn()||!activeSessionId||!window.VKCoverPosition)return false;
+  const visible=c=>c&&typeof c.image==='string'&&c.image&&!c.private&&!c.draft&&c.visibility!=='Fshehur'&&c.visibility!=='Së shpejti'&&(!c.publishAt||Date.parse(c.publishAt)<=Date.now());
+  const local=(V.DB.covers||[]).find(visible);if(!local||local.iconFit)return false;
+  const C=window.VKCoverPosition;
+  const info=await ghApi('/contents/assets/js/data.js?ref='+encodeURIComponent(headSha));
+  if(!info?.sha||info.sha!==liveSha)return false;
+  const raw=await ghApi('/git/blobs/'+info.sha);
+  const txt=fromB64(raw.content),at=txt.indexOf('window.VK_DATA =');
+  if(at<0)throw Error('Formati i të dhënave publike nuk njihet.');
+  const remote=JSON.parse(txt.slice(at+16).trim().replace(/;\s*$/,''));
+  if(!remote||!remote.settings||!Array.isArray(remote.covers))return false;
+  const current=remote.covers.find(visible);
+  const fallback=C.FALLBACK;
+  const configured=remote.settings.heroImage;
+  const source=current?.image||((configured&&configured!=='assets/img/ballina.webp')?configured:fallback);
+  // Asnjë URL ose përmbajtje e ardhur vetëm nga drafti nuk publikohet.
+  if(source!==local.image||current?.iconFit||(current&&current.id!==local.id))return false;
+  if(!current&&source!==fallback&&!(typeof configured==='string'&&configured===source))return false;
+  const crop=C.serialize(local),previous=C.serialize(current||{});
+  if(JSON.stringify(crop)===JSON.stringify(previous))return false;
+  const row=current||{id:'cover-ballina',title:'Kopertina e ballinës',image:source};
+  if(!current)remote.covers.unshift(row);
+  for(const k of ['focus','focusX','focusY','focusZoom'])delete row[k];
+  Object.assign(row,crop);
+  const published=Date.now(),oldStamp=liveStamp;
+  remote._published=published;
+  const content='/* Vithkuqi___ — publikuar '+new Date().toLocaleString('sq-AL')+' */\nwindow.VK_DATA = '+JSON.stringify(remote,null,1)+';\n';
+  say('Po fiksojmë vetëm pozicionin e kopertinës publike…');
+  const blob=await ghApi('/git/blobs',{method:'POST',body:JSON.stringify({content,encoding:'utf-8'})});
+  const tree=await ghApi('/git/trees',{method:'POST',body:JSON.stringify({base_tree:head.tree.sha,tree:[{path:'assets/js/data.js',mode:'100644',type:'blob',sha:blob.sha}]})});
+  const commit=await ghApi('/git/commits',{method:'POST',body:JSON.stringify({message:'Fikso pozicionin e kopertinës publike',tree:tree.sha,parents:[headSha]})});
+  const latest=await ghApi('/git/ref/heads/'+branch);if(latest?.object?.sha!==headSha)throw Error('Faqja ndryshoi ndërkohë. Rifresko dhe provo përsëri.');
+  await ghApi('/git/refs/heads/'+branch,{method:'PATCH',body:JSON.stringify({sha:commit.sha,force:false})});
+  // Mbaji të gjitha ndryshimet e tjera në draftin lokal. Mos përdor kopjen lokale si burim publik.
+  local.id=row.id;V.DB._published=published;liveSha=blob.sha;liveStamp=[liveSha,...oldStamp.split(':').slice(1)].join(':');
+  if(window.VKEditorial)window.VKEditorial.rawData=JSON.stringify(remote);
+  if(window.VK_DATA){window.VK_DATA.covers=V.clone(remote.covers);window.VK_DATA._published=published;}
+  try{if(await V.saveSessionDraft())await window.VKAdminVault.clearDraft(activeSessionId,oldStamp);}catch{}
+  lsSet('vk_gh_last',{at:published,uploads:1});
+  say('✓ Pozicioni i kopertinës u publikua. Ndryshimet e tjera mbeten në draft.');
+  V.toast('✓ Pozicioni i kopertinës u publikua. Ndryshimet e tjera mbeten në draft.');
+  return true;
+}
 async function publishGH(status) {
   if (!isIn()) return false;
   const g = gh();
@@ -1850,6 +1896,7 @@ async function publishGH(status) {
       if (!liveSha||!liveStamp) await liveVersion(false);
       if(await versionStamp(headSha)!==liveStamp)throw Error('Dikush tjetër publikoi ndërkohë. Drafti mbetet në pajisje; rifresko faqen para se të vazhdosh.');
     }
+    if(await publishPublicCoverCrop(headSha,head,branch,say)){publishedOK=true;return true;}
     if(!depot)await connectPrivate(headSha);
     const beforeStamp=liveStamp,beforeDraft=PUBLIC?JSON.stringify(sessionDraftData()):'';
     const source=V.clone(V.DB), DB=publicCopy(source);
