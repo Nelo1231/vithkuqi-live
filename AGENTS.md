@@ -37,7 +37,7 @@ Rreshti i parë është koment, pastaj `window.VK_DATA = { … };` me JSON të v
 
 | Kur ndryshon | Ekzekuto te `prova/` (një herë: `npm ci`) |
 |---|---|
-| një foto e përhershme te `assets/` ose `media/` | `node fotot.mjs` (madhësitë WebP/AVIF te `assets/foto/`, origjinalet mbeten) |
+| një foto e përhershme te `assets/` ose `media/` | `node fotot.mjs <dosja me media/> reja` (madhësitë WebP te `assets/foto/`, origjinalet mbeten) |
 | `data/koha.js` | `node koha.mjs` (kontrollon citimet dhe burimet) |
 | atlasi, lartësitë ose rrugët e hartës | `node relievi.mjs` |
 | versioni i një biblioteke te `package.json` | `node vendor.mjs` |
