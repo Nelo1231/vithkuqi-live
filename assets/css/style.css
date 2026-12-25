@@ -353,7 +353,7 @@ textarea{resize:vertical}
 @media(hover:hover){.modal__close:hover{transform:rotate(90deg)}}
 .modal__body{padding:0 clamp(18px,4vw,48px) 48px}
 .modal__hero{margin:0 calc(-1 * clamp(18px,4vw,48px)) 24px;max-height:56svh;overflow:hidden;background:var(--bg2);border-radius:var(--r)}
-.modal__hero img,.modal__hero video{width:100%;max-height:56svh;object-fit:contain;margin:auto}
+.modal__hero img,.modal__hero video{width:100%;height:auto;max-height:56svh;object-fit:contain;margin:auto}
 .modal__hero iframe{width:100%;aspect-ratio:16/9;border:0}
 .modal__hero.ig iframe{aspect-ratio:auto;height:min(80svh,720px);max-width:540px;margin:auto;background:#fff}
 .modal h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.4vw,56px);line-height:1.02;letter-spacing:-.025em;margin:20px 0 12px;clear:none}
