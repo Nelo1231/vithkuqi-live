@@ -633,7 +633,7 @@
         <div>
           ${isAdmin()&&p.visibility!=='Publikuar'?'<small>'+esc(p.visibility)+'</small>':''}
           <div class="vk-post-meta"><span class="vk-kronike-tag">${esc(p.category || 'Kronikë')}${p.date ? ' · ' + esc(p.date) : ''}${multiBadge}</span>${shareButton(p)}</div>
-          <h3 class="vk-kronike-title">${esc(p.title)}</h3>
+          <h3 class="vk-kronike-title">${V.cardLink('post', p.id, esc(p.title))}</h3>
           ${p.body ? `<p class="vk-kronike-text">${esc(cut(p.body, 220))}</p>` : ''}
         </div>
         <div class="vk-kronike-foot">${isAdmin()?'<span>'+citation(p)+'</span>':'<span></span>'}<span class="vk-lexo-btn">Lexo & shiko →</span></div>
@@ -877,7 +877,7 @@
       return;
     }
     if ((el = t.closest('[data-vkig]'))) {
-      if (t.closest('a,video,iframe,button')) return;
+      if (t.closest('a:not(.karte-lidhje),video,iframe,button') || t.closest('a') && (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) return;
       e.preventDefault(); e.stopPropagation();
       const id=el.dataset.vkig, post=find(id);
       const idx=post?slidesOf(post).findIndex(sl=>sl.t==='vid' && sl.v):-1;
@@ -919,7 +919,7 @@
     return `<article class="vk-kronike-card" data-${p.manual}="${esc(p.id)}">${V.editAction(p.manual,p.id)}
       ${p.full?imgTag(p.full,'vk-kronike-media',p.title,'loading="lazy"'):''}
       <div class="vk-kronike-body"><span class="vk-kronike-tag">${esc(p.category)} · ${esc(p.date)}</span>
-      <h3 class="vk-kronike-title">${esc(p.title)}</h3><p class="vk-kronike-text">${esc(cut(p.body||'',220))}</p></div></article>`;
+      <h3 class="vk-kronike-title">${V.cardLink(p.manual, p.id, esc(p.title))}</h3><p class="vk-kronike-text">${esc(cut(p.body||'',220))}</p></div></article>`;
   }
   function updateArchiveButtons(){
     $('#vkLoadMoreWrap').hidden=filteredList.length<=HAPI;

@@ -178,6 +178,11 @@ body.lock{overflow:hidden}
 /* cards generic */
 .card{position:relative;border-radius:var(--r);background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .6s var(--spring),border-color .3s,box-shadow .5s}
 .card:hover{border-color:var(--line2);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+/* Titulli është lidhja e kartës dhe shtrihet mbi të gjithë sipërfaqen. Komandat e tjera të kartës rrinë sipër saj. */
+.karte-lidhje{color:inherit;font:inherit;letter-spacing:inherit;text-align:inherit}
+:is(.acard,.ccard,.mat,.fig,.book) .karte-lidhje::after{content:"";position:absolute;inset:0;z-index:1}
+:is(.card,.fig__card,.book,.book-showcase,.vk-kronike-card):has(.karte-lidhje:focus-visible){outline:2px solid var(--ember);outline-offset:3px}
+.karte-lidhje:focus-visible{outline:none!important}
 .media-fill{position:relative;overflow:hidden;background:var(--bg3)}
 .media-fill img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .card:hover .media-fill img{transform:scale(1.07)}
@@ -599,7 +604,7 @@ main,.foot{overflow-x:clip}
 .mat h3{font-family:var(--serif);font-size:22px;line-height:1.12;font-weight:600}
 .mat small{color:var(--ember);font-weight:700}
 .mat p{color:var(--mute);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.mat__btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.mat__btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;position:relative;z-index:2}
 
 .modal.wide .modal__sheet{width:min(1200px,100%)}
 .pdfv{padding-top:60px}

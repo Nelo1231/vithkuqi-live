@@ -84,6 +84,9 @@ function toast(msg) {
 
 const adminX = (col, id) => `<div class="admin-x"><button data-aedit="${col}" data-id="${id}" title="Ndrysho">✎</button><button data-adel="${col}" data-id="${id}" title="Fshi">✕</button></div>`;
 
+// Titulli i kartës është lidhje e vërtetë: Enter e hap dritaren, Ctrl/Cmd ose butoni i mesëm e hap në një skedë tjetër.
+const cardLink = (kind, id, title) => `<a class="karte-lidhje" href="${esc(window.VKAdresa.item(kind, id))}">${title}</a>`;
+
 /* ---------- Video / embed ---------- */
 function embed(src, poster) {
   if (!src) return `<img src="${poster}" alt="">`;
@@ -241,7 +244,7 @@ function renderNews() {
       <div class="media-fill"><img loading="lazy" src="${img(n.image, n.id, '')}" alt=""></div>
       <div class="card__body">
         <div class="meta"><span>${ago(n.date)}</span></div>
-        <h3>${esc(n.title)}</h3>
+        <h3>${cardLink('news', n.id, esc(n.title))}</h3>
         <p>${esc(n.summary)}</p>
       </div>
     </article>`).join('') : '';
@@ -266,18 +269,19 @@ function mediaDetail(m, autoplay = true) {
 }
 function openMedia(id) { const m = DB.media.find(x => x.id === id); if (m) openModal(mediaDetail(m),'',['media',m.id]); }
 
-function articleMedia(row, preview=false) {
+function articleMedia(row, sizes='') {
+  const preview = !!sizes; // kopertina e kartës; pa përmasa, fotoja e plotë brenda artikullit
   const src=String(row.image||'').trim();
   if (!/^(?:https:\/\/|(?:assets|media|materiale)\/|data:(?:video|image)\/)/i.test(src)) return '';
   const yt=src.match(/^https:\/\/(?:www\.|m\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})(?:[?&#/]|$)/);
   const attr=esc(src), alt=esc(row.caption||'');
   if (yt) return preview ? '<span class="tag">YouTube</span>' : `<iframe loading="lazy" title="${alt||'Video'}" allowfullscreen src="https://www.youtube-nocookie.com/embed/${yt[1]}"></iframe>`;
   if (/^data:video|\.(mp4|webm|mov)([?#]|$)/i.test(src)) return `<video src="${attr}" playsinline preload="metadata" ${preview?'muted':'controls'}></video>`;
-  const pic=`<img loading="lazy" src="${attr}" alt="${alt}">`;
+  const pic=`<img loading="lazy" decoding="async" ${VKFoto.attrs(src, sizes||'(max-width:900px) 100vw, 1200px', {soft:!preview})} alt="${alt}">`;
   return preview ? pic : VKFoto.open(src,pic,{caption:row.caption||row.title});
 }
-function articleCover(a){
-  const media=articleMedia(a.cover?{image:a.cover}:a.attachments?.[0]||{},true);
+function articleCover(a, sizes){
+  const media=articleMedia(a.cover?{image:a.cover}:a.attachments?.[0]||{},sizes);
   return media ? `<div class="media-fill">${media}</div>` : '';
 }
 function articleAlbum(a){
@@ -288,10 +292,10 @@ function renderArticles() {
   $('#articlesGrid').innerHTML = list.length ? list.map((a, i) => `
     <article class="card acard${sampleCls(a, 'articles')}" data-article="${a.id}" data-reveal style="transition-delay:${(i % 3) * 90}ms" data-tilt>
       ${samplePill(a, 'articles')}${adminX('articles', a.id)}
-      ${articleCover(a)}
+      ${articleCover(a, i || list.length === 1 ? '(max-width:760px) 92vw, 430px' : '(max-width:900px) 92vw, 720px')}
       <div class="acard__body">
         <div class="meta">${a.author&&(isAdmin()||!/^(?:Redaksia|Arkivi)(?:\s|$)/i.test(a.author))?'<span>'+esc(isAdmin()?a.author:a.author.replace(/\s*·\s*(?:Redaksia|Arkivi)(?:\s+.*)?$/i,''))+'</span><span>·</span>':''}<span>${fmtDate(a.date)}</span><span>·</span><span>${Math.max(1, Math.round(String(a.body || '').split(/\s+/).length / 200))} min lexim</span></div>
-        <h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p>
+        <h3>${cardLink('articles', a.id, esc(a.title))}</h3><p>${esc(a.excerpt)}</p>
         <span class="acard__more">Lexo artikullin</span>
       </div>
     </article>`).join('') : '<div class="empty">Asnjë artikull ende.</div>';
@@ -327,7 +331,7 @@ function renderChurches() {
       <div class="media-fill"><img loading="lazy" src="${img(c.cover, c.id, '')}" alt=""></div>
       <div class="ccard__body">
         <span class="tag ${c.html || c.file || c.link ? 'tag--hot' : ''}">${c.html || c.file || c.link ? '◉ Prezantim 3D' : 'Së shpejti'}</span>
-        <h3>${esc(c.name)}</h3><p>${esc(c.year ? c.year + ' · ' : '')}${esc(c.short || '')}</p>
+        <h3><button type="button" class="karte-lidhje">${esc(c.name)}</button></h3><p>${esc(c.year ? c.year + ' · ' : '')}${esc(c.short || '')}</p>
         <span class="acard__more">Hyr brenda</span>
       </div>
     </article>`).join('') : '<div class="empty">Asnjë kishë ende.</div>';
@@ -402,7 +406,7 @@ const matCard = (g, i = 0) => {
       <div class="mat__paper"><img loading="lazy" decoding="async" class="mat__pg" ${m.cover ? VKFoto.attrs(m.cover, '(max-width:760px) 45vw, 260px') : `src="${img('', m.id, m.title)}"`} alt="${esc(m.title)} — ${esc(KIND_LBL(m.kind))}"></div>
       <div class="mat__body">
         <div class="mat__tags">${items.map(x => `<span class="tag ${x.kind === 'Fletëpalosje' ? 'tag--hot' : ''}">${esc(KIND_LBL(x.kind))}</span>`).join('')}</div>
-        <h3 data-bind="title">${esc(m.title)}</h3>
+        <h3 data-bind="title">${cardLink('materials', m.id, esc(m.title))}</h3>
         ${about ? `<small data-bind="about">${esc(about)}</small>` : ''}
         ${m.description && !m.tekst ? `<p data-bind="description">${esc(m.description)}</p>` : ''}
         <div class="mat__btns"><button class="btn btn--ghost btn--sm" data-matview="${m.id}"><span>📖 Lexo & shiko</span></button>
@@ -599,7 +603,7 @@ function renderFigures() {
         ${f.portrait ? `<div class="fig__img"><img loading="lazy" decoding="async" ${VKFoto.attrs(f.portrait, '(max-width:760px) 90px, 140px')} alt="${esc(f.name)}"></div>` : ''}
         <div class="fig__body">
           <span class="tag">${esc(f.category || '')}</span>
-          <h3 translate="no">${esc(f.name)}</h3>
+          <h3 translate="no">${cardLink('figures', f.id, esc(f.name))}</h3>
           <small>${esc(f.activeYears?f.activeYears+(f.died?' · Vdiq më '+f.died:''):[f.born,f.died].filter(Boolean).join(' – '))}${f.role ? (f.born||f.died||f.activeYears?' · ':'') + esc(f.role) : ''}</small>
           <p>${esc(f.short || '')}</p>
         </div>
@@ -642,14 +646,14 @@ function renderBooks() {
   shelf.classList.toggle('shelf--featured', solo);
   if (solo) {
     const b = list[0];
-    shelf.innerHTML = `<article class="book-showcase" data-reveal>
+    shelf.innerHTML = `<article class="book-showcase" data-book="${b.id}" data-reveal>
       ${adminX('books', b.id)}
       <div class="book book--real" data-book="${b.id}" style="margin:0">
         <div class="book__cover"><span class="book__badge">✦ Shfleto 3D · 8 f.</span><img loading="lazy" decoding="async" ${coverAttrs(b, '(max-width:760px) 40vw, 220px')} alt="${esc(b.title)}"></div>
       </div>
       <div class="book-showcase__body">
         <div class="meta"><span class="tag tag--hot">Botimi origjinal · ${esc(b.year || '1844')}</span><span>${esc(b.author)}</span></div>
-        <h3>${esc(b.title)} — Abetarja e parë e shqipes</h3>
+        <h3>${cardLink('books', b.id, esc(b.title) + ' — Abetarja e parë e shqipes')}</h3>
         <p>${esc(b.description)}</p>
         <div class="book-showcase__btns">
           <button type="button" class="btn btn--primary" data-open-evetari="book"><span>📖 Shfleto si libër real</span><i>→</i></button>
@@ -667,7 +671,7 @@ function renderBooks() {
     <div class="book${ev ? ' book--real' : ''}${sampleCls(b, 'books')}" data-book="${b.id}" data-reveal style="transition-delay:${(i % 4) * 80}ms;position:relative">
       ${samplePill(b, 'books')}${adminX('books', b.id)}
       <div class="book__cover">${ev ? '<span class="book__badge">✦ Shfleto 3D · 18 f.</span>' : ''}<img loading="lazy" decoding="async" ${coverAttrs(b, '(max-width:760px) 40vw, 220px')} alt="${esc(b.title)}"></div>
-      <div><h3>${esc(b.title)}</h3><small>${esc(b.author)}${b.year ? ' · ' + esc(b.year) : ''}</small></div>
+      <div><h3>${cardLink('books', b.id, esc(b.title))}</h3><small>${esc(b.author)}${b.year ? ' · ' + esc(b.year) : ''}</small></div>
     </div>`;
   }).join('') : '<div class="empty">Asnjë libër ende.</div>';
 }
@@ -1146,7 +1150,7 @@ function renderForum() {
     <article class="card thread${sampleCls(t, 'forum')}" ${t._src==='user'?'data-private':''} data-thread="${t.id}" data-reveal style="transition-delay:${i * 70}ms">
       ${t._src === 'cloud' ? '' : adminX(t._src === 'db' ? 'forum' : 'userforum', t.id)}
       <div class="thread__top">${avatar(t.author)}<div style="flex:1;min-width:0">
-        <h4>${isAdmin() && isSampleItem(t, 'forum') ? '<span class="sample-pill notranslate" translate="no" style="margin-right:6px">👁 Shembull</span>' : ''}${t.pinned ? '<span class="pin">📌 </span>' : ''}${esc(t.title)}</h4><p>${esc(t.body)}</p></div></div>
+        <h4>${isAdmin() && isSampleItem(t, 'forum') ? '<span class="sample-pill notranslate" translate="no" style="margin-right:6px">👁 Shembull</span>' : ''}${t.pinned ? '<span class="pin">📌 </span>' : ''}<button type="button" class="karte-lidhje">${esc(t.title)}</button></h4><p>${esc(t.body)}</p></div></div>
       ${t.type === 'debat' && t._src !== 'cloud' ? voteHTML(t) : ''}
       <div class="thread__foot"><span>${esc(t.author)}</span><span>${ago(t.date)}</span><span>💬 ${repliesOf(t).length} ${t.type === 'pyetje' ? 'përgjigje' : 'komente'}</span></div>
     </article>`).join('') : '<div class="empty">Ende asgjë këtu — bëhu i pari!</div>';
@@ -1403,7 +1407,8 @@ function renderAll() {
 document.addEventListener('click', async e => {
   const t = e.target;
   if (t.closest('.admin-x')) return; // admini e trajton vetë
-  let el;
+  let el = t.closest('a.karte-lidhje');
+  if (el) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); }
   if ((el = t.closest('[data-open-evetari]'))) { e.preventDefault(); openRealBook(el.dataset.openEvetari || 'book'); return; }
   if ((el = t.closest('[data-ncat]'))) { newsFilter = el.dataset.ncat; renderNews(); observe(); return; }
 
@@ -1741,7 +1746,7 @@ window.VK = {
     ({artikuj:renderArticles,kishat:renderChurches,materiale:renderMaterials,biblioteka:renderBooks,figurat:renderFigures,forumi:renderForum,investime:renderInvest,promovim:renderPromo})[key]?.();
     observe();
   },
-  Store, saveDB, saveUser, renderAll, setAddress, visibleItems, toast, openModal, closeModal, editAction, uid, esc, clone, ph, openViewer, openRealBook, isSampleItem, isScheduledFuture, fmtSched, pdfThumb, fileBlob,
+  Store, saveDB, saveUser, renderAll, setAddress, visibleItems, toast, openModal, closeModal, cardLink, editAction, uid, esc, clone, ph, openViewer, openRealBook, isSampleItem, isScheduledFuture, fmtSched, pdfThumb, fileBlob,
   detail: { materials: matCard, news: newsDetail, articles: articleDetail, books: bookDetail, media: m => mediaDetail(m, false), churches: churchDetail, figures: figureDetail, investments: investCard, promos: promoCard }
 };
 

@@ -132,7 +132,6 @@
   /* v8 — postimet nga Instagram/YouTube */
   body:not(.is-admin) .vk-admin-tools{display:none!important}
   .vk-kronike-card .vk-admin-tools{position:absolute;top:0;left:0;right:0}
-  .vk-kronike-card:focus-visible{outline:2px solid var(--ember,#ff6b3a);outline-offset:3px}
   .vkig-mwrap{position:relative;display:block}
   .vkig-play{position:absolute;inset:auto auto 14px 14px;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 14px;border-radius:999px;background:rgba(13,14,11,.72);color:#fff;font-weight:700;font-size:14px;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);pointer-events:none}
   .vkig-play--link{pointer-events:auto;text-decoration:none;inset:auto auto 50% 50%;transform:translate(-50%,50%)}
