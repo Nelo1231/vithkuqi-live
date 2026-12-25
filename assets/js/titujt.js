@@ -47,13 +47,13 @@
 
   function stripLeadEmojis(str) {
     return String(str || '')
-      .replace(/^[\s\u200B-\u200D\uFEFF•·\-–—✨🍂🌫️❄️🌿🫐⛰️❤️🤎💛🕯️📜🏛️⛪🌲🌸☀️🌧️🎬🎥📸📷📍🇦🇱😍🔥⭐]+/gu, '')
-      .replace(/[\s✨🍂🌫️❄️🌿🫐⛰️❤️🤎💛🕯️📜🏛️⛪🌲🌸☀️🌧️🎬🎥📸📷📍🇦🇱😍🔥⭐]+$/gu, '')
+      .replace(/^[\s\u200B-\u200D\uFE0F\uFEFF•·\-–—\p{Extended_Pictographic}\p{Regional_Indicator}]+/gu, '')
+      .replace(/[\s\u200B-\u200D\uFE0F\p{Extended_Pictographic}\p{Regional_Indicator}]+$/gu, '')
       .trim();
   }
 
   function titleFromTags(rawCaption, isVideo, dateStr) {
-    const tags = (String(rawCaption || '').match(/#[\wËÇëç]+/g) || []).map(t => t.slice(1).toLowerCase());
+    const tags = (String(rawCaption || '').match(/#+[\p{L}\p{N}_]+/gu) || []).map(t => t.replace(/^#+/, '').toLowerCase());
     const tset = new Set(tags);
     const has = (...ks) => ks.some(k => tset.has(k));
 
@@ -123,7 +123,7 @@
     const rawLines = rawCap.split('\n');
     const keptLines = [];
     for (const rawLine of rawLines) {
-      const noHash = rawLine.replace(/#[\wËÇëç]+/g, '').trim();
+      const noHash = rawLine.replace(/#+[\p{L}\p{N}_]*/gu, '').trim();
       if (!noHash) continue;
       // Rresht që është vetëm kredit fotoje/videoje
       const cm = noHash.match(/^(?:📸|📷|🎥|📹|\*)?\s*(?:photo\s*by|photoby|foto\s*(?:nga|:)|foto(?=\s+[A-ZËÇ@])|photo(?=\s+[A-ZËÇ@])|video\s*(?:nga|:)|kamera\s*:?|burimi\s*:)\s*:?\s*(.+)$/i);

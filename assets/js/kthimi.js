@@ -72,7 +72,7 @@
    const all=routeOverlay?.isConnected?[{el:routeOverlay},...items]:items,now=face(all),s=read();
    const url=now?.url||(routeOverlay||here.key.startsWith('detail:')?location.href:homeURL);
    if(s?.doc===doc&&location.href!==url)try{write('replaceState',marker(Number(s.depth)||0,route(url)?.key),url);}catch{}
-   document.title=now?.title?now.title+' · Vithkuqi___':homeTitle;
+   document.title=now?.title&&!(window.VKAdresa?.clean&&url===here.url)?now.title+' · Vithkuqi___':homeTitle;
  }
  let stack=[],moving=false,scheduled=false,restoreScroll=null,routeOverlay=null,routeLeaving=false,last2D='sat';
  const click=(selector,root=document)=>{const x=root.querySelector(selector);if(x){x.click();return true;}return false;};
