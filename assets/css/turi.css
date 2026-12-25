@@ -26,7 +26,8 @@
  object-fit:contain;padding:clamp(12px,1.6vw,24px);
  background:radial-gradient(ellipse at 50% 24%,#a98157,#332820 75%,#211710)
 }
-.tour-tabs a:hover,.tour-tabs a:focus-visible{border-color:var(--blush)}
+.tour-tabs a:focus-visible{border-color:var(--blush)}
+@media(hover:hover){.tour-tabs a:hover{border-color:var(--blush)}}
 .tour-tabs svg{width:30px;height:30px;flex:none;color:var(--blush);stroke-width:1.35}
 .tour-tabs svg:last-child{margin-left:auto;width:20px;height:20px;transform:rotate(-40deg);color:inherit}
 .tour-tabs small{display:block;font:800 10px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--blush);margin-bottom:4px}
@@ -39,8 +40,7 @@
 }
 @media(prefers-reduced-motion:no-preference){
  .tour-invite:before,.tour-invite svg{transition:transform .7s cubic-bezier(.21,.64,.32,1)}
- .tour-invite:hover:before{transform:scale(1.04)}
- .tour-invite:hover svg{transform:translateX(4px)}
+ @media(hover:hover){.tour-invite:hover:before{transform:scale(1.04)}.tour-invite:hover svg{transform:translateX(4px)}}
 }
 html.tour-open,html.tour-open body{overflow:hidden;overscroll-behavior:none}
 #vkTour{
@@ -66,7 +66,7 @@ html.tour-open,html.tour-open body{overflow:hidden;overscroll-behavior:none}
 #vkTour .tour-room{max-width:min(480px,calc(100% - 54px))}
 #vkTour [data-do=directory]{display:flex;align-items:center;gap:10px;min-width:0;padding:2px 7px;border-radius:18px}
 #vkTour [data-do=directory] svg{width:17px;color:#ffdfa6}
-#vkTour [data-do=directory]:hover{background:#ffe2be1a}
+@media(hover:hover){#vkTour [data-do=directory]:hover{background:#ffe2be1a}}
 #vkTour .tour-room b{min-width:0;text-align:center;padding-block:6px;line-height:1.2;text-wrap:balance}
 #vkTour .tour-room b span,#vkTour .tour-meta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 #vkTour .tour-room small{display:block;margin-bottom:3px}
@@ -97,7 +97,7 @@ html.tour-open,html.tour-open body{overflow:hidden;overscroll-behavior:none}
  width:100%;display:flex;align-items:center;gap:14px;padding:12px;text-align:left;border-radius:16px;
  background:none;border:1px solid transparent;line-height:1.3
 }
-#vkTour .tour-results button:hover{background:#ffe2be14}
+@media(hover:hover){#vkTour .tour-results button:hover{background:#ffe2be14}}
 #vkTour .tour-results [aria-current]{background:#ffde9d1a;border-color:#ffde9d5e}
 #vkTour .tour-results svg{color:#ffdfa6;stroke-width:1.4}
 #vkTour .tour-results .tour-outline svg:first-child{width:32px;height:32px;fill:#ffe4b419;stroke-width:1.15}
@@ -154,7 +154,8 @@ html.tour-open,html.tour-open body{overflow:hidden;overscroll-behavior:none}
 .vk-object-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:9px 0}
 .vk-object-bar button{min-height:42px;min-width:42px;border-radius:99px;border:1px solid #fce1ab40;color:#fae7bf;background:#ffe5bc0e;font-size:20px;cursor:pointer}
 .vk-object-bar button[data-act=flat]{padding-inline:14px;font-size:14px}
-.vk-object-bar button:hover,.vk-object-bar button:focus-visible{background:#ffdfad33}
+.vk-object-bar button:focus-visible{background:#ffdfad33}
+@media(hover:hover){.vk-object-bar button:hover{background:#ffdfad33}}
 /* Titulli i objektit ndahet në dy rreshta kur komanda e ecjes është anash. */
 #vkTour .tour-plate strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;text-wrap:balance;overflow-wrap:anywhere;line-height:1.2}
 @media(max-width:400px){

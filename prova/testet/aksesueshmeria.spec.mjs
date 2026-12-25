@@ -28,8 +28,6 @@ for (const theme of ['dark', 'light']) test.describe(theme === 'dark' ? 'e errë
   // Harta, fiset dhe faqja 404 kanë një pamje të vetme.
   for (const path of pages) if (theme === 'dark' || !/^\/(?:harta|lagjet|fiset|404)/.test(path)) test('axe ' + path, async ({page}) => { await page.goto(path); await settled(page); await clean(page, theme + ' ' + path); });
   for (const [name, [path, open]] of Object.entries(states)) test('axe me hapur: ' + name, async ({page}) => {
-    // Mangësi e njohur: app.js:560, aria-label i butonave A− dhe A+ nuk e përmban tekstin që shihet. Hiqe këtë rresht kur rregullohet.
-    test.fail(name === 'dokumenti');
     await page.goto(path); await settled(page); await open(page); await clean(page, theme + ' ' + name);
   });
 });
