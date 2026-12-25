@@ -33,6 +33,7 @@ Rreshti i parë është koment, pastaj `window.VK_DATA = { … };` me JSON të v
 - Ndrysho skedarët burimorë te `assets/js/` dhe `assets/css/`, kurrë `*.bundle.js` ose `*.bundle.css`. Pastaj ekzekuto `node cloudflare/bashko.mjs`: bashkon bundle-t dhe vendos versionet `?v=k-…` në faqe dhe te `sw.js`.
 - Biblioteka të rënda (3D, PDF, galeria, kërkimi) ngarkohen vetëm kur duhen, nga `assets/vendor/`. Lista e skedarëve të vonuar shkruhet te `data-skedare="…"` në HTML. Asnjë skript nuk merret nga një CDN: CSP-ja e ndalon.
 - Adresat vijnë nga `assets/js/adresat.js` (`VKAdresa`). Titujt, përshkrimet, kopertinat për ndarje, `sitemap.xml` dhe ridrejtimet i jep Worker-i: `cloudflare/faqe.mjs`.
+- Paleta e parazgjedhur është te `assets/js/paleta-init.js` dhe `assets/css/paleta.css`. Fotoja e ballinës është te `assets/js/pamja.js`; kopjet e saj sipas ekranit nisin te `assets/js/nisja.js`, ndaj ndryshohen bashkë, dhe maska e qiellit te `assets/js/drita.js`.
 - Skedarët e panelit (`admin*.js`, `*-admin.js`) nuk hyjnë në bundle-t e vizitorëve.
 - Kur paneli fsheh një zë, fotot e tij dhe kopjet e tyre te `assets/foto/` dalin nga depoja publike (`depo-admin.js`, sipas tabelës `data/fotot.js`). Mos krijo kopje të tjera të fotove jashtë kësaj tabele: do të mbeteshin të hapura.
 - Një tekst i ri i ndërfaqes merr edhe rreshtin e vet «shqip|anglisht» te `assets/js/gjuha-en.js`; kur ndryshon teksti shqip, ndrysho edhe atë rresht.
@@ -63,4 +64,7 @@ Mediat lexohen nga depoja; në një kopje pa to vendos `VK_MEDIA=<dosja me media
 
 ## Paneli nga telefoni ose kompjuteri
 
-Hap https://vithkuqi.com/#admin dhe hyr me një token GitHub fine-grained, vetëm për `vithkuqi-live`, me leje "Contents: Read and write". Paneli shkruan te i njëjti `data.js`. Nëse dikush tjetër (një agjent ose një pajisje tjetër) ka publikuar ndërkohë, paneli e ndal publikimin dhe kërkon rifreskim, që të mos fshihet ndryshimi i tij.
+Hap https://vithkuqi.com/#admin dhe hyr me një token GitHub fine-grained me leje "Contents: Read and write" për `vithkuqi-live` dhe, që zërat e fshehur të ruhen privatisht, edhe për `vithkuqi-privat`. Nuk ka më kuti për ta zgjedhur: paneli e provon vetë arkivin. Paneli shkruan te i njëjti `data.js`. Nëse dikush tjetër (një agjent ose një pajisje tjetër) ka publikuar ndërkohë, paneli e ndal publikimin dhe kërkon rifreskim, që të mos fshihet ndryshimi i tij.
+
+- Me të dyja depot, zërat e fshehur, të skeduluar ose të një seksioni të mbyllur dalin nga `data.js` dhe ruhen te arkivi. `_vault` dhe `_withheld` i shkruan paneli: mos i ndrysho me dorë.
+- Vetëm me `vithkuqi-live`, çdo zë redaktohet dhe publikohet njësoj. Një zë i fshehur që ishte tashmë live mbetet te `data.js` me shenjën e vet (faqja nuk e shfaq, por depoja është publike), ndërsa një zë i ri i fshehur mbetet vetëm në atë pajisje.
