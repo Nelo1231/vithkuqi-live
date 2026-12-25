@@ -1,5 +1,5 @@
 // Përgatit pamjet që faqja i llogariste në telefon te çdo hapje, dhe fotot në disa madhësi. Origjinalet nuk preken.
-//   node fotot.mjs [dosja me media/ dhe materiale/]
+//   node fotot.mjs [dosja me media/ dhe materiale/] [pamjet|fotot|reja]     reja: vetëm fotot që nuk janë te tabela
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {dirname, join, resolve} from 'node:path';
@@ -96,8 +96,11 @@ async function relief() {
   console.log('reliev-12-1536.webp', Math.round(info.size / 1024) + ' KB');
 }
 if (!only || only === 'pamjet') { await clouds(); await sky(); await relief(); }
-if (!only || only === 'fotot') {
-  const queue = [...jobs]; await Promise.all(Array.from({length:4}, async () => { while (queue.length) await photo(...queue.shift()); }));
+if (!only || only === 'fotot' || only === 'reja') {
+  const ready = only === 'reja' ? JSON.parse(readFileSync(join(root, 'data/fotot.js'), 'utf8').replace(/^[\s\S]*?VKFotoTabela=/, '').trim().replace(/;$/, '')) : {};
+  const queue = jobs.filter(([path]) => { const row = ready[path]; if (row && find(path) && row[3].every(w => existsSync(join(out, `${row[2]}-${w}.webp`)))) table[path] = row; return !table[path]; });
+  if (only === 'reja') console.log('Të reja:', queue.map(([path]) => path).join(', ') || 'asnjë');
+  await Promise.all(Array.from({length:4}, async () => { while (queue.length) await photo(...queue.shift()); }));
   const keep = new Set(Object.values(table).flatMap(([, , key, made]) => made.map(w => `${key}-${w}.webp`)));
   const old = readdirSync(out).filter(file => !keep.has(file)); if (old.length) console.log('Të papërdorura te assets/foto:', old.length);
   const sorted = Object.fromEntries(Object.entries(table).sort(([a], [b]) => a < b ? -1 : 1));

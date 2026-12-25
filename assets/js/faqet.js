@@ -37,7 +37,7 @@
    if(Object.hasOwn(pages,id)){
      a.dataset.destination=id;a.href=url(id);
      if(id===key)a.setAttribute('aria-current','page');
-   }else if(id==='kreu'&&key)a.href=VKAdresa.href('index.html');
+   }else if(id==='kreu')key?a.href=VKAdresa.href('index.html'):a.setAttribute('aria-current','page');
  }
  const archiveLinks=document.createElement('nav');archiveLinks.className='archive-links';
  for(const id of ['lajme','foto','video'])if(key||id!=='lajme')archiveLinks.append(link(id,pages[id]));

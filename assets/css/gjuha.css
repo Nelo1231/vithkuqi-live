@@ -15,9 +15,8 @@
 #translationState[hidden]{display:none}
 html:not([lang=sq]) .chip,html:not([lang=sq]) .btn{height:auto;white-space:normal;min-height:38px}
 html:not([lang=sq]) .destination{overflow-wrap:normal}
-@media(max-width:680px){.vk-code{height:34px;width:36px;min-width:36px;font-size:11px}#top .top__actions{gap:5px}#top .top__actions :is(.iconbtn,.burger){width:32px}#top #weatherButton{padding-inline:6px}#translationState:disabled{bottom:78px}.hero__cta{flex-wrap:wrap}}
+@media(max-width:680px){.vk-code{height:34px;width:36px;min-width:36px;font-size:11px}#top .top__actions{gap:5px}#top #weatherButton{padding-inline:6px}#translationState:disabled{bottom:78px}.hero__cta{flex-wrap:wrap}}
 @media(max-width:400px){#top .weather #weatherButton svg:last-child{display:none}#top .top__actions{gap:4px}#top .brand__name{font-size:20px}}
 @media(max-width:355px){#top #weatherButton svg{display:none}#top .brand__name{font-size:17px}}
 
-.read__bar .seg button.on,.pdfv__tabs.seg button.on,.mat__tags .tag--hot{color:#132019}
 #translationState:disabled{visibility:hidden}

@@ -28,7 +28,7 @@ body #top,body.lock #top,body #top.scrolled{
 }
 #top>*{pointer-events:auto}
 #top .brand,#top #pillnav,#top #weatherButton,#top .vk-code,#top #burger,#floatTools button,
-#top #weatherDetails,.story-controls button,#stage .switch,#stage .tools{
+#top #weatherDetails,#stage .switch,#stage .tools{
  background:var(--vk-float);border:1px solid #eaffff38;color:#f5faf8;
  border-radius:50px;backdrop-filter:saturate(145%) blur(22px);box-shadow:var(--vk-depth)
 }
@@ -42,7 +42,7 @@ body #top,body.lock #top,body #top.scrolled{
 #top #pillnav a{height:38px;border-radius:32px;padding:0 clamp(9px,1.1vw,20px);transition:background .28s,color .28s,scale .35s var(--vk-curve);white-space:nowrap}
 #top #pillnav a.on:after{display:none}
 #top #pillnav a.on{background:#ddffac24;color:var(--acid);box-shadow:inset 0 1px #edffdc29}
-#top #pillnav a:hover{background:#fff1}
+@media(hover:hover){#top #pillnav a:hover{background:#fff1}}
 #top .top__actions{gap:8px}
 #hero{margin-top:0;height:clamp(590px,46vw,750px);padding-top:78px;background:transparent}
 #hero .hero__mtn{display:none}
@@ -52,13 +52,11 @@ body #top,body.lock #top,body #top.scrolled{
 #hero:after{inset:0}
 #kreu .vk-kronike-text{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
 #kreu #newsGrid .vk-kronike-text{white-space:normal}
-#floatTools:has(button:hover){transition-delay:.1s}
+@media(hover:hover){#floatTools:has(button:hover){transition-delay:.1s}}
 .collection #lajme .archive-links,body:is([data-page="foto"],[data-page="video"]) #newsChips{display:none}
 body:is([data-page="foto"],[data-page="video"]) #lajme .archive-links{display:flex}
 .collection .typecase{min-width:0}
 #hero:after{background:linear-gradient(90deg,#081512 14%,#081512d9 29%,#09191621 67%,#0919160d),linear-gradient(0deg,#091210 0%,#0a151336 30%,transparent 68%,#0d1e1840)}
-.story-foot{bottom:42px}
-.story-foot .scene-label{background:var(--vk-float);backdrop-filter:blur(12px);border-radius:24px;padding:9px 14px;color:#fff}
 #kreu .discover{padding-block:26px 36px}
 #kreu :is(.card,.vk-kronike-card,.fig__card,.mat,.ref-card,.book-showcase,.forum__new,.family-link),.menu .settings,.collection-controls,.read__bar,
 body:has(#viewport) :is(.filters,dialog),#quarter {
@@ -66,7 +64,7 @@ body:has(#viewport) :is(.filters,dialog),#quarter {
  border:1px solid var(--vk-rim);box-shadow:var(--vk-depth);border-radius:24px;
  backdrop-filter:saturate(135%) blur(18px)
 }
-#kreu :is(.card,.fig__card,.ref-card,.vk-kronike-card):hover{border-color:color-mix(in srgb,var(--ember) 44%,transparent)}
+@media(hover:hover){#kreu :is(.card,.fig__card,.ref-card,.vk-kronike-card):hover{border-color:color-mix(in srgb,var(--ember) 44%,transparent)}}
 body:has(#kreu) :is(.modal__sheet,.search__box){background:color-mix(in srgb,var(--bg) 91%,transparent);backdrop-filter:blur(32px);border:1px solid var(--vk-rim)}
 #menu .settings{padding:18px}
 #menu .menu__links a{line-height:1.22}
@@ -78,7 +76,7 @@ body:not(.lock) #floatTools:is(.moving,:focus-visible,:has(:focus-visible)){opac
 #floatTools button{width:50px;height:50px;display:grid;place-items:center;border-radius:50%;padding:0}
 #floatTools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #floatTools #searchBtn{background:linear-gradient(140deg,#edffc5,#b9ec63);color:#112016;box-shadow:0 8px 24px #0003,inset 0 1px white}
-#floatTools button:hover{scale:1.08}
+@media(hover:hover){#floatTools button:hover{scale:1.08}}
 .other-page,.front :is(.archive-find,#newsChips,#vkLoadMoreWrap,#figQuery,#figChips,#matChips,#forumSeg,.forum__new,.ledger,.promo__cta),body:not([data-page="video"]) .video-action,.collection .archive-find,.collection .sec__head .eyebrow{display:none!important}
 .front .forum{display:block}
 #kreu .open-collection,.archive-links a,.trail a,#resetPage{
@@ -87,7 +85,7 @@ body:not(.lock) #floatTools:is(.moving,:focus-visible,:has(:focus-visible)){opac
 }
 #kreu .open-collection{display:flex;width:max-content;margin:26px auto 0}
 #kreu .open-collection:after,.front .archive-links a:after{content:'↗';color:var(--ember);font-size:18px}
-#kreu .open-collection:hover,.archive-links a:hover,.trail a:hover,#resetPage:hover{border-color:var(--ember);scale:1.025}
+@media(hover:hover){#kreu .open-collection:hover,.archive-links a:hover,.trail a:hover,#resetPage:hover{border-color:var(--ember);scale:1.025}}
 #kreu>.family-link{margin:20px max(var(--gut),calc(50% - 840px))}
 html[data-theme=light] .family-link span{color:var(--ember)}
 .archive-links,.trail{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -121,20 +119,17 @@ body:has(#viewport) .filters{padding:14px}
  #floatTools button{width:46px;height:46px}
 }
 @media(max-width:760px){
- #top .brand{padding:4px 10px;gap:5px;height:41px}
+ #top .brand{padding:4px 10px;gap:5px}
  #top .brand__name{font-size:17px}
  #top .ridge-logo{width:27px}
  #top #weatherButton{gap:4px;padding:6px 8px}
  #top #weatherButton svg:last-child{display:none}
  #top .top__actions{gap:5px}
- #top .vk-code{min-height:36px}
  #top #weatherDetails{right:-90px}
  body #top{gap:3px;padding-inline:12px}
  #hero{height:clamp(540px,73svh,680px);padding-top:65px}
  #hero #heroImg{inset:0;background-position:56% 45%}
  #hero:after{background:linear-gradient(0deg,#091210 0%,#091210cf 28%,#09121052 65%,#09121033)}
- .story-foot{bottom:30px}
- .story-foot .scene-label{font-size:11px;padding:7px 9px}
  .collection #kreu{padding-top:80px}
  #kreu .collection-controls>*{flex:1 1 140px}
  #kreu .collection-controls label{justify-content:space-between}
@@ -154,8 +149,7 @@ body:has(#viewport) .filters{padding:14px}
 #kreu #alfabeti{display:block}
 #kreu #alfabeti .alpha__copy{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 32px;margin-bottom:28px}
 #alfabeti .alpha__copy>*{margin:0;grid-column:1}
-#alfabeti .alpha__copy p:not(.eyebrow){font:500 clamp(14px,1.14vw,18px)/1.65 var(--sans);max-width:68ch}
-#alfabeti .alpha__copy .alpha__cta{grid-column:2;grid-row:2/4;justify-content:end;max-width:420px}
+#alfabeti .alpha__copy p:not(.eyebrow){font:500 clamp(14px,1.14vw,18px)/1.65 var(--sans);max-width:56ch}
 #kreu #alfabeti .alpha__copy .open-collection{display:none}
 #kreu #alfabeti #alphaGrid{
  scroll-margin-top:6px;display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:0;padding:10px;overflow:hidden;
@@ -184,7 +178,7 @@ body:has(#viewport) .filters{padding:14px}
 .turning,.typehead,.alpha-extra{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .turning{justify-content:center;gap:24px;margin-top:10px}
 .turning button{display:grid;place-items:center;border-radius:50%;width:45px;height:45px;background:linear-gradient(140deg,#faf5e1,#fff9e763);border:1px solid #80552c4a;color:#253b30;box-shadow:0 6px 15px #53331312;font:25px/1 var(--sans)}
-.turning button:hover{background:#274538;color:#f8ebca}
+@media(hover:hover){.turning button:hover{background:#274538;color:#f8ebca}}
 .typecase{padding:clamp(14px,2.3vw,42px) clamp(12px,2vw,34px) clamp(12px,2vw,34px) clamp(24px,3vw,52px)}
 .typehead{margin-bottom:20px}
 .typehead b,.alpha-extra>span{letter-spacing:.12em;color:#ebdcaa}
@@ -196,7 +190,7 @@ body:has(#viewport) .filters{padding:14px}
 .alpha-key span{display:grid;place-items:center;font:400 clamp(18px,2vw,36px)/1.14 var(--vith)}
 .alpha-key svg{height:1.08em}
 .alpha-key small{font:600 12px/1.1 var(--sans);opacity:.75}
-.alpha-key:hover{transform:translateY(-3px);background:#f9ffe327}
+@media(hover:hover){.alpha-key:hover{transform:translateY(-3px);background:#f9ffe327}}
 .alpha-key[aria-pressed=true]{background:linear-gradient(145deg,#fdf6d9,#e4c994);color:#13261d;box-shadow:0 4px 18px #f2dd9030}
 .alpha-extra{display:grid;grid-template-columns:3fr 4fr;margin-top:18px;padding-top:18px;border-top:1px solid #ffe6b020}
 .alpha-extra .alpha-keys{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -211,7 +205,6 @@ body:has(#viewport) .filters{padding:14px}
 }
 @media(max-width:940px){
  #kreu #alfabeti .alpha__copy{display:flex;align-items:start;flex-direction:column}
- #alfabeti .alpha__copy .alpha__cta{justify-content:start;max-width:none}
  .alpha-keys{gap:4px}
  .alpha-extra>span,.typehead b{font-size:10px;letter-spacing:.05em}
 }
@@ -265,7 +258,8 @@ html[data-palette=mint],[data-swatch=mint]{--vk-color:#69f2cf;--vk-ink:#056354;-
  display:grid;place-items:center;color:#0d1624;font-weight:800
 }
 #paletteSeg button[aria-pressed=true]::before{content:'✓'}
-#paletteSeg button:is(:hover,[aria-pressed=true]){border-color:var(--ember);background:color-mix(in srgb,var(--ember) 11%,transparent)}
+#paletteSeg button[aria-pressed=true]{border-color:var(--ember);background:color-mix(in srgb,var(--ember) 11%,transparent)}
+@media(hover:hover){#paletteSeg button:hover{border-color:var(--ember);background:color-mix(in srgb,var(--ember) 11%,transparent)}}
 html:root[data-palette]{
  --acid:var(--vk-color);--accent:var(--vk-color);--ember:var(--vk-color);--bg:var(--vk-night);--panel:var(--bg2);
  --ember2:var(--ember);--tint:var(--ember);--blush:var(--ember);--mist:var(--ember);--moss:var(--ember);

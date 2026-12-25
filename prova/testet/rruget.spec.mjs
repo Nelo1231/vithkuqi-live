@@ -131,3 +131,12 @@ test('404 ka emrin dhe rrugët e kthimit', async ({page}) => {
   await page.getByRole('link', {name:'Figurat'}).click();
   await expect.poll(() => path(page)).toBe('/figurat');
 });
+
+test('adresat e shkruara në tekst bëhen lidhje të sigurta', async ({page}) => {
+  await page.goto('/artikuj/gjetje-rasti-nga-vithkuqi'); await open(page);
+  const link = page.locator('#modal .prose a[href="https://doi.org/10.3406/iliri.1991.1596"]');
+  await expect(link).toHaveText('doi.org/10.3406/iliri.1991.1596'); await expect(link).toHaveAttribute('rel', 'noopener');
+  // Pika dhe kllapa pas adresës mbeten jashtë saj; thonjëzat dhe etiketat nuk e hapin dot atributin.
+  const html = await page.evaluate(() => { VK.DB.articles[0].body = 'Shih (https://a.al/x?b=1&c=2). Pastaj https://b.al/"onmouseover="window.__p=1 dhe <b>javascript:alert(1)</b>'; VK.readItem('articles', VK.DB.articles[0].id); const p = document.querySelector('#modal .prose p'); return [p.querySelectorAll('*').length, [...p.querySelectorAll('a')].map(a => a.href), p.textContent]; });
+  expect(html).toEqual([2, ['https://a.al/x?b=1&c=2', 'https://b.al/'], 'Shih (a.al/x?b=1&c=2). Pastaj b.al/"onmouseover="window.__p=1 dhe <b>javascript:alert(1)</b>']);
+});

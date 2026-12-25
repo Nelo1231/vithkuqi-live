@@ -45,13 +45,12 @@ test('dritarja e mban fokusin dhe e kthen te butoni që e hapi', async ({page, i
   const card = page.locator('#kreu button[data-matview]:visible').first(); await card.focus(); await page.keyboard.press('Enter'); await expect(page.locator('#modal')).toHaveClass(/open/);
   for (const key of ['Tab', 'Shift+Tab']) for (let i = 0; i < 12; i++) { await page.keyboard.press(key); const at = await focus(page); expect(at.modal, key + ' ' + at.name).toBe(true); }
   await page.keyboard.press('Escape'); await expect(page.locator('#modal')).not.toHaveClass(/open/); await expect(card).toBeFocused();
+  await expect.poll(() => new URL(page.url()).pathname).toBe('/dokumente'); await page.waitForTimeout(300); // mbyllja bën një hap mbrapa te historia
   // Edhe kur hapet nga adresa, Tab nis brenda dritares.
   await page.goto('/figurat/naum-veqilharxhi'); await settled(page); await page.keyboard.press('Tab'); expect((await focus(page)).modal).toBe(true);
 });
 // Kartat që hapen me prekje duhet të kenë një lidhje ose buton të dukshëm brenda, që t'i arrijë edhe tastiera.
 for (const path of ['/', '/figurat', '/artikuj', '/dokumente', '/arkivi', '/foto', '/video', '/kishat-3d']) test('kartat hapen me tastierë: ' + path, async ({page}) => {
-  // Mangësi e njohur: app.js:631 (figurat) dhe kartat [data-book] te app.js nuk kanë buton. Hiqe këtë rresht kur rregullohet.
-  test.fail(['/', '/figurat', '/artikuj'].includes(path));
   await page.goto(path); await settled(page);
   expect(await page.evaluate(() => {
     const reach = 'a[href],button,input,select,summary,textarea,[tabindex="0"]', seen = el => el.checkVisibility({visibilityProperty:true}), out = {};

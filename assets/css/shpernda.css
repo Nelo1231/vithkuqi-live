@@ -10,30 +10,31 @@
 #shareSheet header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #shareSheet h2{font:750 24px/1.15 var(--sans);margin:0;color:inherit}
 #shareSheet h3{margin:22px 0 10px;font:700 14px/1.25 var(--sans);color:#d0e4de}
-#shareSheet .sh-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(137px,100%),1fr));gap:8px}
+/* Dy për rresht; i fundit pa shok e mbush rreshtin vetë. */
+#shareSheet .sh-choices{display:flex;flex-wrap:wrap;gap:8px}
+#shareSheet .sh-choices>*{flex:1 1 calc(50% - 4px);min-width:0;min-height:52px;justify-content:flex-start;padding:8px 14px;text-align:start}
 #shareSheet :is(a,button){
  border-radius:18px;display:flex;align-items:center;justify-content:center;
  background:#ffffff0e;border:1px solid #ffffff29;color:inherit;
  cursor:pointer;min-height:46px;gap:8px;text-decoration:none;padding:10px;font:650 14px/1.25 var(--sans)
 }
-#shareSheet header button{min-height:40px;border-radius:50%;padding:9px}
+#shareSheet header button{width:44px;min-height:44px;border-radius:50%;padding:9px}
 #shareSheet svg,.vk-share svg{color:#c7fc9a;flex:none;fill:none;stroke:currentColor}
 .vk-share.btn{margin-block:12px;gap:8px}
 html[data-theme=light] .vk-share svg{color:#137061}
-#shareSheet :is(a,button):is(:focus-visible,:hover){border-color:#bced93;background:#e8fff222}
+#shareSheet :is(a,button):focus-visible{border-color:#bced93;background:#e8fff222}
+@media(hover:hover){#shareSheet :is(a,button):hover{border-color:#bced93;background:#e8fff222}}
 #shareSheet p{margin:12px 0;color:#e0f5f0;font-size:14px;overflow-wrap:anywhere}
 #shareSheet .sh-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#shareSheet .sh-wide{grid-column:1/-1}
-#shareSheet .sh-choices>:only-child,#shareSheet .sh-choices>:last-child:nth-child(odd){grid-column:1/-1}
+#shareSheet .sh-choices>.sh-wide{flex-basis:100%}
 #shareSheet .sh-preview:not(:empty){display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
 #shareSheet .sh-preview :is(button,a){flex:1 1 140px}
 #shareSheet .sh-preview button{background:#d9ffb41c;border-color:#ccf69080}
 #shareSheet [role=status]{font-size:13px;line-height:1.45;color:#c6dedb;margin-bottom:0;scroll-margin-block:18px}
-#shareSheet :is(a,button){text-align:center;overflow-wrap:anywhere}
-@media(max-width:390px){
- #shareSheet .sh-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
- #shareSheet .sh-choices :is(a,button){gap:5px;padding:8px 4px;font-size:13px}
-}
+#shareSheet .sh-preview :is(a,button){text-align:center}
+#shareSheet :is(a,button){overflow-wrap:break-word}
+@media(max-width:440px){#shareSheet .sh-choices>*{gap:7px;padding-inline:10px 6px;font-size:13px;letter-spacing:-.01em}}
+@media(max-width:380px){#shareSheet{width:calc(100vw - 14px);padding-inline:11px}#shareSheet .sh-choices>*{gap:6px;padding-inline:8px 2px;font-size:12.5px;letter-spacing:-.02em}#shareSheet .sh-choices svg{width:18px;height:18px}}
 #shareSheet canvas{max-height:160px;width:auto;border-radius:12px}
 #shareSheet textarea{width:100%;color:#102021;background:white}
 #shareSheet [role=status]:empty{display:none}

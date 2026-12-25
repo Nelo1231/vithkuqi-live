@@ -1,16 +1,18 @@
-/* Tekstet rrëfyese. Ruaj titujt, etiketat dhe rreshtat e origjinalit. */
-body :is(.prose,.read__body,.rbook__pbody,.fig__body,.acard__body,.card__body,.ccard__body,
- .book-showcase__body,.ref-card,.thread__top,.reply,.curated,.local-context,.word-card,
- #biopic,#quarter,#place3D,#tree,.sot-grid,.sot-article,.mat__body) p:not(.meta,.fine,.eyebrow,.verse),
-body :is(.vk-kronike-text,.vkig-full__text,.muz-description,.museum-history) {
-  text-align:justify;
-  text-align-last:start;
+/* Tekstet rrëfyese. Ruaj titujt, etiketat dhe rreshtat e origjinalit.
+   Teksti rreshtohet majtas: shfletuesit nuk dinë ta ndajnë shqipen në rrokje, ndaj drejtimi në dy anët hapte vrima deri në 12 hapësira mes fjalëve. */
+body :is(#biopic,#quarter,#place3D,#tree) p:not(.meta,.fine,.eyebrow,.verse){text-align:justify;text-align-last:start}
+body :is(#biopic,#quarter,#place3D,#tree) p:not(.meta,.fine,.eyebrow,.verse),
+body :is(.prose,.read__body,.rbook__pbody,.curated,.local-context,.word-card) p:not(.meta,.fine,.eyebrow,.verse),
+body .vkig-full__text {
   text-indent:clamp(1em,2.4vw,1.55em);
   hyphens:auto;
   overflow-wrap:break-word;
   word-break:normal;
   text-wrap:wrap;
 }
+/* Shkronja e parë e madhe rri ngjitur me fjalën e saj. */
+body .prose p:first-child:not(.meta,.fine,.eyebrow,.verse){text-indent:0}
+body :is(.card,.fig,.vk-kronike-card,.ref-card,.book-showcase,.sot-card) p{overflow-wrap:break-word}
 #readingGrid [hidden],#menuLinks a[hidden],#collections .room[hidden],#kreu>section[hidden],
 #forumPin[hidden],#kreu .unavailable>:not(.section-notice){display:none!important}
 body.front #kreu #collections:has(.room[hidden]){grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}

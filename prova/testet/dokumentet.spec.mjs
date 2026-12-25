@@ -101,8 +101,9 @@ test('zmadhimi: butonat, kufijtë, Ctrl me rrotë dhe përshtatja', async ({page
   expect(await width(page)).toBeGreaterThan(now * 1.1);
   await page.locator('.lexues__rrjedha').focus(); await page.keyboard.press('0'); await expect(percent).toHaveText('100%');
   // Pas zmadhimit faqja rivizatohet më e mprehtë.
-  const pixels = () => page.locator('[data-faqja="1"] canvas').evaluate(c => c.width);
-  const low = await pixels(); await page.keyboard.press('+'); await page.keyboard.press('+'); await expect.poll(pixels).toBeGreaterThan(low);
+  const sharp = () => page.locator('[data-faqja="1"] canvas').evaluate(c => c.width / c.getBoundingClientRect().width / Math.min(devicePixelRatio || 1, 2));
+  await expect.poll(sharp).toBeGreaterThan(.92);
+  for (const keys of [['+', '+'], ['+', '+'], ['0']]) { for (const key of keys) await page.keyboard.press(key); await expect.poll(sharp).toBeGreaterThan(.92); }
 });
 
 test('dy gishta e zmadhojnë faqen në telefon', async ({page, isMobile}) => {
