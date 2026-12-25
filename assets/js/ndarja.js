@@ -4,7 +4,10 @@
   const clone = o => JSON.parse(JSON.stringify(o));
   const listed = v => Array.isArray(v) ? v : [];
   const teaser = new Set(['daily','music','articles','books','forum','news','media']);
-  const hidden = o => o?.visibility === 'Fshehur' || o?.visibility === 'Së shpejti';
+  // Edhe zëri i skeduluar ruhet: publicCopy e lë jashtë faqes deri në orën e vet.
+  const later = o => !!o?.publishAt && !(Date.parse(o.publishAt) <= Date.now());
+  const shut = o => o?.visibility === 'Fshehur' || o?.visibility === 'Së shpejti';
+  const hidden = o => shut(o) || later(o);
   const local = o => o?.private || o?.draft;
   const soon = o => o?.visibility === 'Së shpejti' && (!o.publishAt || Date.parse(o.publishAt) <= Date.now());
   const blocked = key => ['__proto__','prototype','constructor'].includes(key);
@@ -38,19 +41,19 @@
       for (const ext of ['pdf','webp']) set.add('assets/uploads/varri-i-pagezimit-1909.'+ext);
     }
   }
+  const SECTIONS = {news:'lajme',media:'lajme',books:'artikuj',articles:'artikuj',churches:'kishat',
+    materials:'materiale',figures:'figurat',daily:'sot',music:'muzika',words:'fjalori',diaspora:'diaspora',events:'koha',
+    investments:'investime',ledger:'investime',promos:'promovim'};
+  const limits = (settings, restricted = id => ['Fshehur','Së shpejti'].includes(settings?.['section_'+id])) => ({restricted, closed:col => col==='forum' ? settings?.forumStatus!=='Publikuar' :
+    (col==='museum' || col==='museumRooms') ? (settings?.museumStatus || 'Publikuar')!=='Publikuar' :
+    Object.hasOwn(SECTIONS,col) && restricted(SECTIONS[col])});
   function split(source, db, aux) {
     const withheld = {}, secret = {rows:{},aux:{postime:[],materiale:[]},ig:{custom:[],ov:{}}};
     const clean = {postime:[],materiale:[],evetari:aux.evetari || {}};
-    const sections = {news:'lajme',media:'lajme',books:'artikuj',articles:'artikuj',churches:'kishat',
-      materials:'materiale',figures:'figurat',daily:'sot',music:'muzika',words:'fjalori',diaspora:'diaspora',events:'koha',
-      investments:'investime',ledger:'investime',promos:'promovim'};
-    const restricted = id => ['Fshehur','Së shpejti'].includes(source.settings?.['section_'+id]);
-    const closed = col => col==='forum' ? source.settings?.forumStatus!=='Publikuar' :
-      (col==='museum' || col==='museumRooms') ? (source.settings?.museumStatus || 'Publikuar')!=='Publikuar' :
-      Object.hasOwn(sections,col) && restricted(sections[col]);
+    const {restricted,closed} = limits(source.settings);
     for (const [col,rows] of Object.entries(source)) {
       if (!Array.isArray(rows) || (!Array.isArray(db[col]) && !closed(col)) || blocked(col)) continue;
-      if (closed(col) && Object.hasOwn(sections,col) && rows.some(o=>!o?.id || local(o)))
+      if (closed(col) && Object.hasOwn(SECTIONS,col) && rows.some(o=>!o?.id || local(o)))
         throw Error('Kontrollo skedat lokale ose pa identifikues përpara fshehjes së seksionit '+col);
       const remove = rows.filter(o=>o?.id && (hidden(o)||closed(col)));
       if (!remove.length) continue;
@@ -83,7 +86,7 @@
     for (const id of new Set([...raw.keys(), ...Object.keys(ig.ov || {})])) {
       if (!id || blocked(id) || removed.has(id)) continue;
       const p = raw.get(id), o = ig.ov?.[id], current = o?.visibility ? o : p;
-      if ((!hidden(current) && !restricted('lajme')) || (local(p)&&!hidden(p))) continue;
+      if ((!shut(current) && !later(o?.publishAt!==undefined?o:p) && !restricted('lajme')) || (local(p)&&!hidden(p))) continue;
       redacted.add(id);
       gone.add(id);
       if (o && (!local(o)||hidden(o))) secret.ig.ov[id] = archive(o);
@@ -140,6 +143,49 @@
     for (const path of privateFiles) (publicFiles.has(path) ? shared : paths).push(path);
     return {withheld,aux:clean,secret,paths:paths.sort(),shared:shared.sort()};
   }
+  /* Pa arkivin privat asgjë nuk zhvendoset. Zëri që është tashmë te data.js mbetet aty me shenjën e vet
+     (faqja dhe Worker-i nuk e shfaqin); zëri i fshehur që s'ka qenë kurrë publik nuk del nga pajisja. */
+  function inPlace(source, live, posts, publicCopy) {
+    const open = clone(source), marks = [], held = [], flagged = [], set = open.settings ||= {}, was = {}, {restricted,closed} = limits(source.settings);
+    const reveal = (o,put) => { marks.push([put,{visibility:o.visibility,publishAt:o.publishAt}]);o.visibility='Publikuar';o.publishAt=''; };
+    for (const [col,rows] of Object.entries(open)) {
+      if (!Array.isArray(rows) || blocked(col) || col==='forum') continue;
+      const there = new Set(listed(live[col]).map(o=>o?.id));
+      open[col] = rows.filter(o=>{
+        if (!o?.id || local(o) || !hidden(o) && !closed(col)) return true;
+        const row = {col,id:o.id,label:o.title || o.name || o.id};
+        if (!there.has(o.id)) { held.push(row); return false; }
+        if (hidden(o)) { flagged.push(row); reveal(o,db=>listed(db[col]).find(x=>x?.id===o.id)); }
+        return true;
+      });
+    }
+    const ig = open.ig || {}, known = new Set([...listed(posts),...listed(live.ig?.custom)].map(o=>o.id));
+    for (const [id,o] of Object.entries(ig.ov || {})) if (hidden(o) && !local(o) && known.has(id)) {
+      flagged.push({col:'ig',id,label:o.customTitle || 'Kronikë'});
+      reveal(o,db=>db.ig?.ov?.[id]);
+    }
+    if (ig.custom) ig.custom = listed(ig.custom).filter(o=>{
+      if (!o?.id || local(o) || !hidden(o) && !restricted('lajme')) return true;
+      if (!known.has(o.id)) { held.push({col:'ig',id:o.id,label:o.customTitle || 'Kronikë'}); if (ig.ov) delete ig.ov[o.id]; return false; }
+      if (hidden(o)) reveal(o,db=>listed(db.ig?.custom).find(x=>x?.id===o.id));
+      return true;
+    });
+    // Muzeu dhe forumi i mbyllur mbeten siç janë te faqja: publicCopy do t'i zbrazte, sikur të ishin në arkiv.
+    for (const key of ['museumStatus','forumStatus']) { was[key]=set[key]; set[key]='Publikuar'; }
+    open.forum = listed(live.forum);
+    const db = publicCopy(open);
+    for (const key of Object.keys(was)) if (was[key]===undefined) delete db.settings[key]; else db.settings[key]=was[key];
+    for (const [put,values] of marks) { const row=put(db); if (row) for (const [key,value] of Object.entries(values)) if (value===undefined) delete row[key]; else row[key]=value; }
+    return {db,held,flagged};
+  }
+  // Zërat e arkivit që mungojnë te një draft i nisur pa arkivin kthehen; ata që drafti i ka, mbeten siç i shkroi administratori.
+  function refill(source, secret) {
+    if (!secret) return;
+    const rest = clone(secret), here = new Set([...listed(source.ig?.custom).map(o=>o.id),...Object.keys(source.ig?.ov || {})]);
+    for (const [col,rows] of Object.entries(rest.rows || {})) { const have=new Set(listed(source[col]).map(o=>o?.id)); rest.rows[col]=listed(rows).filter(o=>!have.has(o.id)); }
+    if (rest.ig) { rest.ig.custom=listed(rest.ig.custom).filter(o=>!here.has(o.id)); for (const id of Object.keys(rest.ig.ov || {})) if (here.has(id)) delete rest.ig.ov[id]; }
+    restore(source,{},rest);
+  }
   function merge(list, saved) {
     const rows = new Map(listed(list).map(o=>[o.id,o]));
     for (const o of listed(saved)) rows.set(o.id,clone(o));
@@ -171,5 +217,5 @@
       ig.custom = merge(listed(ig.custom).filter(o=>!ids.has(o.id)),secret.ig?.custom);
     }
   }
-  window.VKSplit = {split,restore};
+  window.VKSplit = {split,restore,inPlace,refill};
 })();

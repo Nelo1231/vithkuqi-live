@@ -225,7 +225,7 @@ test.describe('Redaktimi', () => {
     const evil = '<img src="x" onerror="window.__prove=1"><script>window.__prove=1</script><svg onload="window.__prove=1">"\'>';
     const clean = async where => expect(await page.evaluate(() => [window.__prove, document.querySelectorAll('[onerror],[onload],#admPv script,#modalBody script,#kreu script').length]), where).toEqual([undefined, 0]);
     // Edhe pa CSP rezultati duhet të jetë i pastër, ndaj numërohen vetë etiketat, jo vetëm ekzekutimi.
-    await signIn(page, me, '/', true);
+    await signIn(page, me);
     const kinds = ['figures', 'articles', 'news', 'books', 'materials', 'churches', 'promos', 'investments', 'words', 'diaspora', 'daily', 'forum', 'museumRooms', 'media'], saved = [];
     for (const kind of kinds) {
       await tab(page, kind); await admin(page).locator(kind === 'materials' ? '[data-mat-new="Poster"]' : '[data-new]').click();
@@ -283,7 +283,7 @@ test.describe('Redaktimi', () => {
   test('me arkivin privat, zëri i fshehur ruhet atje dhe hiqet nga faqja publike', async ({page}) => {
     test.setTimeout(60000);
     // Cilësimet e vërteta të faqes: seksionet e fshehura duhet të kalojnë në arkiv.
-    const me = identity(), hub = await fakeGitHub(page, me, {edit:data => data}), closed = Object.entries(hub.data().settings).filter(([k, v]) => k.startsWith('section_') && v === 'Fshehur').map(([k]) => k.slice(8)); await signIn(page, me, '/', true);
+    const me = identity(), hub = await fakeGitHub(page, me), closed = Object.entries(hub.data().settings).filter(([k, v]) => k.startsWith('section_') && v === 'Fshehur').map(([k]) => k.slice(8)); await signIn(page, me);
     await figure(page, 'fg-petro'); await form(page).locator('[name="visibility"]').selectOption('Fshehur'); await form(page).locator('.adm-actions .btn--primary').click();
     await toast(page, 'U publikua!'); const data = hub.data();
     expect(hub.vault.published).toBe(1); expect(data.figures.some(f => f.id === 'fg-petro')).toBe(false); expect(data._withheld.figures).toEqual(['fg-petro']);
@@ -297,10 +297,10 @@ test.describe('Redaktimi', () => {
 
   test('kopjet e vogla të fotos fshihen dhe kthehen bashkë me zërin', async ({page}) => {
     test.setTimeout(60000);
-    const me = identity(), hub = await fakeGitHub(page, me, {edit:data => data}), src = 'assets/uploads/1woamc24ljz.jpg', other = 'assets/foto/49krrjw2f-7a09-360.webp';
+    const me = identity(), hub = await fakeGitHub(page, me), src = 'assets/uploads/1woamc24ljz.jpg', other = 'assets/foto/49krrjw2f-7a09-360.webp';
     const [, , name, widths] = JSON.parse(/VKFotoTabela=(\{.*\});/.exec(readFileSync(new URL('../../data/fotot.js', import.meta.url), 'utf8'))[1])[src], all = [src, ...widths.map(w => `assets/foto/${name}-${w}.webp`)];
     expect(all.length).toBeGreaterThan(2); for (const path of [...all, other]) hub.live.put(path, 'foto ' + path);
-    await signIn(page, me, '/', true);
+    await signIn(page, me);
     const show = async (value, times) => { await figure(page, 'fg-vaske-kolaci'); await form(page).locator('[name="visibility"]').selectOption(value); await form(page).locator('.adm-actions .btn--primary').click(); await expect.poll(() => hub.live.published, {timeout:15000}).toBe(times); };
     await show('Fshehur', 1);
     expect(all.filter(path => hub.live.files.has(path)), 'asnjë kopje publike').toEqual([]); expect(hub.live.files.has(other), 'fotot e të tjerëve mbeten').toBe(true);

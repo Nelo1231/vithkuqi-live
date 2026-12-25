@@ -245,7 +245,7 @@ test.describe('Të dhënat private', () => {
   test('tokeni, kodi dhe PDF-ja origjinale nuk dalin në asnjë vend publik', async ({page}) => {
     test.setTimeout(90000);
     const me = identity(), hub = await fakeGitHub(page, me), said = [], asked = []; page.on('console', m => said.push(m.text())); page.on('request', r => asked.push(r.url() + ' ' + (new URL(r.url()).host === 'api.github.com' ? '' : r.postData() || '')));
-    await signIn(page, me, '/', true); await manual(page);
+    await signIn(page, me); await manual(page);
     // Një zë me fusha të ndaluara dhe një lidhje të rrezikshme, si nga një kopje e importuar.
     await page.evaluate(async secret => { const f = VK.DB.figures.find(x => x.id === 'fg-naum'); f.token = secret; f.password = secret; f.link = 'java\nscript:alert(1)'; VK.DB.settings.instagram = ' JavaScript:alert(1)'; VK.DB.settings.accessToken = secret; await VK.commit(); }, me.token);
     const marker = 'Origjinal ' + me.pin; await tab(page, 'materials'); await admin(page).locator('[data-mat-new="Poster"]').click();

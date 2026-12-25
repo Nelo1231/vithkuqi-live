@@ -13,8 +13,6 @@ const nameOf = () => /ADMIN_NAME\s*=\s*'(\S+) ([^']+)'/.exec(readFileSync(root +
 // Një identitet i ri për çdo provë.
 export const identity = () => { const [first, last] = nameOf(); return {first, last, pin:String(randomInt(0, 1e6)).padStart(6, '0'), token:'prove-' + randomBytes(18).toString('hex')}; };
 
-// Me një seksion të fshehur ose muzeun "Së shpejti", botimi pa arkivin privat ndalet gjithmonë. Këtu hapen të gjitha.
-const visible = data => { for (const key of Object.keys(data.settings)) if (key.startsWith('section_')) data.settings[key] = 'Publikuar'; data.settings.museumStatus = 'Publikuar'; return data; };
 const parse = text => JSON.parse(text.slice(text.indexOf('window.VK_DATA =') + 16).trim().replace(/;\s*$/, ''));
 
 // Një depo e vogël: skedarët, blob-et, pemët dhe degën main i mban në memorie.
@@ -45,14 +43,14 @@ function depot(name, secret, push) {
   return repo;
 }
 
-// edit ndryshon të dhënat e provës: i njëjti data.js shërbehet edhe te faqja edhe te depoja.
-export async function fakeGitHub(page, me, {push = true, edit = visible} = {}) {
+// Cilësimet janë ato të vërtetat e faqes. edit i ndryshon për një provë; archive:false = tokeni hap vetëm vithkuqi-live.
+export async function fakeGitHub(page, me, {push = true, edit = data => data, archive = true} = {}) {
   const live = depot('vithkuqi-live', false, push), vault = depot('vithkuqi-privat', true, push), log = [];
   for (const path of ['data/postime.json', 'data/materiale.json', 'data/evetari.json']) live.put(path, readFileSync(root + path));
   live.put('assets/js/data.js', `window.VK_DATA = ${JSON.stringify(edit(parse(readFileSync(root + 'assets/js/data.js', 'utf8'))))};\n`);
   vault.put('forumi.json', '{"version":1,"threads":[]}');
   await page.route(/\/assets\/js\/data\.js(?:\?|$)/, r => r.fulfill({contentType:'text/javascript; charset=utf-8', body:live.text('assets/js/data.js')}));
-  const hub = {live, vault, log, fail:null, data:() => parse(live.text('assets/js/data.js')), writes:() => log.filter(x => x.method !== 'GET').map(x => x.method + ' ' + x.path)};
+  const hub = {live, vault, log, archive, fail:null, data:() => parse(live.text('assets/js/data.js')), writes:() => log.filter(x => x.method !== 'GET').map(x => x.method + ' ' + x.path)};
   await page.route(url => url.host === 'api.github.com', async route => {
     const request = route.request(), method = request.method(), path = new URL(request.url()).pathname;
     const send = (status, body = {}) => route.fulfill({status, contentType:'application/json', headers:{'access-control-allow-origin':'*', 'access-control-allow-headers':'*', 'access-control-allow-methods':'*'}, body:JSON.stringify(body)});
@@ -60,7 +58,7 @@ export async function fakeGitHub(page, me, {push = true, edit = visible} = {}) {
     const body = request.postDataJSON(), [, name, rest] = /^\/repos\/Nelo1231\/([\w-]+)(.*)$/.exec(path) || [];
     log.push({method, path, body});
     if (request.headers().authorization !== 'Bearer ' + me.token) return send(401, {message:'Bad credentials'});
-    const repo = {'vithkuqi-live':live, 'vithkuqi-privat':vault}[name], broken = hub.fail?.(method, rest, name);
+    const repo = {'vithkuqi-live':live, 'vithkuqi-privat':vault}[name], broken = hub.fail?.(method, rest, name) || name === 'vithkuqi-privat' && !hub.archive && 404;
     if (!repo || broken) return send(broken || 404, {message:'Prova e ndaloi'});
     return send(...repo.answer(method, rest, body));
   });
@@ -72,14 +70,13 @@ export async function openLogin(page, path = '/') {
   await page.goto(path + '#admin'); await ready(page);
   await expect(page.locator('#admLogin')).toBeVisible({timeout:15000});
 }
-export async function fill(page, me, vault = false) {
+export async function fill(page, me) {
   const form = page.locator('#admLogin');
-  if (vault) { await form.locator('summary').click(); await form.locator('[name="vault"]').check(); }
   for (const [name, value] of [['first', me.first], ['last', me.last], ['pin', me.pin], ['repeatPin', me.repeatPin ?? me.pin], ['t', me.token]]) await form.locator(`[name="${name}"]`).fill(value);
   await form.locator('button.btn').click();
 }
-export async function signIn(page, me, path = '/', vault = false) {
-  await openLogin(page, path); await fill(page, me, vault);
+export async function signIn(page, me, path = '/') {
+  await openLogin(page, path); await fill(page, me);
   await expect(page.locator('body')).toHaveClass(/is-admin/, {timeout:15000});
 }
 export async function tab(page, name) {

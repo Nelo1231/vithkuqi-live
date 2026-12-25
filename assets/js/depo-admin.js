@@ -4,7 +4,7 @@
   const endpoint = 'https://api.github.com/repos/Nelo1231/vithkuqi-privat';
   const clone = value => JSON.parse(JSON.stringify(value));
   function create(token, publicApi, toB64, fromB64, canWrite=async()=>true) {
-    let single=false, state, aux, forumSha, saved, pending = Promise.resolve();
+    let single=false, live={}, notes={}, state, aux, forumSha, saved, pending = Promise.resolve();
     const previous = new Map();
     const request = async (path, payload, method='POST') => {
       if(payload&&!(await canWrite()))throw Error('Sesioni i administratorit është mbyllur.');
@@ -15,28 +15,28 @@
         body:payload?JSON.stringify(payload):undefined
       }).catch(()=>{throw Object.assign(Error('Nuk ka lidhje me GitHub.'),{status:0})});
       if(r.status===401||r.status>=500)throw Object.assign(Error('GitHub '+r.status),{status:r.status});
-      if(!r.ok)throw Error([409,422].includes(r.status)?
+      if(!r.ok)throw Object.assign(Error([409,422].includes(r.status)?
         'Ka ndryshime në server. Rifresko panelin përpara se të shkruash përsëri.':
-        'Depoja private nuk u hap ('+r.status+'). Kontrollo lejen Contents për vithkuqi-privat.');
+        'Depoja private nuk u hap ('+r.status+'). Kontrollo lejen Contents për vithkuqi-privat.'),{denied:[403,404].includes(r.status)});
       return r.json();
     };
     async function check(){
       const repo=await request('');
       if(!repo.private||repo.full_name.toLowerCase()!=='nelo1231/vithkuqi-privat'||!repo.permissions?.push)
-        throw Error('Ruajtja u ndal. Kërkohet depo private me leje shkrimi.');
+        throw Object.assign(Error('Ruajtja u ndal. Kërkohet depo private me leje shkrimi.'),{denied:true});
     }
     async function read(path){
       const file=await request('/contents/'+path);
       const obj=file.encoding==='base64'?file:await request('/git/blobs/'+file.sha);
       return {sha:file.sha,value:JSON.parse(fromB64(obj.content))};
     }
-    async function load(db,head,local=false,liveOnly=false){
-      single=liveOnly;
-      if(single&&db._vault)throw Error('Ky version kërkon lidhjen me arkivin privat.');
-      if(!single)await check();
-      const forum=single?{value:{version:1,threads:[]}}:await read('forumi.json');
+    // Arkivi lidhet vetë kur e lejon tokeni. Kur jo, paneli punon vetëm me live dhe nuk ndal asgjë.
+    async function load(db,head,local=false){
+      single=false;notes={};
+      try{await check();}catch(err){if(!err.denied)throw err;single=true;}
+      const forum=single?{value:{version:1,threads:db.forum||[]}}:await read('forumi.json');
       if(forum.value.version!==1||!Array.isArray(forum.value.threads))throw Error('Formati i forumit nuk njihet.');
-      const ref=db._vault;
+      const ref=single?'':db._vault;
       if(ref&&!/^[a-f0-9-]{36}$/.test(ref))throw Error('Referencë arkivi e pavlefshme.');
       state=ref?(await read('arkivi/'+ref+'.json')).value:{files:{},secret:null};
       state.originals ||= {};
@@ -48,6 +48,12 @@
         return [name,JSON.parse(fromB64(content))];
       }));
       aux=Object.fromEntries(sources);
+      if(single){
+        const f=await publicApi('/contents/assets/js/data.js?ref='+head),body=f?.sha&&await publicApi('/git/blobs/'+f.sha);
+        if(!body?.content)throw Error('Nuk u lexua data.js.');
+        const text=fromB64(body.content);
+        live=JSON.parse(text.slice(text.indexOf('window.VK_DATA =')+16).trim().replace(/;\s*$/,''));
+      }
       if(state.secret)window.VKSplit.restore(db,aux,clone(state.secret));
       for(const row of db.materials||[]){
         const sha=state.originals[row.id];
@@ -66,7 +72,7 @@
       const text=JSON.stringify(rows||[]);
       const task=pending.catch(()=>{}).then(async()=>{
         if(text===saved)return;
-        if(single)throw Error('Për forumin hyr me arkivin privat të lidhur.');
+        if(single)throw Error('Temat e forumit ruhen te arkivi privat, që ky token nuk e hap.');
         await check();
         const result=await request('/contents/forumi.json',{
           message:'Ruaj temat dhe përgjigjet e forumit',sha:forumSha,
@@ -77,18 +83,20 @@
       pending=task;
       return task;
     }
+    // Kopja për faqen publike. Me arkiv: pa asnjë zë të fshehur. Pa arkiv: zërat live mbeten në vend, të rinjtë në pajisje.
+    function copy(source,publicCopy){
+      if(!single){notes={};return publicCopy(source);}
+      const {db,...rest}=window.VKSplit.inPlace(source,live,aux.postime,publicCopy);
+      notes={...rest,pdf:(source.materials||[]).filter(m=>/^(?:idb:|data:application\/pdf)/.test(m.pdf||'')).map(m=>m.title||m.id)};
+      return db;
+    }
     async function stage(source,db,head,add,remove,say,readLocal){
-      if(!single)await check();
+      if(single)return ()=>{live=clone(db);};
+      await check();
       await saveForum(source.forum);
       const {secret,paths,shared,aux:clean}=window.VKSplit.split(source,db,clone(aux));
-      if(shared.length)throw Error('I njëjti skedar përdoret edhe te një postim publik. Zëvendësoje ose fshih edhe atë postim përpara publikimit. Skedari '+shared[0]);
+      notes={shared}; // e përdor edhe një zë publik: skedari mbetet te faqja, zëri fshihet
       if(secret.rows)delete secret.rows.forum; // forumi.json ka kontrollin e vet të versionit.
-      if(single){
-        const populated=v=>v&&typeof v==='object'?Object.values(v).some(populated):v!=null;
-        if(paths.length||populated(secret)||source._vault||source.forum?.length||source.materials?.some(m=>/^(?:idb:|data:application\/pdf|privatepdf:)/.test(m.pdf||'')))
-          throw Error('Ky ndryshim kërkon arkivin privat. Publikimi u ndal për të mbrojtur materialet e fshehura.');
-        return ()=>{};
-      }
       const tree=await publicApi('/git/trees/'+head.tree.sha+'?recursive=1');
       if(!tree||tree.truncated)throw Error('Lista e skedarëve nuk u lexua e plotë.');
       const blobs=new Map(tree.tree.filter(x=>x.type==='blob').map(x=>[x.path,x.sha]));
@@ -192,7 +200,7 @@
       const raw=atob(data.content.replace(/\s/g,''));
       return new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))],{type:'application/pdf'});
     }
-    return {load,saveForum,stage,original,knownScan:(id,path)=>previous.get(id)===path};
+    return {load,saveForum,copy,stage,original,refill:db=>window.VKSplit.refill(db,state.secret),get single(){return single;},get notes(){return notes;},knownScan:(id,path)=>previous.get(id)===path};
   }
   window.VKDepot={create};
 })();

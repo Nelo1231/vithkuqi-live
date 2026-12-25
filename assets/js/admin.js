@@ -794,7 +794,7 @@ function list(col) {
     ${col==='materials'?'<p class="fine">Shto, ndrysho ose zëvendëso PDF-në deri në 95 MB (16 faqe). Kontrollo parapamjen; “Ruaj &amp; Publiko” përditëson faqen. Origjinalet mbeten në arkivin privat.</p>':''}
     ${col === 'museum' ? '<div class="adm-museum-find"><input type="search" data-museum-find aria-label="Kërko në regjistrin e muzeut" placeholder="Kërko titull, nr. inventari ose ekspozitë…"><output class="fine"></output><a class="btn btn--ghost btn--sm" href="index.html?faqja=muzeu&amp;tur=3d" target="_blank" rel="noopener">Hap turin 3D ↗</a></div>' : ''}
     ${col==='museumRooms'?'<p class="fine">Shto dhomën, pastaj zgjidhe te “Libra” ose “Muzeu dhe dëshmitë”. Ndrysho dukshmërinë e muzeut te Cilësimet.</p>':''}
-    ${col==='forum'?'<p class="fine">'+(depot?'Serveri privat u lidh. ':'Lidh serverin te Publikimi. ')+'Forumi · '+esc(V.DB.settings.forumStatus)+'. Ndrysho dukshmërinë e forumit te Cilësimet.</p>':''}
+    ${col==='forum'?'<p class="fine">'+(depot&&!depot.single?'Serveri privat u lidh. ':'Temat ruhen te arkivi privat, që ky token nuk e hap. ')+'Forumi · '+esc(V.DB.settings.forumStatus)+'. Ndrysho dukshmërinë e forumit te Cilësimet.</p>':''}
     ${s.fields.includes(VISIBILITY_FIELD)?VISIBILITY_NOTE:''}
     <div class="adm-list">${items.length ? [...items].reverse().map(it => {
       const samp = V.isSampleItem?.(it, col), sch = V.isScheduledFuture?.(it);
@@ -1507,7 +1507,7 @@ function edit(col, id, draft) {
     try {
       await commit();
       forget(); clearProblems(f);
-      V.toast(col==='forum'&&depot?'U ruajt në serverin privat.':out.visibility==='Fshehur'?'U ruajt. Zgjidh “Ruaj & Publiko” për ta hequr nga faqja.':'U ruajt ✓');
+      V.toast(col==='forum'&&depot&&!depot.single?'U ruajt në serverin privat.':out.visibility==='Fshehur'?'U ruajt. Zgjidh “Ruaj & Publiko” për ta hequr nga faqja.':'U ruajt ✓');
       return true;
     } catch (err) {
       const index=V.DB[col].indexOf(out);
@@ -1610,7 +1610,7 @@ function autoHub() {
           <button type="button" class="btn btn--ghost btn--sm" data-autospace="24"><span>⏱️ Radhit çdo 24 orë (ora 10:00)</span></button>
         </div>` : ''}
       </div>
-      <p>Postimet e skeduluara fshihen për vizitorët dhe dalin <b>vetë automatikisht</b> në sekondën që vjen data dhe ora e caktuar (pasi të kesh shtypur “☁️ Ruaj &amp; Publiko”).</p>
+      <p>Pas “☁️ Ruaj &amp; Publiko”, postimi i skeduluar ruhet privatisht dhe askush nuk e lexon dot para kohe. Botohet vetë <b>herën e parë që hap panelin</b> pas datës dhe orës së caktuar.</p>
       <div class="adm-list">
         ${chSched.map(p => `<div class="adm-row" style="border-style:dashed">
           <img src="${esc(p.thumb || V.ph(p.id, ''))}" alt="">
@@ -1738,11 +1738,11 @@ async function restoreLiveSession(){
       const r=await ghApi('');
       if(!r||!r.permissions?.push)throw Error('Tokeni i ruajtur nuk ka qasje shkrimi te vithkuqi-live.');
       const head=await liveVersion(true);
-      await connectPrivate(head,!(value.privateArchive||V.DB._vault));
+      await connectPrivate(head);
       if(!await window.VKAdminVault.isCurrent(value.sid)){resetLiveState();return false;}
       activeSessionId=value.sid;
       const restored=await resumeDraft();
-      setIn(true);syncAdminBar();if(restored)queueAutoPublish();return true;
+      setIn(true);syncAdminBar();if(dueNow()|relinked()|!!restored)queueAutoPublish();return true;
     }catch(err){resetLiveState();resumeProblem=reason(err);return false;}
   })();
   try{return await resumeTask;}finally{resumeTask=null;}
@@ -1769,10 +1769,10 @@ V.syncForum=async()=>{
   catch(e){V.toast('Forumi nuk u ruajt në server. '+e.message);throw e;}
 };
 V.safeDraft=()=>publicCopy(V.DB);
-async function connectPrivate(head,single=false){
+async function connectPrivate(head){
   const next=window.VKDepot.create(activeToken,ghApi,b64Text,fromB64,async()=>!PUBLIC||(isIn()&&(!activeSessionId||await window.VKAdminVault.isCurrent(activeSessionId))));
   const copy=V.clone(V.DB);
-  const posts=await next.load(copy,head,!PUBLIC,single);
+  const posts=await next.load(copy,head,!PUBLIC);
   V.DB=copy;depot=next;
   V.privateMaterialPDF=ref=>{if(!isIn()||!depot)throw Error('Hyr në panelin privat.');return depot.original(ref);};
   window.vkChroniclesAPI?.restorePosts(posts);
@@ -1815,15 +1815,16 @@ async function liveVersion(refresh){
 }
 function sessionDraftData(){
  // Forumi privat ka kontrollin e vet dhe ngarkohet gjithmonë nga serveri.
- const d=V.clone(V.DB);delete d.forum;delete d._marks;
+ const d=V.clone(V.DB);delete d.forum;delete d._marks;delete d._quiet;delete d._single;
  return JSON.parse(JSON.stringify(d,(key,value)=>/^(?:password|token|accessToken|apiKey|privateKey|adminHash|recoveryHash|__proto__|constructor|prototype)$/i.test(key)?undefined:value));
 }
-V.saveSessionDraft=async()=>{
+V.saveSessionDraft=async quiet=>{
  if(!PUBLIC||!isIn()||!activeSessionId||!liveStamp)return;
- try{await window.VKAdminVault.saveDraft(activeSessionId,liveStamp,{...sessionDraftData(),_marks:baseMarks});return true;}
+ try{await window.VKAdminVault.saveDraft(activeSessionId,liveStamp,{...sessionDraftData(),_marks:baseMarks,_quiet:quiet===true,_single:!!depot?.single});return true;}
  catch{V.toast('Drafti i enkriptuar nuk u ruajt. Mos e mbyll faqen para publikimit.');return false;}
 };
 let baseMarks={};
+// quiet: në draft mbetën vetëm zërat që nuk botohen dot pa arkivin privat. Rifreskimi nuk nis një publikim të ri për ta.
 const isDraft=d=>!!d?.settings&&Array.isArray(d.news)&&Array.isArray(d.figures)&&Array.isArray(d.books);
 async function resumeDraft(){
  if(!activeSessionId||!liveStamp)return;
@@ -1834,10 +1835,12 @@ async function resumeDraft(){
  try{
   const draft=await window.VKAdminVault.readDraft(activeSessionId,liveStamp),same=isDraft(draft)&&(draft._vault||'')===(V.DB._vault||'');
   if(same){
-   const {_marks,...rows}=draft;
+   const {_marks,_quiet,_single,...rows}=draft;
    if(_marks)baseMarks=_marks;
    V.DB={...rows,forum:V.DB.forum};
-   V.toast('Drafti i paruajtur live u rikthye në këtë version.');restored=true;
+   if(_single&&!depot.single)depot.refill(V.DB);
+   restored=!_quiet||!depot.single;
+   if(!_quiet)V.toast('Drafti i paruajtur live u rikthye në këtë version.');
   }
   const older=draft&&!same?{stamp:liveStamp,value:draft}:await window.VKAdminVault.olderDraft(activeSessionId,liveStamp);
   if(isDraft(older?.value))offerMerge(older);
@@ -1873,8 +1876,7 @@ async function liveLogin(forceSetup=false) {
     <label>Emri<input type="text" name="first" placeholder="Emri" required autocomplete="given-name"></label>
     <label>Mbiemri<input type="text" name="last" placeholder="Mbiemri" required autocomplete="family-name"></label>
     <label>${saved?'Kodi':'Kodi i ri'}<input type="password" name="pin" placeholder="6 shifra" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="${saved?'current-password':'new-password'}"></label>
-    ${saved?'':'<label>Përsërit kodin<input type="password" name="repeatPin" placeholder="6 shifra" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="new-password"></label><label>Token GitHub<input type="password" name="t" placeholder="Token GitHub" required autocomplete="off"></label><p class="fine">Leja Contents: Read and write për vithkuqi-live.</p>'}
-    ${saved?'':'<details><summary>Arkivi privat</summary><label class="fine"><input type="checkbox" name="vault" style="width:auto" '+(V.DB._vault?'checked disabled':'')+'> Lidh arkivin privat për materialet e fshehura dhe forumin</label></details>'}
+    ${saved?'':'<label>Përsërit kodin<input type="password" name="repeatPin" placeholder="6 shifra" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="new-password"></label><label>Token GitHub<input type="password" name="t" placeholder="Token GitHub" required autocomplete="off"></label><p class="fine">Leja Contents: Read and write për vithkuqi-live dhe vithkuqi-privat.</p>'}
     <p role="alert" hidden></p>
     <button class="btn btn--primary" style="justify-self:center"><span>${saved?'Hyr':'Lidh dhe hyr'}</span><i>→</i></button>
     ${saved?'<button type="button" data-setup class="fine">Përdor token tjetër</button>':''}
@@ -1891,28 +1893,28 @@ async function liveLogin(forceSetup=false) {
     const btn=$('button.btn',f),msg=$('[role=alert]',f);
     btn.disabled=true;msg.hidden=true;
     const first=f.first.value.trim().normalize('NFC'),last=f.last.value.trim().normalize('NFC'),pin=f.pin.value;
-    let privateArchive=false,localFailure=false,restoredDraft=false;
+    let localFailure=false,restoredDraft=false;
     try {
       if(first!=='Minuel'||last!=='Çollaku') {localFailure=true;throw Error('Emri, mbiemri ose kodi nuk përputhen.');}
       if(saved){
         localFailure=true;
         const p=await window.VKAdminVault.unlock(first,last,pin);
-        localFailure=false;activeToken=p.token;privateArchive=!!p.privateArchive;
+        localFailure=false;activeToken=p.token;
       }else{
         if(pin!==f.repeatPin.value){localFailure=true;throw Error('Kodet nuk përputhen.');}
-        activeToken=f.t.value.trim();privateArchive=!!f.vault.checked;
+        activeToken=f.t.value.trim();
       }
       lsSet('vk_gh',{...LIVE,token:'',auto:true,autoPref:'v2'});
       const r=await ghApi('');
       if(!r)throw Error('Tokeni nuk ka qasje te vithkuqi-live. Kontrollo repository-n e zgjedhur.');
       if(!r.permissions?.push)throw Error('Tokeni nuk ka lejen Contents: Read and write te vithkuqi-live.');
       const head=await liveVersion(true);
-      await connectPrivate(head,!(privateArchive||V.DB._vault));
+      await connectPrivate(head);
       if(!saved)try{
         if(!window.VKAdminVault)throw Error();
-        await window.VKAdminVault.save({token:activeToken,first,last,pin,privateArchive});
+        await window.VKAdminVault.save({token:activeToken,first,last,pin,privateArchive:!depot.single});
       }catch{V.toast('Hyrja u hap, por ky shfletues nuk ruajti tokenin e enkriptuar.');}
-      try{activeSessionId=await window.VKAdminVault.beginSession({token:activeToken,privateArchive:privateArchive||!!V.DB._vault});}
+      try{activeSessionId=await window.VKAdminVault.beginSession({token:activeToken,privateArchive:!depot.single});}
       catch{V.toast('Sesioni i enkriptuar nuk u ruajt; hyrja mbetet vetëm në këtë faqe.');}
       resumeProblem='';restoredDraft=await resumeDraft();
       localStorage.removeItem('vk_admin_rate_until');localStorage.removeItem('vk_admin_rate_fails');
@@ -1927,7 +1929,7 @@ async function liveLogin(forceSetup=false) {
       }
       shake(f);return;
     }
-    finishLiveLogin();if(restoredDraft)queueAutoPublish();
+    finishLiveLogin();if(dueNow()||restoredDraft)queueAutoPublish();
   };
 }
 const gh = () => {
@@ -2088,7 +2090,7 @@ async function publishGH(status) {
     }
     if(!depot)await connectPrivate(headSha);
     const beforeStamp=liveStamp,beforeDraft=PUBLIC?JSON.stringify(sessionDraftData()):'';
-    const source=V.clone(V.DB), DB=publicCopy(source), sourceMarks=PUBLIC?window.VKMerge.marks(source):null, pdfs=new Map((source.materials||[]).map(m=>[m.id,m.pdf]));
+    const source=V.clone(V.DB), DB=depot.copy(source,publicCopy), {held=[]}=depot.notes, sourceMarks=PUBLIC?window.VKMerge.marks(source):null, pdfs=new Map((source.materials||[]).map(m=>[m.id,m.pdf]));
     const blob = async (content, encoding, file) => (await ghApi('/git/blobs', { method: 'POST', body: JSON.stringify({ content, encoding }) }).catch(err => { throw Object.assign(err, {file}); })).sha;
     const seen = new Map();
     const add = async (path, content, encoding) => { if(removed.has(path))throw Error('I njëjti skedar është edhe publik edhe privat.'); if (seen.has(path)) return; say(`Duke ngarkuar ${path}…`); const sha = await blob(content, encoding, path); seen.set(path, sha); files.push({ path, mode: '100644', type: 'blob', sha }); };
@@ -2147,6 +2149,7 @@ async function publishGH(status) {
       if(!PUBLIC)return false;
       const changed=beforeDraft!==JSON.stringify(sessionDraftData()),oldHashes=beforeStamp.split(':');
       baseMarks=sourceMarks;
+      for(const {col,id} of held)for(const at of col==='ig'?['ig\u0001custom\u0001'+id,'ig\u0001ov\u0001'+id]:[col+'\u0001'+id])delete baseMarks[at];
       liveSha=seen.get('assets/js/data.js')||'';
       liveStamp=DRAFT_PATHS.map((path,i)=>seen.get(path)||oldHashes[i]).join(':');
       V.DB._published=published;
@@ -2154,7 +2157,7 @@ async function publishGH(status) {
       // Origjinali që u arkivua nuk ngarkohet sërish herën tjetër.
       for(const row of V.DB.materials||[])if(originals[row.id]&&row.pdf&&row.pdf===pdfs.get(row.id))row.pdf='privatepdf:'+originals[row.id];
       if(activeSessionId&&beforeStamp)try{
-        if(changed){if(await V.saveSessionDraft())await window.VKAdminVault.clearDraft(activeSessionId,beforeStamp);autoPending=true;}
+        if(changed||held.length){if(await V.saveSessionDraft(!changed))await window.VKAdminVault.clearDraft(activeSessionId,beforeStamp);autoPending=changed;}
         else await window.VKAdminVault.clearDraft(activeSessionId,beforeStamp);
       }catch{V.toast('Publikimi u krye; kontrollo draftin lokal.');}
       return changed;
@@ -2171,10 +2174,38 @@ async function publishGH(status) {
     const left = unsaved.size ? (unsaved.size === 1 ? ' Një formular mbeti i paruajtur.' : ` ${unsaved.size} formularë mbetën të paruajtur.`) : '';
     say('✓ U publikua! Faqja përditësohet për rreth 1 minutë.' + left);
     V.toast('☁️ U publikua! Pas ~1 minute e shohin të gjithë.' + left);
+    archiveNotice();
     publishedOK=true;return true;
   } catch (err) {
     say('✕ ' + reason(err)); await publishFailed(err); return false;
   } finally { pubBusy = false; refreshPubBtn(); if(autoPending&&publishedOK)queueAutoPublish(); else if(!publishedOK){autoPending=false;clearTimeout(autoT);} }
+}
+/* Pas publikimit: çfarë mbeti jashtë arkivit privat dhe si lidhet ai. Asgjë nga këto nuk e ndal publikimin. */
+const TOKEN_PAGE = 'https://github.com/settings/personal-access-tokens';
+const relinkArchive = async () => { await flushForms(); try { sessionStorage.setItem('vk_relink', '1'); } catch {} location.reload(); };
+// Zërat e skeduluar që u erdhi ora dhe ende s'janë te faqja: botohen herën e parë që hapet paneli.
+function dueNow() {
+  const live = window.VK_DATA || {}, due = row => row?.id && row.publishAt && Date.parse(row.publishAt) <= Date.now() && (!row.visibility || row.visibility === 'Publikuar') && !row.private && !row.draft;
+  let n = 0;
+  for (const col of Object.keys(SCHEMA)) for (const row of V.DB[col] || []) if (due(row) && !(live[col] || []).some(x => x.id === row.id && !V.isScheduledFuture?.(x))) n++;
+  for (const [id, row] of Object.entries(V.DB.ig?.ov || {})) if (due({...row, id}) && (live.ig?.del || []).includes(id) && !(V.DB.ig.del || []).includes(id)) n++;
+  if (n) V.toast(n === 1 ? 'Një zëri të skeduluar i erdhi ora: po publikohet.' : n + ' zërave të skeduluar u erdhi ora: po publikohen.');
+  return n > 0;
+}
+// Pas rifreskimit: arkivi u lidh, prandaj zërat e fshehur kalojnë aty me publikimin tjetër.
+function relinked() {
+  let asked; try { asked = sessionStorage.getItem('vk_relink'); sessionStorage.removeItem('vk_relink'); } catch {}
+  if (!asked) return false;
+  V.toast(depot.single ? 'Tokeni ende nuk e hap arkivin privat. Kontrollo që vithkuqi-privat është zgjedhur te Repository access.' : 'Arkivi privat u lidh ✓');
+  return !depot.single;
+}
+function archiveNotice() {
+  if (!PUBLIC || !depot) return;
+  const {held = [], flagged = [], pdf = [], shared = []} = depot.notes, names = rows => { const all = [...new Set(rows.map(x => '«' + (x.label || x) + '»'))]; return all.slice(0, 3).join(', ') + (all.length > 3 ? ` dhe ${all.length - 3} të tjera` : ''); };
+  if (!depot.single) return shared.length ? notice('vault', `Zëri u fsheh. ${shared.length === 1 ? 'Një skedar i tij mbetet te faqja, sepse e përdor' : shared.length + ' skedarë të tij mbeten te faqja, sepse i përdor'} edhe një zë tjetër publik.`) : notice('vault');
+  const text = [held.length && `Vetëm në këtë pajisje, ende të paruajtur në GitHub: ${names(held)}.`, flagged.length && `Të fshehur nga faqja, por të lexueshëm në depon publike: ${names(flagged)}.`, pdf.length && `PDF-ja origjinale nuk u arkivua: ${names(pdf)}.`].filter(Boolean).join(' ');
+  if (!text) return notice('vault');
+  notice('vault', text + ' Për t’i ruajtur privatisht, jepi tokenit edhe arkivin privat: te GitHub hap tokenin, zgjidh Edit, shto vithkuqi-privat te Repository access dhe ruaje. Tokeni mbetet i njëjti.', [['Hap tokenin te GitHub', () => window.open(TOKEN_PAGE, '_blank', 'noopener')], ['E shtova, provo sërish', relinkArchive]]);
 }
 function refreshPubBtn() { for(const b of [$('.adm-pub',root),$('#vkAdminBar [data-act="pub"]')])if(b){b.disabled=pubBusy;b.classList.toggle('busy',pubBusy);b.textContent=pubBusy?'Duke publikuar…':'Ruaj & Publiko';} }
 async function quickPublish() {
@@ -2207,7 +2238,8 @@ function publish() {
         <button type="button" class="btn btn--ghost btn--sm" data-test><span>Testo lidhjen</span></button>
         <button type="button" class="btn btn--ghost btn--sm" data-pubnow><span>☁️ Publiko tani</span></button></div>
       <span class="adm-status" id="ghStatus">${last ? `Publikimi i fundit: ${new Date(last.at).toLocaleString('sq-AL')}` : ''}</span>
-      <p class="fine">Pas ruajtjes së lidhjes, tokeni qëndron në memorie derisa të mbyllësh ose të ringarkosh faqen. Krijoje te GitHub → Settings → Developer settings → Fine-grained tokens, për vithkuqi-live, me lejen Contents për lexim dhe shkrim.</p>
+      <p class="fine">Pas ruajtjes së lidhjes, tokeni qëndron në memorie derisa të mbyllësh ose të ringarkosh faqen. Krijoje te GitHub → Settings → Developer settings → Fine-grained tokens, për vithkuqi-live dhe vithkuqi-privat, me lejen Contents për lexim dhe shkrim.</p>
+      ${depot?`<p class="fine">Arkivi privat: ${depot.single?'nuk është i lidhur. Zërat live redaktohen dhe publikohen normalisht; zërat e rinj të fshehur ruhen vetëm në këtë pajisje.':'i lidhur ✓'}</p>`:''}
     </form>
     <div class="adm-card"><h3>Publikim manual (pa GitHub)</h3>
       <p>Të dhënat lokale zënë <b>${size} MB</b>. Shkarko <code>data.js</code> për eksportin publik. Për një kopje të plotë lokale hap “Kopjet dhe historiku”.</p>
