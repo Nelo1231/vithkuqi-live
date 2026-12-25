@@ -2194,8 +2194,8 @@ function publish() {
   const main = $('#admMain'), g = gh(), last = lsGet('vk_gh_last', null);
   const size = (JSON.stringify(V.DB).length / 1048576).toFixed(2);
   main.innerHTML = `<div class="adm-bar"><h2>🚀 Publikimi</h2></div>
-    <form class="adm-card" id="ghForm"><h3>☁️ Publikim automatik me një klik (GitHub Pages, falas)</h3>
-      <p>Lidhe panelin lokal me GitHub. Pastaj butoni <b>Ruaj & Publiko</b> i dërgon vetë ndryshimet, fotot dhe prezantimet HTML në internet.</p>
+    <form class="adm-card" id="ghForm"><h3>☁️ Publikim me një klik te vithkuqi.com</h3>
+      <p>Lidhe panelin me GitHub. Pastaj butoni <b>Ruaj & Publiko</b> i dërgon vetë ndryshimet, fotot dhe prezantimet HTML në internet.</p>
       <div class="adm-grid2">
         <label>Përdoruesi GitHub<input name="owner" value="${esc(g.owner)}" placeholder="p.sh. vithkuqi" autocomplete="off"></label>
         <label>Repository<input name="repo" value="${esc(g.repo)}" placeholder="p.sh. vithkuqi-web" autocomplete="off"></label>
