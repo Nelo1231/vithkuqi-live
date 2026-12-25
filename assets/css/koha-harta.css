@@ -15,10 +15,10 @@
 /* Pika në hartë: objekti i prekjes është 44 px, shenja vetë është më e vogël. */
 #koha .kh-pin{width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:end center}
 #koha .kh-pin:before{content:'';width:14px;height:14px;border-radius:50% 50% 50% 0;rotate:-45deg;margin-bottom:4px;background:var(--ember);border:2px solid #fff;box-shadow:0 2px 8px #0008;transition:scale .28s var(--vk-curve)}
-#koha .kh-pin.later:before{background:#8b9a93}
+#koha .kh-pin.later:before{background:var(--vk-remap-8b9a93,#8b9a93)}
 #koha .kh-pin.on{z-index:3;opacity:1!important}
 #koha .kh-pin.on:before{scale:1.65;transform-origin:0 100%}
-#koha .kh-pin span{position:absolute;bottom:44px;left:50%;translate:-50%;width:max-content;max-width:200px;padding:6px 12px;border-radius:14px;font:600 13px/1.3 var(--sans);color:#10201d;background:#fffdf6;box-shadow:0 4px 16px #0006;opacity:0;visibility:hidden;transition:opacity .2s;pointer-events:none}
+#koha .kh-pin span{position:absolute;bottom:44px;left:50%;translate:-50%;width:max-content;max-width:200px;padding:6px 12px;border-radius:14px;font:600 13px/1.3 var(--sans);color:var(--vk-remap-10201d,#10201d);background:var(--vk-remap-fffdf6,#fffdf6);box-shadow:0 4px 16px #0006;opacity:0;visibility:hidden;transition:opacity .2s;pointer-events:none}
 #koha .kh-pin:is(.on,.near,:focus-visible){z-index:4}
 #koha .kh-pin:is(.on,.near,:focus-visible) span{opacity:1;visibility:visible}
 #koha .kh-pin:focus-visible{outline:3px solid var(--ember);outline-offset:-2px;border-radius:14px}

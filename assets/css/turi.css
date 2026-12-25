@@ -2,16 +2,16 @@
 #muzeu .tour-invite{
  display:flex;flex-flow:column;align-items:flex-start;justify-content:center;position:relative;isolation:isolate;
  width:100%;min-height:clamp(300px,33vw,520px);margin:clamp(20px,3vw,40px) 0 14px;
- padding:clamp(24px,5vw,84px);overflow:hidden;border:1px solid #ffdeb344;border-radius:clamp(23px,3vw,42px);
- background:radial-gradient(ellipse at 74% 22%,#b88954,#493326 60%,#1f1510);text-align:left;color:#fff9ee;
+ padding:clamp(24px,5vw,84px);overflow:hidden;border:1px solid var(--vk-remap-ffdeb3-44,#ffdeb344);border-radius:clamp(23px,3vw,42px);
+ background:radial-gradient(ellipse at 74% 22%,var(--vk-remap-b88954,#b88954),var(--vk-remap-493326,#493326) 60%,var(--vk-remap-1f1510,#1f1510));text-align:left;color:var(--vk-remap-fff9ee,#fff9ee);
  box-shadow:var(--vk-depth);cursor:pointer
 }
 .tour-invite:before,.tour-invite:after{content:"";position:absolute;inset:0;z-index:-1}
 .tour-invite:before{background:url(../img/salla-muze.webp) center 55%/cover}
-.tour-invite:after{background:linear-gradient(90deg,#140f0df2,#18100ebb 28%,#22130617 71%),linear-gradient(0deg,#1009078a,transparent 50%)}
-.tour-invite>span{color:#ffdb9d;font:800 12px var(--sans);letter-spacing:.2em;text-transform:uppercase}
-.tour-invite>strong{font:560 clamp(30px,4.1vw,74px)/1.04 Fraunces,Georgia,serif;letter-spacing:-.037em;margin:.4em 0 .7em;text-shadow:0 2px 14px #11070340}
-.tour-invite>b,.tour-load button{display:inline-flex;align-items:center;gap:18px;padding:14px 20px;border-radius:50px;background:#ffe3b3;color:#311e0f;font:800 14px var(--sans)}
+.tour-invite:after{background:linear-gradient(90deg,var(--vk-remap-140f0d-f2,#140f0df2),var(--vk-remap-18100e-bb,#18100ebb) 28%,var(--vk-remap-221306-17,#22130617) 71%),linear-gradient(0deg,var(--vk-remap-100907-8a,#1009078a),transparent 50%)}
+.tour-invite>span{color:var(--vk-remap-ffdb9d,#ffdb9d);font:800 12px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.tour-invite>strong{font:560 clamp(30px,4.1vw,74px)/1.04 Fraunces,Georgia,serif;letter-spacing:-.037em;margin:.4em 0 .7em;text-shadow:0 2px 14px var(--vk-remap-110703-40,#11070340)}
+.tour-invite>b,.tour-load button{display:inline-flex;align-items:center;gap:18px;padding:14px 20px;border-radius:50px;background:var(--vk-remap-ffe3b3,#ffe3b3);color:var(--vk-remap-311e0f,#311e0f);font:800 14px var(--sans)}
 .tour-invite svg,#vkTour svg{width:21px;height:21px;flex:none}
 #muzeu :is(.tour-invite,.tour-tabs,#museumRoom)[hidden]{display:none}
 .tour-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px;margin-bottom:clamp(28px,5vw,64px)}
@@ -24,7 +24,7 @@
 .tour-tabs span{min-width:0}
 .museum-card[data-item^="books/"] img{
  object-fit:contain;padding:clamp(12px,1.6vw,24px);
- background:radial-gradient(ellipse at 50% 24%,#a98157,#332820 75%,#211710)
+ background:radial-gradient(ellipse at 50% 24%,var(--vk-remap-a98157,#a98157),var(--vk-remap-332820,#332820) 75%,var(--vk-remap-211710,#211710))
 }
 .tour-tabs a:focus-visible{border-color:var(--blush)}
 @media(hover:hover){.tour-tabs a:hover{border-color:var(--blush)}}
@@ -45,28 +45,28 @@
 html.tour-open,html.tour-open body{overflow:hidden;overscroll-behavior:none}
 #vkTour{
  --pad:clamp(10px,2vw,28px);--left:max(var(--pad),env(safe-area-inset-left));--right:max(var(--pad),env(safe-area-inset-right));
- position:fixed;inset:0;z-index:285;overflow:hidden;isolation:isolate;background:#1c1510;color:#fff9ee;
+ position:fixed;inset:0;z-index:285;overflow:hidden;isolation:isolate;background:var(--vk-remap-1c1510,#1c1510);color:var(--vk-remap-fff9ee,#fff9ee);
  font:650 14px/1.4 var(--sans);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
 }
 #vkTour [hidden]{display:none!important}
 #vkTour canvas{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
 #vkTour canvas:active{cursor:grabbing}
 #vkTour button{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
-#vkTour :focus-visible{outline:2px solid #ffe6ac;outline-offset:-3px}
+#vkTour :focus-visible{outline:2px solid var(--vk-remap-ffe6ac,#ffe6ac);outline-offset:-3px}
 #vkTour .tour-top,#vkTour .tour-foot{position:absolute;left:var(--left);right:var(--right);display:flex;align-items:center;pointer-events:none}
 #vkTour .tour-top{top:max(var(--pad),env(safe-area-inset-top))}
 #vkTour .tour-foot{bottom:max(var(--pad),env(safe-area-inset-bottom));flex-direction:column;gap:8px}
 #vkTour .tour-pane,#vkTour [data-do=close]{
- pointer-events:auto;display:flex;align-items:center;border:1px solid #fff0dc42;border-radius:50px;
- background:linear-gradient(135deg,#493a2cc7,#16120feb 80%);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
- box-shadow:inset 0 1px 1px #fff6d81e,0 8px 34px #160a003b
+ pointer-events:auto;display:flex;align-items:center;border:1px solid var(--vk-remap-fff0dc-42,#fff0dc42);border-radius:50px;
+ background:linear-gradient(135deg,var(--vk-remap-493a2c-c7,#493a2cc7),var(--vk-remap-16120f-eb,#16120feb) 80%);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+ box-shadow:inset 0 1px 1px var(--vk-remap-fff6d8-1e,#fff6d81e),0 8px 34px var(--vk-remap-160a00-3b,#160a003b)
 }
 #vkTour .turn{display:grid;place-items:center;justify-content:center;border-radius:50%;width:46px;height:46px;padding:0;flex:none}
 #vkTour [data-do=close]{margin-left:auto}
 #vkTour .tour-room{max-width:min(480px,calc(100% - 54px))}
 #vkTour [data-do=directory]{display:flex;align-items:center;gap:10px;min-width:0;padding:2px 7px;border-radius:18px}
-#vkTour [data-do=directory] svg{width:17px;color:#ffdfa6}
-@media(hover:hover){#vkTour [data-do=directory]:hover{background:#ffe2be1a}}
+#vkTour [data-do=directory] svg{width:17px;color:var(--vk-remap-ffdfa6,#ffdfa6)}
+@media(hover:hover){#vkTour [data-do=directory]:hover{background:var(--vk-remap-ffe2be-1a,#ffe2be1a)}}
 #vkTour .tour-room b{min-width:0;text-align:center;padding-block:6px;line-height:1.2;text-wrap:balance}
 #vkTour .tour-room b span,#vkTour .tour-meta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 #vkTour .tour-room small{display:block;margin-bottom:3px}
@@ -80,27 +80,27 @@ html.tour-open,html.tour-open body{overflow:hidden;overscroll-behavior:none}
 #vkTour .tour-index{
  width:min(540px,100%);min-width:0;max-height:100%;min-height:0;overflow:hidden;
  border-radius:26px;flex-direction:column;align-items:stretch;gap:12px;padding:14px;
- background:linear-gradient(145deg,#443528e6,#191511fa 68%);color-scheme:dark
+ background:linear-gradient(145deg,var(--vk-remap-443528-e6,#443528e6),var(--vk-remap-191511-fa,#191511fa) 68%);color-scheme:dark
 }
 #vkTour .tour-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-left:8px;font:500 24px/1.2 Fraunces,Georgia,serif}
-#vkTour .tour-caption button{background:#fff1dc15}
+#vkTour .tour-caption button{background:var(--vk-remap-fff1dc-15,#fff1dc15)}
 #vkTour .tour-fields{display:flex;gap:8px;flex-wrap:wrap}
 #vkTour .tour-fields :is(input,select){
  min-width:0;min-height:46px;flex:1 1 190px;max-width:100%;padding:10px 12px;
- color:inherit;border-radius:16px;border:1px solid #ffedc33d;background:#140f0a70;font:550 16px/1.25 var(--sans)
+ color:inherit;border-radius:16px;border:1px solid var(--vk-remap-ffedc3-3d,#ffedc33d);background:var(--vk-remap-140f0a-70,#140f0a70);font:550 16px/1.25 var(--sans)
 }
 #vkTour .tour-fields input{flex-grow:2;user-select:text;-webkit-user-select:text}
-#vkTour .tour-fields input::placeholder{color:#f6ead6b8}
-#vkTour .tour-fields option{background:#211811;color:#fff9ee}
+#vkTour .tour-fields input::placeholder{color:var(--vk-remap-f6ead6-b8,#f6ead6b8)}
+#vkTour .tour-fields option{background:var(--vk-remap-211811,#211811);color:var(--vk-remap-fff9ee,#fff9ee)}
 #vkTour .tour-results{overflow:auto;overscroll-behavior:contain;scrollbar-color:#ffe3b343 transparent;scrollbar-width:thin;max-height:55dvh}
 #vkTour .tour-results button{
  width:100%;display:flex;align-items:center;gap:14px;padding:12px;text-align:left;border-radius:16px;
  background:none;border:1px solid transparent;line-height:1.3
 }
-@media(hover:hover){#vkTour .tour-results button:hover{background:#ffe2be14}}
-#vkTour .tour-results [aria-current]{background:#ffde9d1a;border-color:#ffde9d5e}
-#vkTour .tour-results svg{color:#ffdfa6;stroke-width:1.4}
-#vkTour .tour-results .tour-outline svg:first-child{width:32px;height:32px;fill:#ffe4b419;stroke-width:1.15}
+@media(hover:hover){#vkTour .tour-results button:hover{background:var(--vk-remap-ffe2be-14,#ffe2be14)}}
+#vkTour .tour-results [aria-current]{background:var(--vk-remap-ffde9d-1a,#ffde9d1a);border-color:var(--vk-remap-ffde9d-5e,#ffde9d5e)}
+#vkTour .tour-results svg{color:var(--vk-remap-ffdfa6,#ffdfa6);stroke-width:1.4}
+#vkTour .tour-results .tour-outline svg:first-child{width:32px;height:32px;fill:var(--vk-remap-ffe4b4-19,#ffe4b419);stroke-width:1.15}
 #vkTour .tour-results svg:last-child{margin-left:auto;width:17px}
 #vkTour .tour-results span{min-width:0;overflow-wrap:anywhere}
 #vkTour .tour-results small{display:block;margin-bottom:3px}
@@ -116,8 +116,8 @@ html.tour-open,html.tour-open body{overflow:hidden;overscroll-behavior:none}
 #vkTour [data-do=inspect]:disabled{cursor:default;opacity:1}
 #vkTour [data-do=inspect]:disabled svg{display:none}
 #vkTour [data-do=inspect] span{display:block;text-align:center;min-width:0}
-#vkTour small{color:#ffdfa6;font-size:11px;letter-spacing:.03em}
-#vkTour .tour-meta{margin-top:3px;color:#f7eedf;line-height:1.25;font-variant-numeric:tabular-nums}
+#vkTour small{color:var(--vk-remap-ffdfa6,#ffdfa6);font-size:11px;letter-spacing:.03em}
+#vkTour .tour-meta{margin-top:3px;color:var(--vk-remap-f7eedf,#f7eedf);line-height:1.25;font-variant-numeric:tabular-nums}
 #vkTour .tour-meta:empty{display:none}
 @media(max-height:350px){
  #vkTour .tour-room b span,#vkTour .tour-meta{-webkit-line-clamp:1}
@@ -125,9 +125,9 @@ html.tour-open,html.tour-open body{overflow:hidden;overscroll-behavior:none}
 #vkTour strong{display:block;font-size:16px;line-height:1.4;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #vkTour .tour-tip{font-size:12px;text-align:center;color:#fff;text-shadow:0 1px 6px #000,0 1px 2px #000}
 #vkTour .tour-load{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:20px 28px;gap:16px;flex-direction:column;text-align:center;border-radius:26px;width:max-content;max-width:calc(100% - 30px)}
-#vkTour .tour-load button{background:#ffe3b3;color:#321b0d}
-@media(hover:hover){#vkTour .turn:hover,#vkTour [data-do=inspect]:enabled:hover{background-color:#ffe2be26}}
-#vkTour .turn:active{background-color:#ffe2be4d}
+#vkTour .tour-load button{background:var(--vk-remap-ffe3b3,#ffe3b3);color:var(--vk-remap-321b0d,#321b0d)}
+@media(hover:hover){#vkTour .turn:hover,#vkTour [data-do=inspect]:enabled:hover{background-color:var(--vk-remap-ffe2be-26,#ffe2be26)}}
+#vkTour .turn:active{background-color:var(--vk-remap-ffe2be-4d,#ffe2be4d)}
 @media(max-width:580px),(pointer:coarse){
  #vkTour .tour-tip span{display:none}
  #vkTour .tour-walk{bottom:calc(100% + 16px)}
@@ -148,14 +148,14 @@ html.tour-open,html.tour-open body{overflow:hidden;overscroll-behavior:none}
 
 .curated > img[hidden],.vk-object.flat .vk-object-stage,.vk-object.flat button:not([data-act="flat"]),.vk-object.flat small{display:none}
 .vk-object{margin:16px 0;text-align:center}
-.vk-object-stage{height:clamp(216px,54dvh,600px);background:radial-gradient(ellipse at 45% 35%,#584336,#271d19 58%,#120f10);overflow:hidden;border-radius:24px;box-shadow:inset 0 0 0 1px #ffdcab26}
+.vk-object-stage{height:clamp(216px,54dvh,600px);background:radial-gradient(ellipse at 45% 35%,var(--vk-remap-584336,#584336),var(--vk-remap-271d19,#271d19) 58%,#120f10);overflow:hidden;border-radius:24px;box-shadow:inset 0 0 0 1px var(--vk-remap-ffdcab-26,#ffdcab26)}
 .vk-object-stage canvas{width:100%;height:100%;touch-action:none;cursor:grab;filter:drop-shadow(7px 11px 13px #0009)}
 .vk-object-stage canvas:active{cursor:grabbing}
 .vk-object-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:9px 0}
-.vk-object-bar button{min-height:42px;min-width:42px;border-radius:99px;border:1px solid #fce1ab40;color:#fae7bf;background:#ffe5bc0e;font-size:20px;cursor:pointer}
+.vk-object-bar button{min-height:42px;min-width:42px;border-radius:99px;border:1px solid var(--vk-remap-fce1ab-40,#fce1ab40);color:var(--vk-remap-fae7bf,#fae7bf);background:var(--vk-remap-ffe5bc-0e,#ffe5bc0e);font-size:20px;cursor:pointer}
 .vk-object-bar button[data-act=flat]{padding-inline:14px;font-size:14px}
-.vk-object-bar button:focus-visible{background:#ffdfad33}
-@media(hover:hover){.vk-object-bar button:hover{background:#ffdfad33}}
+.vk-object-bar button:focus-visible{background:var(--vk-remap-ffdfad-33,#ffdfad33)}
+@media(hover:hover){.vk-object-bar button:hover{background:var(--vk-remap-ffdfad-33,#ffdfad33)}}
 /* Titulli i objektit ndahet në dy rreshta kur komanda e ecjes është anash. */
 #vkTour .tour-plate strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;text-wrap:balance;overflow-wrap:anywhere;line-height:1.2}
 @media(max-width:400px){
@@ -166,14 +166,14 @@ html.tour-open,html.tour-open body{overflow:hidden;overscroll-behavior:none}
 
 @media(max-width:680px){
  #muzeu .tour-invite:before{background-position:10% center}
- #muzeu .tour-invite:after{background:linear-gradient(100deg,#120d09ed,#170f0b9e 70%,#180d0540)}
+ #muzeu .tour-invite:after{background:linear-gradient(100deg,var(--vk-remap-120d09-ed,#120d09ed),var(--vk-remap-170f0b-9e,#170f0b9e) 70%,var(--vk-remap-180d05-40,#180d0540))}
  #muzeu .tour-invite>strong{letter-spacing:-.018em;line-height:1.09}
 }
 
 #vkTour canvas:focus-visible{outline:none}
 #vkTour .tour-light{
  position:absolute;inset:0;pointer-events:none;opacity:0;
- background:radial-gradient(ellipse at 50% 30%,#9b6d38 0%,#52331b 27%,#261810 66%,#130e0c 100%)
+ background:radial-gradient(ellipse at 50% 30%,var(--vk-remap-9b6d38,#9b6d38) 0%,var(--vk-remap-52331b,#52331b) 27%,var(--vk-remap-261810,#261810) 66%,var(--vk-remap-130e0c,#130e0c) 100%)
 }
 @media(prefers-reduced-motion:no-preference){
  #vkTour{animation:vkTourEnter .26s cubic-bezier(.2,.65,.3,1)}
@@ -187,23 +187,23 @@ html.tour-open,html.tour-open body{overflow:hidden;overscroll-behavior:none}
 #vkTour .tour-record{
  position:relative;box-sizing:border-box;width:min(425px,100%);max-height:100%;
  overflow:auto;overscroll-behavior:contain;border-radius:6px;
- background:linear-gradient(125deg,#fffaf0,#efe4cd);color:#2c2016;
- box-shadow:0 16px 48px #110b0770,inset 0 0 0 1px #ffecca;padding:clamp(16px,4vw,28px)
+ background:linear-gradient(125deg,var(--vk-remap-fffaf0,#fffaf0),var(--vk-remap-efe4cd,#efe4cd));color:var(--vk-remap-2c2016,#2c2016);
+ box-shadow:0 16px 48px var(--vk-remap-110b07-70,#110b0770),inset 0 0 0 1px var(--vk-remap-ffecca,#ffecca);padding:clamp(16px,4vw,28px)
 }
-#vkTour [data-do=info]{background:#ffdda916;color:#ffdfa6;width:42px;height:42px}
+#vkTour [data-do=info]{background:var(--vk-remap-ffdda9-16,#ffdda916);color:var(--vk-remap-ffdfa6,#ffdfa6);width:42px;height:42px}
 #vkTour [data-do=dismiss]{position:absolute;right:4px;top:4px}
-#vkTour .tour-record :focus-visible{outline-color:#9a642b}
-#vkTour [data-do=detail]{background:#35261e;color:#fff3d9;border-radius:24px;margin-top:18px;min-height:44px;padding:10px 20px}
+#vkTour .tour-record :focus-visible{outline-color:var(--vk-remap-9a642b,#9a642b)}
+#vkTour [data-do=detail]{background:var(--vk-remap-35261e,#35261e);color:var(--vk-remap-fff3d9,#fff3d9);border-radius:24px;margin-top:18px;min-height:44px;padding:10px 20px}
 #vkTour .exhibit-label,#museumList .exhibit-label{
  display:flex;flex-direction:column;gap:7px;text-align:left;line-height:1.4;overflow-wrap:anywhere;
- border-left:3px solid #b78e51;padding:0 0 0 16px
+ border-left:3px solid var(--vk-remap-b78e51,#b78e51);padding:0 0 0 16px
 }
 #museumList .exhibit-label{margin:clamp(17px,1.6vw,24px);background:none}
 #museumList .exhibit-label span{display:block;background:none;padding:0;flex:none}
 #vkTour .exhibit-label small,#museumList .exhibit-label small{
  font:750 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.07em;font-variant-numeric:tabular-nums
 }
-#vkTour .exhibit-label small{color:#754717;padding-right:34px}
+#vkTour .exhibit-label small{color:var(--vk-remap-754717,#754717);padding-right:34px}
 #vkTour .exhibit-label b,#museumList .exhibit-label b{
  font:600 clamp(20px,1.65vw,24px)/1.2 Fraunces,Georgia,serif;letter-spacing:-.025em;text-wrap:pretty
 }
@@ -212,7 +212,7 @@ html.tour-open,html.tour-open body{overflow:hidden;overscroll-behavior:none}
 #vkTour .exhibit-text,#museumList .exhibit-label .exhibit-text{font:450 14px/1.53 var(--sans)}
 #museumList .exhibit-label .exhibit-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 #vkTour .exhibit-room,#museumList .exhibit-label .exhibit-room{
- margin-top:auto;border-top:1px solid #ae854e66;padding-top:8px;font:650 12px/1.35 var(--sans)
+ margin-top:auto;border-top:1px solid var(--vk-remap-ae854e-66,#ae854e66);padding-top:8px;font:650 12px/1.35 var(--sans)
 }
 @media(max-width:400px){
  #vkTour .tour-plate [data-do=inspect] svg{display:none}

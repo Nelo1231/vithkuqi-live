@@ -70,3 +70,13 @@ test('gjendja e kalimit të miut vlen vetëm aty ku ka mi', async ({page}) => {
   await open(page, '/');
   expect(await page.evaluate(() => { const out = [], walk = (rules, ok) => { for (const r of rules) { if (r.selectorText && /:hover/.test(r.selectorText) && !ok && !/adm-|#admin/.test(r.selectorText)) out.push(r.selectorText); if (r.cssRules && !r.selectorText) walk(r.cssRules, ok || /hover:\s*hover/.test(r.conditionText || '')); } }; for (const s of document.styleSheets) if (/faqja\.bundle/.test(s.href)) walk(s.cssRules, false); return out; })).toEqual([]);
 });
+
+test('paletat e tjera shkarkohen vetëm kur zgjidhen dhe mbahen mend', async ({page}) => {
+  const asked = []; page.on('request', r => { if (r.url().includes('paletat.bundle')) asked.push(r.url()); });
+  const token = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--vk-remap-b9dc6e').trim());
+  await open(page, '/'); expect(await token()).toBe('#b6d3ec'); expect(asked).toEqual([]);
+  await page.locator('#burger').click(); await page.locator('[data-swatch="rose"]').click(); await expect.poll(token).toBe('#f0c4d3'); expect(asked.length).toBe(1);
+  // Kur faqja rihapet, ngjyra e zgjedhur është aty që në fillim.
+  for (const path of ['/figurat', '/harta']) { await page.goto(path, {waitUntil:'domcontentloaded'}); expect(await token(), path).toBe('#f0c4d3'); }
+  await page.goto('/fiset'); expect(await token()).toBe('#f0c4d3');
+});

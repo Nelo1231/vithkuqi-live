@@ -15,7 +15,7 @@ dialog.vk-places {
   border-radius:26px; box-shadow:0 30px 100px #0006;
 }
 .vk-places[open] {display:flex;flex-direction:column}
-.vk-places::backdrop {background:#050e11ad;backdrop-filter:blur(8px)}
+.vk-places::backdrop {background:var(--vk-remap-050e11-ad,#050e11ad);backdrop-filter:blur(8px)}
 .vk-places > header {
   position:static;display:flex;align-items:center;flex-wrap:wrap;
   padding:clamp(16px,3vw,28px);padding-bottom:12px;gap:12px;

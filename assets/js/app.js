@@ -1260,7 +1260,7 @@ function renderInvest() {
 function investCard(x, i = 0) {
   const pct = Math.min(100, Math.round((+x.raised || 0) / (+x.goal || 1) * 100));
   const contact = x.contact || DB.settings.instagram;
-  return `<article class="card icard${sampleCls(x, 'investments')}" data-reveal style="transition-delay:${(i % 3) * 90}ms">
+  return `<article class="card icard${sampleCls(x, 'investments')}" data-investment="${esc(x.id)}" data-reveal style="transition-delay:${(i % 3) * 90}ms">
       ${adminX('investments', x.id)}
       <span class="tag status ${x.status === 'Aktive' ? 'tag--hot' : ''}">${isAdmin() && isSampleItem(x, 'investments') ? '👁 Shembull · ' : ''}${esc(x.status)}</span>
       <div class="media-fill"><img loading="lazy" src="${img(x.image, x.id, '')}" alt=""></div>
@@ -1277,7 +1277,7 @@ function investCard(x, i = 0) {
 }
 
 const promoCard = (p, i = 0) => `
-    <article class="card pcard${sampleCls(p, 'promos')}" data-reveal style="transition-delay:${(i % 4) * 80}ms" data-tilt>
+    <article class="card pcard${sampleCls(p, 'promos')}" data-promo="${esc(p.id)}" data-reveal style="transition-delay:${(i % 4) * 80}ms" data-tilt>
       ${samplePill(p, 'promos')}${adminX('promos', p.id)}
       <div class="media-fill"><img loading="lazy" src="${img(p.image, p.id, '')}" alt=""></div>
       <div class="pcard__body"><span class="meta" data-bind="category">${esc(p.category)}</span><h3 data-bind="name">${esc(p.name)}</h3><p data-bind="description">${esc(p.description)}</p>

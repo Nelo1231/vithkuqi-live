@@ -15,17 +15,17 @@
 .vk-galeri.pswp .pswp__top-bar{box-sizing:border-box;height:auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);background:linear-gradient(#090d0cb8,transparent)}
 .vk-galeri.pswp .pswp__counter{font:600 14px/30px var(--sans);font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 1px 3px #000;opacity:1}
 .vk-galeri.pswp .pswp__button{opacity:1}
-.vk-galeri.pswp :is(button,a):focus-visible{outline:2px solid #c9f27a!important;outline-offset:-5px!important;border-radius:14px}
+.vk-galeri.pswp :is(button,a):focus-visible{outline:2px solid var(--vk-remap-c9f27a,#c9f27a)!important;outline-offset:-5px!important;border-radius:14px}
 .vk-galeri.pswp .pswp__button--arrow{visibility:visible;width:64px;margin-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
 .vk-galeri.pswp .pswp__button--arrow .pswp__icn{left:0;width:56px}
 .vk-galeri.pswp .pswp__button--arrow--next .pswp__icn{left:auto;right:0}
 .vk-galeri.pswp .pswp__caption{position:absolute;inset:auto 0 0;box-sizing:border-box;max-height:34%;overflow-y:auto;overscroll-behavior:contain;
   padding:26px max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
-  background:linear-gradient(transparent,#090d0ccc 34%,#090d0ce6);color:#f4f1e8;text-align:center;overflow-wrap:anywhere}
+  background:linear-gradient(transparent,#090d0ccc 34%,#090d0ce6);color:var(--vk-remap-f4f1e8,#f4f1e8);text-align:center;overflow-wrap:anywhere}
 .vk-galeri.pswp .pswp__caption[hidden]{display:none}
 .vk-galeri.pswp .pswp__caption p{max-width:78ch;margin:0 auto;font:500 15px/1.45 var(--sans);text-wrap:balance}
-.vk-galeri.pswp .pswp__caption small{display:block;margin-top:3px;font:400 13px/1.5 var(--sans);color:#cfd4c8}
-.vk-galeri.pswp .pswp__caption a{display:inline-block;padding:4px 2px;color:#d6f59a;text-decoration:underline;text-underline-offset:3px}
+.vk-galeri.pswp .pswp__caption small{display:block;margin-top:3px;font:400 13px/1.5 var(--sans);color:var(--vk-remap-cfd4c8,#cfd4c8)}
+.vk-galeri.pswp .pswp__caption a{display:inline-block;padding:4px 2px;color:var(--vk-remap-d6f59a,#d6f59a);text-decoration:underline;text-underline-offset:3px}
 .vk-galeri.pswp .pswp__error-msg{padding:20px;font:500 16px/1.4 var(--sans);text-align:center}
 @media(max-width:720px){
   .vk-galeri.pswp .pswp__button--arrow{width:48px}

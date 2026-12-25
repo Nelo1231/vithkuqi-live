@@ -143,6 +143,21 @@ test.describe('Formularët e panelit', () => {
     await press('Rikthe automatik'); await expect.poll(async () => (await at()).zoom).toBe(100);
   });
 
+  test('shigjetat te kartat e lëvizin foton pa hapur kartën, dhe pozicioni botohet për të gjithë', async ({page}) => {
+    test.setTimeout(60000);
+    const me = identity(), hub = await fakeGitHub(page, me); await signIn(page, me, '/artikuj'); await manual(page);
+    if (await admin(page).evaluate(el => el.classList.contains('open'))) await admin(page).locator('[data-act="site"]').click();
+    const card = page.locator('article[data-article="gjetje-rasti-nga-vithkuqi"]').first(), photo = card.locator('.media-fill img'), box = card.locator('.vk-photo-controls');
+    await page.locator('select:visible').filter({has:page.locator('option[value="article"]')}).selectOption('article');
+    await card.scrollIntoViewIfNeeded(); await expect(box).toBeVisible({timeout:15000}); expect(await photo.getAttribute('src')).toContain('assets/foto/'); await page.evaluate(() => { VK.DB.settings.photoPositions = {'articles/cover/zeri-i-fshehur': {x:1, y:1, z:100}}; });
+    await box.getByRole('button', {name:'Zmadho', exact:true}).click(); await box.getByRole('button', {name:'Lart', exact:true}).click(); await expect(page.locator('#modal')).not.toHaveClass(/open/);
+    const at = await page.evaluate(() => VK.DB.settings.photoPositions['articles/cover/gjetje-rasti-nga-vithkuqi']); expect(at.z).toBe(110); expect(at.y).toBeGreaterThan(50); await expect(photo).toHaveCSS('transform', 'matrix(1.1, 0, 0, 1.1, 0, 0)');
+    await publishNow(page); await expect.poll(() => hub.live.published, {timeout:15000}).toBe(1); expect(hub.data().settings.photoPositions).toEqual({'articles/cover/gjetje-rasti-nga-vithkuqi':at});
+    // Vizitori e sheh me të njëjtën prerje dhe pa shigjeta.
+    const guest = await page.context().newPage(); await guest.route(/\/assets\/js\/data\.js(?:\?|$)/, r => r.fulfill({contentType:'text/javascript; charset=utf-8', body:hub.live.text('assets/js/data.js')}));
+    await guest.goto('/artikuj'); await ready(guest); await guest.locator('select:visible').filter({has:guest.locator('option[value="article"]')}).selectOption('article'); const seen = guest.locator('article[data-article="gjetje-rasti-nga-vithkuqi"]').first(); await seen.scrollIntoViewIfNeeded(); await expect(seen.locator('.media-fill img')).toHaveCSS('transform', 'matrix(1.1, 0, 0, 1.1, 0, 0)'); await expect(guest.locator('.vk-photo-controls:visible')).toHaveCount(0); await guest.close();
+  });
+
   test('gabimi del pranë fushës, fokusi shkon te i pari dhe teksti mbetet', async ({page}) => {
     const me = identity(), hub = await fakeGitHub(page, me); await signIn(page, me); await manual(page);
     await tab(page, 'news'); await admin(page).locator('[data-new]').click();

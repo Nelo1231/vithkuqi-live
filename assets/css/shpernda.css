@@ -1,15 +1,15 @@
 #shareSheet{
  position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(440px,94vw);
  max-height:88dvh;overflow:auto;overscroll-behavior:contain;
- padding:clamp(16px,4vw,26px);background:linear-gradient(140deg,#274c4ae6,#0b1924f2);
- color:#f4fffa;border-radius:28px;border:1px solid #e4ffff47;
+ padding:clamp(16px,4vw,26px);background:linear-gradient(140deg,var(--vk-remap-274c4a-e6,#274c4ae6),var(--vk-remap-0b1924-f2,#0b1924f2));
+ color:var(--vk-remap-f4fffa,#f4fffa);border-radius:28px;border:1px solid var(--vk-remap-e4ffff-47,#e4ffff47);
  box-shadow:inset 0 1px 1px #fff3,0 24px 95px #0006;
  -webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);font:550 15px/1.4 var(--sans)
 }
-#shareSheet::backdrop{background:#01111c73;backdrop-filter:blur(5px)}
+#shareSheet::backdrop{background:var(--vk-remap-01111c-73,#01111c73);backdrop-filter:blur(5px)}
 #shareSheet header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #shareSheet h2{font:750 24px/1.15 var(--sans);margin:0;color:inherit}
-#shareSheet h3{margin:22px 0 10px;font:700 14px/1.25 var(--sans);color:#d0e4de}
+#shareSheet h3{margin:22px 0 10px;font:700 14px/1.25 var(--sans);color:var(--vk-remap-d0e4de,#d0e4de)}
 /* Dy për rresht; i fundit pa shok e mbush rreshtin vetë. */
 #shareSheet .sh-choices{display:flex;flex-wrap:wrap;gap:8px}
 #shareSheet .sh-choices>*{flex:1 1 calc(50% - 4px);min-width:0;min-height:52px;justify-content:flex-start;padding:8px 14px;text-align:start}
@@ -19,24 +19,24 @@
  cursor:pointer;min-height:46px;gap:8px;text-decoration:none;padding:10px;font:650 14px/1.25 var(--sans)
 }
 #shareSheet header button{width:44px;min-height:44px;border-radius:50%;padding:9px}
-#shareSheet svg,.vk-share svg{color:#c7fc9a;flex:none;fill:none;stroke:currentColor}
+#shareSheet svg,.vk-share svg{color:var(--vk-remap-c7fc9a,#c7fc9a);flex:none;fill:none;stroke:currentColor}
 .vk-share.btn{margin-block:12px;gap:8px}
-html[data-theme=light] .vk-share svg{color:#137061}
-#shareSheet :is(a,button):focus-visible{border-color:#bced93;background:#e8fff222}
-@media(hover:hover){#shareSheet :is(a,button):hover{border-color:#bced93;background:#e8fff222}}
-#shareSheet p{margin:12px 0;color:#e0f5f0;font-size:14px;overflow-wrap:anywhere}
+html[data-theme=light] .vk-share svg{color:var(--vk-remap-137061,#137061)}
+#shareSheet :is(a,button):focus-visible{border-color:var(--vk-remap-bced93,#bced93);background:var(--vk-remap-e8fff2-22,#e8fff222)}
+@media(hover:hover){#shareSheet :is(a,button):hover{border-color:var(--vk-remap-bced93,#bced93);background:var(--vk-remap-e8fff2-22,#e8fff222)}}
+#shareSheet p{margin:12px 0;color:var(--vk-remap-e0f5f0,#e0f5f0);font-size:14px;overflow-wrap:anywhere}
 #shareSheet .sh-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #shareSheet .sh-choices>.sh-wide{flex-basis:100%}
 #shareSheet .sh-preview:not(:empty){display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
 #shareSheet .sh-preview :is(button,a){flex:1 1 140px}
-#shareSheet .sh-preview button{background:#d9ffb41c;border-color:#ccf69080}
-#shareSheet [role=status]{font-size:13px;line-height:1.45;color:#c6dedb;margin-bottom:0;scroll-margin-block:18px}
+#shareSheet .sh-preview button{background:var(--vk-remap-d9ffb4-1c,#d9ffb41c);border-color:var(--vk-remap-ccf690-80,#ccf69080)}
+#shareSheet [role=status]{font-size:13px;line-height:1.45;color:var(--vk-remap-c6dedb,#c6dedb);margin-bottom:0;scroll-margin-block:18px}
 #shareSheet .sh-preview :is(a,button){text-align:center}
 #shareSheet :is(a,button){overflow-wrap:break-word}
 @media(max-width:440px){#shareSheet .sh-choices>*{gap:7px;padding-inline:10px 6px;font-size:13px;letter-spacing:-.01em}}
 @media(max-width:380px){#shareSheet{width:calc(100vw - 14px);padding-inline:11px}#shareSheet .sh-choices>*{gap:6px;padding-inline:8px 2px;font-size:12.5px;letter-spacing:-.02em}#shareSheet .sh-choices svg{width:18px;height:18px}}
 #shareSheet canvas{max-height:160px;width:auto;border-radius:12px}
-#shareSheet textarea{width:100%;color:#102021;background:white}
+#shareSheet textarea{width:100%;color:var(--vk-remap-102021,#102021);background:white}
 #shareSheet [role=status]:empty{display:none}
 html:has(#shareSheet[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){#shareSheet[open]{animation:vkShareOpen .26s ease-out}@keyframes vkShareOpen{from{opacity:0;scale:.96}}}

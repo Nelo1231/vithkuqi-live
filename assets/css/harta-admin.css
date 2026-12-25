@@ -2,18 +2,18 @@
 #atlasAdd,#pinForm,#pinMsg,.water-panel{
   position:absolute;z-index:8;bottom:calc(54px + env(safe-area-inset-bottom));
   right:var(--gx);max-width:calc(100% - 2 * var(--gx));
-  color:#f2fbfc;background:linear-gradient(138deg,#173635ed,#071819f7);
-  border:1px solid #c1ffe52e;border-radius:22px;box-shadow:0 16px 36px #0004,inset 0 1px 1px #fff2;
+  color:var(--vk-remap-f2fbfc,#f2fbfc);background:linear-gradient(138deg,var(--vk-remap-173635-ed,#173635ed),var(--vk-remap-071819-f7,#071819f7));
+  border:1px solid var(--vk-remap-c1ffe5-2e,#c1ffe52e);border-radius:22px;box-shadow:0 16px 36px #0004,inset 0 1px 1px #fff2;
   backdrop-filter:blur(18px) saturate(140%);padding:10px;gap:8px;
 }
 #atlasAdd{display:flex;padding:4px;gap:3px;border-radius:30px}
 #stage :is(#atlasAdd,.water-panel,#pinForm,#pinMsg) button{
-  border-radius:24px;padding:8px 12px;font-size:13px;font-weight:750;background:#d7faff12;color:#defff2;min-height:38px;
+  border-radius:24px;padding:8px 12px;font-size:13px;font-weight:750;background:var(--vk-remap-d7faff-12,#d7faff12);color:var(--vk-remap-defff2,#defff2);min-height:38px;
 }
-#stage :is(#newSpring,#openWater){color:#a0ecff}
-#stage :is(#newPoint,#saveWater,#pinForm button[type=submit]){background:linear-gradient(130deg,#dbff87,#8cecd5);color:#0d2722}
-#stage #dropWater{color:#ffcab8}
-#stage :is(#pinForm,.water-panel,#atlasAdd,#pinMsg) button:enabled:hover{box-shadow:inset 0 0 0 1px #cfffa68c}
+#stage :is(#newSpring,#openWater){color:var(--vk-remap-a0ecff,#a0ecff)}
+#stage :is(#newPoint,#saveWater,#pinForm button[type=submit]){background:linear-gradient(130deg,var(--vk-remap-dbff87,#dbff87),var(--vk-remap-8cecd5,#8cecd5));color:var(--vk-remap-0d2722,#0d2722)}
+#stage #dropWater{color:var(--vk-remap-ffcab8,#ffcab8)}
+#stage :is(#pinForm,.water-panel,#atlasAdd,#pinMsg) button:enabled:hover{box-shadow:inset 0 0 0 1px var(--vk-remap-cfffa6-8c,#cfffa68c)}
 .water-panel button:disabled{opacity:.45;cursor:default}
 #pinForm,.water-panel{
   left:var(--gx);right:auto;display:grid;width:min(350px,calc(100% - 2 * var(--gx)));
@@ -21,24 +21,24 @@
   overflow:auto;overscroll-behavior:contain;grid-template-columns:minmax(0,1fr);
 }
 #pinForm{padding:15px}
-#pinForm label{display:grid;gap:4px;color:#c4d1cd;font-size:12px;min-width:0}
+#pinForm label{display:grid;gap:4px;color:var(--vk-remap-c4d1cd,#c4d1cd);font-size:12px;min-width:0}
 :is(#pinForm,.water-panel) :is(input,textarea,select){
-  width:100%;min-width:0;border-radius:11px;padding:9px;color:#fff;background:#112625;
-  border:1px solid #577671;height:auto;font:14px var(--sans);
+  width:100%;min-width:0;border-radius:11px;padding:9px;color:#fff;background:var(--vk-remap-112625,#112625);
+  border:1px solid var(--vk-remap-577671,#577671);height:auto;font:14px var(--sans);
 }
 :is(#pinForm,.water-panel) div{display:flex;justify-content:space-between;align-items:center;gap:6px}
-#pinForm output{color:#ffd699}
+#pinForm output{color:var(--vk-remap-ffd699,#ffd699)}
 #waterForm #waterFields{display:grid;grid-template-columns:minmax(0,1fr) 122px}
 #waterFields :is(div,#waterSpring,#routeNotes){grid-column:1/-1}
 #waterFields #routeNotes{resize:vertical}
 #routeWays{flex-wrap:wrap}
 #routeWays button{flex:1 1 44%}
 .water-panel [hidden]{display:none!important}
-#stage .water-panel button[aria-pressed=true]{background:#cdff852e;color:#e9ffc9;box-shadow:inset 0 0 0 1px #cdff8580}
+#stage .water-panel button[aria-pressed=true]{background:var(--vk-remap-cdff85-2e,#cdff852e);color:var(--vk-remap-e9ffc9,#e9ffc9);box-shadow:inset 0 0 0 1px var(--vk-remap-cdff85-80,#cdff8580)}
 .water-panel button{flex:1;white-space:nowrap}
 .water-panel button:is(#closeWater,#saveWater,#cancelWater){flex:none}
 #waterMeta{text-align:left;min-width:0;text-overflow:ellipsis;overflow:hidden}
-.water-panel output{font-size:12px;color:#bcf3ee;line-height:1.42;padding:1px 5px}
+.water-panel output{font-size:12px;color:var(--vk-remap-bcf3ee,#bcf3ee);line-height:1.42;padding:1px 5px}
 #pinMsg{bottom:calc(111px + env(safe-area-inset-bottom));font-size:13px}
 body.placing #pinMsg{bottom:14px}
 #stage #pinMsg button,#stage #movePin{color:var(--accent)}
@@ -52,9 +52,9 @@ body.quietMap #atlasAdd{display:none}
 body:has(#atlasAdd) #stage .tools{gap:5px}
 body.editingWater #stage .tools{top:var(--gt)}
 .edit-node{display:grid;place-items:center}
-.edit-node::before{content:'';width:13px;height:13px;border:3px solid #102a2c;border-radius:50%;background:#75edff;box-shadow:0 0 0 1px #dfffff,0 2px 8px #00131d99}
-.edit-node.source::before{background:#ceff7b}
-.edit-node.chosen::before{box-shadow:0 0 0 3px #fff,0 0 0 6px #156680ab}
+.edit-node::before{content:'';width:13px;height:13px;border:3px solid var(--vk-remap-102a2c,#102a2c);border-radius:50%;background:var(--vk-remap-75edff,#75edff);box-shadow:0 0 0 1px var(--vk-remap-dfffff,#dfffff),0 2px 8px var(--vk-remap-00131d-99,#00131d99)}
+.edit-node.source::before{background:var(--vk-remap-ceff7b,#ceff7b)}
+.edit-node.chosen::before{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--vk-remap-156680-ab,#156680ab)}
 @media(pointer:coarse){#stage :is(#atlasAdd,.water-panel,#pinForm,#pinMsg) button,:is(#pinForm,.water-panel) :is(input:not([type=checkbox]),select){min-height:44px}}
 @media(max-width:940px){
  #sidebar.open+#stage #atlasAdd,body.quietMap #atlasAdd{display:none}

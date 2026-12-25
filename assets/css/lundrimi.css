@@ -1,7 +1,7 @@
 /* Komandat që qëndrojnë mbi pamje. Paneli i përbashkët është i tejdukshëm. */
 :root{
- --vk-sheen:linear-gradient(142deg,#ffffff25,transparent 48%,#c8eeff12),#09191452;
- --vk-shine:inset 0 1px 1px #ffffff55,inset 0 -1px 1px #d4f3fe18,0 5px 18px #04111720;
+ --vk-sheen:linear-gradient(142deg,#ffffff25,transparent 48%,var(--vk-remap-c8eeff-12,#c8eeff12)),var(--vk-remap-091914-52,#09191452);
+ --vk-shine:inset 0 1px 1px #ffffff55,inset 0 -1px 1px var(--vk-remap-d4f3fe-18,#d4f3fe18),0 5px 18px var(--vk-remap-041117-20,#04111720);
  --vk-lens:blur(14px) saturate(155%) brightness(.76);
 }
 body #top #pillnav,body:has(#map) header #levels,#stage :is(#layers,#navigation3D,.tools),
@@ -28,8 +28,8 @@ body :is(#rbookPrev,#rbookNext,#cinemaPrev,#cinemaNext,.viewer__nav,#rbookTabs b
 }
 body #top #pillnav a.on,#stage #layers button[aria-pressed=true],#stage #navigation3D button[aria-pressed=true],
 body:has(#map) header #levels button[aria-pressed=true],body #rbookTabs button.on,#stage #enter{
- color:#e2ff9b;border-color:#d3ff8aba;box-shadow:var(--vk-shine),inset 0 0 15px #caff7822;
- background:linear-gradient(140deg,#799a4244,transparent),#12200d68
+ color:var(--vk-remap-e2ff9b,#e2ff9b);border-color:var(--vk-remap-d3ff8a-ba,#d3ff8aba);box-shadow:var(--vk-shine),inset 0 0 15px var(--vk-remap-caff78-22,#caff7822);
+ background:linear-gradient(140deg,var(--vk-remap-799a42-44,#799a4244),transparent),var(--vk-remap-12200d-68,#12200d68)
 }
 #stage #height3D{padding:6px 9px}
 #stage #height3D:empty{display:none}
@@ -52,7 +52,7 @@ body :is(.cinema__meta,.viewer__bar b,.rbook__bar b){text-shadow:0 1px 4px #000}
 }
 @media(hover:hover){
  body #top #pillnav a:hover,#stage .switch button:hover,
- #vkTour .turn:hover,body #floatTools button:hover{border-color:#f7ffe9b8;box-shadow:var(--vk-shine),inset 0 0 12px #eeffd22e}
+ #vkTour .turn:hover,body #floatTools button:hover{border-color:var(--vk-remap-f7ffe9-b8,#f7ffe9b8);box-shadow:var(--vk-shine),inset 0 0 12px var(--vk-remap-eeffd2-2e,#eeffd22e)}
 }
 .vk-float{transition:opacity .19s ease}
 .vk-float.vk-faded:not(:has(:focus-visible),:focus-visible){opacity:0!important;transition-duration:.42s;pointer-events:none!important}

@@ -5,6 +5,14 @@
   const table = window.VKFotoTabela || {}, blurred = new Map();
   const esc = text => String(text).replace(/[&"<>]/g, c => ({'&':'&amp;', '"':'&quot;', '<':'&lt;', '>':'&gt;'})[c]);
   const row = src => Object.hasOwn(table, src) ? table[src] : null;
+  let names;
+  // Nga një kopje e vogël (assets/foto/emri-640.webp) te fotoja origjinale; çdo adresë tjetër kthehet siç është.
+  function origin(path) {
+    const name = /^assets\/foto\/([\w-]+)-\d+\.webp$/.exec(path || '')?.[1];
+    if (!name) return path;
+    names ||= new Map(Object.entries(table).filter(([, r]) => r[2]).map(([src, r]) => [r[2], src]));
+    return names.get(name) || path;
+  }
   const file = (r, width) => 'assets/foto/' + r[2] + '-' + width + '.webp';
   function blur(src) {
     const hash = row(src)?.[4];
@@ -43,7 +51,7 @@
     const data = Object.entries({galeri:src, mbishkrim:caption, kredi:credit, burim:link}).filter(([, v]) => v).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('');
     return `<button type="button" class="foto-hap"${data} aria-label="Zmadho foton${caption ? ': ' + esc(caption) : ''}">${html}</button>`;
   }
-  window.VKFoto = {attrs, best, blur, set, open, size:src => row(src)?.slice(0, 2) || null};
+  window.VKFoto = {attrs, best, blur, set, open, origin, size:src => row(src)?.slice(0, 2) || null};
   // Kur fotoja vjen, pamja e turbullt hiqet, që të mos duket pas një fotoje me anë të zbrazëta.
   document.addEventListener('load', e => { const el = e.target; if (el.matches?.('img[data-soft]')) { el.style.backgroundImage = ''; delete el.dataset.soft; } }, true);
 })();

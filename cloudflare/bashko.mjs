@@ -9,16 +9,17 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const js = (...names) => names.map(name => name.includes('/') ? name : `assets/js/${name}.js`);
-const css = (...names) => names.map(name => `assets/css/${name}.css`);
+const css = (...names) => names.map(name => `assets/css/${name.includes('.') ? name : name + '.css'}`);
 
 // Renditja ka rëndësi: skedarët janë skripte klasike dhe disa presin objektet e atyre para tyre.
 export const BUNDLES = {
   'assets/css/faqja.bundle.css': css('fontet', 'style', 'moti', 'kronika', 'vithkuq', 'gjuha', 'libra', 'sot', 'muzika', 'leximi', 'fluid', 'qelq', 'turi',
-    'lundrimi', 'levizja', 'ballina', 'shpernda', 'shpernda-postime', 'vendet', 'ritmi', 'rete', 'koha', 'krahaso', 'kerko', 'galeri-vk', 'paleta'),
-  'assets/css/harta.bundle.css': ['assets/leaflet/leaflet.css', ...css('fontet', 'harta', 'gjuha', 'fluid', 'rete', 'lundrimi', 'levizja', 'leximi', 'paleta')],
+    'lundrimi', 'levizja', 'ballina', 'shpernda', 'shpernda-postime', 'vendet', 'ritmi', 'rete', 'koha', 'krahaso', 'kerko', 'galeri-vk', 'paleta.css#baza'),
+  'assets/css/harta.bundle.css': ['assets/leaflet/leaflet.css', ...css('fontet', 'harta', 'gjuha', 'fluid', 'rete', 'lundrimi', 'levizja', 'leximi', 'paleta.css#baza')],
+  'assets/css/paletat.bundle.css': css('paleta.css#tjera'), // paleta-init.js e merr vetëm kur zgjidhet një paletë tjetër
   'assets/js/faqja-koka.bundle.js': js('adresat', 'dielli', 'paleta-init', 'nisja'),
   'assets/js/faqja-hyrje.bundle.js': js('emertimet', 'gjuha'),
-  'assets/js/faqja-baze.bundle.js': js('data/fotot.js', 'foto', 'assets/vendor/thumbhash.js', 'libra', 'trashegimi', 'assets/atlas/vendet.js', 'shpernda', 'faqet', 'app', 'sot', 'muzika', 'cover-position', 'drita', 'moti', 'festat', 'pamja', 'planimetria'),
+  'assets/js/faqja-baze.bundle.js': js('data/fotot.js', 'foto', 'assets/vendor/thumbhash.js', 'libra', 'trashegimi', 'assets/atlas/vendet.js', 'shpernda', 'faqet', 'app', 'sot', 'muzika', 'cover-position', 'photo-position', 'drita', 'moti', 'festat', 'pamja', 'planimetria'),
   'assets/js/faqja-media.bundle.js': js('titujt', 'insta', 'objekti-muze', 'koleksione', 'vendet', 'turi'),
   'assets/js/faqja-fund.bundle.js': js('instalo', 'lundrimi', 'shenja', 'galeri', 'krahaso', 'koha', 'hyrja', 'kthimi'),
   'assets/js/harta-baze.bundle.js': js('assets/leaflet/leaflet.js', 'assets/leaflet/proj4.js', 'emertimet', 'gjuha'),
@@ -30,7 +31,11 @@ const LIVE = /^(?:assets\/js\/(?:data|lokal)\.js|data\/)/;
 const PAGES = ['index.html', 'harta.html', 'fiset.html'];
 
 const hash = (value, size = 12) => createHash('sha256').update(value).digest('hex').slice(0, size);
-const read = path => { const text = readFileSync(join(root, path), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+// Ngjyrat e paletave që nuk janë e parazgjedhura: "#tjera" i merr vetëm ato, "#baza" gjithçka tjetër.
+const PALETTES = /^html\[data-palette=(?:iris|rose|amber|mint)\]\{[^}]*\}\n/gm;
+const read = whole => { const [path, part] = whole.split('#');
+  let text = readFileSync(join(root, path), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+  if (part) text = part === 'tjera' ? text.match(PALETTES).join('') : text.replace(PALETTES, '');
   return path === 'assets/leaflet/leaflet.css' ? text.replace(/url\((?:#default#VML|images\/)[^)]*\)/g, 'none') : text.replace(/\n\/\/# sourceMappingURL=.*\s*$/, '\n'); };
 const HEAD = /^\/\* vk-bundle ([a-f0-9]{12}) ([a-f0-9]{12}) .*\*\/\n/;
 
