@@ -12,7 +12,7 @@
 #koha .koh-item strong{font:600 16px/1.4 var(--sans);color:var(--moss)}
 #koha .koh-item b{font:600 clamp(20px,2vw,26px)/1.2 var(--serif,Georgia,serif);text-wrap:balance}
 #koha .koh-item span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--mute);font:400 15px/1.55 var(--sans)}
-#koha article:hover{border-color:var(--moss)}
+@media(hover:hover){#koha article:hover{border-color:var(--moss)}}
 #koha .koh-more{display:block;margin:18px auto 0}
 #koha details{margin-top:20px}
 #koha .admin-x{position:static;margin:10px 20px 20px}

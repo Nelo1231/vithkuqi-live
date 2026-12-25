@@ -15,7 +15,7 @@
 .kerko__gjendja{min-height:1.6em;margin-bottom:12px;color:var(--mute);font-size:14px}
 .kerko__lista{display:grid;gap:8px;list-style:none}
 .sres{display:flex;gap:14px;align-items:center;min-height:76px;padding:9px 14px 9px 10px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--text);transition:border-color .2s,translate .3s var(--ease)}
-.sres:hover{border-color:var(--ember);translate:4px 0}
+@media(hover:hover){.sres:hover{border-color:var(--ember);translate:4px 0}}
 .search .sres:focus-visible{outline:2px solid var(--ember);outline-offset:2px;border-color:transparent}
 .kerko__foto{flex:none;display:grid;place-items:center;width:56px;height:56px;overflow:hidden;border-radius:12px;background:var(--bg3);color:var(--mute)}
 .kerko__foto img{width:100%;height:100%;object-fit:cover}
@@ -26,7 +26,7 @@
 .kerko__tekst .fine{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--mute);font-size:14px;line-height:1.45;overflow-wrap:anywhere}
 .sres mark{background:color-mix(in srgb,var(--ember) 24%,transparent);color:var(--text);border-radius:4px;padding-inline:1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .kerko__me{display:flex;align-items:center;justify-content:center;min-height:46px;margin:16px auto 0;padding:0 24px;border:1px solid var(--line2);border-radius:42px;font-weight:700;color:var(--text)}
-.kerko__me:hover{border-color:var(--ember)}
+@media(hover:hover){.kerko__me:hover{border-color:var(--ember)}}
 .kerko__ndihme{padding:26px 0}
 .kerko__ndihme p{margin-bottom:14px;font-size:17px}
 /* Enter te fusha hap rezultatin e parë: shenja del vetëm me tastierë kompjuteri. */
@@ -44,10 +44,10 @@
 .modal .lidhur h3{margin:0 0 12px;font:600 22px/1.2 var(--serif)}
 .lidhur ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;list-style:none}
 .lidhur a{display:flex;align-items:center;gap:12px;height:100%;min-height:72px;padding:9px 14px 9px 9px;border:1px solid var(--line);border-radius:16px;color:var(--text);transition:border-color .2s}
-.lidhur a:hover{border-color:var(--ember)}
+@media(hover:hover){.lidhur a:hover{border-color:var(--ember)}}
 .lidhur a:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
 .lidhur a>span:last-child{min-width:0;display:grid}
 .lidhur b{font-weight:700;line-height:1.35;overflow-wrap:anywhere}
 .lidhur .kerko__foto{width:52px;height:52px}
 @media(prefers-reduced-motion:no-preference){.lidhur{animation:kerkoShfaq .35s both}@keyframes kerkoShfaq{from{opacity:0}}}
-@media(prefers-reduced-motion:reduce){.sres:hover{translate:none}}
+@media(hover:hover) and (prefers-reduced-motion:reduce){.sres:hover{translate:none}}
