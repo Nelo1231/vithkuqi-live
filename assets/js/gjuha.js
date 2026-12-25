@@ -33,13 +33,34 @@ Shiko më shumë ↓|Show more ↓|Περισσότερα ↓|Показать �
 Shfaq më pak ↑|Show less ↑|Λιγότερα ↑|Свернуть ↑|Mai puțin ↑|По-малко ↑|Прикажи мање ↑|Mostra meno ↑|Weniger anzeigen ↑|Afficher moins ↑
 Të gjitha|All|Όλα|Все|Toate|Всички|Све|Tutti|Alle|Tout
 Po përkthehet…|Translating…|Μετάφραση…|Перевод…|Se traduce…|Превод…|Превођење…|Traduzione…|Übersetzung…|Traduction…
-Përkthim i pjesshëm · Provo përsëri|Partial translation · Retry|Μερική μετάφραση · Επανάληψη|Неполный перевод · Повторить|Traducere parțială · Reîncearcă|Частичен превод · Опитай пак|Делимичан превод · Покушај поново|Traduzione parziale · Riprova|Teilübersetzung · Erneut versuchen|Traduction partielle · Réessayer`;
+Përkthim i pjesshëm · Provo sërish|Partial translation · Retry|Μερική μετάφραση · Επανάληψη|Неполный перевод · Повторить|Traducere parțială · Reîncearcă|Частичен превод · Опитай пак|Делимичан превод · Покушај поново|Traduzione parziale · Riprova|Teilübersetzung · Erneut versuchen|Traduction partielle · Réessayer`;
 const words=new Map(terms.split('\n').map(line=>{const row=line.split('|');return [row[0],row]}));
 const local=s=>{
  const index=languages.findIndex(([c])=>c===lang);
  if(s.startsWith('🖼 '))return words.has(s.slice(3))?'🖼 '+words.get(s.slice(3))[index]:null;
- return words.get(s)?.[index];
+ return words.get(s)?.[index]??(lang==='en'?inEnglish(s):undefined);
 };
+// Anglishtja e plotë e ndërfaqes (gjuha-en.js) ngarkohet kur zgjidhet; deri atëherë asgjë nuk i dërgohet përkthyesit.
+let english=null,loading=null;
+const inEnglish=s=>{
+ if(!english)return;
+ if(english.words.has(s))return english.words.get(s);
+ // "03 — Materiale": numrin e vendos app.js, ndonjëherë pasi teksti është përkthyer.
+ const [,number,name]=/^(\d\d — )(.+)$/.exec(s)||[];
+ if(name)return number+(english.words.get(name)||name);
+ for(const [rule,text] of english.rules)if(rule.test(s))return s.replace(rule,text);
+};
+function loadEnglish(){
+ const src=document.querySelector('[data-language][data-skedare]')?.dataset.skedare;
+ if(lang!=='en'||english||loading||!src)return;
+ const el=document.createElement('script');loading=el;el.src=src;
+ el.onload=el.onerror=()=>{
+  english=window.VKEnglish||null;loading=null;if(!english)el.remove();
+  for(const [key,tasks] of [...pending]){const text=lang==='en'&&local(key);if(text){pending.delete(key);tasks.forEach(put=>put(text));}}
+  pump();progress();
+ };
+ document.head.append(el);
+}
 for(const [key,base] of Object.entries({Kroje:'Krojet',Lagje:'Lagjet',Kisha:'Kishat',Manastire:'Manastiret',Ura:'Urat',Toponime:'Toponimet',Poster:'Posteri','Broshurë':'Broshura'}))words.set(key,words.get(base));
 const cache=new Map(), original=new WeakMap(), pending=new Map(), failed=new Set();
 const exclude='script,style,svg,code,pre,textarea,#pinForm,#forumList [data-private],#searchResults,.source-link,.vkig-full__foot,[data-bind=author],.figd__photos [translate=no],[contenteditable],#admin,.notranslate,[translate="no"],#langRow,.vkig-edit,.leaflet-marker-icon,.leaflet-control-attribution,#atlasAdmin,#mapAdmin,.admin-x,.is-sample,.vk-admin-tools,.vkig-queue,[data-private]';
@@ -62,7 +83,7 @@ function change(code){
  if(!valid(code)||lang===code)return;
  lang=code; generation++; pending.clear();failed.clear();
  try{localStorage.setItem('vk_lang',lang);}catch{}
- updateControls();
+ updateControls();loadEnglish();
  document.dispatchEvent(new CustomEvent('vk-language',{detail:lang}));
  scan(document.body);scan(document.querySelector('title'));
  progress();
@@ -71,7 +92,7 @@ function progress(){
  if(!status)return;
  status.hidden=lang==='sq'||(!pending.size&&!active&&!failed.size);
  status.disabled=!failed.size;
- status.textContent=local(failed.size?'Përkthim i pjesshëm · Provo përsëri':'Po përkthehet…');
+ status.textContent=local(failed.size?'Përkthim i pjesshëm · Provo sërish':'Po përkthehet…');
 }
 let flush;
 function remember(text,translated){
@@ -172,6 +193,7 @@ async function batch(keys,code,version){
  }
 }
 function pump(){
+ if(loading&&lang==='en')return;
  while(active<3){
    const keys=[];let size=0;
    const entries=Array.from(pending).filter(([,tasks])=>!tasks.busy).sort((a,b)=>Number(!!b[1].urgent)-Number(!!a[1].urgent));
@@ -195,7 +217,7 @@ function init(){
  addEventListener('online',()=>{if(failed.size)status.click();});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)change(b.dataset.lang);});
  document.addEventListener('change',e=>{if(e.target.matches('[data-language]'))change(e.target.value);});
- updateControls();
+ updateControls();loadEnglish();
  new MutationObserver(events=>{
   if(lang==='sq')return;
   for(const e of events){

@@ -169,7 +169,7 @@
      records.forEach(r=>{r.el.hidden=!result.includes(r);r.el.style.order='';});
      result.forEach((r,i)=>r.el.style.order=String(i));
      const empty=grid.querySelector('.empty');if(empty)empty.hidden=true;
-     counter.textContent=result.length?result.length+' rezultate':'Asnjë rezultat. Provo të ndryshosh filtrat.';
+     counter.textContent=result.length?result.length+(result.length===1?' rezultat':' rezultate'):'Asnjë rezultat. Provo të ndryshosh filtrat.';
    }
    new MutationObserver(update).observe(grid,{childList:true});update();
    if(!key)narrow.addEventListener('change',update);
@@ -185,5 +185,5 @@
  window.VKPages={key,route,dateKey,
    format:route==='foto'?'Foto':route==='video'?'Video':'Të gjitha',
    archive(rows){return isArchive?filter(rows,p=>dateKey(p.date)):rows;},
-   count(n){if(isArchive&&counter)counter.textContent=n+' rezultate';}};
+   count(n){if(isArchive&&counter)counter.textContent=n+(n===1?' rezultat':' rezultate');}};
 })();
