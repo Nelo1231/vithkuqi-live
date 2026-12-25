@@ -24,12 +24,14 @@ const PRIVATE = {
 };
 // Kodi i palëve të treta ka email-et e autorëve të vet te licencat.
 const VENDOR = /(?:\.min\.js|assets\/(?:leaflet|vendor)\/|package-lock\.json)/, TEXT = new Set(['.js','.mjs','.cjs','.json','.jsonc','.html','.css','.svg','.md','.txt','.xml','.yml','.yaml','.toml','.py','.sql','.webmanifest','.sh','.ps1','.env','']);
+// Shembujt udhëzues te mesazhet: domeni shembull.com dhe numri që mbaron me 000 0000.
+const example = value => /@shembull\.com/.test(value) || /^(?:\+355|0) ?6\d 000 0000\b/.test(value);
 const found = [], notes = [], all = files(); let read = 0;
 for (const file of all) {
   if (!TEXT.has(extname(file).toLowerCase()) || /(^|\/)\.env/.test(file) && found.push(file + '  skedar .env në depo')) continue;
   let text; try { if (statSync(root + file).size > 12e6) continue; text = readFileSync(root + file, 'utf8'); } catch { continue; }
   if (text.includes('\0')) continue; read++;
-  const scan = rules => { for (const [kind, re] of Object.entries(rules)) for (const m of text.matchAll(re)) found.push(`${file}:${text.slice(0, m.index).split('\n').length}  ${kind}`); };
+  const scan = rules => { for (const [kind, re] of Object.entries(rules)) for (const m of text.matchAll(re)) if (!example(m[0] + text.slice(m.index + m[0].length, m.index + m[0].length + 12))) found.push(`${file}:${text.slice(0, m.index).split('\n').length}  ${kind}`); };
   scan(SECRETS); if (PUBLIC.test(file) && !VENDOR.test(file) && !/\.bundle\./.test(file)) scan(PRIVATE);
 }
 // Zërat privatë, drafte ose me datë të ardhshme nuk duhet të shkojnë fare te vizitori.
