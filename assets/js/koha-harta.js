@@ -8,7 +8,7 @@
   const KINDS = ['Kisha dhe manastire', 'Figura', 'Shkrimi dhe librat', 'Fshati'];
   const cols = {materials:'Dokumenti', figures:'Biografia', articles:'Artikulli', books:'Libri', places:'Historiku i vendit'};
   const isAdmin = () => document.body.classList.contains('is-admin');
-  let all = [], rows = [], kind = '', now = null, axis = null, map = null, pins = new Map(), wantMap = false;
+  let all = [], rows = [], kind = '', now = null, axis = null, map = null, flat = null, pins = new Map(), wantMap = false;
 
   /* ---------- Të dhënat ---------- */
   const points = () => {
@@ -172,6 +172,15 @@
     for (const e of rows) if (e.xy) (list.get(e.place) || list.set(e.place, {name:e.place, xy:e.xy, first:e, count:0}).get(e.place)).count++;
     return [...list.values()];
   };
+  // Katrorët e prekjes (44 px) mbulojnë njëri-tjetrin ku vendet janë afër: vlen pika më e afërt, jo ajo që është sipër.
+  const nearest = (x, y) => {
+    let best = '', least = Infinity;
+    for (const [name, {el}] of pins) { const b = el.getBoundingClientRect(), d = Math.hypot(b.left + b.width / 2 - x, b.bottom - 13 - y); if (d < least) { least = d; best = name; } }
+    return best;
+  };
+  const hint = name => { for (const [key, {el}] of pins) el.classList.toggle('near', key === name); };
+  canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') hint(e.target.closest('.kh-pin') ? nearest(e.clientX, e.clientY) : ''); });
+  canvas.addEventListener('pointerleave', () => hint(''));
   function pin(p) {
     const el = document.createElement('button');
     el.type = 'button'; el.className = 'kh-pin'; el.dataset.place = p.name;
@@ -180,7 +189,8 @@
     // Klikimi i dytë te i njëjti vend kalon te ngjarja e tij e radhës.
     el.onclick = event => {
       event.stopPropagation();
-      const list = rows.filter(e => e.place === p.name), at = list.indexOf(now);
+      // Tastiera (detail 0) hap gjithmonë vendin e fokusuar.
+      const name = event.detail && nearest(event.clientX, event.clientY) || p.name, list = rows.filter(e => e.place === name), at = list.indexOf(now);
       show(list[(at + 1) % list.length].id);
     };
     return el;
@@ -265,7 +275,13 @@
     const box = new VKHarta3D.LngLatBounds(); for (const p of list) box.extend(p.xy);
     map.fitBounds(box, {padding:{top:90, bottom:50, left:50, right:50}, pitch:54, bearing:-16, maxZoom:14.6, duration:quick || calm.matches ? 0 : 1300});
   }
+  // Relievi si foto është më i madh se korniza: rrëshqet me gisht dhe qendërzohet te vendi i zgjedhur.
+  function slide(quick) {
+    const el = now?.xy && pins.get(now.place)?.el, sheet = canvas.firstElementChild;
+    canvas.scrollTo({left:(el ? el.offsetLeft : sheet.offsetWidth / 2) - canvas.clientWidth / 2, top:(el ? el.offsetTop : sheet.offsetHeight / 2) - canvas.clientHeight / 2, behavior:quick || calm.matches ? 'instant' : 'smooth'});
+  }
   function fly(quick = false) {
+    if (flat && !map) return slide(quick);
     if (!map || !now) return;
     if (!now.xy) return overview(quick);
     sharpen();
@@ -278,7 +294,6 @@
     pins = new Map(places().map(p => { const el = pin(p); return [p.name, {el, first:p.first, marker:place(el, p)}]; }));
     mark();
   }
-  let flat = null;
   // Pa WebGL ose pa lidhje: relievi si foto, me të njëjtat pika.
   function flatMap() {
     if (map || flat) return;
@@ -286,7 +301,7 @@
     canvas.classList.add('kh-flat');
     canvas.innerHTML = '<div><img src="assets/atlas/reliev-14.webp" alt="" width="2304" height="2304"></div>';
     flat = (el, p) => { el.style.left = (p.xy[0] - w) / (e - w) * 100 + '%'; el.style.top = (y(n) - y(p.xy[1])) / (y(n) - y(s)) * 100 + '%'; canvas.firstElementChild.append(el); return null; };
-    putPins(flat);
+    putPins(flat); slide(true);
   }
   async function startMap() {
     if (wantMap) return;

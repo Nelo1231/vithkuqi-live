@@ -82,6 +82,7 @@ test('harta 3D: pika hap ngjarjet e vendit dhe harta e ndjek', async ({page}) =>
   expect(page.vkErrors).toEqual([]);
 });
 test('pa WebGL del relievi me të njëjtat pika', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'}); // harta qendërzohet pa rrëshqitje, që pika të matet në vend
   await page.addInitScript(() => { const base = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (type, ...rest) { return /webgl/.test(type) ? null : base.call(this, type, ...rest); }; });
   await start(page); await page.locator('.kh-map').scrollIntoViewIfNeeded();
   await expect(page.locator('.kh-flat img')).toBeVisible();
@@ -89,6 +90,16 @@ test('pa WebGL del relievi me të njëjtat pika', async ({page}) => {
   await expect(page.locator('.kh-flat .kh-pin')).toHaveCount(places);
   const inside = await page.evaluate(() => { const box = document.querySelector('.kh-flat>div').getBoundingClientRect(); return [...document.querySelectorAll('.kh-flat .kh-pin')].every(p => { const r = p.getBoundingClientRect(), x = r.left + r.width / 2; return x > box.left && x < box.right && r.bottom > box.top && r.bottom < box.bottom; }); });
   expect(inside).toBe(true);
+  // Vendet e afërta mbulohen nga katrorët e prekjes: prekja mbi pikë hap atë vend, jo fqinjin.
+  const wrong = [], spot = name => page.locator(`.kh-pin[data-place="${name}"]`).evaluate(el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.bottom - 13]; });
+  for (const name of await page.locator('.kh-pin').evaluateAll(all => all.map(el => el.dataset.place))) {
+    await page.locator(`.kh-pin[data-place="${name}"]`).evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}));
+    await page.mouse.move(...await spot(name)); const label = await page.locator('.kh-pin.near').evaluateAll(all => all.map(el => el.dataset.place).join());
+    await page.mouse.click(...await spot(name)); const opened = await page.evaluate(() => VKKoha.now.place);
+    const shown = await page.locator('.kh-pin.on').evaluate(el => { const r = el.getBoundingClientRect(), box = document.querySelector('.kh-canvas').getBoundingClientRect(); return r.left >= box.left && r.right <= box.right && r.top >= box.top && r.bottom <= box.bottom; });
+    if (opened !== name || label !== name || !shown) wrong.push([name, label, opened, shown]);
+  }
+  expect(wrong).toEqual([]);
 });
 test('asnjë faqe tjetër nuk i shkarkon hartën 3D dhe boshtin', async ({page}) => {
   const heavy = []; page.on('request', r => /harta3d|boshti\.js|koha-harta|koha-terreni|data\/koha\.js/.test(r.url()) && heavy.push(r.url()));
