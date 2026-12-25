@@ -34,10 +34,12 @@ Rreshti i parë është koment, pastaj `window.VK_DATA = { … };` me JSON të v
 - Biblioteka të rënda (3D, PDF, galeria, kërkimi) ngarkohen vetëm kur duhen, nga `assets/vendor/`. Lista e skedarëve të vonuar shkruhet te `data-skedare="…"` në HTML. Asnjë skript nuk merret nga një CDN: CSP-ja e ndalon.
 - Adresat vijnë nga `assets/js/adresat.js` (`VKAdresa`). Titujt, përshkrimet, kopertinat për ndarje, `sitemap.xml` dhe ridrejtimet i jep Worker-i: `cloudflare/faqe.mjs`.
 - Skedarët e panelit (`admin*.js`, `*-admin.js`) nuk hyjnë në bundle-t e vizitorëve.
+- Kur paneli fsheh një zë, fotot e tij dhe kopjet e tyre te `assets/foto/` dalin nga depoja publike (`depo-admin.js`, sipas tabelës `data/fotot.js`). Mos krijo kopje të tjera të fotove jashtë kësaj tabele: do të mbeteshin të hapura.
+- Një tekst i ri i ndërfaqes merr edhe rreshtin e vet «shqip|anglisht» te `assets/js/gjuha-en.js`; kur ndryshon teksti shqip, ndrysho edhe atë rresht.
 
 | Kur ndryshon | Ekzekuto te `prova/` (një herë: `npm ci`) |
 |---|---|
-| një foto e përhershme te `assets/` ose `media/` | `node fotot.mjs <dosja me media/> reja` (madhësitë WebP te `assets/foto/`, origjinalet mbeten) |
+| një foto e përhershme te `assets/` ose `media/` | `node fotot.mjs <dosja me media/> reja` (madhësitë WebP te `assets/foto/`, origjinalet mbeten; një foto mbi 580 KB merr edhe kopjen që shfaqet në ndarje) |
 | `data/koha.js` | `node koha.mjs` (kontrollon citimet dhe burimet) |
 | atlasi, lartësitë ose rrugët e hartës | `node relievi.mjs` |
 | versioni i një biblioteke te `package.json` | `node vendor.mjs` |
