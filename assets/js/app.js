@@ -96,12 +96,12 @@ function embed(src, poster) {
   if (yt) return `<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
   if (/^data:video|\.(mp4|webm|mov)(\?|$)/i.test(src)) return `<video src="${esc(src)}" controls autoplay playsinline poster="${poster}"></video>`;
   if (/^data:image|\.(jpe?g|png|webp|gif|avif)(\?|$)/i.test(src)) return `<img src="${esc(src)}" alt="">`;
-  return `<img src="${poster}" alt=""><p style="padding:16px;text-align:center"><a class="btn btn--primary btn--sm" href="${esc(src)}" target="_blank" rel="noopener"><span>Hape linkun</span><i>↗</i></a></p>`;
+  return `<img src="${poster}" alt=""><p style="padding:16px;text-align:center"><a class="btn btn--primary btn--sm" href="${esc(src)}" target="_blank" rel="noopener"><span>Hap lidhjen</span><i>↗</i></a></p>`;
 }
 
 /* ---------- Modal ---------- */
 const modal = $('#modal');
-const editAction=(col,id)=>isAdmin()&&id?'<div class="admin-x" style="position:static;display:flex;justify-content:flex-end;margin:0 0 12px"><button type="button" data-aedit="'+esc(col)+'" data-id="'+esc(id)+'" title="Redakto përmbajtjen" style="width:auto;padding:0 10px">✎ Edito</button></div>':'';
+const editAction=(col,id)=>isAdmin()&&id?'<div class="admin-x" style="position:static;display:flex;justify-content:flex-end;margin:0 0 12px"><button type="button" data-aedit="'+esc(col)+'" data-id="'+esc(id)+'" title="Redakto përmbajtjen" style="width:auto;padding:0 10px">✎ Redakto</button></div>':'';
 // subject = [koleksioni, id, titulli]: adresa që shfaq shfletuesi sa kohë që dritarja është e hapur.
 function setAddress(el, subject) {
   const [kind, id, title, photo] = subject || [];
@@ -316,7 +316,7 @@ function studyLink(a){
 function articleDetail(a) {
   const tags = String(a.tags || '').split(',').map(t => t.trim()).filter(Boolean).map(t => `<span class="tag">#${esc(t)}</span>`).join(' ');
   const isEv = a && (a.id === 'a1' || /[eë]vetar/i.test(a.title || ''));
-  const evBtns = isEv ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button type="button" class="btn btn--primary btn--sm" data-open-evetari="book"><span>📖 Shfleto Ëvetarin origjinal (1844)</span><i>→</i></button><button type="button" class="btn btn--ghost btn--sm" data-open-evetari="preface"><span>📜 Lexo Parathënien e plotë</span></button></div>` : '';
+  const evBtns = isEv ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button type="button" class="btn btn--primary btn--sm" data-open-evetari="book"><span>📖 Shfleto Ëvetarin origjinal (1844)</span><i>→</i></button><button type="button" class="btn btn--ghost btn--sm" data-open-evetari="preface"><span>📜 Lexo parathënien e plotë</span></button></div>` : '';
   return `${a.cover?`<div class="modal__hero">${articleMedia({image:a.cover,title:a.title})}</div>`:''}
     <div class="meta">${a.author&&(isAdmin()||!/^(?:Redaksia|Arkivi)(?:\s|$)/i.test(a.author))?'<span data-bind="author">'+esc(isAdmin()?a.author:a.author.replace(/\s*·\s*(?:Redaksia|Arkivi)(?:\s+.*)?$/i,''))+'</span><span>·</span>':''}<span>${fmtDate(a.date)}</span></div>
     <h2 data-bind="title">${esc(a.title)}</h2><div class="prose" data-bind="body">${paras(a.body)}</div>${articleAlbum(a)}<div style="display:flex;gap:6px;flex-wrap:wrap">${tags}</div>${evBtns}${studyLink(a)}${shareBtns('articles',a)}`;
@@ -343,7 +343,7 @@ function churchDetail(c) {
     <div class="meta">${c.year ? `<span data-bind="year">${esc(c.year)}</span>` : ''}</div>
     <h2 translate="no" data-bind="name">${esc(c.name)}</h2><div class="prose" data-bind="description">${paras(c.description || c.short)}</div>
     <div data-album="${esc(c.name)}" data-subject="church" hidden></div>
-    ${churchSrc(c) ? `<button class="btn btn--primary" data-viewer="${c.id}"><span>Hap prezantimin 3D</span><i>◉</i></button>` : '<p class="fine">Prezantimi do shtohet së shpejti.</p>'}`;
+    ${churchSrc(c) ? `<button class="btn btn--primary" data-viewer="${c.id}"><span>Hap prezantimin 3D</span><i>◉</i></button>` : '<p class="fine">Prezantimi do të shtohet së shpejti.</p>'}`;
 }
 function openChurch(id) {
   const c = (DB.churches || []).find(x => x.id === id); if (!c) return;
@@ -423,7 +423,7 @@ function renderMaterials() {
   const groups = new Map();
   [...L].sort(byDate).forEach(m => { const t = matTopic(m); if (!groups.has(t)) groups.set(t, matSibs(m)); });
   const list = [...groups.values()].map(g=>g.filter(m=>matFilter==='Të gjitha'||m.kind===matFilter)).filter(g=>g.length);
-  $('#matGrid').innerHTML = list.length ? list.map(matCard).join('') : '<div class="empty">Postera dhe fletëpalosje të kishave do shtohen së shpejti.</div>';
+  $('#matGrid').innerHTML = list.length ? list.map(matCard).join('') : '<div class="empty">Postera dhe fletëpalosje të kishave do të shtohen së shpejti.</div>';
 }
 
 // Lexuesi (bashkë me pdf.js) ngarkohet vetëm kur hapet një dokument. Skedarët janë te #modal[data-skedare].
@@ -671,7 +671,7 @@ function renderBooks() {
         <p>${esc(b.description)}</p>
         <div class="book-showcase__btns">
           <button type="button" class="btn btn--primary" data-open-evetari="book"><span>📖 Shfleto si libër real</span><i>→</i></button>
-          <button type="button" class="btn btn--ghost" data-open-evetari="preface"><span>📜 Lexo Parathënien</span></button>
+          <button type="button" class="btn btn--ghost" data-open-evetari="preface"><span>📜 Lexo parathënien</span></button>
           ${shareBtns('books',b)}
 
         </div>
@@ -698,7 +698,7 @@ const bookDetail = b => {
     <div><div class="meta"><span data-bind="author">${esc(b.author)}</span>${b.year ? `<span>· ${esc(b.year)}</span>` : ''}</div><h2 style="margin-top:8px" data-bind="title">${esc(b.title)}</h2><div class="prose" data-bind="description">${paras(b.description)}</div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       ${ev ? `<button type="button" class="btn btn--primary" data-open-evetari="book"><span>📖 Shfleto si libër real</span><i>→</i></button><button type="button" class="btn btn--ghost" data-open-evetari="preface"><span>📜 Parathënia</span></button>` : ''}
-      ${href && canDl() ? `<a class="btn ${ev ? 'btn--ghost' : 'btn--primary'}" href="${esc(href)}" target="_blank" rel="noopener"><span>${ev ? 'Shkarko PDF' : 'Lexo / Shkarko'}</span><i>↗</i></a>` : (!ev ? '<p class="fine">Linku i librit do shtohet së shpejti.</p>' : '')}
+      ${href && canDl() ? `<a class="btn ${ev ? 'btn--ghost' : 'btn--primary'}" href="${esc(href)}" target="_blank" rel="noopener"><span>${ev ? 'Shkarko PDF' : 'Lexo / Shkarko'}</span><i>↗</i></a>` : (!ev ? '<p class="fine">Lidhja e librit do të shtohet së shpejti.</p>' : '')}
     </div>${shareBtns('books',b)}</div></div>`;
 };
 function openBook(id) {
@@ -1208,7 +1208,7 @@ $('#forumForm').addEventListener('submit', async e => {
     const button = e.target.querySelector('[type=submit], button:not([type])');
     if (button) button.disabled = true;
     try { await window.VKForumCloud.submit(t); e.target.reset(); toast('Tema u dërgua për miratim.'); }
-    catch { toast('Tema nuk u dërgua. Provo përsëri.'); }
+    catch { toast('Tema nuk u dërgua. Provo sërish.'); }
     finally { if (button) button.disabled = false; }
     return;
   }
@@ -1229,7 +1229,7 @@ document.addEventListener('submit', async e => {
     const button = f.querySelector('button');
     if (button) button.disabled = true;
     try { await window.VKForumCloud.reply(id, r); f.reset(); toast('Përgjigjja u dërgua për miratim.'); }
-    catch { toast('Përgjigjja nuk u dërgua. Provo përsëri.'); }
+    catch { toast('Përgjigjja nuk u dërgua. Provo sërish.'); }
     finally { if (button) button.disabled = false; }
     return;
   }
@@ -1246,7 +1246,7 @@ function renderInvest() {
   const goal = L.reduce((s, x) => s + (+x.goal || 0), 0), raised = L.reduce((s, x) => s + (+x.raised || 0), 0);
   const active = L.filter(x => x.status !== 'Përfunduar').length;
   $('#investTotals').innerHTML = [
-    [raised, 'mbledhur gjithsej', true], [goal, 'objektivi i përbashkët', true], [active, 'thirrje aktive'], [L.length - active, 'projekte të përfunduara']
+    [raised, 'mbledhur gjithsej', true], [goal, 'objektivi i përbashkët', true], [active, 'thirrje aktive'], [L.length - active, L.length - active === 1 ? 'projekt i përfunduar' : 'projekte të përfunduara']
   ].map(([n, l, m], i) => `<div class="total" data-reveal style="transition-delay:${i * 80}ms"><b data-count="${n}" ${m ? `data-money="1"` : ''}>0</b><span>${l}</span></div>`).join('');
   $('#investGrid').innerHTML = L.length ? L.map(investCard).join('') : '<div class="empty">Asnjë thirrje për investim ende.</div>';
 

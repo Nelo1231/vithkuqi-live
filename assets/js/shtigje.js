@@ -289,7 +289,7 @@ window.VKShteg = (() => {
         link.href = URL.createObjectURL(new Blob([gpx(name, points, notes)], {type:'application/gpx+xml'}));
         link.download = window.VKAdresa.slug(name) + '.gpx'; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 4000);
       });
-      const send = button(tools, navigator.share ? 'Ndaj' : 'Kopjo lidhjen', async () => {
+      const send = button(tools, navigator.share ? 'Shpërndaj' : 'Kopjo lidhjen', async () => {
         const url = new URL(now.link, document.baseURI).href;
         try {
           if (navigator.share) await navigator.share({title:name, url});

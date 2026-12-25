@@ -15,7 +15,6 @@ export const LIBS = {
   thumbhash:["export {thumbHashToDataURL as url} from 'thumbhash'", ['thumbhash'], 'VKThumbHash'],
   kerkim:["export {default as MiniSearch} from 'minisearch'", ['minisearch'], 'VKMiniSearch'],
   galeri:["import 'photoswipe/style.css'; export {default as PhotoSwipe} from 'photoswipe'", ['photoswipe'], 'VKPhotoSwipe'],
-  levizje:["export {animate, spring, stagger} from 'motion'", ['motion'], 'VKMotion'],
   pastro:["export {default as DOMPurify} from 'dompurify'", ['dompurify'], 'VKPurify'],
   gjeo:["export {length, along, lineString, point, distance, bbox, featureCollection, nearestPointOnLine, bearing} from '@turf/turf'", ['@turf/turf'], 'VKTurf']
 };

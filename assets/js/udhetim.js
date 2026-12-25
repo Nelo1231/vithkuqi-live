@@ -87,7 +87,7 @@ window.VKJourney=(()=>{
   function count(n){
     total=n;
     $('epochCaption').textContent=epoch===4?'Lëviz në kohë për të parë vendet e dokumentuara.':
-      n+' vende të dëshmuara deri më '+dates[epoch]+'. Harta bazë është e sotme. Prek një pikë për dëshminë.';
+      n+(n===1?' vend i dëshmuar deri më ':' vende të dëshmuara deri më ')+dates[epoch]+'. Harta bazë është e sotme. Prek një pikë për dëshminë.';
     $('exploreTime').querySelector('span').textContent=epoch===4?'Koha & turet':'Deri më '+dates[epoch];
     $('epochRange').value=epoch;
     $('epochRange').setAttribute('aria-valuetext',epoch===4?'Sot':String(dates[epoch]));

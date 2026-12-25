@@ -517,7 +517,7 @@
           return;
         }
       }catch{}
-      snowData(null);status.title='';show('','Moti në Vithkuq s’u ngarkua');
+      snowData(null);status.title='';show('','Moti në Vithkuq nuk u ngarkua');
     }finally{loading=false;}
   }
   function change(){

@@ -60,7 +60,7 @@
       await navigator.clipboard.writeText(text);
       status.textContent='U kopjua.';
     }catch{
-      if(transliterate(input.value).approx){status.textContent='Për germat plotësuese, përdor shkarkimin JPG.';return;}
+      if(transliterate(input.value).approx){status.textContent='Për shkronjat plotësuese, përdor shkarkimin JPG.';return;}
       const selection=window.getSelection();
       if(selection){const range=document.createRange();range.selectNodeContents(out);selection.removeAllRanges();selection.addRange(range);}
       status.textContent='Mbaje shtypur tekstin për ta kopjuar.';
@@ -137,7 +137,7 @@
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),60000);
       status.textContent='Fotografia JPG u përgatit për shkarkim.';
-    }catch(e){status.textContent='Fotografia nuk u krijua. Provo përsëri pasi të ngarkohet alfabeti.';}
+    }catch(e){status.textContent='Fotografia nuk u krijua. Provo sërish pasi të ngarkohet alfabeti.';}
     finally{saving=false;download.disabled=!transliterate(input.value).text.trim();}
   });
   render();
