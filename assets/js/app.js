@@ -61,7 +61,9 @@ const MONTHS = ['janar', 'shkurt', 'mars', 'prill', 'maj', 'qershor', 'korrik', 
 const fmtDate = d => { if (!d) return ''; const x = new Date(d); if (isNaN(x)) return esc(d); return `${x.getDate()} ${MONTHS[x.getMonth()]} ${x.getFullYear()}`; };
 const ago = d => { const diff = (Date.now() - new Date(d)) / 864e5; if (diff < 1) return 'sot'; if (diff < 2) return 'dje'; if (diff < 30) return `${Math.floor(diff)} ditë më parë`; return fmtDate(d); };
 const money = n => (DB.settings.currency || '€') + ' ' + Number(n || 0).toLocaleString('sq-AL');
-const paras = t => String(t||'').split(/\n{2,}|\n/).filter(p=>p.trim()).map(p => p.startsWith('## ') ? `<h3 class="prose__heading">${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join('');
+// Një adresë e shkruar në tekst (p.sh. DOI e një studimi) bëhet lidhje; pjesa tjetër mbetet tekst i thjeshtë.
+const linked = t => String(t).split(/(https?:\/\/[^\s<>"']*[^\s<>"'.,;:!?)\]])/).map((part, i) => i % 2 ? `<a href="${esc(part)}" target="_blank" rel="noopener">${esc(part.replace(/^https?:\/\/(?:www\.)?/, ''))}</a>` : esc(part)).join('');
+const paras = t => String(t||'').split(/\n{2,}|\n/).filter(p=>p.trim()).map(p => p.startsWith('## ') ? `<h3 class="prose__heading">${esc(p.slice(3))}</h3>` : `<p>${linked(p)}</p>`).join('');
 const hash = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
 
 // Imazh i gjeneruar (male) kur mungon foto
