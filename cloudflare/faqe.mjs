@@ -223,9 +223,9 @@ export const secure = headers => {
 const htmlHeaders = () => secure(new Headers({'Content-Type':'text/html; charset=UTF-8', 'Cache-Control':'public, max-age=0, must-revalidate'}));
 
 function dress(html, meta, home) {
-  const link = home.origin + meta.path, cover = meta.image || home.origin + '/assets/img/share.jpg';
-  const og = {'og:type':meta.type || 'website', 'og:site_name':'Vithkuqi___', 'og:locale':'sq_AL', 'og:title':meta.title, 'og:description':meta.description, 'og:image':cover, ...(meta.size ? {'og:image:width':meta.size[0], 'og:image:height':meta.size[1]} : {}), 'og:image:alt':meta.title, 'og:url':link};
-  const twitter = {'twitter:card':'summary_large_image', 'twitter:title':meta.title, 'twitter:description':meta.description, 'twitter:image':cover, 'twitter:image:alt':meta.title};
+  const link = home.origin + meta.path, cover = meta.image || home.origin + '/assets/img/share.jpg', shared = meta.share || cover;
+  const og = {'og:type':meta.type || 'website', 'og:site_name':'Vithkuqi___', 'og:locale':'sq_AL', 'og:title':meta.title, 'og:description':meta.description, 'og:image':shared, ...(meta.size ? {'og:image:width':meta.size[0], 'og:image:height':meta.size[1]} : {}), 'og:image:alt':meta.title, 'og:url':link};
+  const twitter = {'twitter:card':'summary_large_image', 'twitter:title':meta.title, 'twitter:description':meta.description, 'twitter:image':shared, 'twitter:image:alt':meta.title};
   const crumbs = [['Vithkuqi___', '/'], ...(meta.parent ? [meta.parent] : []), ...(meta.path === '/' ? [] : [[meta.title, meta.path]])];
   const graph = [{'@type':'BreadcrumbList', itemListElement:crumbs.map(([name, path], i) => ({'@type':'ListItem', position:i + 1, name, item:home.origin + path}))},
     ...(meta.facts ? [{...meta.facts, image:cover, url:link}] : meta.path === '/' ? [{'@type':'WebSite', name:'Vithkuqi___', url:link, inLanguage:'sq'}] : [])];
@@ -331,10 +331,18 @@ async function tidied(request, env, ctx, path) {
   const next = await page(request, env, ctx, tidy);
   return next?.status === 200 ? move(tidy + new URL(request.url).search) : next;
 }
+// Fotot mbi 580 KB ndahen me kopjen e tyre të lehtë: WhatsApp nuk i shfaq ndryshe (shih prova/fotot.mjs).
+const copies = (env, url) => data(env, url, '/data/fotot.js', object);
+async function lighter(link, env, url) {
+  const path = link && new URL(link).origin === HOME.origin ? decodeURIComponent(new URL(link).pathname).slice(1) : '', table = path && await copies(env, url).catch(() => null);
+  const row = table && Object.hasOwn(table, path) ? table[path] : null;
+  return row?.[5] ? `${HOME.origin}/assets/foto/${row[2]}-${row[5]}.webp` : link;
+}
 async function shellPage(request, env, url, route, meta) {
   const shell = await env.ASSETS.fetch(new Request(new URL(route.file === 'index' ? '/' : '/' + route.file, url)));
   if (!shell.ok) return shell;
   if (request.method === 'HEAD') return new Response(null, {headers:htmlHeaders()});
-  meta.size = await coverSize(meta.image || HOME.origin + '/assets/img/share.jpg', env, url);
+  meta.share = await lighter(meta.image, env, url);
+  meta.size = await coverSize(meta.share || HOME.origin + '/assets/img/share.jpg', env, url);
   return new Response(dress(await shell.text(), meta, site(url, env)), {headers:htmlHeaders()});
 }

@@ -61,6 +61,8 @@ export function head(text) {
 const ask = link => new Promise((done, stop) => http.get(link, {headers:{Accept:'text/html', 'Sec-Fetch-Mode':'navigate'}}, reply => {
   let text = ''; reply.setEncoding('utf8').on('data', part => { text += part; }).on('end', () => done({status:reply.statusCode, to:reply.headers.location || '', text}));
 }).on('error', stop));
+// Kopja e lehtë për ndarjen → fotoja e vetë zërit.
+const shares = new Map(Object.entries(object('data/fotot.js')).filter(([, row]) => row[5]).map(([src, row]) => [`assets/foto/${row[2]}-${row[5]}.webp`, src])), original = path => shares.get(path) || path;
 const sizes = new Map();
 export async function photo(link) {
   if (!sizes.has(link)) sizes.set(link, (async () => {
@@ -96,10 +98,10 @@ export async function audit(base) {
     const size = await photo(image).catch(() => null);
     if (!size) add('kopertina ekziston', path, image);
     else {
-      if (size.bytes > 5e6) add('kopertinë nën 5 MB', path, Math.round(size.bytes / 1024) + ' KB');
+      if (size.bytes > 6e5) add('kopertinë nën 600 KB', path, Math.round(size.bytes / 1024) + ' KB');
       if (!/^(?:jpeg|png|webp)$/.test(size.format)) add('format jpg/png/webp', path, size.format);
       // Fotoja e parë është kopertina që zgjodhi redaksia, sado e vogël. Çdo tjetër nën 600 px duhet të jetë më e madhja e zërit.
-      if (size.width < 600 && item?.images[0] !== size.path) for (const other of item?.images || []) { const more = await photo(other).catch(() => null); if (more?.width >= 600) { add('kopertinë 600+ px', path, size.width + ' px, por ' + other + ' ka ' + more.width); break; } }
+      if (size.width < 600 && item?.images[0] !== original(size.path)) for (const other of item?.images || []) { const more = await photo(other).catch(() => null); if (more?.width >= 600) { add('kopertinë 600+ px', path, size.width + ' px, por ' + other + ' ka ' + more.width); break; } }
       if (h['og:image:width'][0] !== String(size.width) || h['og:image:height'][0] !== String(size.height)) add('përmasat e kopertinës', path, (h['og:image:width'][0] || '–') + '×' + (h['og:image:height'][0] || '–') + ' ≠ ' + size.width + '×' + size.height);
     }
     if (!h['og:image:alt'][0]) add('kopertina me përshkrim', path);
@@ -114,7 +116,7 @@ export async function audit(base) {
     const words = letters(description.replace(/…$/, ''));
     if (!item.texts.some(t => letters(t).includes(words.slice(0, 40))) && !words.startsWith(letters(name.replace(/…$/, '')).slice(0, 60))) add('përshkrimi i vetë zërit', path, '«' + description.slice(0, 90) + '»');
     for (const [whole] of description.matchAll(/\S+(?=…)/g)) { const cut = whole.replace(/^[^\p{L}\p{N}]+/u, ''); if (!item.texts.some(t => new RegExp('(?:^|[^\\p{L}])' + cut.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}])', 'u').test(flat(t)))) add('pa fjalë të prera', path, whole); }
-    if (item.images.length && !item.images.includes(local(image))) add('kopertina e vetë zërit', path, local(image));
+    if (item.images.length && !item.images.includes(original(local(image)))) add('kopertina e vetë zërit', path, local(image));
     if (!item.images.length && !image.endsWith('/assets/img/share.jpg')) add('kopertina e vetë zërit', path, 'pa foto, por ' + local(image));
     for (const fact of graph.filter(x => x !== crumbs)) {
       const {row} = item, raw = JSON.stringify(row), people = [fact.author].flat().filter(a => a?.['@type'] === 'Person').map(a => ['author', a.name]);

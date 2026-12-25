@@ -1,6 +1,6 @@
 // Përgatit pamjet që faqja i llogariste në telefon te çdo hapje, dhe fotot në disa madhësi. Origjinalet nuk preken.
 //   node fotot.mjs [dosja me media/ dhe materiale/] [pamjet|fotot|reja]     reja: vetëm fotot që nuk janë te tabela
-import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -55,7 +55,7 @@ async function sky() {
   console.log(`qielli-ballina-dege.webp ${info.width}×${info.height}`, Math.round(info.size / 1024) + ' KB');
 }
 /* ---------- Fotot në disa madhësi ---------- */
-const table = {};
+const table = {}, SHARE_MAX = 580000; // WhatsApp nuk e shfaq kopertinën mbi 600 KB
 const name = path => path.split('/').pop().replace(/\.\w+$/, '').replace(/[^\w-]+/g, '-').toLowerCase() + '-' + createHash('sha256').update(path).digest('hex').slice(0, 4);
 async function photo(path, widths, quality = 78) {
   const file = find(path); if (!file) return console.warn('Mungon', path);
@@ -75,6 +75,8 @@ async function photo(path, widths, quality = 78) {
   const small = await source.clone().resize(100, 100, {fit:'inside'}).ensureAlpha().raw().toBuffer({resolveWithObject:true});
   let solid = true; for (let i = 3; i < small.data.length; i += 4) if (small.data[i] < 250) { solid = false; break; }
   table[path] = [width, height, made.length ? name(path) : 0, made, solid ? Buffer.from(rgbaToThumbHash(small.info.width, small.info.height, small.data)).toString('base64').replace(/=+$/, '') : 0];
+  // Kopja për ndarjen, kur origjinali e kalon kufirin e rrjeteve: Worker-i e vendos te og:image.
+  if (original > SHARE_MAX) { const share = Math.max(0, ...made.filter(w => w >= 600 && readFileSync(join(out, `${name(path)}-${w}.webp`)).length < SHARE_MAX)); if (share) table[path].push(share); else console.warn('Pa kopje për ndarjen', path); }
 }
 const data = JSON.parse(readFileSync(join(root, 'assets/js/data.js'), 'utf8').replace(/^[\s\S]*?window\.VK_DATA\s*=/, '').trim().replace(/;$/, ''));
 const jobs = [['media/foto/DLdlKyvo762_slide_1.webp', [960, 1200, 1440], 70], ['assets/img/ballina.webp', [960]]];
@@ -89,6 +91,10 @@ for (const e of data.events || story.VKKohaRows) add(e.image, [360, 720]);
 for (const post of ['C-ktRGLsge9', 'C-ks6IBsz_e']) for (let i = 1; i <= 4; i++) add(`media/foto/${post}_slide_${i}.webp`, [720]);
 const posts = JSON.parse(readFileSync(join(root, 'data/postime.json'), 'utf8'));
 for (const p of posts) add(p.mini, [360]);
+// Kopertinat e rënda të postimeve marrin edhe një kopje për ndarjen.
+const heavy = path => { const file = find(path); return !!file && statSync(file).size > SHARE_MAX; };
+for (const p of [...(data.ig?.custom || []), ...posts]) { const first = data.ig?.ov?.[p.id]?.media?.[0]?.s || p.m?.[0]?.s || p.galeri?.[0] || p.foto; if (local(first) && heavy(first)) add(first, [720, 1200]); }
+for (const job of jobs) if (heavy(job[0]) && !job[1].some(w => w >= 1200)) job[1] = [...job[1], 1200];
 
 const only = process.argv[3];
 async function relief() {
@@ -98,13 +104,13 @@ async function relief() {
 if (!only || only === 'pamjet') { await clouds(); await sky(); await relief(); }
 if (!only || only === 'fotot' || only === 'reja') {
   const ready = only === 'reja' ? JSON.parse(readFileSync(join(root, 'data/fotot.js'), 'utf8').replace(/^[\s\S]*?VKFotoTabela=/, '').trim().replace(/;$/, '')) : {};
-  const queue = jobs.filter(([path]) => { const row = ready[path]; if (row && find(path) && row[3].every(w => existsSync(join(out, `${row[2]}-${w}.webp`)))) table[path] = row; return !table[path]; });
+  const queue = jobs.filter(([path]) => { const row = ready[path]; if (row && find(path) && (row[5] || !heavy(path)) && row[3].every(w => existsSync(join(out, `${row[2]}-${w}.webp`)))) table[path] = row; return !table[path]; });
   if (only === 'reja') console.log('Të reja:', queue.map(([path]) => path).join(', ') || 'asnjë');
   await Promise.all(Array.from({length:4}, async () => { while (queue.length) await photo(...queue.shift()); }));
   const keep = new Set(Object.values(table).flatMap(([, , key, made]) => made.map(w => `${key}-${w}.webp`)));
   const old = readdirSync(out).filter(file => !keep.has(file)); if (old.length) console.log('Të papërdorura te assets/foto:', old.length);
   const sorted = Object.fromEntries(Object.entries(table).sort(([a], [b]) => a < b ? -1 : 1));
-  writeFileSync(join(root, 'data/fotot.js'), '// Krijohet nga prova/fotot.mjs: gjerësia, lartësia, emri i kopjeve, gjerësitë e tyre dhe ThumbHash.\nwindow.VKFotoTabela=' + JSON.stringify(sorted) + ';\n');
+  writeFileSync(join(root, 'data/fotot.js'), '// Krijohet nga prova/fotot.mjs: gjerësia, lartësia, emri i kopjeve, gjerësitë e tyre, ThumbHash dhe, për fotot mbi 580 KB, gjerësia e kopjes për ndarjen.\nwindow.VKFotoTabela=' + JSON.stringify(sorted) + ';\n');
   const size = [...keep].reduce((sum, file) => sum + readFileSync(join(out, file)).length, 0);
   console.log(jobs.length, 'foto,', keep.size, 'kopje,', Math.round(size / 1024) + ' KB, tabela', Math.round(JSON.stringify(sorted).length / 1024) + ' KB');
 }

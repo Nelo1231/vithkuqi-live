@@ -1,4 +1,5 @@
 // Paneli i administratorit: ngarkimi sipas nevojës, hyrja, redaktimi dhe publikimi me GitHub të rremë (github.mjs).
+import {readFileSync} from 'node:fs';
 import {test, expect, ready} from './ndihme.mjs';
 import {admin, fakeGitHub, fill, identity, openLogin, signIn, tab} from './github.mjs';
 
@@ -292,6 +293,20 @@ test.describe('Redaktimi', () => {
     await page.reload(); await ready(page); await expect(page.locator('body')).toHaveClass(/is-admin/, {timeout:15000});
     await figure(page, 'fg-petro'); await form(page).locator('[name="visibility"]').selectOption('Publikuar'); await form(page).locator('.adm-actions .btn--primary').click();
     await expect.poll(() => hub.live.published, {timeout:15000}).toBe(2); expect(hub.data().figures.some(f => f.id === 'fg-petro')).toBe(true);
+  });
+
+  test('kopjet e vogla të fotos fshihen dhe kthehen bashkë me zërin', async ({page}) => {
+    test.setTimeout(60000);
+    const me = identity(), hub = await fakeGitHub(page, me, {edit:data => data}), src = 'assets/uploads/1woamc24ljz.jpg', other = 'assets/foto/49krrjw2f-7a09-360.webp';
+    const [, , name, widths] = JSON.parse(/VKFotoTabela=(\{.*\});/.exec(readFileSync(new URL('../../data/fotot.js', import.meta.url), 'utf8'))[1])[src], all = [src, ...widths.map(w => `assets/foto/${name}-${w}.webp`)];
+    expect(all.length).toBeGreaterThan(2); for (const path of [...all, other]) hub.live.put(path, 'foto ' + path);
+    await signIn(page, me, '/', true);
+    const show = async (value, times) => { await figure(page, 'fg-vaske-kolaci'); await form(page).locator('[name="visibility"]').selectOption(value); await form(page).locator('.adm-actions .btn--primary').click(); await expect.poll(() => hub.live.published, {timeout:15000}).toBe(times); };
+    await show('Fshehur', 1);
+    expect(all.filter(path => hub.live.files.has(path)), 'asnjë kopje publike').toEqual([]); expect(hub.live.files.has(other), 'fotot e të tjerëve mbeten').toBe(true);
+    const kept = [...hub.vault.files.keys()].filter(path => path.startsWith('skedare/')).map(path => hub.vault.text(path)); for (const path of all) expect(kept).toContain('foto ' + path);
+    await page.reload(); await ready(page); await expect(page.locator('body')).toHaveClass(/is-admin/, {timeout:15000});
+    await show('Publikuar', 2); for (const path of all) expect(hub.live.text(path), path).toBe('foto ' + path);
   });
 
   test('pa sesion asnjë shkrim nuk niset', async ({page}) => {
