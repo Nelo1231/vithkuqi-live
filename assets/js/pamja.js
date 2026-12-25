@@ -12,13 +12,17 @@
     if(d==='01-06')return 'Theofania';
     return ''
   }
-  let day='',serial=0,coverPhoto=null,coverZoom=100;
+  let day='',serial=0,coverPhoto=null,coverZoom=100,coverSource='',coverItemId='';
   function sizeCover(){
     if(!coverPhoto||coverZoom===100||hero.dataset.fit==='icon'){bg.style.backgroundSize='';return;}
     const b=window.VKCoverPosition.geometry(bg.clientWidth,bg.clientHeight,coverPhoto.naturalWidth,coverPhoto.naturalHeight,coverZoom);
     if(b)bg.style.backgroundSize=b.W+'px '+b.H+'px';
   }
   if(bg)new ResizeObserver(sizeCover).observe(bg);
+  window.VKHomeCover={
+    state(){if(!coverPhoto||!bg)return null;const css=getComputedStyle(bg).backgroundPosition.split(/\s+/).map(parseFloat);return {source:coverSource,itemId:coverItemId,x:Number.isFinite(css[0])?css[0]:50,y:Number.isFinite(css[1])?css[1]:50,zoom:coverZoom,w:bg.clientWidth,h:bg.clientHeight,nw:coverPhoto.naturalWidth,nh:coverPhoto.naturalHeight,full:hero.dataset.fit==='icon'};},
+    apply(item){if(!coverPhoto||hero.dataset.fit==='icon')return;const q=window.VKCoverPosition.resolve(item,matchMedia('(max-width:650px)').matches,bg.dataset.custom==='true');coverZoom=q.zoom;bg.dataset.coverZoom=String(q.zoom);bg.style.backgroundPosition=q.automatic?'':q.x+'% '+q.y+'%';sizeCover();window.VKLight.cover(coverPhoto);dispatchEvent(new Event('vk-cover-ready'));}
+  };
   const previewTheme=new Map([
     ['krishtlindje','Krishtlindje'],['viti-ri','Viti i Ri'],
     ['theofania','Theofania'],['fshati','Festë e fshatit']
@@ -65,6 +69,7 @@
     bg.style.backgroundImage='url("'+photo.src+'")';
     const crop=window.VKCoverPosition.resolve(failed?{}:item,matchMedia('(max-width:650px)').matches,bg.dataset.custom==='true');
     window.VKCut?.disconnect();
+    coverSource=failed?fallback:chosen;coverItemId=failed?'':item.id||'';
     coverPhoto=photo;coverZoom=fit?100:crop.zoom;bg.dataset.coverZoom=String(coverZoom);
     // Hapja tjetër e nis kreun direkt me kopertinën dhe prerjen që ka zgjedhur redaksia (nisja.js).
     const plain=fit||photo.src.length>300,keep=(key,value)=>{try{value?localStorage.setItem(key,value):localStorage.removeItem(key)}catch{}};
@@ -74,7 +79,7 @@
     sizeCover();
     bg.setAttribute('role','img');
     bg.setAttribute('aria-label',main?'Panoramë dimërore e Vithkuqit':item.title||'Vithkuqi');
-    window.VKLight.cover(photo);
+    window.VKLight.cover(photo);dispatchEvent(new Event('vk-cover-ready'));
   }
   addEventListener('vk-covers',refresh);
   if(document.body.classList.contains('ready'))refresh();

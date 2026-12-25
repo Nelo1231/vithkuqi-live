@@ -130,6 +130,19 @@ test.describe('Formularët e panelit', () => {
     await visitor.close();
   });
 
+  test('shigjetat mbi kopertinë e lëvizin foton dhe pozicioni botohet', async ({page}) => {
+    const me = identity(), hub = await fakeGitHub(page, me); await signIn(page, me); await manual(page);
+    if (await admin(page).evaluate(el => el.classList.contains('open'))) await admin(page).locator('[data-act="site"]').click();
+    const box = page.locator('#vkCoverArrows'), press = name => box.getByRole('button', {name, exact:true}).click(), at = () => page.evaluate(() => VKHomeCover.state()); await expect(box).toBeVisible({timeout:15000});
+    // Mbi foto, pa mbuluar menunë, titullin ose shiritin e publikimit.
+    const hit = await page.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(), a = r('#vkCoverArrows'); return ['#burger', '#heroTitle', '#vkAdminBar'].filter(s => { const b = r(s); return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; }); }); expect(hit).toEqual([]);
+    const from = await at(); await press('Lart'); await press('Lart'); await press('Zmadho'); await page.waitForTimeout(600); const to = await at();
+    expect([to.source, to.zoom >= 110, to.y > from.y]).toEqual(['assets/img/ballina-dimer.webp', true, true]);
+    await publishNow(page); await expect.poll(() => hub.live.published, {timeout:15000}).toBe(1);
+    expect(hub.data().covers).toEqual([expect.objectContaining({image:'assets/img/ballina-dimer.webp', focus:'Personalizuar', focusZoom:to.zoom})]); expect(Math.abs(hub.data().covers[0].focusY - to.y)).toBeLessThan(.6);
+    await press('Rikthe automatik'); await expect.poll(async () => (await at()).zoom).toBe(100);
+  });
+
   test('gabimi del pranë fushës, fokusi shkon te i pari dhe teksti mbetet', async ({page}) => {
     const me = identity(), hub = await fakeGitHub(page, me); await signIn(page, me); await manual(page);
     await tab(page, 'news'); await admin(page).locator('[data-new]').click();
