@@ -1483,7 +1483,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798231707679,
+ "_published": 1798235362318,
  "_withheld": {},
  "words": [
   {
@@ -1714,7 +1714,20 @@ window.VK_DATA = {
   "ok": [],
   "custom": []
  },
- "daily": [],
+ "daily": [
+  {
+   "id": "urimi-krishtlindje-2026-viti-ri-2027",
+   "title": "Gëzuar Krishtlindjen dhe Vitin e Ri 2027!",
+   "kind": "Njoftim",
+   "date": "2026-12-25",
+   "body": "✨ Të dashur miq dhe ndjekës të faqes Vithkuqi___!\n\nNë këto ditë të shenjta, kur drita e Lindjes së Krishtit mbush zemrat tona me besim, dashuri dhe shpresë, ju përcjellim urimet më të përzemërta, kudo ku ndodheni, në Vithkuq, në Shqipëri apo larg në mërgim.\n\nLe të na bashkojë gjithmonë dashuria për vendlindjen, për vatrat tona të dashura, për kujtimet e të parëve dhe për gjithçka që na lidh me Vithkuqin tonë të shtrenjtë.\n\nQoftë viti 2027 një vit i bekuar, plot shëndet, paqe, mbarësi e begati për çdo familje!\nU mbushshin sërish oborret tona me zëra fëmijësh, sofrat me njerëzit e zemrës dhe rrugicat e Vithkuqit me hapat e atyre që malli i kthen në vendlindje!\n\nGëzuar dhe për shumë vjet Krishtlindjen dhe Vitin e Ri 2027!\n\nMe dashuri e mirënjohje,\nVithkuqi___ ❤️",
+   "format": "Foto",
+   "image": "assets/uploads/urimi-krishtlindje-viti-ri-2027.webp",
+   "photos": [],
+   "visibility": "Publikuar",
+   "publishedAt": "2026-12-25T21:49:22.318Z"
+  }
+ ],
  "music": [],
  "museumRooms": [
   {
