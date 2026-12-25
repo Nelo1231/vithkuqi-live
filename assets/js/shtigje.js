@@ -232,7 +232,7 @@ window.VKShteg = (() => {
     if (!parts.length) throw Error('Skedari nuk ka asnjë vijë shtegu.');
     // Ndalesat e shkurtra e ndajnë regjistrimin në copa; bashkohen vetëm kur fundi dhe fillimi janë pranë.
     const joined = [parts[0].slice()];
-    for (const part of parts.slice(1)) if (near(joined.at(-1).at(-1), part[0]) <= 60) joined.at(-1).push(...part); else joined.push(part.slice());
+    for (const part of parts.slice(1)) if (near(joined.at(-1).at(-1), part[0]) <= 60) for (const p of part) joined.at(-1).push(p); else joined.push(part.slice());
     const sorted = joined.map(points => ({points, length:sums(points).at(-1)})).sort((a, b) => b.length - a.length);
     return {name:String(name).slice(0, 120), points:sorted[0].points, parts:sorted.length};
   }

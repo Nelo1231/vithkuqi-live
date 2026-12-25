@@ -2,6 +2,8 @@
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {test, expect, ready} from './ndihme.mjs';
+import {admin, fakeGitHub, identity, signIn, tab} from './github.mjs';
+import {pdf} from './pdf-prove.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const parse = text => JSON.parse(text.slice(text.indexOf('window.VK_DATA =') + 16).trim().replace(/;\s*$/, ''));
@@ -69,5 +71,249 @@ test.describe('Përmbajtja te vizitori', () => {
       await tour(page, () => [...document.querySelectorAll('a[href],iframe[src],form[action],object[data],embed[src]')].filter(el => /^\s*(?:javascript|vbscript|data:text)/i.test(el.getAttribute('href') || el.getAttribute('src') || el.getAttribute('action') || el.getAttribute('data') || ''))
         .map(el => el.tagName + ' ' + (el.className || el.id) + ' · ' + (el.parentElement?.closest('[id]')?.id || '') + ' · ' + el.textContent.trim().slice(0, 40)), evil);
     }
+  });
+});
+
+/* ---------- Paneli: GitHub i rremë, identitet i ri për çdo provë (github.mjs) ---------- */
+const form = page => page.locator('#admForm');
+const main = page => admin(page).locator('#admMain');
+const toast = (page, text) => expect(page.locator('#toasts')).toContainText(text, {timeout:15000});
+const note = (page, key = 'pub') => page.locator(`#vkAdminNotes [data-note="${key}"]`);
+const figure = async (page, id = 'fg-naum') => { await tab(page, 'figures'); await admin(page).locator(`[data-edit="${id}"]`).click(); await expect(form(page)).toBeVisible(); };
+const store = page => form(page).locator('.adm-actions .btn--primary').click();
+const again = async page => { await page.reload(); await ready(page); await expect(page.locator('body')).toHaveClass(/is-admin/, {timeout:15000}); };
+const publishNow = page => page.locator('#vkAdminBar:visible [data-act="pub"], #admin.open .adm-side [data-act="pub"]').first().click();
+// Publikimi automatik ndizet te hyrja; këtu fiket kur prova e nis vetë.
+const manual = page => page.evaluate(() => { const c = JSON.parse(localStorage.getItem('vk_gh')); localStorage.setItem('vk_gh', JSON.stringify({...c, auto:false, autoPref:'v2'})); });
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+// Mesazhi është pranë fushës, i lidhur me të, dhe fokusi është aty.
+async function refused(page, name, text) {
+  const field = page.locator(`#admForm [name="${name}"], #admSet [name="${name}"]`).first();
+  await expect(field).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#' + await field.getAttribute('aria-describedby'))).toContainText(text);
+}
+
+test.describe('Formularët e panelit', () => {
+  test('çdo redaktor hapet, ka një fushë dukshmërie dhe artikulli ruhet', async ({page}) => {
+    test.setTimeout(90000);
+    const me = identity(), hub = await fakeGitHub(page, me); await signIn(page, me); await manual(page);
+    const kinds = ['figures', 'articles', 'news', 'books', 'churches', 'promos', 'investments', 'words', 'diaspora', 'daily', 'forum', 'museumRooms', 'museum', 'music', 'media', 'events', 'covers'];
+    for (const kind of kinds) {
+      await tab(page, kind); if (kind !== 'covers') await admin(page).locator('[data-new]').click(); await expect(form(page), kind).toBeVisible();
+      expect(await form(page).locator('[name="visibility"]').count(), kind).toBeLessThanOrEqual(1);
+      expect(await form(page).evaluate(f => typeof f.onsubmit), kind).toBe('function');
+    }
+    await tab(page, 'articles'); await admin(page).locator('[data-edit]').first().click();
+    await form(page).locator('[name="title"]').fill('Artikull prove ' + me.pin); await store(page); await toast(page, 'U ruajt ✓');
+    await publishNow(page); await expect.poll(() => hub.live.published, {timeout:15000}).toBe(1);
+    expect(hub.data().articles.some(a => a.title === 'Artikull prove ' + me.pin)).toBe(true); expect(page.vkErrors).toEqual([]);
+  });
+
+  test('gabimi del pranë fushës, fokusi shkon te i pari dhe teksti mbetet', async ({page}) => {
+    const me = identity(), hub = await fakeGitHub(page, me); await signIn(page, me); await manual(page);
+    await tab(page, 'news'); await admin(page).locator('[data-new]').click();
+    await form(page).locator('[name="body"]').fill('Teksti që nuk duhet të humbë');
+    await store(page); await refused(page, 'title', 'Plotëso këtë fushë.'); await expect(form(page).locator('[name="title"]')).toBeFocused();
+    await expect(form(page).locator('[name="body"]')).toHaveValue('Teksti që nuk duhet të humbë');
+    await form(page).locator('[name="title"]').fill('Titull'); await expect(form(page).locator('[name="title"]')).not.toHaveAttribute('aria-invalid', 'true');
+    // Lidhja: javascript: refuzohet, adresa pa https:// plotësohet vetë.
+    await page.evaluate(() => { window.confirm = () => true; }); await tab(page, 'churches'); await admin(page).locator('[data-edit]').first().click();
+    for (const evil of ['javascript:alert(1)', 'data:text/html,<b>', 'https://a:b@shembull.com']) { await form(page).locator('[name="link"]').fill(evil); await store(page); await refused(page, 'link', 'https://'); }
+    await form(page).locator('[name="link"]').fill('shembull.com/kisha'); await store(page); await toast(page, 'U ruajt ✓');
+    expect(await page.evaluate(() => VK.DB.churches.some(c => c.link === 'https://shembull.com/kisha'))).toBe(true);
+    // I njëjti emër dy herë dhe një periudhë e kthyer mbrapsht.
+    await tab(page, 'figures'); await admin(page).locator('[data-new]').click(); await form(page).locator('[name="name"]').fill(await page.evaluate(() => VK.DB.figures[0].name)); await store(page); await refused(page, 'name', 'është shtuar tashmë');
+    await tab(page, 'events'); await admin(page).locator('[data-new]').click(); await form(page).locator('[name="year"]').fill('1900'); await form(page).locator('[name="endYear"]').fill('1800');
+    await form(page).locator('[name="title"]').fill('Ngjarje'); await store(page); await refused(page, 'endYear', 'pas vitit të parë');
+    expect(hub.writes()).toEqual([]);
+  });
+
+  test('cilësimet nuk pranojnë lidhje, email ose numër të gabuar', async ({page}) => {
+    const me = identity(); await fakeGitHub(page, me); await signIn(page, me); await manual(page); await tab(page, 'settings');
+    const set = page.locator('#admSet'), before = await page.evaluate(() => VK.DB.settings.instagram), save = () => set.locator('.adm-actions button').click();
+    for (const [name, value, text] of [['instagram', 'javascript:alert(1)', 'instagram.com'], ['instagram', 'https://shembull.com/x', 'instagram.com'], ['email', 'dikush', 'Emaili'], ['phone', 'telefoni', 'shifra']]) {
+      const old = await set.locator(`[name="${name}"]`).inputValue();
+      await set.locator(`[name="${name}"]`).fill(value); await save(); await refused(page, name, text); await set.locator(`[name="${name}"]`).fill(old);
+    }
+    expect(await page.evaluate(() => VK.DB.settings.instagram)).toBe(before);
+    await expect(page.locator('#admPass, #admRec')).toHaveCount(0);
+  });
+
+  test('fotoja: SVG, HEIC, skedari bosh ose i huaj refuzohen pranë fushës', async ({page}) => {
+    const me = identity(), hub = await fakeGitHub(page, me); await signIn(page, me); await manual(page); await figure(page);
+    const input = form(page).locator('[data-imgfield="portrait"] input[type=file]'), field = form(page).locator('[data-imgfield="portrait"]');
+    await input.setInputFiles({name:'prove.svg', mimeType:'image/svg+xml', buffer:Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" onload="parent.__prove=1"><script>window.__prove=1</script><rect width="20" height="20" fill="red"/></svg>')});
+    await expect(form(page).locator('.adm-err')).toContainText('JPG, PNG, WebP ose GIF');
+    await input.setInputFiles({name:'foto.heic', mimeType:'image/heic', buffer:Buffer.from('nuk lexohet')}); await expect(form(page).locator('.adm-err')).toContainText('HEIC');
+    await input.setInputFiles({name:'x.png', mimeType:'image/png', buffer:Buffer.alloc(0)}); await expect(form(page).locator('.adm-err')).toContainText('bosh');
+    await input.setInputFiles({name:'x.exe', mimeType:'application/octet-stream', buffer:Buffer.from('MZ')}); await expect(form(page).locator('.adm-err')).toContainText('Zgjidh një foto');
+    await expect(field.locator('img')).toHaveAttribute('src', /^assets\//); await input.setInputFiles({name:'mire.png', mimeType:'image/png', buffer:PNG}); await expect(field.locator('img')).toHaveAttribute('src', /^data:image/); await expect(form(page).locator('.adm-err')).toHaveCount(0);
+    await store(page); await toast(page, 'U ruajt ✓'); await publishNow(page); await expect.poll(() => hub.live.published, {timeout:15000}).toBe(1);
+    const paths = [...hub.live.files.keys()]; expect(paths.filter(p => /\.svg$/.test(p))).toEqual([]); expect(paths.some(p => /^assets\/uploads\/.*\.jpg$/.test(p))).toBe(true);
+    expect(await page.evaluate(() => window.__prove)).toBeUndefined();
+  });
+
+  test('teksti i paruajtur mbetet pas ndërrimit të skedës dhe pas rifreskimit', async ({page}) => {
+    const me = identity(), hub = await fakeGitHub(page, me), text = 'I paruajtur ' + me.pin; await signIn(page, me); await manual(page);
+    const box = form(page).locator('[name="short"]'); await figure(page); const old = await box.inputValue(); await box.fill(text);
+    await tab(page, 'news'); await figure(page); await expect(box).toHaveValue(text); await expect(form(page).locator('.adm-kept')).toBeVisible();
+    await page.waitForTimeout(700); await again(page); await tab(page, 'figures'); await expect(admin(page).locator('.adm-open')).toHaveCount(1);
+    await figure(page); await expect(box).toHaveValue(text);
+    // Teksti në pritje ruhet i enkriptuar: nuk gjendet i hapur te magazinat e shfletuesit.
+    expect(await page.evaluate(async needle => { const db = await new Promise(r => { const q = indexedDB.open('vk-admin-vault-v1'); q.onsuccess = () => r(q.result); });
+      const rows = await new Promise(r => { const q = db.transaction('keys').objectStore('keys').getAll(); q.onsuccess = () => r(q.result); }); db.close();
+      return JSON.stringify([...Object.values(localStorage), ...rows.map(x => x?.blob ? new TextDecoder().decode(x.blob) : '')]).includes(needle); }, text)).toBe(false);
+    page.once('dialog', d => d.dismiss()); await form(page).locator('[data-back]').click(); await expect(box).toHaveValue(text);
+    page.once('dialog', d => d.accept()); await form(page).locator('[data-back]').click(); await expect(form(page)).toHaveCount(0);
+    await figure(page); await expect(box).toHaveValue(old); expect(hub.writes()).toEqual([]);
+  });
+
+  test('"Ruaj & Publiko" ruan formularin e hapur para se të publikojë', async ({page}) => {
+    const me = identity(), hub = await fakeGitHub(page, me), text = 'I hapur ' + me.pin; await signIn(page, me); await manual(page);
+    await figure(page); await form(page).locator('[name="short"]').fill(text); await publishNow(page);
+    await expect.poll(() => hub.live.published, {timeout:15000}).toBe(1); expect(hub.data().figures.find(f => f.id === 'fg-naum').short).toBe(text);
+  });
+});
+
+test.describe('Botimi i ndërprerë', () => {
+  const change = async (page, text, id) => { await figure(page, id); await form(page).locator('[name="short"]').fill(text); await store(page); await toast(page, 'U ruajt ✓'); };
+  const short = (rows, id = 'fg-naum') => rows.figures.find(f => f.id === id).short;
+
+  for (const [name, status, text, action] of [['401', 401, 'pavlefshëm ose ka skaduar', 'Rilidh GitHub'], ['403', 403, 'Contents: Read and write', 'Rilidh GitHub'], ['404 te shkrimi', 404, 'Contents: Read and write', 'Rilidh GitHub'],
+    ['409', 409, 'Dikush tjetër publikoi ndërkohë', 'Rifresko faqen'], ['500', 503, 'GitHub nuk po përgjigjet', 'Provo sërish'], ['skedar i refuzuar', 'blob', 'assets/js/data.js', 'Provo sërish'], ['pa rrjet', 0, 'Nuk ka lidhje me GitHub', 'Provo sërish']])
+    test('mesazhi dhe drafti kur dështon: ' + name, async ({page}) => {
+      const me = identity(), hub = await fakeGitHub(page, me), words = 'Draft ' + me.pin, start = hub.data(); await signIn(page, me); await manual(page); await change(page, words);
+      const cut = r => r.abort('internetdisconnected');
+      if (status === 0) await page.route(url => url.host === 'api.github.com', cut);
+      else hub.fail = (method, path) => status === 'blob' ? path === '/git/blobs' && method === 'POST' && 422 : status === 404 ? method === 'POST' && 404 : method === 'PATCH' && status;
+      await publishNow(page); await expect(note(page)).toContainText(text, {timeout:15000}); await expect(note(page)).toContainText('ruajtur në këtë pajisje');
+      await expect(note(page).getByRole('button', {name:action})).toBeVisible(); await expect(note(page)).not.toContainText(/Bad credentials|Prova e ndaloi|Failed to fetch|TypeError|undefined|null/);
+      expect(hub.live.published).toBe(0); expect(hub.data()._published).toBe(start._published); expect(await page.evaluate(() => VK.DB.figures.find(f => f.id === 'fg-naum').short)).toBe(words);
+      // Shkaku largohet: i njëjti draft publikohet, edhe pas rifreskimit.
+      hub.fail = null; if (status === 0) await page.unroute(url => url.host === 'api.github.com', cut).catch(() => {});
+      if (status === 0) return;
+      await again(page); await publishNow(page); await expect.poll(() => hub.live.published, {timeout:15000}).toBeGreaterThan(0); expect(short(hub.data())).toBe(words);
+    });
+
+  test('kur kthehet lidhja, publikimi niset vetë', async ({page}) => {
+    const me = identity(), hub = await fakeGitHub(page, me), words = 'Pa rrjet ' + me.pin; await signIn(page, me); let off = true;
+    await page.route(url => url.host === 'api.github.com', r => off ? r.abort('internetdisconnected') : r.fallback());
+    await change(page, words); await expect(note(page)).toContainText('Nuk ka lidhje me GitHub', {timeout:15000}); expect(hub.live.published).toBe(0);
+    off = false; await page.evaluate(() => dispatchEvent(new Event('online')));
+    await expect.poll(() => hub.live.published, {timeout:15000}).toBe(1); expect(short(hub.data())).toBe(words); await expect(note(page)).toHaveCount(0);
+  });
+
+  test('përgjigjja e humbur nuk e publikon dy herë', async ({page}) => {
+    const me = identity(), hub = await fakeGitHub(page, me); await signIn(page, me); await manual(page);
+    // Dega u përditësua, por përgjigjja humbi: paneli e sheh vetë.
+    const lose = blind => { let lost = false; hub.fail = (method, path, repo) => {
+      if (method === 'PATCH' && repo === 'vithkuqi-live' && !lost) { hub.live.answer(method, path, hub.log.at(-1).body); lost = true; return 502; }
+      if (lost && blind && path === '/git/ref/heads/main') { blind = false; return 503; }
+    }; };
+    lose(false); await change(page, 'E para ' + me.pin); await publishNow(page); await toast(page, 'U publikua!'); expect(hub.live.published).toBe(1); await expect(note(page)).toHaveCount(0);
+    // As dega nuk lexohet: mesazhi e thotë, dhe klikimi tjetër nuk krijon commit të dytë.
+    lose(true); await change(page, 'E dyta ' + me.pin); await publishNow(page); await expect(note(page)).toContainText('në çastin e fundit', {timeout:15000});
+    const commits = hub.live.commits.size; await note(page).getByRole('button', {name:'Provo sërish'}).click(); await toast(page, 'Publikimi ishte kryer');
+    expect(hub.live.published).toBe(2); expect(hub.live.commits.size).toBe(commits); expect(short(hub.data())).toBe('E dyta ' + me.pin);
+    hub.fail = null; await change(page, 'E treta ' + me.pin); await publishNow(page); await expect.poll(() => hub.live.published, {timeout:15000}).toBe(3);
+  });
+
+  test('klikimi i dyfishtë krijon një publikim të vetëm', async ({page}) => {
+    const me = identity(), hub = await fakeGitHub(page, me); await signIn(page, me); await manual(page); await change(page, 'Dy herë ' + me.pin);
+    await admin(page).locator('.adm-side [data-act="pub"]').evaluate(b => { b.click(); b.click(); b.click(); });
+    await toast(page, 'U publikua!'); await page.waitForTimeout(600); expect(hub.live.published).toBe(1); expect(hub.live.commits.size).toBe(1);
+  });
+
+  test('pas konfliktit drafti bashkohet me versionin e ri, pa humbur asnjë palë', async ({page}) => {
+    test.setTimeout(60000);
+    const me = identity(), hub = await fakeGitHub(page, me); await signIn(page, me); await manual(page); await change(page, 'E imja ' + me.pin);
+    const other = edit => { const data = hub.data(); edit(data); hub.live.put('assets/js/data.js', `window.VK_DATA = ${JSON.stringify(data)};\n`); };
+    other(data => { data.figures.find(f => f.id === 'fg-petro').short = 'E tjetrit'; data.news.push({id:'nw-tjeter', title:'Lajm i tjetrit', date:'2026-01-02', body:'Tekst'}); });
+    await publishNow(page); await expect(note(page)).toContainText('Dikush tjetër publikoi', {timeout:15000}); expect(hub.writes()).toEqual([]);
+    await note(page).getByRole('button', {name:'Rifresko faqen'}).click(); await expect(note(page, 'draft')).toBeVisible({timeout:20000});
+    await expect(note(page, 'draft')).toContainText('Naum'); await note(page, 'draft').getByRole('button', {name:'Bashkoji me versionin e ri'}).click(); await toast(page, 'u bashkuan me versionin e ri');
+    await publishNow(page); await expect.poll(() => hub.live.published, {timeout:15000}).toBe(1);
+    const data = hub.data(); expect([short(data), short(data, 'fg-petro'), data.news.some(n => n.id === 'nw-tjeter')]).toEqual(['E imja ' + me.pin, 'E tjetrit', true]);
+    // I njëjti zë nga të dyja palët: vendos administratori, asgjë nuk zgjidhet fshehurazi.
+    await change(page, 'E imja 2'); other(d => { d.figures.find(f => f.id === 'fg-naum').short = 'E tjetrit 2'; });
+    await publishNow(page); await note(page).getByRole('button', {name:'Rifresko faqen'}).click({timeout:15000}); await expect(note(page, 'draft')).toContainText('Cilat të mbeten?', {timeout:20000});
+    await note(page, 'draft').getByRole('button', {name:'Mbaj ato të faqes'}).click(); await toast(page, 'u bashkuan'); expect(await page.evaluate(() => VK.DB.figures.find(f => f.id === 'fg-naum').short)).toBe('E tjetrit 2');
+  });
+});
+
+test.describe('Të dhënat private', () => {
+  test('tokeni, kodi dhe PDF-ja origjinale nuk dalin në asnjë vend publik', async ({page}) => {
+    test.setTimeout(90000);
+    const me = identity(), hub = await fakeGitHub(page, me), said = [], asked = []; page.on('console', m => said.push(m.text())); page.on('request', r => asked.push(r.url() + ' ' + (new URL(r.url()).host === 'api.github.com' ? '' : r.postData() || '')));
+    await signIn(page, me, '/', true); await manual(page);
+    // Një zë me fusha të ndaluara dhe një lidhje të rrezikshme, si nga një kopje e importuar.
+    await page.evaluate(async secret => { const f = VK.DB.figures.find(x => x.id === 'fg-naum'); f.token = secret; f.password = secret; f.link = 'java\nscript:alert(1)'; VK.DB.settings.instagram = ' JavaScript:alert(1)'; VK.DB.settings.accessToken = secret; await VK.commit(); }, me.token);
+    const marker = 'Origjinal ' + me.pin; await tab(page, 'materials'); await admin(page).locator('[data-mat-new="Poster"]').click();
+    await form(page).locator('[data-pdffield] input[type=file]').setInputFiles({name:'origjinal.pdf', mimeType:'application/pdf', buffer:pdf([[marker]])}); await expect(form(page).locator('[data-pdffield]')).toContainText('1 faqe', {timeout:20000});
+    await form(page).locator('[name="title"]').fill('Poster prove'); await store(page); await toast(page, 'U ruajt'); await publishNow(page); await expect.poll(() => hub.live.published, {timeout:30000}).toBe(1);
+    const blobs = () => [...hub.live.files.keys()].filter(path => !/^data\/(?:postime|materiale|evetari)\.json$/.test(path)).map(path => [path, hub.live.text(path)]), originals = () => hub.log.filter(x => x.path.includes('vithkuqi-privat') && x.path.endsWith('/git/blobs') && x.body?.encoding === 'base64').length;
+    for (const [path, body] of blobs()) for (const bad of [me.token, 'privatepdf:', 'idb:', '%PDF-', 'data:application/pdf', 'vk-admin-vault', 'accessToken', 'adminHash', 'recoveryHash']) expect(body.includes(bad), path + ' · ' + bad).toBe(false);
+    const data = hub.data(); expect(JSON.stringify(data)).not.toMatch(/java\s*script:/i); expect(data.settings.instagram).toBe('');
+    for (const row of hub.log) { expect(row.path.includes(me.token)).toBe(false); expect(JSON.stringify(row.body ?? '').includes(me.token), row.method + ' ' + row.path).toBe(false); }
+    expect(asked.filter(x => x.includes(me.token))).toEqual([]); expect(said.filter(x => x.includes(me.token))).toEqual([]);
+    expect(await page.evaluate(t => [document.documentElement.outerHTML, location.href, JSON.stringify({...localStorage}), JSON.stringify({...sessionStorage})].map(x => x.includes(t)), me.token)).toEqual([false, false, false, false]);
+    // Origjinali arkivohet një herë: publikimi tjetër nuk e ngarkon sërish.
+    const once = originals(); expect(once).toBeGreaterThan(0); await figure(page, 'fg-petro'); await form(page).locator('[name="short"]').fill('Tjetër'); await store(page); await publishNow(page); await expect.poll(() => hub.live.published, {timeout:30000}).toBe(2); expect(originals()).toBe(once);
+  });
+});
+
+test.describe('Skedarët e shtigjeve', () => {
+  const gpx = (points, name = 'Shteg') => `<?xml version="1.0"?><gpx xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${name}</name><trkseg>${points.map(p => `<trkpt lat="${p[0]}" lon="${p[1]}"/>`).join('')}</trkseg></trk></gpx>`;
+  const near = Array.from({length:40}, (_, i) => [40.52 + i * .0002, 20.58 + i * .0002]), evil = '"><img src=x onerror=window.__prove=1>';
+  test('skedarët e huaj ose të prishur japin mesazh shqip dhe emri del si tekst', async ({page}) => {
+    test.setTimeout(60000);
+    await page.goto('/harta'); await ready(page); await page.evaluate(() => new Promise((done, fail) => { const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+      add('assets/vendor/gjeo.js').then(() => window.VKShteg || add('assets/js/shtigje.js')).then(() => add('assets/js/shtigje-admin.js')).then(done, fail); }));
+    const read = (body, name = 'x.gpx') => page.evaluate(async ([text, name]) => { const out = {said:''}, b = () => document.createElement('button');
+      const maker = VKShtegAdmin({pane:{walk:b(), done:b(), drop:b(), others:[], trace() {}}, status:t => { out.said = t; }, limit() {}, inZone:p => p[0] > 40.4 && p[0] < 40.7 && p[1] > 20.4 && p[1] < 20.8, finish:(points, label) => { out.points = points.length; out.name = label; }});
+      await maker.file(new File([text], name)); return out; }, [body, name]);
+    const good = await read(gpx(near, evil.replace(/</g, '&lt;').replace(/>/g, '&gt;'))); expect(good.points).toBeGreaterThan(1); expect(good.name).toBe(evil);
+    const long = await read(gpx(near, 'a'.repeat(5000))); expect(long.name.length).toBe(120);
+    const bomb = '<?xml version="1.0"?><!DOCTYPE gpx [<!ENTITY a "aaaaaaaaaa">' + 'bcdefghij'.split('').map((c, i) => `<!ENTITY ${c} "${`&${'abcdefghi'[i]};`.repeat(10)}">`).join('') + ']><gpx><trk><name>&j;</name></trk></gpx>';
+    const line = coordinates => JSON.stringify({type:'FeatureCollection', features:[{type:'Feature', properties:{name:evil}, geometry:{type:'LineString', coordinates}}]});
+    for (const [what, body] of Object.entries({bosh:'', tekst:'përshëndetje', prishur:'<gpx><trk>', json:'{"type":', bomb, paVija:gpx([]), nullet:line([null, null]), fjale:line([['a', 'b'], ['c', 'd']]), larg:gpx([[0, 0], [1, 1]]), gjeometri:'{"type":"Feature","geometry":{"type":"LineString"}}', numer:'[1,2,3]'})) {
+      const out = await read(body); expect(out.points, what).toBeUndefined(); expect(out.said, what).toMatch(/^(?:Skedari|Shtegu|Duhen)/); expect(out.said, what).not.toMatch(/undefined|null|Error|Cannot|property/i);
+    }
+    // Një regjistrim shumë i gjatë, i ndarë në copa, lexohet pa e rrëzuar faqen.
+    const huge = await page.evaluate(() => { const part = Array.from({length:140000}, (_, i) => [20.58 + (i % 200) * .00001, 40.52 + i * .0000003]);
+      try { return VKShteg.read(JSON.stringify({type:'MultiLineString', coordinates:[[[20.58, 40.52], [20.58, 40.5200001]], part]})).points.length; } catch (e) { return String(e); } });
+    expect(huge).toBeGreaterThan(100000); expect(await page.evaluate(() => window.__prove)).toBeUndefined(); expect(page.vkErrors).toEqual([]);
+  });
+});
+
+test.describe('Worker', () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop', 'pa shfletues: mjafton një herë'));
+  const call = async (path, options = {}, env = {}) => {
+    const {default:worker} = await import('../../cloudflare/worker.mjs'), files = {'/kishat/prove.html':['text/html', '<p>3D</p>'], '/assets/img/prove.svg':['image/svg+xml', '<svg xmlns="http://www.w3.org/2000/svg"/>'], '/data/postime.json':['application/json', '[]']};
+    const ASSETS = {fetch:async r => { const hit = files[new URL(r.url).pathname]; return hit ? new Response(hit[1], {headers:{'Content-Type':hit[0]}}) : new Response(null, {status:404}); }};
+    return worker.fetch(new Request('https://vithkuqi.com' + path, options), {ASSETS, FORUM_ENABLED:'false', ...env}, {waitUntil() {}});
+  };
+  const json = (body, headers = {}) => ({method:'POST', headers:{'Content-Type':'application/json', Origin:'https://vithkuqi.com', ...headers}, body:typeof body === 'string' ? body : JSON.stringify(body)});
+  const good = {id:'abc', event:'view'}, row = {first:async () => ({views:1, reads:0, count:1}), run:async () => ({meta:{changes:1}}), all:async () => ({results:[]})}, DB = {prepare:() => ({bind:() => row, ...row})};
+
+  test('metodat, përmasat, origjina dhe lloji i përmbajtjes', async () => {
+    for (const method of ['POST', 'PUT', 'DELETE', 'PATCH']) { const r = await call('/', {method}); expect(r.status, method).toBe(405); expect(r.headers.get('Allow')).toBe('GET, HEAD'); }
+    const stat = (options, env = {DB}) => call('/api/stats', options, env).then(r => r.status);
+    expect([await stat(json(good)), await stat(json(good, {Origin:'https://tjeter.com'})), await stat(json(good, {'Sec-Fetch-Site':'cross-site'})), await stat(json(good, {'Content-Type':'text/plain'})), await stat(json('{"id":')), await stat(json({...good, id:'x'.repeat(600)})),
+      await stat(json({...good, id:"a' OR 1=1"})), await stat(json({...good, event:'tjeter'})), await stat({method:'DELETE'}), await stat(json(good), {})]).toEqual([200, 403, 403, 415, 400, 413, 400, 400, 405, 503]);
+    expect((await call('/api/forum/threads', json({title:'x'}))).status).toBe(404); expect((await call('/api/forum/pending')).status).toBe(404);
+    const env = {DB, FORUM_ENABLED:'true', FORUM_RATE_KEY:'k'.repeat(40), FORUM_ADMIN_TOKEN:'t'.repeat(40)}, ip = {'CF-Connecting-IP':'192.0.2.1'}, thread = {type:'forum', title:'Titull', author:'Autor', body:'Tekst'};
+    const post = (body, headers = ip) => call('/api/forum/threads', json(body, headers), env).then(r => r.status);
+    expect([await post(thread), await post(thread, {}), await post({...thread, body:'x'.repeat(17000)}), await post({...thread, title:''}), await post({...thread, body:'\u0000'}), await post(thread, {...ip, 'Content-Type':'text/plain'})]).toEqual([202, 429, 400, 400, 400, 400]);
+    expect((await call('/api/forum/pending', {headers:{Authorization:'Bearer gabim'}}, env)).status).toBe(401);
+  });
+  test('kokat e sigurisë, gabimet pa hollësi dhe asnjë CORS', async () => {
+    const boom = {prepare() { throw Error('SQL sekret te tabela forum_entries'); }}, env = {DB:boom, FORUM_ENABLED:'true'};
+    for (const [path, options, more] of [['/%E0%A4%A', {}], ['/../x', {}], ['/parts/x.bin', {}], ['/', {method:'POST'}], ['/data/postime.json', {}], ['/api/forum', {}, env], ['/api/stats?id=abc', {}, env], ['/api/stats', json(good), env], ['/kishat/prove.html', {}], ['/assets/img/prove.svg', {}]]) {
+      const r = await call(path, options, more); expect(r.headers.get('X-Content-Type-Options'), path).toBe('nosniff'); expect(r.headers.get('Access-Control-Allow-Origin'), path).toBeNull(); expect(await r.text(), path).not.toMatch(/SQL|sekret|stack|at \w+ \(/);
+    }
+    // Një prezantim i ngarkuar, i hapur më vete, nuk ka origjinën e faqes.
+    const csp = (await call('/kishat/prove.html')).headers.get('Content-Security-Policy'); expect(csp).toContain('sandbox'); expect(csp).not.toContain('allow-same-origin');
+    expect((await call('/assets/img/prove.svg')).headers.get('Content-Security-Policy')).toContain("default-src 'none'");
   });
 });

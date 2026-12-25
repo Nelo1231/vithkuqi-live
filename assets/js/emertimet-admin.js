@@ -4,8 +4,9 @@
  const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  window.VKTextAdmin=main=>{
    const v=window.VK, api=window.VKCopy;
-   const draft={...v.DB.copyEdits};
-   let base={...draft};
+   let base={...v.DB.copyEdits};
+   const draft=window.VKTextAdmin.unsaved||{...base};
+   if(window.VKTextAdmin.unsaved)v.toast('Tekstet që nuk i kishe ruajtur janë ende këtu.');
    const rows=Array.from(api.entries.values());
    main.replaceChildren();
    const add=(p,tag,text='',style='')=>{
@@ -62,7 +63,7 @@
        input.oninput=()=>{
          const value=input.value.trim();
          if(!value||value===text)delete draft[key];else draft[key]=value;
-         display();status();message.textContent='';
+         display();status();message.textContent='';window.VKTextAdmin.unsaved=draft;
        };
        reset.onclick=()=>{input.value=text;input.oninput();input.focus();};
      }
@@ -75,7 +76,7 @@
      try{
        v.DB.copyEdits=pending;
        await window.vkSaveTitles();
-       base={...pending};
+       base={...pending};window.VKTextAdmin.unsaved=null;
        api.sync();
        message.textContent='U ruajtën ndryshimet.';
        draw();

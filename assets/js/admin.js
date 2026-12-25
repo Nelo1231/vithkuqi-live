@@ -65,7 +65,6 @@ const SCHEMA = {
     ['src', 'Foto / Video (ngarko, ose ngjit link YouTube / MP4)', 'media'], ['thumb', 'Kopertina e videos (opsionale)', 'image'],
     ['caption', 'Përshkrimi', 'textarea']] },
   articles: { label: 'Artikuj', icon: '✍️', title: 'title', fields: [VISIBILITY_FIELD,
-    VISIBILITY_FIELD,
     ['title', 'Titulli', 'text', 1], ['author', 'Autori', 'text'], ['date', 'Data', 'date'], SCHED_FIELD, ['cover', 'Kopertina', 'image'],
     ['excerpt', 'Hyrja e shkurtër', 'textarea'], ['body', 'Teksti', 'longtext'], ['attachments','Foto dhe video · MP4, WebM ose YouTube','list'], ['tags', 'Etiketa (me presje)', 'text']] },
   churches: { label: 'Kishat 3D', icon: '⛪', title: 'name', fields: [VISIBILITY_FIELD,
@@ -237,6 +236,21 @@ body:not(.is-admin) #adminEntry{display:none!important}
 .adm-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .adm-thumbs{display:flex;gap:8px;flex-wrap:wrap}
 .adm-thumbs img{width:84px;height:84px;object-fit:cover;border-radius:10px}
+.adm-err{color:var(--ember);font-weight:700;font-size:13.5px;line-height:1.45;margin:-8px 0 0;overflow-wrap:anywhere}
+.adm-form [aria-invalid=true]:not([type=hidden]){border-color:var(--ember)!important;outline-color:var(--ember)}
+.adm-kept{padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--bg3);font-size:14px;line-height:1.5;color:var(--text)}
+.adm-kept button{font-weight:700;text-decoration:underline;padding:4px}
+.adm-open{font-style:normal;font-weight:700;color:var(--ember)}
+#vkAdminNotes{position:fixed;z-index:590;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);width:min(560px,calc(100% - 20px));display:grid;gap:8px}
+.adm-note{display:grid;gap:10px;max-height:60dvh;overflow:auto;padding:14px 16px;border:1px solid var(--line2);border-radius:18px;background:var(--bg2);color:var(--text);box-shadow:0 20px 50px -14px rgba(0,0,0,.55);font-size:14.5px;line-height:1.5}
+.adm-note p{margin:0;overflow-wrap:anywhere}
+.adm-note div{display:flex;flex-wrap:wrap;gap:8px}
+.adm-note button{min-height:44px;padding:9px 14px;border:1px solid var(--line2);border-radius:14px;font-weight:700}
+.adm-note button:first-child:not(:only-child){background:var(--text);color:var(--bg);border-color:transparent}
+@media(pointer:coarse){
+  #vkAdminBar button,.adm-side button,.adm-kept button,.adm-tabs button,.adm-login button,.adm-main .btn,.adm-actions button{min-height:44px}
+  .adm-row button,.adm-li__head button{width:44px;height:44px}
+}
 .adm-status{font-size:13px;font-weight:700}
 .adm-status.ok{color:var(--moss)} .adm-status.err{color:var(--ember)}
 @media (max-width:1100px){
@@ -290,12 +304,14 @@ async function open() {
 }
 function resetLiveState(){
   clearTimeout(autoT);autoPending=false;liveVerified=false;activeSessionId='';activeToken='';liveSha='';liveStamp='';depot=null;
+  clearTimeout(unsavedT);unsavedT=0;unsaved.clear();attempt=null;offlineStop=false;notice();
   try{sessionStorage.removeItem('vk_admin')}catch{}
   document.body.classList.remove('is-admin');syncAdminBar();
 }
 async function logout(){
   if(pubBusy){V.toast('Prit derisa të mbarojë publikimi.');return;}
   if(PUBLIC){
+    if(unsavedT)await flushForms();
     try{await window.VKAdminVault?.endSession();}catch(e){V.toast('Sesioni nuk u mbyll. Provo përsëri.');return;}
     resetLiveState();hide();location.reload();return;
   }
@@ -764,8 +780,8 @@ function list(col) {
     <div class="adm-list">${items.length ? [...items].reverse().map(it => {
       const samp = V.isSampleItem?.(it, col), sch = V.isScheduledFuture?.(it);
       return `<div class="adm-row"${samp || sch ? ' style="border-style:dashed;opacity:.88"' : ''}>
-      ${thumbOf(it)?`<img ${col==='museum'?'loading="lazy" decoding="async"':''} src="${esc(thumbOf(it))}" alt="">`:'<span></span>'}<div><b>${it.pinned?'📌 ':''}${esc(it[s.title] || '(pa titull)')}</b><span>${sch ? `<em style="color:#90b8ff;font-style:normal;font-weight:700">🕒 Skeduluar: ${esc(V.fmtSched(it.publishAt))}</em> · ` : ''}${samp ? '<em style="color:var(--ember);font-style:normal;font-weight:700">👁 Shembull (i fshehur për vizitorët)</em> · ' : ''}${esc(itemInfo(col,it))}</span></div>
-      <button data-edit="${it.id}" title="Ndrysho">${col==='materials'?'Ndrysho / zëvendëso':'✎'}</button><button data-del="${it.id}" title="Fshi">${col==='materials'?'Fshi':'🗑'}</button></div>`;
+      ${thumbOf(it)?`<img ${col==='museum'?'loading="lazy" decoding="async"':''} src="${esc(thumbOf(it))}" alt="">`:'<span></span>'}<div><b>${it.pinned?'📌 ':''}${esc(it[s.title] || '(pa titull)')}</b><span>${sch ? `<em style="color:#90b8ff;font-style:normal;font-weight:700">🕒 Skeduluar: ${esc(V.fmtSched(it.publishAt))}</em> · ` : ''}${samp ? '<em style="color:var(--ember);font-style:normal;font-weight:700">👁 Shembull (i fshehur për vizitorët)</em> · ' : ''}${unsaved.has(col+':'+it.id)?'<em class="adm-open">Formular i paruajtur</em> · ':''}${esc(itemInfo(col,it))}</span></div>
+      <button data-edit="${esc(it.id)}" title="Ndrysho">${col==='materials'?'Ndrysho / zëvendëso':'✎'}</button><button data-del="${esc(it.id)}" title="Fshi">${col==='materials'?'Fshi':'🗑'}</button></div>`;
     }).join('') : '<div class="empty">Bosh. Shto të parin!</div>'}</div>`;
   if(col==='museum')filterMuseum(main);
   main.onclick = e => {
@@ -824,7 +840,7 @@ async function remove(col, id) {
       {...row,roomId:'',...(key==='museum'?{gallerySlot:''}:{})});
   }
   V.DB[col] = V.DB[col].filter(x => x.id !== id);
-  try { await commit(); V.toast(col==='materials'?'U fshi nga lista. Ruaj & Publiko.':'U fshi'); }
+  try { await commit(); if (unsaved.has(col + ':' + id)) keepForm(col + ':' + id, null); V.toast(col==='materials'?'U fshi nga lista. Ruaj & Publiko.':'U fshi'); }
   catch { Object.assign(V.DB,previous); V.toast('Nuk u ruajt ndryshimi.'); return; }
   if (root.classList.contains('open')) panel(col);
 }
@@ -971,9 +987,18 @@ async function storeBig(file) {
 const titleFromFile = n => n.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^./, c => c.toUpperCase());
 const kindFromFile = n => /poster|afish/i.test(n) ? 'Poster' : 'Fletëpalosje';
 const readURL = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+function photoProblem(file) {
+  const mb = (file.size / 1e6).toFixed(0) + ' MB';
+  if (!file.size) return 'Skedari është bosh.';
+  if (/hei[cf]$/i.test(file.type || file.name)) return 'Formati HEIC nuk hapet në këtë shfletues. Zgjidh JPG, PNG ose WebP.';
+  // SVG-ja mund të mbajë skripte: nuk pranohet.
+  if (!/^image\/(?:jpeg|png|webp|gif|avif)$/.test(file.type)) return 'Zgjidh një foto JPG, PNG, WebP ose GIF.';
+  if (file.size > 40e6) return `Fotoja është ${mb}. Zgjidh një foto deri në 40 MB.`;
+  return file.type === 'image/gif' && file.size > 12e6 ? `GIF-i është ${mb}. Lejohen deri në 12 MB.` : '';
+}
 async function resize(file, max = 1600, keepAlpha = false) {
   const url = await readURL(file);
-  if (file.type === 'image/gif' || file.type === 'image/svg+xml') return url;
+  if (file.type === 'image/gif') return url;
   const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
   const sc = Math.min(1, max / Math.max(im.width, im.height));
   const c = document.createElement('canvas'); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
@@ -984,6 +1009,14 @@ async function resize(file, max = 1600, keepAlpha = false) {
 
 /* Lidh butonat e fotove, listave dhe HTML-ve brenda një formulari */
 function wire(f, onChange, base = {}) {
+  const say = (box, text) => showProblems(f, [[$('input:not([hidden])', box) || $('input', box), text]], false);
+  // Fotoja kontrollohet para zgjedhësit të përbashkët: arsyeja del pranë fushës, jo vetëm si njoftim që zhduket.
+  f.addEventListener('change', e => {
+    const file = e.target.type === 'file' && e.target.files[0], box = e.target.closest('[data-imgfield]');
+    if (!file || !box || /^(?:audio|video)$/.test(box.dataset.imgfield) || /^(?:audio|video)\//.test(file.type) && /audio|video/.test(e.target.accept)) return;
+    const text = photoProblem(file); if (!text) return;
+    e.stopImmediatePropagation(); e.target.value = ''; say(box, text);
+  }, true);
   const wireImg = box => {
     if (box.dataset.wired) return; box.dataset.wired = 1;
     const k = box.dataset.imgfield, file = $('input[type=file]', box), txt = $('input[type=text]', box);
@@ -1012,7 +1045,8 @@ function wire(f, onChange, base = {}) {
       file.onchange=async()=>{
         const upload=file.files[0]; if(!upload)return;
         file.value='';
-        if(!['image/jpeg','image/png','image/webp'].includes(upload.type))return V.toast('Zgjidh një foto JPG, PNG ose WebP.');
+        if(!['image/jpeg','image/png','image/webp'].includes(upload.type))return say(box,'Zgjidh një foto JPG, PNG ose WebP.');
+        if(photoProblem(upload))return say(box,photoProblem(upload));
         const clear=$('[data-clear]',box);
         file.disabled=clear.disabled=true;
         try{
@@ -1020,7 +1054,7 @@ function wire(f, onChange, base = {}) {
           if(!f.isConnected)return;
           if(!/^data:image\/(jpeg|png|webp);base64,/.test(src))throw new Error();
           blobs[k]=src; txt.value='';setPrev(src);position();onChange();
-        }catch{V.toast('Fotoja nuk u lexua. Provo një skedar tjetër.');}
+        }catch{say(box,'Skedari nuk u lexua. Provo një skedar tjetër.');}
         finally{file.disabled=clear.disabled=false;}
       };
       $('[data-clear]',box).onclick=()=>{delete blobs[k];txt.value='';setPrev('');onChange();};
@@ -1033,25 +1067,28 @@ function wire(f, onChange, base = {}) {
       const track = !!f.elements.video;
       if (museum || track) {
         file.value='';
-        if(k==='video' && fl.type!=='video/mp4')return V.toast('Zgjidh një video MP4.');
-        if(k!=='audio' && k!=='video' && !/^image\/(jpeg|png|webp|gif)$/.test(fl.type))return V.toast('Zgjidh një foto JPG, PNG, WebP ose GIF.');
+        if(k==='video' && fl.type!=='video/mp4')return say(box,'Zgjidh një video MP4.');
+        if(k!=='audio' && k!=='video' && !/^image\/(jpeg|png|webp|gif)$/.test(fl.type))return say(box,'Zgjidh një foto JPG, PNG, WebP ose GIF.');
         file.disabled=txt.disabled=$('[data-clear]',box).disabled=true;
       }
       try {
         let src;
         if(k==='audio'){
           const mime = audioMime(fl);
-          if(!mime || (track && mime==='audio/webm') || fl.size>12e6)return V.toast('Zgjidh një regjistrim zanor deri në 12 MB.');
+          if(!mime || (track && mime==='audio/webm') || fl.size>12e6 || !fl.size)return say(box,'Zgjidh një regjistrim zanor deri në 12 MB.');
           src=await readURL(fl.slice(0,fl.size,mime));
         } else if (fl.type.startsWith('video/')) {
-          if (fl.size > 25e6) return V.toast('Video shumë e madhe. Zgjidh një video deri në 25 MB ose vendos një lidhje direkte.');
-          if(k==='video' && await fl.slice(4,8).text()!=='ftyp')return V.toast('Skedari nuk duket si video MP4.');
+          if (fl.size > 25e6) return say(box,'Video shumë e madhe. Zgjidh një video deri në 25 MB ose vendos një lidhje direkte.');
+          if(k==='video' && await fl.slice(4,8).text()!=='ftyp')return say(box,'Skedari nuk duket si video MP4.');
           src=await readURL(fl);
-        } else src=await resize(fl,1600,museum);
+        } else {
+          if(photoProblem(fl))return say(box,photoProblem(fl));
+          src=await resize(fl,1600,museum);
+        }
         if(!box.isConnected)return;
         blobs[k]=src;
         txt.value = ''; setPrev(blobs[k]); V.toast('Skedari u ngarkua'); onChange();
-      } catch { V.toast('Nuk u lexua skedari'); }
+      } catch { say(box,'Skedari nuk u lexua. Provo një skedar tjetër.'); }
       finally { if(museum || track)file.disabled=txt.disabled=$('[data-clear]',box).disabled=false; }
     };
     txt.oninput = () => { delete blobs[k]; setPrev(/youtu|^$/i.test(txt.value)?'':txt.value); onChange(); };
@@ -1069,14 +1106,14 @@ function wire(f, onChange, base = {}) {
       try {
         if(!/\.pdf$/i.test(fl.name) || (fl.type && fl.type!=='application/pdf') || fl.size>8e6 ||
            await fl.slice(0,5).text()!=='%PDF-' || !(await fl.slice(-1024).text()).includes('%%EOF'))
-          return V.toast('Zgjidh një dokument PDF të vlefshëm deri në 8 MB.');
+          return say(box,'Zgjidh një dokument PDF të vlefshëm deri në 8 MB.');
         const src=await readURL(fl.slice(0,fl.size,'application/pdf'));
         if(!box.isConnected)return;
         blobs.attachment=src;
         f.elements.attachment.value='';
         info.textContent='✓ '+fl.name;
         onChange();
-      } catch {V.toast('PDF-ja nuk u lexua.');}
+      } catch {say(box,'PDF-ja nuk u lexua.');}
       finally {file.disabled=clear.disabled=false;}
     };
     clear.onclick=()=>{
@@ -1111,15 +1148,18 @@ function wire(f, onChange, base = {}) {
           if(cover){f.elements.cover.value='';const old=cover.querySelector('img,video');const im=document.createElement('img');im.src=prepared.cover;if(old)old.replaceWith(im);}
           info.textContent=`✓ ${fl.name} · ${prepared.pages} faqe · ${(fl.size/1048576).toFixed(1)} MB. Kontrollo pamjen.`;
           onChange();
-        }catch(err){info.textContent=oldInfo;V.toast(err.message||'PDF-ja nuk u përpunua; dokumenti i mëparshëm mbeti i paprekur.');}
+        }catch(err){info.textContent=oldInfo;say(box,/^Error$/.test(err?.name)&&err.message||'PDF-ja nuk u përpunua; dokumenti i mëparshëm mbeti i paprekur.');}
         finally{file.disabled=false;}
       };
       return;
     }
     $('input[type=file]', box).onchange = async e => {
       const fl = e.target.files[0]; if (!fl) return;
+      const was = info.textContent;
+      if (await fl.slice(0, 5).text() !== '%PDF-') { e.target.value = ''; return say(box, 'Skedari nuk është PDF.'); }
+      if (fl.size > GH_MAX) { e.target.value = ''; return say(box, `PDF-ja është ${(fl.size / 1048576).toFixed(0)} MB. Lejohen deri në 95 MB; ruaje “për web” ose ngjit një lidhje.`); }
       info.textContent = 'Duke ruajtur PDF-në…';
-      try { blobs[k] = await storeBig(fl); } catch { return V.toast('Nuk u ruajt skedari — hapësira e pajisjes mund të jetë plot'); }
+      try { blobs[k] = await storeBig(fl); } catch { info.textContent = was; return say(box, 'Skedari nuk u ruajt. Hapësira e pajisjes mund të jetë plot.'); }
       txt.value = '';
       const t = f.elements.title; if (t && !t.value) t.value = titleFromFile(fl.name);
       try {
@@ -1146,7 +1186,11 @@ function wire(f, onChange, base = {}) {
     upd();
     $('input[type=file]', box).onchange = async e => {
       const fl = e.target.files[0]; if (!fl) return;
-      htmls[k] = await fl.text(); upd(); V.toast('Prezantimi u ngarkua'); onChange();
+      e.target.value = '';
+      if (fl.size > 20e6 || !/\.html?$/i.test(fl.name)) return say(box, 'Zgjidh një skedar .html deri në 20 MB.');
+      const text = await fl.text();
+      if (!/<(?:!doctype|html|body|script|svg|canvas|div)/i.test(text)) return say(box, 'Skedari nuk duket si prezantim HTML.');
+      htmls[k] = text; upd(); V.toast('Prezantimi u ngarkua'); onChange();
     };
     $('[data-try]', box).onclick = () => {
       const h = cur(); const d = collect(f, SCHEMA[curTab]?.fields || [], base);
@@ -1165,6 +1209,102 @@ function wire(f, onChange, base = {}) {
   });
   f.addEventListener('input', onChange);
   f.addEventListener('change', onChange);
+}
+
+/* ---------- Kontrolli i fushave: mesazhi del pranë fushës, fokusi shkon te gabimi i parë ---------- */
+const LIMITS = {text:300, exhibition:300, textarea:4000, longtext:60000, url:2000};
+const FILE_TYPES = ['image','media','audio','video','pdf','attachment'];
+const OWN_FILE = /^(?:\.\/)?(?:assets|media|materiale|kishat)\/(?!.*\.\.)[^\s"'<>\\]+$/;
+const LINK_HELP = 'Lidhja nuk është e plotë. Ngjit adresën që fillon me https://';
+// Adresa e shkruar pa https:// plotësohet vetë.
+function tidyLink(value) {
+  const v = String(value || '').trim();
+  return /^(?:[\w-]+\.)+[a-z]{2,}(?:[/?#]\S*)?$/i.test(v) && !OWN_FILE.test(v) && !/\.(?:jpe?g|png|webp|gif|avif|pdf|mp[34]|html?)$/i.test(v.split(/[/?#]/)[0]) ? 'https://' + v : v;
+}
+const goodLink = (value, secure) => { try { const u = new URL(value); return (u.protocol === 'https:' || !secure && u.protocol === 'http:') && !u.username && !u.password && u.hostname.includes('.'); } catch { return false; } };
+function fieldProblem([k, , type, req], el, value, old) {
+  const typed = typeof el?.value === 'string' ? el.value.trim() : '', now = new Date().getFullYear();
+  if (el?.validity?.badInput) return /date/.test(type) ? 'Data nuk është e plotë. Zgjidh ditën, muajin dhe vitin.' : 'Shkruaj vetëm numra.';
+  if (['check','list','html'].includes(type)) return '';
+  if (FILE_TYPES.includes(type) ? !value : !typed) return !req ? '' : FILE_TYPES.includes(type) ? 'Ngarko një foto.' : el?.tagName === 'SELECT' ? 'Zgjidh një vlerë nga lista.' : 'Plotëso këtë fushë.';
+  if (value === old) return '';
+  if (LIMITS[type] && value.length > LIMITS[type]) return `Teksti ka ${value.length} shenja. Lejohen deri në ${LIMITS[type]}.`;
+  const year = +typed.split('-')[0];
+  if (type === 'date' && !(year >= 1000 && year <= now + 5)) return 'Kontrollo vitin e datës.';
+  if (type === 'datetime-local' && !(year >= now - 1 && year <= now + 5)) return 'Kontrollo datën e skedulimit.';
+  if (['instagram','tiktok','youtube'].includes(k) && !new RegExp('^https://(?:www\\.)?' + k + '\\.com/[^/\\s]', 'i').test(value)) return `Ngjit lidhjen e profilit, p.sh. https://www.${k}.com/emri`;
+  if (type === 'url' && !goodLink(value) && !OWN_FILE.test(value)) return LINK_HELP;
+  if (k === 'contact' && !/^[^\s@:]+@[^\s@]+\.[^\s@]+$/.test(value) && !goodLink(value)) return 'Shkruaj një email ose një lidhje që fillon me https://';
+  if (k === 'email' && !/^[^\s@:]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Emaili nuk është i plotë, p.sh. emri@shembull.com';
+  if (k === 'phone' && el.form?.id === 'admSet' && !/^\+?[\d\s()/.-]{6,30}$/.test(value)) return 'Shkruaj numrin me shifra, p.sh. +355 69 000 0000';
+  if (FILE_TYPES.includes(type) && !/^(?:data:(?:image\/(?!svg)|video\/|audio\/|application\/pdf)|idb:|privatepdf:)/.test(value) && !OWN_FILE.test(value) && !goodLink(value, true)) return 'Ngarko një skedar ose ngjit një lidhje që fillon me https://';
+  if (type === 'number' && ['goal','raised','followers','yes','no'].includes(k) && value < 0) return 'Shkruaj zero ose një numër më të madh.';
+  if (type === 'number' && ['year','endYear'].includes(k) && !(Number.isInteger(value) && value >= -3000 && value <= now + 1)) return 'Kontrollo vitin.';
+  if (type === 'coordinate') { const n = k === 'lat' ? 90 : 180; if (!(Math.abs(Number(typed)) <= n)) return `Shkruaj një numër nga −${n} deri në ${n}.`; }
+  return '';
+}
+// Rregullat që shohin më shumë se një fushë: periudha dhe zëri i shtuar dy herë.
+function crossProblems(col, out, it) {
+  const key = SCHEMA[col].title, name = window.VKAdresa.slug(out[key]);
+  if (col === 'events' && out.endYear && out.endYear < out.year) return [['endYear', 'Viti i fundit duhet të jetë pas vitit të parë.']];
+  const same = {figures:[], churches:[], books:['year'], articles:['date'], news:['date'], materials:['kind']}[col];
+  if (!same || !name || it && window.VKAdresa.slug(it[key]) === name) return [];
+  return (V.DB[col] || []).some(row => row.id !== out.id && window.VKAdresa.slug(row[key]) === name && same.every(k => String(row[k] ?? '') === String(out[k] ?? '')))
+    ? [[key, 'Ky zë është shtuar tashmë. Ndrysho emrin ose redakto zërin ekzistues.']] : [];
+}
+const problemsOf = (f, fields, out, old) => fields.map(x => [x[0], fieldProblem(x, f.elements[x[0]], out[x[0]], old?.[x[0]])]).filter(row => row[1]);
+function tidyLinks(f, fields) { for (const [k, , type] of fields) { const el = f.elements[k]; if ((type === 'url' || k === 'contact' && !/@/.test(el?.value)) && el) el.value = tidyLink(el.value); } }
+function showProblems(f, rows, focus = true) {
+  if (focus) clearProblems(f);
+  let first;
+  for (const [key, text] of rows) {
+    const el = typeof key === 'string' ? f.elements[key] : key; if (!el) continue;
+    const box = el.closest('.adm-img'), host = box || el.closest('label') || el, p = document.createElement('p');
+    const target = box && [...$$('input', box)].find(x => x.type !== 'hidden' && !x.hidden && !x.disabled) || el;
+    if (host.nextElementSibling?.classList.contains('adm-err')) host.nextElementSibling.remove();
+    p.className = 'adm-err'; p.id = 'gabim-' + (++rowSeq); p.dataset.f = typeof key === 'string' ? key : ''; p.textContent = text; host.after(p);
+    for (const x of new Set([el, target])) { x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', p.id); }
+    first ||= target;
+  }
+  if (focus && first) { $('.adm-tabs [data-v="form"]:not(.on)', root)?.click(); first.focus({preventScroll:true}); first.scrollIntoView({block:'center'}); }
+  V.toast(rows.length > 1 ? `Kontrollo ${rows.length} fushat e shënuara.` : rows[0][1]);
+  return false;
+}
+function clearProblems(f, still) {
+  for (const p of $$('.adm-err', f)) {
+    if (still?.has(p.dataset.f)) continue;
+    $$(`[aria-describedby="${p.id}"]`, f).forEach(x => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
+    p.remove();
+  }
+}
+
+/* Formularët e papërfunduar: mbahen këtu dhe, të enkriptuar, në këtë pajisje derisa zëri të ruhet ose të hidhet. */
+const unsaved = new Map();
+let unsavedT = 0, current = null;
+function flushForms() {
+  clearTimeout(unsavedT); unsavedT = 0;
+  if (PUBLIC && isIn() && activeSessionId) return window.VKAdminVault.saveForms(activeSessionId, [...unsaved]).catch(() => {});
+}
+function keepForm(slot, row) {
+  // Fotot e mëdha nuk kopjohen dy herë; teksti ruhet gjithmonë.
+  if (row && JSON.stringify(row).length > 8e6) row = JSON.parse(JSON.stringify(row, (k, v) => typeof v === 'string' && v.startsWith('data:') ? undefined : v));
+  row ? unsaved.set(slot, row) : unsaved.delete(slot);
+  clearTimeout(unsavedT); unsavedT = setTimeout(flushForms, 400);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && unsavedT) flushForms(); });
+const brief = row => JSON.stringify(row, (k, v) => typeof v === 'string' && v.length > 100000 ? v.length + v.slice(0, 60) + v.slice(-60) : v);
+
+// Zërat pa pamje të vetën në faqe: e gjithë përmbajtja, me radhitje të thjeshtuar.
+function plainPreview(s, d, f) {
+  return '<p class="fine" style="margin-top:16px">Pamje e thjeshtuar: përmbajtja është kjo, radhitja në faqe ndryshon pak.</p>' + s.fields.map(([k, label, type]) => {
+    const v = d[k]; if (!v || k === 'visibility') return '';
+    if (type === 'image') return `<img src="${esc(v)}" alt="" style="width:100%;max-height:420px;object-fit:contain;border-radius:14px;margin:12px 0">`;
+    if (type === 'video' || type === 'audio') return `<${type} src="${esc(v)}" controls preload="metadata" style="width:100%;margin:12px 0"></${type}>`;
+    if (type === 'attachment' || type === 'pdf') return '<p>📄 Dokument PDF</p>';
+    if (k === s.title) return `<h2 data-bind="${k}">${esc(v)}</h2>`;
+    const el = f.elements[k], long = /^(?:longtext|textarea)$/.test(type), text = type === 'check' ? 'Po' : el?.tagName === 'SELECT' ? el.selectedOptions[0]?.text : type === 'datetime-local' ? V.fmtSched(v) : v;
+    return `<p class="meta" style="margin-top:14px">${label}</p>` + (long ? '<div class="prose" data-bind="' + k + '">' + String(text).split(/\n+/).map(x => '<p>' + esc(x) + '</p>').join('') + '</div>' : '<p>' + esc(text) + '</p>');
+  }).join('');
 }
 
 /* ---------- Editori me pamje live (preview i editueshëm) ---------- */
@@ -1201,10 +1341,12 @@ function dailyProblem(row) {
 }
 function edit(col, id, draft) {
   const s = SCHEMA[col]; const it = id ? V.DB[col].find(x => x.id === id) : null;
-  const base = draft || it || (['covers','museumRooms','music','daily'].includes(col) ? {} : { date: new Date().toISOString().slice(0, 10), author: col === 'articles' ? 'Redaksia' : 'Admin', status: 'Aktive', ...(col === 'materials' ? { kind: 'Fletëpalosje', download: true } : {}) });
+  const slot = col + ':' + (it?.id || draft?.kind || ''), kept = unsaved.get(slot);
+  let base = draft || it || (['covers','museumRooms','music','daily'].includes(col) ? {} : { date: new Date().toISOString().slice(0, 10), author: col === 'articles' ? 'Redaksia' : 'Admin', status: 'Aktive', ...(col === 'materials' ? { kind: 'Fletëpalosje', download: true } : {}) });
   Object.keys(blobs).forEach(k => delete blobs[k]); Object.keys(htmls).forEach(k => delete htmls[k]);
   if (!draft && !it && col==='daily') base.date = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Tirane'}).format(new Date());
-  const pv = V.detail[col];
+  if (kept) { if ('html' in kept && kept.html !== base.html) htmls.html = kept.html; base = {...base, ...kept}; }
+  const pv = V.detail[col] || (col === 'covers' ? null : d => plainPreview(s, d, f));
   const main = $('#admMain');
   main.innerHTML = `<div class="adm-bar"><h2>${it ? 'Ndrysho' : 'Shto'} · ${s.label}</h2></div>
     <div class="adm-edit ${pv ? '' : 'nopv'}" data-view="form">
@@ -1218,6 +1360,7 @@ function edit(col, id, draft) {
     </div>`;
   main.onclick = null;
   const f = $('#admForm'), wrap = $('.adm-edit', main);
+  f.noValidate = true;
   if (s.fields.includes(VISIBILITY_FIELD)) f.elements.visibility.closest('label').insertAdjacentHTML('afterend',VISIBILITY_NOTE);
   if (col==='materials') {
     f.insertAdjacentHTML('afterbegin','<p class="fine">Ngarko PDF-në e re, kontrollo faqet e saj te Pamja dhe publiko. Për posterin e broshurën e së njëjtës kishë përdor të njëjtën temë.</p>');
@@ -1241,7 +1384,13 @@ function edit(col, id, draft) {
     syncPlacement();
   }
   $$('.adm-tabs button', main).forEach(b => b.onclick = () => { wrap.dataset.view = b.dataset.v; $$('.adm-tabs button', main).forEach(x => x.classList.toggle('on', x === b)); renderPv(); });
-  $('[data-back]', f).onclick = () => panel(col);
+  let dirty = !!kept;
+  const forget = () => { dirty = false; keepForm(slot, null); };
+  if (kept) {
+    f.insertAdjacentHTML('afterbegin', '<p class="adm-kept" role="status">U rikthyen ndryshimet që nuk i kishe ruajtur. <button type="button" data-forget>Hidhi poshtë</button></p>');
+    $('[data-forget]', f).onclick = () => { forget(); edit(col, id, draft); };
+  }
+  $('[data-back]', f).onclick = () => { if (dirty && !confirm('Të hidhen ndryshimet e paruajtura të këtij formulari?')) return; forget(); panel(col); };
   if (it && col!=='covers') $('[data-delete]', f).onclick = () => remove(col, it.id);
 
   // Pamja live
@@ -1264,11 +1413,24 @@ function edit(col, id, draft) {
       el.addEventListener('input', () => setField(f, el.dataset.bind, el.innerText.replace(/\n{3,}/g, '\n\n').replace(/^“|”$/g, '').trim()));
     });
   };
-  wire(f, () => { clearTimeout(pvT); pvT = setTimeout(renderPv, 160); }, base);
+  const start = kept ? '' : brief(collect(f, s.fields, {}));
+  const check = () => { const out = collect(f, s.fields, base); return [...problemsOf(f, s.fields, out, it), ...crossProblems(col, out, it)]; };
+  const fail = (key, text) => showProblems(f, [[key, text]]);
+  wire(f, () => {
+    clearTimeout(pvT); pvT = setTimeout(renderPv, 160);
+    const now = collect(f, s.fields, {});
+    dirty = brief(now) !== start;
+    // Faqet e një PDF-je të re janë shumë të mëdha për draftin: skedari zgjidhet sërish.
+    if (f._materialPrepared) { delete now.pdf; delete now.cover; }
+    keepForm(slot, dirty ? now : null);
+    if ($('.adm-err', f)) clearProblems(f, new Set(check().map(row => row[0])));
+  }, base);
   renderPv();
 
   const save = async () => {
-    if (!f.reportValidity()) return false;
+    tidyLinks(f, s.fields);
+    const problems = check();
+    if (problems.length) return showProblems(f, problems);
     const out = collect(f, s.fields, it ? { ...it } : { ...base, id: base.id || V.uid() });
     if (!out.id) out.id = V.uid();
     if(col==='materials'){
@@ -1281,26 +1443,24 @@ function edit(col, id, draft) {
         if(reviewed&&f.elements.keepMaterialText.checked)out.tekst=reviewed;
         else delete out.tekst;
       }else if(f._materialPrepared)delete out.tekst;
-      if(!out.materialData?.faqet?.length&&!out.tekst&&!out.pdf){V.toast('Ngarko një PDF para ruajtjes.');return false;}
-      if(!out.cover){V.toast('Vendos kopertinën.');return false;}
+      if(!out.materialData?.faqet?.length&&!out.tekst&&!out.pdf)return fail('pdf','Ngarko një PDF para ruajtjes.');
+      if(!out.cover)return fail('cover','Vendos kopertinën.');
     }
     if (col==='museumRooms' && (!out.name || V.DB.museumRooms.some(room=>room.id!==out.id && museumKey(room.name)===museumKey(out.name)))) {
-      f.elements.name.focus(); V.toast('Vendos një emër të veçantë për dhomën.'); return false;
+      return fail('name','Vendos një emër të veçantë për dhomën.');
     }
     if (col==='music' && ((!out.audio && !out.video) || !validTrack(out.audio,'audio') || !validTrack(out.video,'video'))) {
-      V.toast('Ngarko audio ose video. Lidhjet duhet të çojnë direkt te skedari MP3, M4A, WAV, OGG ose MP4.'); return false;
+      return fail(out.video&&!validTrack(out.video,'video')?'video':'audio','Ngarko audio ose video. Lidhjet duhet të çojnë direkt te skedari MP3, M4A, WAV, OGG ose MP4.');
     }
     if(col==='covers'){
       const photo=$('input[type=file]',f);
       if(photo.disabled){V.toast('Prit të përfundojë ngarkimi i fotos.');return false;}
       if(out.theme==='Automatike')out.theme='';
-      if(!out.image){photo.focus();V.toast('Ngarko foton e kopertinës.');return false;}
+      if(!out.image)return fail('image','Ngarko foton e kopertinës.');
       delete out.from;delete out.until;delete out.annual;
     }
     if (col === 'museum' && inventoryOwner(out)) {
-      f.elements.inventoryNo.focus();
-      V.toast('Ky numër inventari i përket një objekti tjetër.');
-      return false;
+      return fail('inventoryNo','Ky numër inventari i përket një objekti tjetër.');
     }
     if (['museum','music','daily'].includes(col) && $('input[type=file]:disabled',f)) {
       V.toast('Prit të përfundojë ngarkimi i materialit.');
@@ -1308,17 +1468,17 @@ function edit(col, id, draft) {
     }
     if(col==='daily'){
       const problem=dailyProblem(out);
-      if(problem){V.toast(problem);return false;}
+      if(problem)return fail(/Instagram/.test(problem)?'instagramUrl':/PDF/.test(problem)?'attachment':/MP4/.test(problem)?'video':'image',problem);
       if((out.visibility||'Publikuar')==='Publikuar'&&!out.publishAt&&(!it||it.visibility==='Fshehur'||it.visibility==='Së shpejti'))out.publishedAt=new Date().toISOString();
     }
     if (col==='museum' && out.roomId) out.gallerySlot='auto';
     if (col === 'museum' && out.gallerySlot) {
       if (!out.image && out.gallerySlot === 'auto' && !out.roomId) out.gallerySlot = '';
       if(out.gallerySlot && !V.DB.museumRooms.some(room=>room.id===assignedRoom(out))) {
-        f.elements.roomId.focus(); V.toast('Zgjidh një dhomë ose ruaje vetëm në arkiv.'); return false;
+        return fail('roomId','Zgjidh një dhomë ose ruaje vetëm në arkiv.');
       }
       const error = galleryError(out);
-      if (error) { (out.roomId?f.elements.image:f.elements.gallerySlot).focus(); V.toast(error); return false; }
+      if (error) return fail(out.roomId||/foto/.test(error)?'image':'gallerySlot',error);
     }
     if (col === 'forum' && !out.replies) out.replies = [];
     if (f.dataset.pages) out.pages = +f.dataset.pages;
@@ -1327,14 +1487,16 @@ function edit(col, id, draft) {
     if (it) V.DB[col][V.DB[col].indexOf(it)] = out; else V.DB[col].push(out);
     try {
       await commit();
+      forget(); clearProblems(f);
       V.toast(col==='forum'&&depot?'U ruajt në serverin privat.':out.visibility==='Fshehur'?'U ruajt. Zgjidh “Ruaj & Publiko” për ta hequr nga faqja.':'U ruajt ✓');
       return true;
     } catch (err) {
       const index=V.DB[col].indexOf(out);
       if(index>=0){if(it)V.DB[col][index]=it;else V.DB[col].splice(index,1);}
-      V.toast(err.message||'Ruajtja dështoi.');return false;
+      V.toast((/^Error$/.test(err?.name)&&err.message||'Ruajtja dështoi. Hapësira e pajisjes mund të jetë plot.')+' Teksti mbeti në formular.');return false;
     }
   };
+  current = {f, col, save, dirty:() => dirty};
   f.onsubmit = async e => { e.preventDefault(); if (await save()) panel(col); };
   $('[data-savepub]', f).onclick = async () => { if (await save()) { panel(col); quickPublish(); } };
 }
@@ -1352,13 +1514,13 @@ function setField(f, path, val) {
 
 /* ---------- Cilësimet & Profili ---------- */
 function settings() {
-  const S = V.DB.settings, main = $('#admMain');
+  const S = V.DB.settings, main = $('#admMain'), kept = unsaved.get('settings');
   Object.keys(blobs).forEach(k => delete blobs[k]);
-  main.innerHTML = `<div class="adm-bar"><h2>⚙️ Cilësimet & Profili</h2></div><p class="fine">Dukshmëria e seksioneve kontrollon ballinën dhe menutë. Automatik ruan sjelljen ekzistuese. Ruaj dhe publiko për vizitorët.</p>
+  main.innerHTML = `<div class="adm-bar"><h2>⚙️ Cilësimet & Profili</h2></div>${kept?'<p class="adm-kept" role="status">U rikthyen ndryshimet që nuk i kishe ruajtur. <button type="button" data-forget>Hidhi poshtë</button></p>':''}<p class="fine">Dukshmëria e seksioneve kontrollon ballinën dhe menutë. Automatik ruan sjelljen ekzistuese. Ruaj dhe publiko për vizitorët.</p>
     ${VISIBILITY_NOTE}
-    <form class="adm-form" id="admSet" style="max-width:820px">${SETTINGS.map(f => fieldHTML(f, S[f[0]] ?? (f[0].startsWith('section_')?'Automatik':undefined))).join('')}
+    <form class="adm-form" id="admSet" style="max-width:820px">${SETTINGS.map(f => fieldHTML(f, kept?.[f[0]] ?? S[f[0]] ?? (f[0].startsWith('section_')?'Automatik':undefined))).join('')}
       <div class="adm-actions"><button class="btn btn--primary"><span>Ruaj</span><i>✓</i></button></div></form>
-    <form class="adm-card" id="admPass" style="margin-top:30px"><h3>Ndrysho fjalëkalimin</h3>
+    ${PUBLIC?'<p class="fine" style="margin-top:22px;max-width:820px">Kodi i hyrjes vlen vetëm për këtë pajisje. Për ta ndryshuar, dil nga admini dhe te hyrja zgjidh «Përdor token tjetër».</p>':`<form class="adm-card" id="admPass" style="margin-top:30px"><h3>Ndrysho fjalëkalimin</h3>
       <input type="password" name="o" placeholder="Fjalëkalimi aktual" required autocomplete="current-password">
       <input type="password" name="n" placeholder="Fjalëkalimi i ri (min. 6)" minlength="6" required autocomplete="new-password">
       <button class="btn btn--ghost btn--sm" style="justify-self:start"><span>Ndrysho</span></button></form>
@@ -1366,20 +1528,32 @@ function settings() {
       <p>Me këtë kod rivendos fjalëkalimin nëse e harron (“Harrova fjalëkalimin” te hyrja). Mbaje diku të sigurt.</p>
       <input type="password" name="o" placeholder="Fjalëkalimi aktual" required autocomplete="current-password">
       <input type="password" name="c" placeholder="Kodi rezervë i ri (min. 6 shifra/shkronja)" minlength="6" required autocomplete="off">
-      <button class="btn btn--ghost btn--sm" style="justify-self:start"><span>Ndrysho kodin</span></button></form>`;
+      <button class="btn btn--ghost btn--sm" style="justify-self:start"><span>Ndrysho kodin</span></button></form>`}`;
   main.onclick = null;
+  const f = $('#admSet'), start = kept ? '' : brief(collect(f, SETTINGS, {})), check = () => problemsOf(f, SETTINGS, collect(f, SETTINGS, {}), S);
+  let dirty = !!kept;
+  f.noValidate = true;
+  if (kept) $('[data-forget]', main).onclick = () => { keepForm('settings', null); settings(); };
+  wire(f, () => {
+    const now = collect(f, SETTINGS, {});
+    dirty = brief(now) !== start; keepForm('settings', dirty ? now : null);
+    if ($('.adm-err', f)) clearProblems(f, new Set(check().map(row => row[0])));
+  });
+  const save = async () => {
+    tidyLinks(f, SETTINGS);
+    const problems = check(); if (problems.length) return showProblems(f, problems);
+    const before = {...S};
+    Object.assign(S, collect(f, SETTINGS, {}));
+    try { await commit(); } catch { for (const k of Object.keys(S)) delete S[k]; Object.assign(S, before); V.toast('Cilësimet nuk u ruajtën. Provo sërish.'); return false; }
+    dirty = false; keepForm('settings', null); $('.adm-kept', main)?.remove(); V.toast('Cilësimet u ruajtën ✓'); return true;
+  };
+  current = {f, col:'settings', save, dirty:() => dirty};
+  f.onsubmit = e => { e.preventDefault(); save(); };
+  if (PUBLIC) return;
   $('#admRec').onsubmit = async e => {
     e.preventDefault(); const p = e.target;
     if (await sha(p.o.value) !== S.adminHash) return V.toast('Fjalëkalimi aktual është gabim');
     S.recoveryHash = await recHash(p.c.value.trim()); await commit(); p.reset(); V.toast('Kodi rezervë u ndryshua ✓');
-  };
-  const f = $('#admSet');
-  // pamje e menjëhershme në faqe (logo/ballina) pa pritur ruajtjen
-  wire(f, () => {});
-  f.onsubmit = async e => {
-    e.preventDefault();
-    Object.assign(S, collect(f, SETTINGS, {}));
-    await commit(); V.toast('Cilësimet u ruajtën ✓');
   };
   $('#admPass').onsubmit = async e => {
     e.preventDefault(); const p = e.target;
@@ -1504,10 +1678,10 @@ function moderim() {
     <div class="adm-card"><p>Këtu shfaqen temat dhe komentet e vizitorëve <b>në këtë pajisje</b>. “Mirato” i kalon në përmbajtjen zyrtare (që del te të gjithë pas publikimit).</p></div>
     <h3 style="font-family:var(--serif);font-size:22px;margin:10px 0">Tema (${U.forum.length})</h3>
     <div class="adm-list">${U.forum.map(t => `<div class="adm-row"><div><b>${esc(t.title)}</b><span>${esc(t.author)} · ${esc(t.type)} · ${esc(t.date)}</span></div>
-      <button data-ok="${t.id}" title="Mirato">✓</button><button data-rm="${t.id}" title="Fshi">🗑</button></div>`).join('') || '<div class="empty">Asnjë temë nga vizitorët.</div>'}</div>
+      <button data-ok="${esc(t.id)}" title="Mirato">✓</button><button data-rm="${esc(t.id)}" title="Fshi">🗑</button></div>`).join('') || '<div class="empty">Asnjë temë nga vizitorët.</div>'}</div>
     <h3 style="font-family:var(--serif);font-size:22px;margin:24px 0 10px">Komente (${reps.length})</h3>
     <div class="adm-list">${reps.map(r => `<div class="adm-row"><div><b>${esc(r.body)}</b><span>${esc(r.author)}</span></div>
-      <button data-rok="${r.tid}|${r.i}" title="Mirato">✓</button><button data-rrm="${r.tid}|${r.i}" title="Fshi">🗑</button></div>`).join('') || '<div class="empty">Asnjë koment nga vizitorët.</div>'}</div>`;
+      <button data-rok="${esc(r.tid)}|${r.i}" title="Mirato">✓</button><button data-rrm="${esc(r.tid)}|${r.i}" title="Fshi">🗑</button></div>`).join('') || '<div class="empty">Asnjë koment nga vizitorët.</div>'}</div>`;
   main.onclick = async e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.ok || b.dataset.rm) {
@@ -1550,7 +1724,7 @@ async function restoreLiveSession(){
       activeSessionId=value.sid;
       const restored=await resumeDraft();
       setIn(true);syncAdminBar();if(restored)queueAutoPublish();return true;
-    }catch(err){resetLiveState();resumeProblem=err.message||'Kontrollo lidhjen me GitHub.';return false;}
+    }catch(err){resetLiveState();resumeProblem=reason(err);return false;}
   })();
   try{return await resumeTask;}finally{resumeTask=null;}
 }
@@ -1564,6 +1738,11 @@ if(PUBLIC){
   // Të gjithë hash/faqja=... hyjnë në të njëjtin sesion të pajisjes.
   if(document.body.classList.contains('ready'))setTimeout(()=>restoreLiveSession(),0);
   else addEventListener('vk-ready',()=>restoreLiveSession(),{once:true});
+  // Kur kthehet lidhja: sesioni verifikohet dhe publikimi i ndalur niset sërish.
+  addEventListener('online',()=>{
+    if(isIn()){if(offlineStop){offlineStop=false;queueAutoPublish();}}
+    else if(resumeProblem&&!$('#admLogin'))restoreLiveSession();
+  });
 }
 V.syncForum=async()=>{
   if(!isIn()||!depot)return;
@@ -1617,25 +1796,52 @@ async function liveVersion(refresh){
 }
 function sessionDraftData(){
  // Forumi privat ka kontrollin e vet dhe ngarkohet gjithmonë nga serveri.
- const d=V.clone(V.DB);delete d.forum;
+ const d=V.clone(V.DB);delete d.forum;delete d._marks;
  return JSON.parse(JSON.stringify(d,(key,value)=>/^(?:password|token|accessToken|apiKey|privateKey|adminHash|recoveryHash|__proto__|constructor|prototype)$/i.test(key)?undefined:value));
 }
 V.saveSessionDraft=async()=>{
  if(!PUBLIC||!isIn()||!activeSessionId||!liveStamp)return;
- try{await window.VKAdminVault.saveDraft(activeSessionId,liveStamp,sessionDraftData());return true;}
+ try{await window.VKAdminVault.saveDraft(activeSessionId,liveStamp,{...sessionDraftData(),_marks:baseMarks});return true;}
  catch{V.toast('Drafti i enkriptuar nuk u ruajt. Mos e mbyll faqen para publikimit.');return false;}
 };
+let baseMarks={};
+const isDraft=d=>!!d?.settings&&Array.isArray(d.news)&&Array.isArray(d.figures)&&Array.isArray(d.books);
 async function resumeDraft(){
  if(!activeSessionId||!liveStamp)return;
+ baseMarks=window.VKMerge.marks(V.DB);
+ let restored;
+ try{for(const [slot,row] of await window.VKAdminVault.readForms(activeSessionId))unsaved.set(slot,row);}catch{}
  try{
-  const draft=await window.VKAdminVault.readDraft(activeSessionId,liveStamp);
-  if(draft&&draft.settings&&Array.isArray(draft.news)&&Array.isArray(draft.figures)&&Array.isArray(draft.books)&&(draft._vault||'')===(V.DB._vault||'')){
-   V.DB={...draft,forum:V.DB.forum};
-   V.toast('Drafti i paruajtur live u rikthye në këtë version.');return true;
-  }else if(draft||await window.VKAdminVault.otherDrafts(activeSessionId,liveStamp)){
-   V.toast('Ka një draft më të vjetër në pajisje; nuk u përzie me versionin e ri të serverit.');
+  const draft=await window.VKAdminVault.readDraft(activeSessionId,liveStamp),same=isDraft(draft)&&(draft._vault||'')===(V.DB._vault||'');
+  if(same){
+   const {_marks,...rows}=draft;
+   if(_marks)baseMarks=_marks;
+   V.DB={...rows,forum:V.DB.forum};
+   V.toast('Drafti i paruajtur live u rikthye në këtë version.');restored=true;
   }
+  const older=draft&&!same?{stamp:liveStamp,value:draft}:await window.VKAdminVault.olderDraft(activeSessionId,liveStamp);
+  if(isDraft(older?.value))offerMerge(older);
  }catch{V.toast('Drafti i enkriptuar nuk u hap. Versioni i serverit mbeti i paprekur.');}
+ return restored;
+}
+// Drafti u nis mbi një version më të vjetër. Asgjë nuk përzihet pa pyetur: tregohen zërat dhe zgjedh administratori.
+function offerMerge({stamp,value}){
+ const merged=keep=>window.VKMerge.merge(value,V.DB,value._marks||{},keep),{changed,clashes}=merged('mine');
+ const drop=()=>window.VKAdminVault.clearDraft(activeSessionId,stamp).catch(()=>{});
+ if(!changed.length)return drop();
+ const label=({at,name})=>{const [col,key]=at.split('\u0001');return col==='settings'?SETTINGS.find(x=>x[0]===key)?.[1]||'Cilësimet':col==='ig'?'Kronikat':name;};
+ const names=rows=>{const all=[...new Set(rows.map(label))];return all.slice(0,5).join(', ')+(all.length>5?` dhe ${all.length-5} të tjera`:'');};
+ const apply=keep=>async()=>{
+  const before=V.DB;V.DB=merged(keep).db;
+  try{await commit();if(!await V.saveSessionDraft())throw Error();}
+  catch{V.DB=before;V.renderAll();V.toast('Bashkimi nuk u ruajt. Drafti është ende në pajisje.');return;}
+  await drop();notice('draft');V.toast('Ndryshimet u bashkuan me versionin e ri. Shikoji dhe zgjidh “Ruaj & Publiko”.');
+  if(root.classList.contains('open')&&!current?.f.isConnected)panel(curTab);
+ };
+ const forget=['Fshije draftin',async()=>{if(!confirm('Të fshihet drafti me këto ndryshime? Nuk kthehet më.'))return;await drop();notice('draft');}];
+ notice('draft',`Ke ndryshime të papublikuara nga një version më i vjetër i faqes: ${names(changed)}.`+
+  (clashes.length?` Ndërkohë u ndryshuan edhe në faqe: ${names(clashes)}. Cilat të mbeten?`:''),
+  clashes.length?[['Mbaj të miat',apply('mine')],['Mbaj ato të faqes',apply('live')],forget]:[['Bashkoji me versionin e ri',apply('mine')],forget]);
 }
 async function liveLogin(forceSetup=false) {
   let saved=false;
@@ -1692,9 +1898,7 @@ async function liveLogin(forceSetup=false) {
       localStorage.removeItem('vk_admin_rate_until');localStorage.removeItem('vk_admin_rate_fails');
     }catch(err){
       activeToken='';liveSha='';btn.disabled=false;msg.hidden=false;
-      let explanation=err.message||'Hyrja nuk u krye.';
-      if(/^GitHub 401:/i.test(explanation))explanation='Tokeni GitHub është i pavlefshëm ose ka skaduar. Zgjidh «Përdor token tjetër».';
-      if(/^GitHub 403:/i.test(explanation))explanation='GitHub e refuzoi qasjen. Kontrollo lejet dhe vlefshmërinë e tokenit.';
+      const explanation=reason(err)+(err.status===401?' Zgjidh «Përdor token tjetër».':'');
       msg.textContent=explanation;V.toast(explanation);
       if(localFailure){
         const n=Number(localStorage.getItem('vk_admin_rate_fails')||0)+1;
@@ -1718,14 +1922,47 @@ const extOf = mime => ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 
   'audio/mpeg':'mp3', 'audio/mp4':'m4a', 'audio/wav':'wav', 'audio/x-wav':'wav', 'audio/ogg':'ogg', 'audio/webm':'webm' }[mime] || 'bin');
 const slug = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
 
+const failure = (status, text, more) => Object.assign(Error(text), {status, ...more});
+const CONFLICT = 'Dikush tjetër publikoi ndërkohë. Rifresko faqen: ndryshimet e tua mbeten dhe bashkohen me versionin e ri.';
+// Çdo gabim bëhet një fjali e qartë. Përgjigjja e papërpunuar e GitHub-it nuk i tregohet administratorit.
+function reason(err) {
+  const s = err?.status;
+  if (s === 0) return 'Nuk ka lidhje me GitHub. Kontrollo internetin.';
+  if (s === 401) return 'Tokeni GitHub është i pavlefshëm ose ka skaduar.';
+  if (err?.limit) return 'GitHub ka vënë një kufi të përkohshëm. Provo sërish pas disa minutash.';
+  if (s === 403 || s === 404) return 'Tokeni nuk ka lejen Contents: Read and write te vithkuqi-live, ose ajo u hoq.';
+  if (s === 413 || s === 422) return `GitHub e refuzoi ${err.file ? 'skedarin ' + err.file : 'një skedar'}. Zvogëloje ose hiqe, pastaj provo sërish.`;
+  if (s >= 500) return 'GitHub nuk po përgjigjet. Provo sërish pas disa minutash.';
+  return /^Error$/.test(err?.name) && err.message || 'Ndodhi një gabim i papritur. Provo sërish.';
+}
+/* Njoftimi që mbetet derisa të mbyllet: çfarë ndodhi dhe hapi tjetër. */
+function notice(key, text, actions = []) {
+  let box = $('#vkAdminNotes');
+  if (!key) return box?.remove();
+  $(`[data-note="${key}"]`, box || document.head)?.remove();
+  if (!text) return;
+  if (!box) { box = document.createElement('div'); box.id = 'vkAdminNotes'; document.body.append(box); }
+  const note = document.createElement('section'), p = document.createElement('p'), row = document.createElement('div');
+  note.className = 'adm-note'; note.dataset.note = key; note.setAttribute('aria-label', 'Njoftim i panelit'); p.textContent = text;
+  for (const [label, run] of [...actions, ['Mbyll', () => notice(key)]]) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+    b.onclick = async () => { b.disabled = true; try { await run(); } finally { b.disabled = false; } };
+    row.append(b);
+  }
+  note.append(p, row); box.append(note);
+}
 async function ghApi(path, opts = {}) {
-  if(PUBLIC&&opts.method&&opts.method!=='GET'&&(!isIn()||(activeSessionId&&!await window.VKAdminVault.isCurrent(activeSessionId))))throw Error('Sesioni i administratorit është mbyllur.');
-  const g = gh();
+  const write = !!opts.method && opts.method !== 'GET';
+  if(PUBLIC&&write&&(!isIn()||(activeSessionId&&!await window.VKAdminVault.isCurrent(activeSessionId))))throw failure(-1,'Sesioni i administratorit është mbyllur.');
+  const g = gh(), lost = () => { throw failure(0, 'Nuk ka lidhje me GitHub.'); };
   const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}${path}`, {
-    cache:'no-store', redirect:'error', credentials:'omit', ...opts, headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${g.token}`, ...(opts.body ? { 'Content-Type': 'application/json' } : {}) }
-  });
-  if (!r.ok && r.status !== 404) { let m = ''; try { m = (await r.json()).message; } catch {} throw new Error(`GitHub ${r.status}: ${m}`); }
-  return r.status === 404 ? null : r.json();
+    cache:'no-store', redirect:'error', credentials:'omit', signal:path.startsWith('/git/blobs')?undefined:AbortSignal.timeout?.(45000), ...opts, headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${g.token}`, ...(opts.body ? { 'Content-Type': 'application/json' } : {}) }
+  }).catch(lost);
+  if (!r.ok && (write || r.status !== 404)) {
+    let m = ''; try { m = String((await r.json()).message || ''); } catch {}
+    throw failure(r.status, `GitHub ${r.status}: ${m}`, {limit:r.status === 429 || r.status === 403 && (r.headers.get('x-ratelimit-remaining') === '0' || /rate limit|abuse/i.test(m))});
+  }
+  return r.status === 404 ? null : r.json().catch(lost);
 }
 // Mbaje këtë përzgjedhje në përputhje me public_data te _burime/ndert_dist.py.
 function publicCopy(source) {
@@ -1734,9 +1971,12 @@ function publicCopy(source) {
     (row.publishAt && !(typeof row.publishAt === 'string' && Date.parse(row.publishAt) <= now)));
   const omit = new Set(['textChoices','gazeta','_v','private','drafts','agentInbox']);
   const secret = /^(?:adminHash|recoveryHash|password|token|accessToken|apiKey|privateKey|__proto__|constructor|prototype)$/i;
-  function copy(value) {
-    if (typeof value === 'string' && /^data:application\/pdf[;,]/i.test(value)) return '';
-    if (Array.isArray(value)) return value.filter(row => !hidden(row)).map(copy);
+  const prose = /^(?:title|body|excerpt|description|desc|bio|quote|name|author|text|tekst|short|summary|html)$/i;
+  // Një adresë që ekzekuton kod nuk publikohet, edhe kur vjen nga një kopje e importuar.
+  const unsafe = v => /^(?:javascript|vbscript|data:text\/html)/i.test(v.slice(0, 80).replace(/[\0- ]/g, ''));
+  function copy(value, name = '') {
+    if (typeof value === 'string' && (/^data:application\/pdf[;,]/i.test(value) || !prose.test(name) && unsafe(value))) return '';
+    if (Array.isArray(value)) return value.filter(row => !hidden(row)).map(row => copy(row, name));
     if (!value || typeof value !== 'object') return value;
     return Object.fromEntries(Object.entries(value)
       .filter(([key,row]) => !(value === source && omit.has(key)) && !secret.test(key) && !hidden(row))
@@ -1744,7 +1984,7 @@ function publicCopy(source) {
         // Vetëm bashkëngjitja e një postimi të dukshëm lejohet si PDF publik.
         if(key==='attachment' && Array.isArray(source.daily) && source.daily.includes(value))
           return [key,dailyPDF(row)?row:''];
-        return [key,copy(row)];
+        return [key,copy(row,key)];
       }));
   }
   const data = copy(source);
@@ -1785,8 +2025,21 @@ async function publicFile(key) {
   if (!/^[\w.-]{1,160}$/.test(key)) throw new Error('Skedar i pavlefshëm.');
   const file = await V.Store.getFile(key);
   if (!file) throw new Error('Një skedar mungon në këtë pajisje. Ngarkoje sërish.');
-  if (!/^(image|video|audio)\//i.test(file.type)) throw new Error('Ky lloj skedari nuk mund të publikohet.');
+  if (!/^(image|video|audio)\//i.test(file.type) || /svg/i.test(file.type)) throw new Error('Ky lloj skedari nuk mund të publikohet.');
   return file;
+}
+// Publikimi i fundit kur përgjigjja e GitHub-it humbi: herën tjetër shihet nëse u krye.
+let attempt = null, offlineStop = false;
+async function publishFailed(err) {
+  const s = err?.status, kept = PUBLIC && await V.saveSessionDraft();
+  const text = err?.unsure ? 'Lidhja u ndërpre në çastin e fundit. Kur të kthehet, provo sërish: paneli e sheh vetë nëse publikimi u krye.' : reason(err) + (err?.conflict ? '' : ' Te faqja nuk ndryshoi asgjë.');
+  const retry = ['Provo sërish', () => quickPublish()];
+  const relink = ['Rilidh GitHub', () => { notice('pub'); if (kept) resetLiveState(); return liveLogin(true); }];
+  offlineStop = s === 0;
+  V.toast('Publikimi dështoi. ' + reason(err));
+  if (!PUBLIC) return;
+  notice('pub', 'Publikimi dështoi. ' + text + (kept ? ' Ndryshimet e tua janë ruajtur në këtë pajisje.' : s === -1 ? '' : ' Mos e mbyll faqen: ndryshimet nuk u ruajtën në pajisje.'),
+    err?.conflict ? [['Rifresko faqen', async () => { await flushForms(); location.reload(); }]] : s === -1 ? [['Hyr sërish', () => location.reload()]] : [401, 403, 404].includes(s) && !err.limit ? [relink, retry] : [retry]);
 }
 /* Publikimi përdor Git Data API: të gjithë skedarët (deri 100 MB secili) shkojnë në NJË commit */
 async function publishGH(status) {
@@ -1796,7 +2049,7 @@ async function publishGH(status) {
   if (pubBusy) return false;
   autoPending=false;clearTimeout(autoT);
   let publishedOK=false;
-  pubBusy = true; refreshPubBtn();
+  pubBusy = true; refreshPubBtn(); notice('pub');
   const say = t => { if (status) status.textContent = t; };
   try {
     if(g.owner.toLowerCase()!=='nelo1231'||g.repo!=='vithkuqi-live'||g.branch!=='main')
@@ -1806,16 +2059,19 @@ async function publishGH(status) {
     const ref = await ghApi(`/git/ref/heads/${branch}`);
     if (!ref) throw new Error(`Branch “${g.branch}” nuk u gjet. Ngarko fillimisht faqen në repository.`);
     const headSha = ref.object.sha, head = await ghApi(`/git/commits/${headSha}`);
+    // Publikimi i mëparshëm ishte kryer: humbi vetëm përgjigjja. Nuk dërgohet dy herë.
+    if (attempt?.sha === headSha) { const done = attempt; attempt = null; const more = await done.settle(); autoPending = false; if (!more) { V.toast('☁️ Publikimi ishte kryer. Pas ~1 minute e shohin të gjithë.'); return publishedOK = true; } }
+    attempt = null;
     if (PUBLIC) {
       if (!liveSha||!liveStamp) await liveVersion(false);
-      if(await versionStamp(headSha)!==liveStamp)throw Error('Dikush tjetër publikoi ndërkohë. Drafti mbetet në pajisje; rifresko faqen para se të vazhdosh.');
+      if(await versionStamp(headSha)!==liveStamp)throw failure(409,CONFLICT,{conflict:true});
     }
     if(!depot)await connectPrivate(headSha);
     const beforeStamp=liveStamp,beforeDraft=PUBLIC?JSON.stringify(sessionDraftData()):'';
-    const source=V.clone(V.DB), DB=publicCopy(source);
-    const blob = async (content, encoding) => (await ghApi('/git/blobs', { method: 'POST', body: JSON.stringify({ content, encoding }) })).sha;
+    const source=V.clone(V.DB), DB=publicCopy(source), sourceMarks=PUBLIC?window.VKMerge.marks(source):null, pdfs=new Map((source.materials||[]).map(m=>[m.id,m.pdf]));
+    const blob = async (content, encoding, file) => (await ghApi('/git/blobs', { method: 'POST', body: JSON.stringify({ content, encoding }) }).catch(err => { throw Object.assign(err, {file}); })).sha;
     const seen = new Map();
-    const add = async (path, content, encoding) => { if(removed.has(path))throw Error('I njëjti skedar është edhe publik edhe privat.'); if (seen.has(path)) return; say(`Duke ngarkuar ${path}…`); const sha = await blob(content, encoding); seen.set(path, sha); files.push({ path, mode: '100644', type: 'blob', sha }); };
+    const add = async (path, content, encoding) => { if(removed.has(path))throw Error('I njëjti skedar është edhe publik edhe privat.'); if (seen.has(path)) return; say(`Duke ngarkuar ${path}…`); const sha = await blob(content, encoding, path); seen.set(path, sha); files.push({ path, mode: '100644', type: 'blob', sha }); };
 
     const removed=new Set();
     const remove=path=>{
@@ -1841,6 +2097,7 @@ async function publishGH(status) {
         const v = o[k];
         const attachment=k==='attachment' && DB.daily?.includes(o) && dailyPDF(v) && v.startsWith('data:');
         if (attachment || (typeof v === 'string' && /^data:(image\/|video\/|audio\/)/.test(v))) {
+          if (/^data:image\/svg/i.test(v)) throw new Error(`Fotoja SVG te “${o.title || o.name || 'një zë'}” nuk publikohet. Ngarkoje si PNG, JPG ose WebP.`);
           const path = `assets/uploads/${fnv(v)}.${extOf(v.slice(5, v.indexOf(';')))}`;
           await add(path, v.slice(v.indexOf(',') + 1), 'base64'); o[k] = path;
         } else if (typeof v === 'string' && v.startsWith('idb:')) {
@@ -1863,32 +2120,48 @@ async function publishGH(status) {
     say('Duke krijuar publikimin…');
     const tree = await ghApi('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: head.tree.sha, tree: files }) });
     const commit = await ghApi('/git/commits', { method: 'POST', body: JSON.stringify({ message: `Përditësim i faqes (${files.length} skedarë)`, tree: tree.sha, parents: [headSha] }) });
-    await ghApi(`/git/refs/heads/${branch}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) });
-    finish();
-    if(PUBLIC){
+    // Pas këtij çasti faqja ka versionin e ri; këtu paneli e merr si bazë. Kthen true kur ka ndryshime të reja.
+    const settle = async () => {
+      const originals = finish() || {};
+      lsSet('vk_gh_last', { at: published, uploads: files.length });
+      if(!PUBLIC)return false;
       const changed=beforeDraft!==JSON.stringify(sessionDraftData()),oldHashes=beforeStamp.split(':');
+      baseMarks=sourceMarks;
       liveSha=seen.get('assets/js/data.js')||'';
       liveStamp=DRAFT_PATHS.map((path,i)=>seen.get(path)||oldHashes[i]).join(':');
       V.DB._published=published;
       if(DB._vault)V.DB._vault=DB._vault;else delete V.DB._vault;
+      // Origjinali që u arkivua nuk ngarkohet sërish herën tjetër.
+      for(const row of V.DB.materials||[])if(originals[row.id]&&row.pdf&&row.pdf===pdfs.get(row.id))row.pdf='privatepdf:'+originals[row.id];
       if(activeSessionId&&beforeStamp)try{
         if(changed){if(await V.saveSessionDraft())await window.VKAdminVault.clearDraft(activeSessionId,beforeStamp);autoPending=true;}
         else await window.VKAdminVault.clearDraft(activeSessionId,beforeStamp);
       }catch{V.toast('Publikimi u krye; kontrollo draftin lokal.');}
+      return changed;
+    };
+    try { await ghApi(`/git/refs/heads/${branch}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) }); }
+    catch (err) {
+      if (err.status === 409 || err.status === 422) throw failure(409, CONFLICT, {conflict:true});
+      if (err.status > 0 && err.status < 500 || err.status === -1) throw err;
+      // Përgjigjja humbi: dega tregon nëse publikimi u krye.
+      const now = await ghApi(`/git/ref/heads/${branch}`).catch(() => null);
+      if (now?.object?.sha !== commit.sha) { attempt = {sha: commit.sha, settle}; throw Object.assign(err, {unsure: !now}); }
     }
-
-    lsSet('vk_gh_last', { at: published, uploads: files.length });
-    say('✓ U publikua! Faqja përditësohet për rreth 1 minutë.');
-    V.toast('☁️ U publikua! Pas ~1 minute e shohin të gjithë.');
+    await settle();
+    const left = unsaved.size ? (unsaved.size === 1 ? ' Një formular mbeti i paruajtur.' : ` ${unsaved.size} formularë mbetën të paruajtur.`) : '';
+    say('✓ U publikua! Faqja përditësohet për rreth 1 minutë.' + left);
+    V.toast('☁️ U publikua! Pas ~1 minute e shohin të gjithë.' + left);
     publishedOK=true;return true;
   } catch (err) {
-    say('✕ ' + err.message); V.toast('Publikimi dështoi: ' + err.message); return false;
+    say('✕ ' + reason(err)); await publishFailed(err); return false;
   } finally { pubBusy = false; refreshPubBtn(); if(autoPending&&publishedOK)queueAutoPublish(); else if(!publishedOK){autoPending=false;clearTimeout(autoT);} }
 }
 function refreshPubBtn() { for(const b of [$('.adm-pub',root),$('#vkAdminBar [data-act="pub"]')])if(b){b.disabled=pubBusy;b.classList.toggle('busy',pubBusy);b.textContent=pubBusy?'Duke publikuar…':'Ruaj & Publiko';} }
 async function quickPublish() {
   const g = gh();
   if (!g.token) { V.toast('Lidh GitHub në këtë sesion për të publikuar'); return panel('publish'); }
+  // Formulari i hapur ruhet më parë: publikohet ajo që sheh në ekran.
+  if (current?.f.isConnected && current.dirty()) { const col = current.col; if (!await current.save()) return; panel(col); }
   await publishGH($('#ghStatus'));
 }
 
@@ -1931,7 +2204,7 @@ function publish() {
     if (b.hasAttribute('data-test')) {
       saveCfg(); st.className = 'adm-status'; st.textContent = 'Duke testuar…';
       try { const r = await ghApi(''); if (!r) throw new Error('Repository nuk u gjet'); st.className = 'adm-status ok'; st.textContent = `✓ U lidh me ${r.full_name}${r.permissions && !r.permissions.push ? ' — por tokeni nuk ka leje shkrimi!' : ''}`; }
-      catch (err) { st.className = 'adm-status err'; st.textContent = '✕ ' + err.message; }
+      catch (err) { st.className = 'adm-status err'; st.textContent = '✕ ' + reason(err); }
     }
     if (b.hasAttribute('data-pubnow')) { saveCfg(); st.className = 'adm-status'; const ok = await publishGH(st); st.className = 'adm-status ' + (ok ? 'ok' : 'err'); }
     if (!isIn()) return;

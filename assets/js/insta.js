@@ -699,7 +699,7 @@
           <select name="cat">${cats.map(c => `<option ${p.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
         </label>
         <label>Data e shfaqur (dd.mm.vvvv)
-          <input name="dt" value="${esc(p.date || '')}" placeholder="p.sh. 10.12.2026">
+          <input name="dt" value="${esc(p.date || '')}" placeholder="p.sh. 10.12.2026" pattern="(0?[1-9]|[12][0-9]|3[01])\\.(0?[1-9]|1[0-2])\\.[12][0-9]{3}" title="Shkruaje datën si 10.12.2026">
         </label>
       </div>
       <div class="vkig-edit__grid">
@@ -812,8 +812,8 @@
       g.ov[p.id] = rec;
       const own=(g.custom||[]).find(item=>item.id===p.id);
       if(own)own.visibility=rec.visibility;
+      try { await save(rec.publishAt && isFuture(rec.publishAt) ? '🗓️ Kronika u skedulua ✓' : 'U ruajt ✓'); } catch { if (isNew) g.custom = g.custom.filter(x => x.id !== p.id); return V.toast('Kronika nuk u ruajt. Teksti mbeti këtu; provo sërish.'); }
       V.closeModal();
-      await save(rec.publishAt && isFuture(rec.publishAt) ? '🗓️ Kronika u skedulua ✓' : 'U ruajt ✓');
     };
   }
 

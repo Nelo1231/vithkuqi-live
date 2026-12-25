@@ -48,7 +48,7 @@
   const pinKey=await derive(pin,record.salt), text=await crypto.subtle.decrypt({name:'AES-GCM',iv:record.iv,additionalData},pinKey,inner);
   return JSON.parse(dec.decode(text));
  }
- const SESSION='active-session', DRAFT='draft-v1:';
+ const SESSION='active-session', DRAFT='draft-v1:',FORMS='forms-v1';
  const draftKey=stamp=>{if(!/^[0-9a-f]{40}(?::[0-9a-f]{40}){3}$/.test(stamp))throw Error('Version i pavlefshëm i draftit.');return DRAFT+stamp};
  const draftAAD=stamp=>enc.encode('Vithkuqi-admin:draft:'+location.origin+':'+stamp);
  async function draftWrite(sid,key,value){
@@ -113,7 +113,7 @@
   async saveDraft(sid,stamp,value){
    const key=draftKey(stamp),iv=bytes(12);
    const blob=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:draftAAD(stamp)},await device(),enc.encode(JSON.stringify(value)));
-   await draftWrite(sid,key,{v:1,iv,blob});
+   await draftWrite(sid,key,{v:1,iv,blob,at:Date.now()});
   },
   async readDraft(sid,stamp){
    if(!await this.isCurrent(sid))return null;
@@ -122,14 +122,31 @@
    return await this.isCurrent(sid)?JSON.parse(dec.decode(raw)):null;
   },
   async clearDraft(sid,stamp){await draftWrite(sid,draftKey(stamp),null);},
-  async otherDrafts(sid,stamp){
-   if(!await this.isCurrent(sid))return false;
+  // Drafti më i ri i një versioni tjetër të faqes: bashkohet, nuk hidhet.
+  async olderDraft(sid,stamp){
+   if(!await this.isCurrent(sid))return null;
+   let best=null;
+   for(const key of await this.draftKeys(stamp)){const row=await use('get',key);if(row&&(!best||(row.at||0)>=best.at))best={stamp:key.slice(DRAFT.length),at:row.at||0};}
+   return best&&{...best,value:await this.readDraft(sid,best.stamp)};
+  },
+  // Tekstet e shkruara në formularë, para "Ruaj". Një regjistër i vetëm, i enkriptuar me çelësin e pajisjes.
+  async saveForms(sid,value){
+   const iv=bytes(12);
+   const blob=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:draftAAD(FORMS)},await device(),enc.encode(JSON.stringify(value)));
+   await draftWrite(sid,FORMS,value.length?{v:1,iv,blob}:null);
+  },
+  async readForms(sid){
+   if(!await this.isCurrent(sid))return [];
+   const value=await use('get',FORMS);if(!value)return [];
+   return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:value.iv,additionalData:draftAAD(FORMS)},await device(),value.blob)));
+  },
+  async draftKeys(stamp){
    const d=await db(),keys=await new Promise((resolve,reject)=>{
     const tx=d.transaction(STORE,'readonly'),r=tx.objectStore(STORE).getAllKeys();
     tx.oncomplete=()=>{d.close();resolve(r.result)};
     tx.onerror=tx.onabort=()=>{d.close();reject(tx.error)};
    });
-   return keys.some(key=>typeof key==='string'&&key.startsWith(DRAFT)&&key!==draftKey(stamp));
+   return keys.filter(key=>typeof key==='string'&&key.startsWith(DRAFT)&&key!==draftKey(stamp));
   },
   async exists(){return !!await use('get',RECORD)},
   async save({token,first,last,pin,privateArchive}){
