@@ -18,7 +18,7 @@
 :root[data-theme="light"]{
   --bg:#f3eee3; --bg2:#ebe4d4; --bg3:#e2d9c5; --card:#fffaf0;
   --line:rgba(23,22,15,.1); --line2:rgba(23,22,15,.2);
-  --text:#17160f; --mute:#625d50; --faint:#716b57;
+  --text:#17160f; --mute:#625d50; --faint:#6b6553;
   --ember:#e0501d; --ember2:#d98a2b; --moss:#4b7a12; --sky:#2f62c9;
   --glass:rgba(250,246,236,.7);
   color-scheme:light;
@@ -423,7 +423,7 @@ textarea{resize:vertical}
 .search.open{opacity:1;pointer-events:auto}
 
 /* TOASTS */
-.toasts{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);z-index:600;display:grid;gap:8px;width:min(420px,calc(100% - 32px))}
+.toasts{position:fixed;pointer-events:none;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);z-index:600;display:grid;gap:8px;width:min(420px,calc(100% - 32px))}
 .toast{padding:14px 18px;border-radius:16px;background:var(--text);color:var(--bg);font-weight:700;font-size:14px;box-shadow:0 20px 40px -10px rgba(0,0,0,.4);animation:toast .6s var(--spring)}
 .toast.out{animation:toastOut .4s var(--ease) forwards}
 @keyframes toast{from{transform:translateY(-30px) scale(.9);opacity:0}}

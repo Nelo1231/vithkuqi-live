@@ -21,12 +21,23 @@
   const enter = () => {
     if (loaded()) return;
     if (document.getElementById('menu')?.classList.contains('open')) document.getElementById('burger').click();
-    load().then(() => { window.VKPanelReady = true; location.hash = '#admin'; }).catch(() => {});
+    open('#admin');
   };
-  const open = () => load().then(() => { window.VKPanelReady = true; }).catch(() => {});
+  // Adresa i jepet panelit në të njëjtin çast: kthimi.js e pastron #admin në kuadrin tjetër.
+  const open = wanted => load().then(() => {
+    window.VKPanelReady = true;
+    if (!wanted) return;
+    history.replaceState(history.state, '', location.pathname + location.search + wanted);
+    dispatchEvent(new HashChangeEvent('hashchange'));
+  }).catch(() => {});
   for (const id of ['secretMark', 'adminEntry']) document.getElementById(id)?.addEventListener('click', enter);
   addEventListener('keydown', e => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a' && !loaded()) { e.preventDefault(); enter(); } });
-  const hash = () => { if (/^#admin(?:-(?:harta|muzeu|kopertina))?$/.test(location.hash)) open(); };
+  const hash = e => {
+    const wanted = new URL(e?.newURL || location.href).hash;
+    if (!/^#admin(?:-(?:harta|muzeu|kopertina))?$/.test(wanted) || loaded() && location.hash === wanted) return;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    open(wanted);
+  };
   addEventListener('hashchange', hash);
 
   // A ka një sesion të ruajtur? Vetëm shikohet: baza nuk krijohet te vizitorët.

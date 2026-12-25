@@ -108,7 +108,7 @@
 
 .archive-actions,#vkLoadMoreWrap{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:24px}
 .archive-actions>span,#archiveCount,.figure-credit{font-size:13px;color:var(--mute)}
-#newsChips .chip small{margin-left:5px;font-size:11px;opacity:.8}
+#newsChips .chip small{margin-left:5px;font-size:11px;opacity:.92}
 #newsChips,#matChips,#figChips,#artikujChips{display:flex;flex-wrap:wrap;overflow:visible;row-gap:8px}
 #figQuery{border-radius:24px;background:var(--bg);border:1px solid var(--line);font:inherit;padding:12px 18px;margin:10px 0;color:var(--text);width:min(400px,100%)}
 .reference-list{margin:18px 0;display:grid;gap:9px;font-size:14px}
@@ -173,7 +173,7 @@ body .acard .media-fill video{width:100%;height:100%;object-fit:cover}
 .archive-find option{color:var(--text)}
 #newsChips .chip.on,.read__bar .seg button.on,.pdfv__tabs.seg button.on,.mat__tags .tag--hot{color:var(--bg)}
 #cinemaFsBtn[hidden]{display:none!important}
-html[data-theme=dark] :is(#lajme,#figurat,#biblioteka){background:radial-gradient(ellipse 76% 320px at 6% 0%,#253f344f,transparent),linear-gradient(135deg,#101b18,#0c1211 76%)}
+html[data-theme=dark] :is(#lajme,#figurat){background:radial-gradient(ellipse 76% 320px at 6% 0%,#253f344f,transparent),linear-gradient(135deg,#101b18,#0c1211 76%)}
 html[data-theme=dark] :is(.vk-kronike-card,.fig__card,.acard,.ref-card){background:linear-gradient(135deg,#182522,#0c1413 94%);border:1px solid #bacfbe21;box-shadow:inset 0 1px #e4ffe805,0 16px 36px -30px #0009}
 html[data-theme=dark] #heroTitle{background:linear-gradient(150deg,#fff 20%,#edf4e0 53%,#d5ecbe 80%);background-clip:text;color:transparent}
 html[data-theme=dark] #figTimeline:before{background:linear-gradient(var(--ember),#6ba495 60%,transparent)}

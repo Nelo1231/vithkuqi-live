@@ -28,6 +28,27 @@
    }
    return
  }
+ // Dritarja: fokusi hyn kur hapet, Tab nuk del pas saj dhe në mbyllje kthehet te butoni që e hapi.
+ const modal=document.getElementById('modal'),sheet=modal?.querySelector('.modal__sheet');
+ if(sheet){
+   let from=null,open=false;
+   sheet.tabIndex=-1;
+   new MutationObserver(()=>{
+     const now=modal.classList.contains('open'),at=document.activeElement,inside=modal.contains(at);
+     if(now===open)return;
+     open=now;
+     if(now){from=inside||at===document.body?null:at;if(!inside)sheet.focus({preventScroll:true})}
+     else{if(from?.isConnected&&(inside||at===document.body))from.focus({preventScroll:true});from=null}
+   }).observe(modal,{attributes:true,attributeFilter:['class']});
+   addEventListener('keydown',e=>{
+     const at=document.activeElement,inside=modal.contains(at);
+     // Një pamje tjetër sipër dritares (foto, libër, ndarje) e mban vetë fokusin.
+     if(e.key!=='Tab'||!open||!inside&&at.closest('.open,dialog,[role=dialog]'))return;
+     const list=[...sheet.querySelectorAll('a[href],button:not(:disabled),input:not(:disabled),select,textarea,video[controls],audio[controls],iframe,summary,[tabindex]:not([tabindex="-1"])')].filter(el=>el.checkVisibility({visibilityProperty:true}));
+     const first=list[0]||sheet,last=list.at(-1)||sheet;
+     if(e.shiftKey?at===first||at===sheet||!inside:at===last||!inside){e.preventDefault();(e.shiftKey?last:first).focus()}
+   });
+ }
  for(const root of document.querySelectorAll('#cinema,#bookViewer,#viewer')){
    attach(root,media,()=>!!root.querySelector('.cinema__drawer:not([hidden]),.rbook__zoom:not([hidden])'));
    new MutationObserver(()=>{if(root.classList.contains('open'))root.querySelectorAll('.vk-faded').forEach(c=>c.classList.remove('vk-faded'))}).observe(root,{attributes:true,attributeFilter:['class']})

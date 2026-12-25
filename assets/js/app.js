@@ -393,12 +393,13 @@ let matFilter = 'Të gjitha';
 const canDl = () => isAdmin() && !!window.VKCare;
 const fileSlug = s => String(s || 'dokument').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'dokument';
 // Posteri dhe broshura e së njëjtës temë (p.sh. Kisha e Anargjendëve) dalin bashkë në një kartë
-const matTopic = m => String(m.id || '').replace(/^(poster|broshure)-/, '');
+const matTopic = m => m.topic ? fileSlug(m.topic) : String(m.id || '').replace(/^(poster|broshure)-/, '');
+const matPrepared = m => !!(m.materialData?.faqet?.length || m.tekst);
 const matSibs = m => { const t = matTopic(m); return visibleItems('materials').filter(x => matTopic(x) === t).sort((a, b) => (a.kind === 'Poster' ? 0 : 1) - (b.kind === 'Poster' ? 0 : 1)); };
 const KIND_LBL = k => k === 'Fletëpalosje' ? 'Broshurë' : (k || 'Dokument');
 const matCard = (g, i = 0) => {
   const items = Array.isArray(g) ? g : [g], m = items[0], dl = items.find(x => canDl(x) && x.pdf);
-  const about = items.length > 1 ? 'Poster A1 + broshurë · shqip & anglisht · Minuel Çollaku' : m.about;
+  const about = items.length > 1 ? items.map(x=>KIND_LBL(x.kind)).join(' + ') : m.about;
   return `
     <article class="card mat" data-mat="${m.id}" data-reveal style="transition-delay:${(i % 4) * 80}ms" data-tilt>
       ${items.map(x => adminX('materials', x.id)).join('')}
@@ -436,12 +437,15 @@ const dataBytes = u => { const b = atob(u.slice(u.indexOf(',') + 1)); const a = 
 // Burimi i një skedari: "idb:<çelës>" (në pajisje), data: URL, ose link/rrugë
 async function fileBlob(src) {
   if (src instanceof Blob) return src;
+  if(String(src).startsWith('privatepdf:')){if(!isAdmin()||!window.VK?.privateMaterialPDF)throw Error('PDF privat.');return window.VK.privateMaterialPDF(src);}
   if (String(src).startsWith('idb:')) { const b = await Store.getFile(src.slice(4)); if (!b) throw new Error('skedari nuk gjendet në këtë pajisje'); return b; }
   if (String(src).startsWith('data:')) return new Blob([dataBytes(src)], { type: src.slice(5, src.indexOf(';')) });
   return null;
 }
 const pdfDoc = async src => (await reader()).doc(await fileBlob(src) || src);
 const pdfThumb = async (src, width) => (await reader()).thumb(await fileBlob(src) || src, width);
+// PDF e re e panelit: faqet si imazhe dhe teksti i vet. Origjinali mbetet në arkivin privat.
+const prepareMaterialPDF = async (file, progress) => (await reader()).prepare(file, progress);
 // /dokumente/emri?faqe=12: faqja vlen vetëm për dokumentin e parë që hapet nga adresa.
 let linkPage = VKAdresa.params().has('id') ? Math.trunc(VKAdresa.params().get('faqe')) || 0 : 0;
 function docPage() {
@@ -463,7 +467,7 @@ function readHTML(t, lang) {
 
 async function openMaterial(id) {
   const m = visibleItems('materials').find(x => x.id === id); if (!m) return;
-  if (m.tekst) return openMaterialLight(m);
+  if (matPrepared(m)) return openMaterialLight(m);
   openModal(`<div class="pdfv"><div class="pdfv__intro">
     <div class="pdfv__head"><div><span class="tag ${m.kind === 'Fletëpalosje' ? 'tag--hot' : ''}">${esc(m.kind || 'Dokument')}</span>
       <h2>${esc(m.title)}</h2>${m.about ? `<div class="meta"><span>${esc(m.about)}</span></div>` : ''}</div>
@@ -486,7 +490,7 @@ async function openMaterial(id) {
 
 // Posterat/broshurat e përgatitura: hapen menjëherë si imazhe WebP (PDF vetëm për shkarkim)
 async function openMaterialLight(m) {
-  const sibs = matSibs(m).filter(x => x.tekst);
+  const sibs = matSibs(m).filter(matPrepared);
   const docs = sibs.length ? sibs : [m];
   let cur = m;
   const dl = docs.find(x => canDl(x) && x.pdf);
@@ -502,7 +506,14 @@ async function openMaterialLight(m) {
   const box = $('#pdfPages'), tbox = $('#pdfText'), at = docPage(), sheet = $('.modal__sheet');
   sheet.focus({ preventScroll: true });
   const all = await matData();
-  const dataOf = x => all.find(y => y.id === x.tekst) || {};
+  const dataOf = x => {
+    const reviewed = x.tekst ? all.find(y=>y.id===x.tekst) : null;
+    if(!x.materialData) return reviewed || {};
+    // Faqet i përkasin gjithmonë PDF-së së fundit; teksti i redaktuar vetëm kur konfirmohet nga admini.
+    const rawText=x.materialData.rawText || (!x.materialData.tekst?.en?.length ? x.materialData.tekst?.sq : []) || [];
+    const {tekst:unreviewed,...prepared}=x.materialData;
+    return {...prepared,rawText,tekst:reviewed?.tekst || x.materialData.tekst?.en?.length && unreviewed || null,title_en:reviewed?.title_en};
+  };
   let d = dataOf(cur);
   if (!tbox.isConnected) return;
   $$('[data-pdftab]').forEach(b => b.onclick = () => {
@@ -530,18 +541,19 @@ async function openMaterialLight(m) {
     }).catch(() => {});
   }
   const paint = () => {
-    const code=curLang(), lang=code==='en'?'en':'sq';
-    const native=code===lang;
+    const raw=!(d.tekst?.sq?.length||d.tekst?.en?.length);
+    const code=curLang(), lang=code==='en'&&d.tekst?.en?.length?'en':d.tekst?.sq?.length?'sq':'en';
+    const native=raw||code===lang;
     const header=tbox.closest('.pdfv').querySelector('.pdfv__head h2');
     header.translate=!native;
     header.textContent=lang==='en'?d.title_en||cur.title:cur.title;
     tbox.innerHTML = `<div class="read__bar">
-      <label class="read-language"><span>Gjuha</span><select data-language translate="no">${window.VKLanguage.options(code)}</select></label>
+      ${raw?'':'<label class="read-language"><span>Gjuha</span><select data-language translate="no">'+window.VKLanguage.options(code)+'</select></label>'}
       ${docs.length>1?`<div class="seg read__lang">${docs.map(x=>`<button data-rsrc="${esc(x.id)}" class="${x===cur?'on':''}">${x.kind==='Poster'?'Posteri':'Broshura'}</button>`).join('')}</div>`:''}
-      <div class="read__size"><button data-rs="-1" aria-label="Shkronja më të vogla">A−</button><button data-rs="1" aria-label="Shkronja më të mëdha">A+</button></div></div>
-      ${native?'':'<p class="fine">Përkthim automatik nga shqipja</p>'}
-      <article class="read__body" lang="${code}" ${native?'translate="no"':''}>${readHTML(d.tekst,lang)}</article>
-      <p class="read__src">Minuel Çollaku · Vithkuq · ${cur.kind==='Poster'?'2024':'2026'}</p>`;
+      <div class="read__size"><button data-rs="-1" aria-label="A− Shkronja më të vogla">A−</button><button data-rs="1" aria-label="A+ Shkronja më të mëdha">A+</button></div></div>
+      ${raw?'<p class="fine">Teksti origjinal i nxjerrë nga PDF-ja, pa redaktim ose përkthim automatik. Për pamjen e saktë, shiko faqet e dokumentit.</p>':native?'':'<p class="fine">Përkthim automatik nga '+(lang==='sq'?'shqipja':'anglishtja')+'</p>'}
+      <article class="read__body" lang="${raw?'und':code}" ${native?'translate="no"':''}>${raw?readHTML({sq:d.rawText},'sq'):readHTML(d.tekst,lang)}</article>
+      <p class="read__src">Minuel Çollaku · Vithkuq · ${esc(cur.date?.slice(0,4) || (cur.kind==='Poster'?'2024':'2026'))}</p>`;
     $$('[data-rsrc]', tbox).forEach(x => x.onclick = () => { cur = docs.find(y => y.id === x.dataset.rsrc) || cur; d = dataOf(cur); paint(); });
     $$('[data-rs]', tbox).forEach(x => x.onclick = () => {
       let cur = 0; try { cur = +(localStorage.getItem('vk_rs') || 0); } catch {}
@@ -560,8 +572,9 @@ async function openMaterialLight(m) {
     if(!tbox.isConnected){document.removeEventListener('vk-language',refreshLanguage);detach.disconnect();}
   });
   detach.observe($('#modalBody'),{childList:true});
-  if (d.tekst) paint(); else { tbox.innerHTML = '<div class="empty">Teksti nuk u gjet.</div>'; const t = $('[data-pdftab]:not([data-pdftab="txt"])'); if (t) t.click(); }
-  if (at.page) $$('[data-pdftab]').find(b => b.dataset.pdftab === m.id)?.click();
+  paint();
+  const start = !(d.tekst?.sq?.length || d.tekst?.en?.length) ? cur.id : at.page ? m.id : '';
+  if (start) $$('[data-pdftab]').find(b => b.dataset.pdftab === start)?.click();
 }
 
 async function downloadMat(id) {
@@ -852,8 +865,8 @@ function rbBuildPreface() {
     <div class="rbook__pbar">
       <span>Faksimile e transkriptuar · Ëvetari i Naum Veqilharxhit</span>
       <div class="rbook__psize">
-        <button type="button" data-prs="-1" aria-label="Shkronja më të vogla">A−</button>
-        <button type="button" data-prs="1" aria-label="Shkronja më të mëdha">A+</button>
+        <button type="button" data-prs="-1" aria-label="A− Shkronja më të vogla">A−</button>
+        <button type="button" data-prs="1" aria-label="A+ Shkronja më të mëdha">A+</button>
       </div>
     </div>
     <h2>${esc(P.title)}</h2>
@@ -1020,7 +1033,7 @@ async function openRealBook(tab = 'book', startPage = 1) {
   rb.data = D;
   closeModal();
   $('#rbookTitle').textContent = D.title;
-  $('#rbookDl').hidden=!(canDl()&&D.pdf); if(!$('#rbookDl').hidden)$('#rbookDl').href=D.pdf;
+  $('#rbookDl').hidden=!(canDl()&&D.pdf); if(!$('#rbookDl').hidden)$('#rbookDl').href=D.pdf,$('#rbookDl').download='Evetari-1844-Naum-Veqilharxhi.pdf';
   $('#rbookMarks').innerHTML = (D.bookmarks || []).map(m => `<button type="button" data-bpage="${m.page}">${esc(m.label)}</button>`).join('');
   rb.page = startPage || 1;
   rb.spread = Math.floor(rb.page / 2);
@@ -1776,7 +1789,7 @@ window.VK = {
     ({artikuj:renderArticles,kishat:renderChurches,materiale:renderMaterials,biblioteka:renderBooks,figurat:renderFigures,forumi:renderForum,investime:renderInvest,promovim:renderPromo})[key]?.();
     observe();
   },
-  Store, saveDB, saveUser, renderAll, setAddress, visibleItems, toast, openModal, closeModal, cardLink, editAction, uid, esc, clone, ph, openViewer, openRealBook, isSampleItem, isScheduledFuture, fmtSched, pdfThumb, fileBlob,
+  Store, saveDB, saveUser, renderAll, setAddress, visibleItems, toast, openModal, closeModal, cardLink, editAction, uid, esc, clone, ph, openViewer, openRealBook, isSampleItem, isScheduledFuture, fmtSched, pdfThumb, prepareMaterialPDF, matTopic, fileBlob,
   detail: { materials: matCard, news: newsDetail, articles: articleDetail, books: bookDetail, media: m => mediaDetail(m, false), churches: churchDetail, figures: figureDetail, investments: investCard, promos: promoCard }
 };
 
