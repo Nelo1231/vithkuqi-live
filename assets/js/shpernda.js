@@ -227,7 +227,7 @@
       state.promise.then(result=>{
         if(ticket!==generation||!live())return;
         if(result)present(result,target,false);
-        else status.textContent='Nuk u përgatit skedari. Përdor lidhjen me kopertinë ose provo përsëri.';
+        else status.textContent='Nuk u përgatit skedari. Përdor lidhjen me kopertinë ose provo sërish.';
       });
     }
     // In a ready state the first tap opens the OS share menu immediately.

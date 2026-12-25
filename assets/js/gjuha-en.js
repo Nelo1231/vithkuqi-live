@@ -3,6 +3,7 @@
 window.VKEnglish = {
   // Tekstet me numra: rregulli dhe forma anglisht.
   rules:[
+    [/^(\d+) (?:vende të dëshmuara|vend i dëshmuar) deri më (\d+)\. Harta bazë është e sotme\. Prek një pikë për dëshminë\.$/, (_, n, y) => `${n} documented ${n === '1' ? 'place' : 'places'} up to ${y}. The base map is today's. Tap a point for the evidence.`], [/^Deri më (\d+)$/, 'Up to $1'],
     [/^(\d+) rezultate?$/, (_, n) => n + (n === '1' ? ' result' : ' results')], [/^(\d+) (?:zë|zëra)$/, (_, n) => n + (n === '1' ? ' item' : ' items')],
     [/^(\d+) nga (\d+)$/, '$1 of $2'], [/^Faqja (\d+)( \/ \d+)?$/, 'Page $1$2'], [/^Pjesa (\d+)$/, 'Part $1'], [/^Galeria · (\d+)$/, 'Gallery · $1'], [/^Nga arkivi · (\d+)$/, 'From the archive · $1'],
     [/^Shiko më shumë · (\d+)$/, 'Show more · $1'], [/^Të gjitha ngjarjet · (\d+)$/, 'All events · $1'], [/^(\d+) ditë më parë$/, (_, n) => n + (n === '1' ? ' day ago' : ' days ago')], [/^(\d+) min lexim$/, '$1 min read'],
@@ -160,6 +161,7 @@ mbledhur gjithsej|raised in total
 objektivi i përbashkët|shared target
 thirrje aktive|active calls
 projekte të përfunduara|completed projects
+projekt i përfunduar|completed project
 Asnjë thirrje për investim ende.|No calls for investment yet.
 Asnjë lëvizje ende.|No entries yet.
 Asnjë promovim ende.|Nothing promoted yet.
@@ -382,7 +384,7 @@ Zvogëlo boshtin kohor|Zoom out the time axis
 Zmadho boshtin kohor|Zoom in the time axis
 Harta 3D e Vithkuqit|3D map of Vithkuq
 Vend në hartë|Place on the map
-Mbaj Ctrl dhe rrotullo miun për ta zmadhuar|Hold Ctrl and scroll to zoom in
+Mbaj Ctrl dhe rrotullo rrotën e miut për ta zmadhuar|Hold Ctrl and scroll to zoom in
 Mbaj ⌘ dhe rrotullo për ta zmadhuar|Hold ⌘ and scroll to zoom in
 Lëvize hartën me dy gishta|Move the map with two fingers
 Tërhiq për ta rrotulluar, kliko për nga veriu|Drag to rotate, click to face north
@@ -445,7 +447,7 @@ Me re|Cloudy
 Natë e kthjellët|Clear night
 Kryesisht kthjellët|Mostly clear
 Pjesërisht me re|Partly cloudy
-Moti në Vithkuq s’u ngarkua|The weather in Vithkuq did not load
+Moti në Vithkuq nuk u ngarkua|The weather in Vithkuq did not load
 Moti në Vithkuq nuk u ngarkua|The weather in Vithkuq did not load
 Kopjo lidhjen|Copy the link
 Kopjo tekstin|Copy the text
@@ -588,5 +590,18 @@ Ky dokument nuk ka tekst të lexueshëm (është vetëm imazh).|This document ha
 Kërko në dokument|Search the document
 Pamja e dokumentit|Document view
 Asnjë gjetje|No matches
-Po kërkoj…|Searching…`.split('\n').map(line => line.split('|')))
+Po kërkoj…|Searching…
+Hap lidhjen|Open the link
+Lexo parathënien|Read the preface
+📜 Lexo parathënien|📜 Read the preface
+Lexo parathënien e plotë|Read the full preface
+📜 Lexo parathënien e plotë|📜 Read the full preface
+Prezantimi do të shtohet së shpejti.|The presentation will be added soon.
+Postera dhe fletëpalosje të kishave do të shtohen së shpejti.|Posters and brochures of the churches will be added soon.
+Lidhja e librit do të shtohet së shpejti.|The link to the book will be added soon.
+Tema nuk u dërgua. Provo sërish.|The topic was not sent. Try again.
+Përgjigjja nuk u dërgua. Provo sërish.|The reply was not sent. Try again.
+Për shkronjat plotësuese, përdor shkarkimin JPG.|For the additional letters, use the JPG download.
+Fotografia nuk u krijua. Provo sërish pasi të ngarkohet alfabeti.|The picture was not created. Try again once the alphabet has loaded.
+Nuk u përgatit skedari. Përdor lidhjen me kopertinë ose provo sërish.|The file was not prepared. Use the link with a cover or try again.`.split('\n').map(line => line.split('|')))
 };

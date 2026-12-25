@@ -320,7 +320,7 @@
     "Shpërndaje",
     "Lexo & shiko →",
     "Mbyll",
-    "Hape linkun",
+    "Hap lidhjen",
     "E FUNDIT",
     "Lexo artikullin",
     "Hap prezantimin 3D",

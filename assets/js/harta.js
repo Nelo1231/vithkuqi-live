@@ -649,7 +649,8 @@
       dlg.showModal();
     }else{
     const popup=L.popup({offset:[0,-10],autoPanPaddingTopLeft:[12,114],autoPanPaddingBottomRight:[39,98]}).setLatLng(coords(p)).setContent(box).openOn(map);
-    popup.getElement().querySelector('.leaflet-popup-close-button').addEventListener('click',()=>{
+    const shut=popup.getElement().querySelector('.leaflet-popup-close-button');shut.setAttribute('aria-label','Mbyll');
+    shut.addEventListener('click',()=>{
       selected=null;
       $('places').querySelector('.active')?.classList.remove('active');
       layout();

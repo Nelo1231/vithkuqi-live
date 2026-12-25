@@ -8,17 +8,17 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://www.gstatic.com https://translate.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; frame-src 'self' blob: https://www.youtube-nocookie.com https://translate.google.com https://translate.googleapis.com; worker-src 'self' blob:; connect-src 'self' blob: data: https://api.open-meteo.com https://translate.googleapis.com https://translate.google.com https://api.github.com">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vithkuqi___</title>
-<meta name="description" content="Vithkuqi___ — lajme, artikuj, foto, video, libra, forum, debate, investime dhe promovim për Vithkuqin.">
+<meta name="description" content="Historia, harta interaktive, arkivi i fotove, figurat e shquara dhe alfabeti i Vithkuqit, në malësinë e Korçës.">
 <link rel="canonical" href="https://vithkuqi.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vithkuqi___">
 <meta property="og:title" content="Vithkuqi___">
-<meta property="og:description" content="Lajme, artikuj, foto dhe video nga Vithkuqi.">
+<meta property="og:description" content="Historia, harta interaktive, arkivi i fotove, figurat e shquara dhe alfabeti i Vithkuqit, në malësinë e Korçës.">
 <meta property="og:image" content="https://vithkuqi.com/assets/img/share.jpg">
 <meta property="og:url" content="https://vithkuqi.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vithkuqi___">
-<meta name="twitter:description" content="Lajme, artikuj, foto dhe video nga Vithkuqi.">
+<meta name="twitter:description" content="Historia, harta interaktive, arkivi i fotove, figurat e shquara dhe alfabeti i Vithkuqit, në malësinë e Korçës.">
 <meta name="twitter:image" content="https://vithkuqi.com/assets/img/share.jpg">
 <link rel="apple-touch-icon" href="assets/img/logo.webp">
 <meta name="theme-color" content="#0d0e0b">
@@ -71,7 +71,7 @@
         <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo ↗</a>
       </div>
     </div>
-    <select aria-label="Gjuha" translate="no" data-language class="vk-code"></select>
+    <select aria-label="Gjuha" translate="no" data-language data-skedare="assets/js/gjuha-en.js?v=k-b9f50ce861d6" class="vk-code"></select>
     
     <button class="burger" id="burger" aria-label="Menyja" aria-expanded="false"><span></span><span></span></button>
   </div>
@@ -254,7 +254,7 @@
         <button class="btn btn--primary btn--sm" type="button" id="alphaWriterDownload"><span>Shkarko JPG</span><i aria-hidden="true">⬇</i></button>
         <span id="alphaWriterStatus" role="status" aria-live="polite"></span>
       </div>
-      <p class="alpha-writer__note" id="alphaWriterNote" hidden>Fotografia ruan germat plotësuese. Kopjimi si tekst përdor format historike, sepse këto katër germa nuk kanë kode Unicode më vete.</p>
+      <p class="alpha-writer__note" id="alphaWriterNote" hidden>Fotografia ruan shkronjat plotësuese. Kopjimi si tekst përdor format historike, sepse këto katër shkronja nuk kanë kode Unicode më vete.</p>
     </div>
   </section>
 
@@ -271,7 +271,7 @@
   </section>
 
   <!-- FORUM -->
-  <section class="sec" id="koha" data-skedare="assets/css/koha-harta.css?v=k-e2ee88c81006 data/koha.js assets/vendor/gjeo.js?v=k-c69c9adf1288 assets/js/koha-harta.js?v=k-5e55ddbba099 assets/vendor/pastro.js?v=k-0f32d03ea1ce assets/vendor/boshti.js?v=k-80cf43f60bf1 assets/vendor/harta3d.css?v=k-27f436ff0265 assets/atlas/koha-terreni.js?v=k-122e0ee84da7 assets/vendor/harta3d.js?v=k-4a1e724de68e assets/vendor/harta3d-punetori.js?v=k-0856d0a660ae"></section>
+  <section class="sec" id="koha" data-skedare="assets/css/koha-harta.css?v=k-e2ee88c81006 data/koha.js assets/vendor/gjeo.js?v=k-c69c9adf1288 assets/js/koha-harta.js?v=k-00b04095d9e6 assets/vendor/pastro.js?v=k-0f32d03ea1ce assets/vendor/boshti.js?v=k-80cf43f60bf1 assets/vendor/harta3d.css?v=k-27f436ff0265 assets/atlas/koha-terreni.js?v=k-122e0ee84da7 assets/vendor/harta3d.js?v=k-4a1e724de68e assets/vendor/harta3d-punetori.js?v=k-0856d0a660ae"></section>
   <section class="sec" id="muzika"></section>
   <section class="sec" id="forumi" hidden>
     <div class="sec__head">
@@ -436,7 +436,7 @@
     <div class="cinema__actions">
       <span class="cinema__count" id="cinemaCount"></span>
       <button type="button" class="btn btn--ghost btn--sm" id="cinemaTextBtn" hidden><span>📖 Teksti</span></button>
-      <button type="button" class="btn btn--ghost btn--sm" id="cinemaEditBtn" hidden><span>✎ Edito</span></button>
+      <button type="button" class="btn btn--ghost btn--sm" id="cinemaEditBtn" hidden><span>✎ Redakto</span></button>
       <button type="button" class="btn btn--ghost btn--sm" id="cinemaZoomBtn" title="Zmadho foton" aria-label="Zmadho foton"><span>🔍 Zmadho</span></button>
       <button type="button" class="btn btn--ghost btn--sm" id="cinemaFsBtn" title="Ekran i plotë"><span>⛶ Ekran i plotë</span></button>
       <button type="button" class="iconbtn" id="cinemaClose" aria-label="Mbyll">✕</button>
@@ -475,7 +475,7 @@
 <div class="admin notranslate" translate="no" id="admin" aria-hidden="true" data-skedare="data/koha.js assets/css/kujdes-admin.css?v=k-ddc63cc9fae7 assets/js/ndarja.js?v=k-1e95f047f69f assets/js/depo-admin.js?v=k-142bd17afd5e assets/js/zgjedhja.js?v=k-e4751a5d4e60 assets/js/admin-vault.js?v=k-b0595bd15305 assets/js/admin.js?v=k-90f3d7db6171 assets/js/kujdes-admin.js?v=k-5d6bed16f2c7 assets/js/emertimet-admin.js?v=k-ab5db64abfdb assets/js/agjent-admin.js?v=k-1a99ca37d709"></div>
 <div id="gt" hidden></div>
 
-<script defer src="assets/js/faqja-hyrje.bundle.js?v=k-b3b84fcabb33"></script>
+<script defer src="assets/js/faqja-hyrje.bundle.js?v=k-5b152d2eeaed"></script>
 <script defer src="assets/js/data.js"></script>
 <script defer src="data/redaksia/lagjet.js"></script>
 <script defer src="data/redaksia/figurat.js"></script>
@@ -483,8 +483,8 @@
 <script defer src="assets/js/lokal.js"></script>
 <div id="pageWeather" aria-hidden="true"></div>
 <script defer src="assets/js/rete.js?v=k-309e4252ba83"></script>
-<script defer src="assets/js/faqja-baze.bundle.js?v=k-c0c2ded4c38f"></script>
-<script defer src="assets/js/alfabet-shkruaj.js?v=k-ad21fa3cca5d"></script>
+<script defer src="assets/js/faqja-baze.bundle.js?v=k-7d67b771a417"></script>
+<script defer src="assets/js/alfabet-shkruaj.js?v=k-e7cda848221b"></script>
 <script defer src="assets/js/faqja-media.bundle.js?v=k-b7d6280ada44"></script>
 <script defer src="assets/js/faqja-fund.bundle.js?v=k-0bf8e338573b"></script>
 <script defer src="assets/js/levizja.js?v=k-d5b6df8990f8"></script>

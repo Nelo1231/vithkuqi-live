@@ -303,7 +303,7 @@
         container:canvas, center:[20.5885, 40.529], zoom:13.6, pitch:54, bearing:-16, minZoom:11.6, maxZoom:16.6, maxPitch:70,
         maxBounds:[[T.bounds[0], T.bounds[1]], [T.bounds[2], T.bounds[3]]], attributionControl:false, cooperativeGestures:true, pixelRatio:Math.min(devicePixelRatio || 1, 2), fadeDuration:0,
         locale:{'NavigationControl.ZoomIn':'Zmadho', 'NavigationControl.ZoomOut':'Zvogëlo', 'NavigationControl.ResetBearing':'Tërhiq për ta rrotulluar, kliko për nga veriu', 'Map.Title':'Harta 3D e Vithkuqit', 'Marker.Title':'Vend në hartë',
-          'CooperativeGesturesHandler.WindowsHelpText':'Mbaj Ctrl dhe rrotullo miun për ta zmadhuar', 'CooperativeGesturesHandler.MacHelpText':'Mbaj ⌘ dhe rrotullo për ta zmadhuar', 'CooperativeGesturesHandler.MobileHelpText':'Lëvize hartën me dy gishta'},
+          'CooperativeGesturesHandler.WindowsHelpText':'Mbaj Ctrl dhe rrotullo rrotën e miut për ta zmadhuar', 'CooperativeGesturesHandler.MacHelpText':'Mbaj ⌘ dhe rrotullo për ta zmadhuar', 'CooperativeGesturesHandler.MobileHelpText':'Lëvize hartën me dy gishta'},
         style:{version:8, transition:{duration:0, delay:0}, sky:sky(), sources:{
           kuotat:{type:'raster-dem', tiles:[url(T.tiles).replace(/%7B/gi, '{').replace(/%7D/gi, '}')], tileSize:T.tileSize, minzoom:T.minzoom, maxzoom:T.maxzoom, bounds:T.bounds, encoding:'terrarium'},
           gjere:{type:'image', url:url('assets/atlas/reliev-12-1536.webp'), coordinates:T.wide}, afer:{type:'image', url:url('assets/atlas/reliev-14.webp'), coordinates:T.near}, vijat:{type:'geojson', data:T.data}},
