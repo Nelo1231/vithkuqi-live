@@ -176,7 +176,7 @@ html[data-sky=night] #map .leaflet-water-pane{filter:brightness(.83) hue-rotate(
 #mountains{background:linear-gradient(180deg,#37555e 0%,#64838a 23%,#18393d 46%,#0a1d1c 100%)}
 #pitchBox,#satStatus{position:absolute;display:flex;align-items:center;gap:10px;border-radius:24px;left:20px;top:128px;padding:6px 14px;background:#101b19eb;border:1px solid var(--line);box-shadow:0 4px 18px #0002;font-size:12px;font-weight:600}
 #pitchBox input{height:24px;width:113px;accent-color:var(--accent);margin:0;cursor:pointer}
-#pitchBox output{min-width:26px;text-align:right;color:var(--accent);font-variant-numeric:tabular-nums}
+#pitchAngle{min-width:26px;text-align:right;color:var(--accent);font-variant-numeric:tabular-nums}
 #pitchBox:focus-within{border-color:var(--accent)}
 #satStatus{top:178px;font-size:11px;max-width:65%}
 @media(max-width:900px){

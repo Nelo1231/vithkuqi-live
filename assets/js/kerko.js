@@ -73,7 +73,6 @@
   };
   const image = src => typeof src === 'string' && !src.includes('..') && /^(?:(?:assets|media|materiale)\/|https:\/\/|data:image\/(?:png|jpe?g|webp|gif|avif);base64,)/i.test(src) ? src : '';
   const isEvetari = b => b.flipbook === 'evetari-1844' || b.id === 'b1' || /[eë]vetar/i.test(b.title || '');
-  const topicOf = id => String(id).replace(/^(?:poster|broshure)-/, '');
 
   function pages() {
     const out = [];
@@ -112,13 +111,13 @@
       short:[f.role, f.category, f.short].filter(Boolean).join('. '), text:[f.bio, f.legacy, f.quote].filter(Boolean).join('\n'), tags:[f.born, f.died, f.activeYears].join(' '), thumb:f.portrait, materials:f.materials});
     // Posteri dhe broshura e së njëjtës temë hapen në një dritare, ndaj janë një rezultat.
     const topics = new Map();
-    for (const m of V.visibleItems('materials')) topics.set(topicOf(m.id), [...(topics.get(topicOf(m.id)) || []), m]);
+    for (const m of V.visibleItems('materials')) topics.set(V.matTopic(m), [...(topics.get(V.matTopic(m)) || []), m]);
     for (const set of topics.values()) {
       set.sort((a, b) => Number(b.kind === 'Poster') - Number(a.kind === 'Poster'));
       const [m] = set, label = k => k === 'Fletëpalosje' ? 'Broshurë' : k === 'Studime në PDF' ? 'Studim' : k || 'Dokument';
       add('materials', m, {group:'Dokumente', kind:set.length > 1 ? 'Poster dhe broshurë' : label(m.kind), ids:set.map(x => x.id), sources:set.map(x => x.tekst).filter(Boolean),
         title:m.title, alias:[...set.slice(1).map(x => x.title), ...set.filter(x => x.tekst).map(x => x.description)].join(' '), lloji:'dokument ' + set.map(x => label(x.kind)).join(' '),
-        lead:m.tekst ? m.about : m.description || m.about, short:[...new Set(set.map(x => x.about))].join(' '), text:m.tekst ? '' : m.description, thumb:m.cover});
+        lead:m.tekst ? m.about : m.description || m.about, short:[...new Set(set.map(x => x.about))].join(' '), text:m.tekst ? '' : [m.description, ...set.flatMap(x => x.materialData?.rawText || []).flatMap(part => part.p || [])].filter(Boolean).join('\n'), thumb:m.cover});
     }
     for (const b of V.visibleItems('books')) {
       add('books', b, {group:'Libra', kind:'Libër', title:b.title, lloji:'libër botim', lead:[b.author, b.year].filter(Boolean).join(' · '), short:b.author, author:b.author, text:b.description, tags:b.year,

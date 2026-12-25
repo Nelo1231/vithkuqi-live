@@ -47,6 +47,36 @@
       return {cover:canvas.toDataURL('image/jpeg', .82), pages:pdf.numPages};
     } finally { pdf.destroy().catch(() => {}); }
   }
+  // Posteri ose broshura e re, për panelin: çdo faqe si imazh (e vogël dhe e madhe), kopertina dhe teksti burimor.
+  async function prepare(file, progress = () => {}) {
+    if (!(file instanceof Blob) || !file.size || file.size > 95 * 1048576 || (file.type && file.type !== 'application/pdf') || !/\.pdf$/i.test(file.name || '') || await file.slice(0, 5).text() !== '%PDF-')
+      throw Error('Zgjidh një PDF të vlefshëm deri në 95 MB.');
+    const pdf = await doc(file), canvas = document.createElement('canvas'), small = document.createElement('canvas');
+    const scaled = (max, quality) => {
+      const ratio = Math.min(1, max / Math.max(canvas.width, canvas.height));
+      small.width = Math.max(1, Math.round(canvas.width * ratio)); small.height = Math.max(1, Math.round(canvas.height * ratio));
+      small.getContext('2d').drawImage(canvas, 0, 0, small.width, small.height);
+      return small.toDataURL('image/webp', quality);
+    };
+    try {
+      if (!pdf.numPages || pdf.numPages > 16) throw Error('Për posterat dhe broshurat lejohen deri në 16 faqe.');
+      const faqet = [], rawText = []; let cover = '';
+      for (let n = 1; n <= pdf.numPages; n++) {
+        progress(n, pdf.numPages);
+        const page = await pdf.getPage(n), full = page.getViewport({scale:1}), viewport = page.getViewport({scale:3600 / Math.max(full.width, full.height)});
+        canvas.width = Math.round(viewport.width); canvas.height = Math.round(viewport.height);
+        await page.render({canvas, viewport}).promise;
+        faqet.push({s:scaled(1600, .85), l:scaled(3600, .91)});
+        if (n === 1) cover = scaled(900, .86);
+        try {
+          const raw = (await page.getTextContent()).items.map(x => x.str + (x.hasEOL ? '\n' : ' ')).join('').trim();
+          if (raw) rawText.push({h:'Faqja ' + n, p:raw.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean)});
+        } catch {}
+        page.cleanup();
+      }
+      return {cover, pages:pdf.numPages, materialData:{faqet, rawText}};
+    } finally { canvas.width = canvas.height = small.width = small.height = 0; pdf.destroy().catch(() => {}); }
+  }
 
   /* ---------- Komandat e përbashkëta ---------- */
   const icon = path => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
@@ -576,5 +606,5 @@
     return () => { off.abort(); watch.disconnect(); cancelAnimationFrame(frame); node.remove(); };
   }
 
-  window.VKLexues = {open, pamjet, doc, thumb, plain};
+  window.VKLexues = {open, pamjet, doc, thumb, prepare, plain};
 })();

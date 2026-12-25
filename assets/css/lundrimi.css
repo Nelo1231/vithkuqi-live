@@ -58,3 +58,5 @@ body :is(.cinema__meta,.viewer__bar b,.rbook__bar b){text-shadow:0 1px 4px #000}
 .vk-float.vk-faded:not(:has(:focus-visible),:focus-visible){opacity:0!important;transition-duration:.42s;pointer-events:none!important}
 .vk-float.vk-faded:not(:has(:focus-visible),:focus-visible) *{pointer-events:none!important}
 @media(prefers-reduced-motion:reduce){.vk-float{transition:none!important}}
+/* Fokusi i dritares shërben vetëm si nisje për Tab-in. */
+.modal__sheet:focus{outline:none}

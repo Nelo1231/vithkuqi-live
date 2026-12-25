@@ -38,6 +38,10 @@ const clean = (text, size) => {
   const flat = String(text || '').replace(/<[^>]*>/g, ' ').replace(/#[\p{L}\p{N}_]+/gu, ' ').replace(/^## /gm, '').replace(/\s+/g, ' ').trim();
   return flat.length <= size ? flat : flat.slice(0, size - 1).replace(/\s+\S*$/, '') + '…';
 };
+const MONTH = ['janar','shkurt','mars','prill','maj','qershor','korrik','gusht','shtator','tetor','nëntor','dhjetor'];
+const spoken = value => { const [year, month, day] = A.day(value).split('-').map(Number); return day ? day + ' ' + MONTH[month - 1] + ' ' + year : ''; };
+// Një tekst shumë i shkurtër (vetëm autori, formati ose vendi) merr titullin dhe datën, që pamja e ndarjes të tregojë për çfarë është.
+const summary = (text, title, date) => { const short = clean(text, 200); return short.length >= 60 ? short : [short.startsWith(title) ? '' : title, short, spoken(date), 'Nga arkivi i Vithkuqit'].filter(Boolean).join(' · ') + '.'; };
 const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 // Skedarët e të dhënave lexohen një herë për çdo botim: çelësi është ETag-u i tyre.
@@ -106,7 +110,7 @@ async function describe(route, request, env, ctx) {
     if (found.slug !== route.slug || route.old) return {redirect:path + (route.photo ? '?foto=' + route.photo : '')};
     const photo = Number(url.searchParams.get('foto')) || 0, parent = A.PARENT[route.kind];
     const text = row.short || row.excerpt || row.summary || row.about || row.description || row.body || row.bio || row.caption;
-    const title = clean(row.title || row.name, 110), description = clean(text, 200) || [row.role || row.author || row.kind, row.year].filter(Boolean).join(' · ') || 'Nga arkivi i Vithkuqit.';
+    const title = clean(row.title || row.name, 110), description = summary(text || [row.role || row.author || row.kind, row.year].filter(Boolean).join(' · '), title, route.kind === 'post' ? row.date : '');
     const cover = image([row.photos?.[photo]?.src ?? row.photos?.[photo], row.portrait, row.cover, row.image, row.photo, row.thumb, row.attachments?.[0]?.image], url);
     const type = {figures:'Person',books:'Book',articles:'Article',news:'NewsArticle'}[route.kind] || 'CreativeWork';
     const facts = {'@type':type, name:title, description, image:cover};
@@ -123,8 +127,9 @@ async function describe(route, request, env, ctx) {
     if (!point) return null;
     const quarter = db.quarters?.[point.alias || point.name] || db.quarters?.[point.name];
     const material = (db.materials || []).find(m => point.slug && visible(m) && ['poster-', 'broshure-'].some(prefix => m.id === prefix + point.slug));
-    const history = (route.cat === 'Shtigje' ? point.notes : point.history) || quarter?.history || material?.about || material?.description || '';
-    const description = clean(history, 200) || (route.cat === 'Shtigje' && point.kind !== 'trail' ? 'Rrugë' : LABEL[route.cat]) + ' në hartën e Vithkuqit.', cover = image([point.photos?.[0]?.src, quarter?.photos?.[0]?.src, material?.cover], url);
+    const history = (route.cat === 'Shtigje' ? point.notes : point.history) || quarter?.history || '';
+    const kind = route.cat === 'Shtigje' && point.kind !== 'trail' ? 'Rrugë' : LABEL[route.cat] || 'Vend';
+    const description = clean(history, 200) || point.name + ', ' + kind.toLowerCase() + ' në hartën interaktive të Vithkuqit.', cover = image([point.photos?.[0]?.src, quarter?.photos?.[0]?.src, material?.cover], url);
     return {path:route.path, title:point.name + ' · ' + (route.cat === 'Fshat' ? 'Njësia e Vithkuqit' : 'Vithkuq'), description, image:cover, type:'article', full:clean(history, 1800),
       facts:{'@type':'Place', name:point.name, description, image:cover}, parent:[PLACE_PAGE[route.cat], '/' + A.PLACES[route.cat]], query:{vendi:point.name}};
   }
