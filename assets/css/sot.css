@@ -48,7 +48,8 @@
 #sot .sot-read{margin-top:auto;display:inline-flex;align-items:center;gap:10px;color:var(--sot-accent);font:700 14px/1.35 var(--sans);min-height:42px}
 #sot .sot-read::after{content:'';position:absolute;inset:0}
 #sot .sot-card .admin-x{position:relative;inset:auto;z-index:2}
-#sot .sot-card:focus-within,#sot .sot-card:has(.sot-read:hover),#sot .sot-more:hover,#sot .admin-x button:hover{border-color:var(--ember)}
+#sot .sot-card:focus-within{border-color:var(--ember)}
+@media(hover:hover){#sot .sot-card:has(.sot-read:hover),#sot .sot-more:hover,#sot .admin-x button:hover{border-color:var(--ember)}}
 #sot .sot-more{display:flex;margin:26px auto 0}
 #sot .sot-grid[data-count="1"]{grid-template-columns:minmax(0,1fr)}
 .sot-detail{padding-top:64px;overflow-wrap:anywhere}
@@ -67,6 +68,6 @@
 }
 @media(prefers-reduced-motion:no-preference){
  #sot .sot-read svg{transition:translate .25s ease}
- #sot .sot-read:hover svg{translate:4px 0}
+ @media(hover:hover){#sot .sot-read:hover svg{translate:4px 0}}
  #sot .sot-card{transition:border-color .3s ease}
 }

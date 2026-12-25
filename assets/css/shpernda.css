@@ -20,7 +20,8 @@
 #shareSheet svg,.vk-share svg{color:#c7fc9a;flex:none;fill:none;stroke:currentColor}
 .vk-share.btn{margin-block:12px;gap:8px}
 html[data-theme=light] .vk-share svg{color:#137061}
-#shareSheet :is(a,button):is(:focus-visible,:hover){border-color:#bced93;background:#e8fff222}
+#shareSheet :is(a,button):focus-visible{border-color:#bced93;background:#e8fff222}
+@media(hover:hover){#shareSheet :is(a,button):hover{border-color:#bced93;background:#e8fff222}}
 #shareSheet p{margin:12px 0;color:#e0f5f0;font-size:14px;overflow-wrap:anywhere}
 #shareSheet .sh-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #shareSheet .sh-wide{grid-column:1/-1}
