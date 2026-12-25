@@ -50,7 +50,7 @@ const SCHEMA = {
     ['year','Viti ose periudha','text'],['body','Historia dhe kontributi','longtext'],['place','Lidhja me Vithkuqin','place'],['figure','Figura e lidhur','person'],['source','Burimi','text']]},
   events:{label:'Vithkuqi në kohë',icon:'◷',title:'title',fields:[VISIBILITY_FIELD,
     ['title','Ngjarja','text',1],['year','Viti · me minus për vitet para erës sonë','number',1],['endYear','Viti i fundit, kur është periudhë','number'],['period','Data siç shfaqet, p.sh. 13 korrik 1828','text',1],
-    ['kind','Lloji','select',0,['Kisha dhe manastire','Figura','Shkrimi dhe librat','Fshati']],['quote','Citimi, fjalë për fjalë nga burimi','textarea',1],['source','Burimi','record',1],['note','Shënim i shkurtër','text'],
+    ['kind','Lloji','select',0,['Kisha dhe manastire','Figura','Shkrimi dhe librat','Fshati']],['quote','Citimi, fjalë për fjalë nga burimi','textarea',1],['source','Burimi','record',1],['more','Burim i dytë, kur datimet ndryshojnë','record'],['note','Shënim i shkurtër','text'],
     ['place','Vendi në hartë · vetëm kur e thotë burimi','place'],['figure','Figura e lidhur','person'],['book','Libri i lidhur','bookref'],['image','Foto','image'],['imageNote','Përshkrimi i fotos','text'],SCHED_FIELD]},
   links:{label:'Lidhjet e arkivit',icon:'↗',title:'title',fields:[VISIBILITY_FIELD,
     ['title','Përshkrimi i lidhjes','text',1],['place','Vendi ose lagjja','place',1],['subject','Materiali','subject',1],['year','Viti historik, nëse dihet','text'],['source','Burimi','text']]},

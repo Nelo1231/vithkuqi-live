@@ -1,13 +1,13 @@
 # Vithkuqi___ · depoja live
 
-Kjo depo është faqja publike në GitHub Pages: https://nelo1231.github.io/vithkuqi-live/
+Kjo depo është faqja publike: https://vithkuqi.com (Cloudflare) dhe pasqyra https://nelo1231.github.io/vithkuqi-live/.
 Çdo commit te `main` del live pas rreth një minute. Gjithçka këtu është publike.
 
-Faqja ndërtohet nga një kopje lokale private me `_burime/ndert_dist.py`. Ndërtimi i radhës mbishkruan çdo skedar këtu, përveç `assets/js/data.js`, `assets/uploads/` dhe `kishat/`, të cilat i merr mbrapsht. Prandaj agjentët ndryshojnë vetëm këto.
+Kjo depo është edhe burimi i kodit. Mos e mbishkruaj me ndërtimin e vjetër lokal (`_burime/ndert_dist.py`): ai nuk i ka ndryshimet e bëra këtu.
 
-## Çfarë mund të ndryshosh
+## Përmbajtja: `assets/js/data.js`
 
-Vetëm `assets/js/data.js`. Rreshti i parë është koment, pastaj `window.VK_DATA = { … };` me JSON të vlefshëm, UTF-8, me thonjëza të dyfishta dhe paragrafë si `\n`.
+Rreshti i parë është koment, pastaj `window.VK_DATA = { … };` me JSON të vlefshëm, UTF-8, me thonjëza të dyfishta dhe paragrafë si `\n`.
 
 | Fusha | Përmbajtja |
 |---|---|
@@ -15,21 +15,50 @@ Vetëm `assets/js/data.js`. Rreshti i parë është koment, pastaj `window.VK_DA
 | `articles` | Artikujt e gjatë |
 | `figures` | Figurat e shquara: `short`, `bio`, `quote` |
 | `books`, `materials`, `media`, `churches`, `forum`, `promos` | Seksionet e tjera të faqes |
+| `routeEdits` | Rrugët dhe shtigjet me emër të hartës. Krijohen nga paneli: Harta → Rrugë & shtigje |
 | `settings` | Tekstet kryesore të faqes |
 | `ig.ov["<id>"]` | Korrigjimi i një postimi nga `data/postime.json`: `customTitle`, `caption`, `citimi`, `category`, `date` |
 | `ig.del` | Lista e `id`-ve të postimeve që fshihen nga faqja |
 
+1. Para çdo ndryshimi lexo versionin e fundit nga `main`. Ruaj gjithçka që nuk po ndryshon.
+2. Pas ndryshimit vendos `"_published"` me kohën aktuale në milisekonda (si `Date.now()`). Pa këtë, pajisjet e hapura nuk e shohin ndryshimin.
+3. Mos ndrysho `id`-të ekzistuese. Për një element të ri përdor një `id` të ri e të veçantë, p.sh. `n-20261217-rruga`.
+4. Mos e ndrysho emrin e një zëri pa nevojë: adresa e tij (`/figurat/naum-veqilharxhi`) del nga emri.
+5. Fotot e reja vendosi te `assets/uploads/<emri>.webp` (ose `.jpg`), deri në 1600 px, dhe lidhi me shtegun relativ.
+6. Datat, emrat dhe ngjarjet duhet të kenë burim. Te `data/koha.js` çdo ngjarje ka citimin dhe burimin e vet.
+7. Kontrollo që `data.js` lexohet si JSON pas `window.VK_DATA =` para se ta dërgosh.
+
+## Kodi
+
+- Ndrysho skedarët burimorë te `assets/js/` dhe `assets/css/`, kurrë `*.bundle.js` ose `*.bundle.css`. Pastaj ekzekuto `node cloudflare/bashko.mjs`: bashkon bundle-t dhe vendos versionet `?v=k-…` në faqe dhe te `sw.js`.
+- Biblioteka të rënda (3D, PDF, galeria, kërkimi) ngarkohen vetëm kur duhen, nga `assets/vendor/`. Lista e skedarëve të vonuar shkruhet te `data-skedare="…"` në HTML. Asnjë skript nuk merret nga një CDN: CSP-ja e ndalon.
+- Adresat vijnë nga `assets/js/adresat.js` (`VKAdresa`). Titujt, përshkrimet, kopertinat për ndarje, `sitemap.xml` dhe ridrejtimet i jep Worker-i: `cloudflare/faqe.mjs`.
+- Skedarët e panelit (`admin*.js`, `*-admin.js`) nuk hyjnë në bundle-t e vizitorëve.
+
+| Kur ndryshon | Ekzekuto te `prova/` (një herë: `npm ci`) |
+|---|---|
+| një foto e përhershme te `assets/` ose `media/` | `node fotot.mjs` (madhësitë WebP/AVIF te `assets/foto/`, origjinalet mbeten) |
+| `data/koha.js` | `node koha.mjs` (kontrollon citimet dhe burimet) |
+| atlasi, lartësitë ose rrugët e hartës | `node relievi.mjs` |
+| versioni i një biblioteke te `package.json` | `node vendor.mjs` |
+
+## Para se të dërgosh kod
+
+```
+cd prova
+npm ci
+npm run kontrollo      # bundle-t, sekretet, HTML-ja, lidhjet
+npx playwright test    # kompjuter dhe telefon
+```
+
+Mediat lexohen nga depoja; në një kopje pa to vendos `VK_MEDIA=<dosja me media/>`.
+
 ## Rregulla
 
-1. Para çdo ndryshimi lexo versionin e fundit të `assets/js/data.js` nga `main`. Ruaj gjithçka që nuk po ndryshon.
-2. Pas ndryshimit vendos `"_published"` me kohën aktuale në milisekonda (si `Date.now()`). Pa këtë, ndërtimi lokal nuk e merr ndryshimin dhe ai humbet.
-3. Mos ndrysho `id`-të ekzistuese. Për një element të ri përdor një `id` të ri e të veçantë, p.sh. `n-20261217-rruga`.
-4. Mos e ndrysho `data/postime.json`, `data/*.json`, `data/redaksia/`, kodin (`*.js`, `*.css`, `*.html`) apo `sw.js`. Ato rigjenerohen nga kopja lokale.
-5. Fotot e reja vendosi te `assets/uploads/<emri>.webp` (ose `.jpg`), deri në 1600 px, dhe lidhi me shtegun relativ.
-6. Mos shkruaj kurrë tokena, fjalëkalime, numra telefoni ose të dhëna private. Kjo depo është publike.
-7. Një commit për çdo ndryshim, me mesazh shqip që thotë çfarë ndryshoi.
-8. Kontrollo që `data.js` lexohet si JSON pas `window.VK_DATA =` para se ta dërgosh.
+1. Mos shkruaj kurrë tokena, fjalëkalime, numra telefoni ose të dhëna private. Kjo depo është publike.
+2. Një commit për çdo ndryshim, me mesazh shqip që thotë çfarë ndryshoi. Mos përdor `push --force`.
+3. Para se të shkruash, merr `main`: mund të ketë ndryshuar paneli, Codex, Claude Code ose Antigravity.
 
 ## Paneli nga telefoni ose kompjuteri
 
-Hap faqen live me `#admin` në fund të adresës dhe hyr me një token GitHub fine-grained, vetëm për `vithkuqi-live`, me leje "Contents: Read and write". Paneli shkruan te i njëjti `data.js`. Nëse dikush tjetër (një agjent ose një pajisje tjetër) ka publikuar ndërkohë, paneli e ndal publikimin dhe kërkon rifreskim, që të mos fshihet ndryshimi i tij.
+Hap https://vithkuqi.com/#admin dhe hyr me një token GitHub fine-grained, vetëm për `vithkuqi-live`, me leje "Contents: Read and write". Paneli shkruan te i njëjti `data.js`. Nëse dikush tjetër (një agjent ose një pajisje tjetër) ka publikuar ndërkohë, paneli e ndal publikimin dhe kërkon rifreskim, që të mos fshihet ndryshimi i tij.

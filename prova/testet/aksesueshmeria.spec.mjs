@@ -9,8 +9,8 @@ const still = page => page.evaluate(() => Promise.race([Promise.allSettled(docum
 async function clean(page, name) {
   await still(page);
   const {violations} = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
-  // WCAG 2.5.8 përjashton shenjat e hartës (vendi i tyre është thelbësor): dy vende fqinje mbulojnë njëra-tjetrën. Madhësia e shenjës matet te prova e hartës.
-  for (const v of violations) if (v.id === 'target-size') v.nodes = v.nodes.filter(n => !/place-pin/.test(n.target.join(' ') + n.html));
+  // WCAG 2.5.8 përjashton shenjat e hartës (vendi i tyre është thelbësor): dy vende fqinje mbulojnë njëra-tjetrën. Madhësia e shenjës matet te provat e hartës dhe të kronologjisë; çdo ngjarje hapet edhe nga lista.
+  for (const v of violations) if (v.id === 'target-size') v.nodes = v.nodes.filter(n => !/place-pin|kh-pin/.test(n.target.join(' ') + n.html));
   const short = violations.filter(v => v.nodes.length).map(v => `${v.impact} ${v.id} ×${v.nodes.length}: ${v.nodes.slice(0, 3).map(n => n.target.join(' ')).join(' , ')}`);
   if (short.length) console.log(name, short);
   expect(short).toEqual([]);

@@ -73,6 +73,7 @@ test('harta 3D: pika hap ngjarjet e vendit dhe harta e ndjek', async ({page}) =>
   await start(page); await page.locator('.kh-map').scrollIntoViewIfNeeded(); await map(page);
   const spot = await page.evaluate(() => { const n = {}; for (const e of VKKoha.rows) if (e.xy) n[e.place] = (n[e.place] || 0) + 1; return Object.entries(n).find(([, count]) => count > 1)[0]; });
   const pin = page.locator(`.kh-pin[data-place="${spot}"]`), title = page.locator('.kh-card h3');
+  const size = await pin.boundingBox(); expect(Math.min(size.width, size.height)).toBeGreaterThanOrEqual(43.5);
   await pin.focus(); await page.keyboard.press('Enter');
   await expect(pin).toHaveClass(/\bon\b/); await expect(pin).toHaveAttribute('aria-current', 'true');
   const first = await title.textContent(); await page.keyboard.press('Enter'); await expect(title).not.toHaveText(first);

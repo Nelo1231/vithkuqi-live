@@ -151,10 +151,15 @@ test.describe('Pa internet', () => {
       }
     } finally { await context.close(); }
   });
-  // Mangësi e njohur: sw.js nuk e ruan data.js me qëllim, prandaj harta pa internet hapet pa vende dhe pa reliev.
+  // sw.js nuk e ruan data.js me qëllim; vendet dhe historikët vijnë nga atlasi i ruajtur.
   test('harta tregon vendet', async ({browser, baseURL}) => {
-    test.fail(); const {context, page} = await visit(browser, baseURL);
-    try { await context.setOffline(true); await page.goto('/harta'); await expect(page.locator('#map .leaflet-image-layer').first()).toBeAttached({timeout:6000}); }
+    const {context, page} = await visit(browser, baseURL), errors = []; page.on('pageerror', e => errors.push(e.message));
+    try {
+      const pins = page.locator('#map .place-pin'); await page.goto('/harta'); await expect(pins.first()).toBeVisible(); await page.waitForTimeout(800); const online = await pins.count(); expect(online).toBeGreaterThan(5);
+      await context.setOffline(true); await page.goto('/harta'); await expect(pins).toHaveCount(online, {timeout:8000});
+      await page.goto('/lagjet/borisht'); await expect(page.locator('body')).toContainText('Borisht'); await expect(page.locator('#map .place-pin:visible').first()).toBeVisible();
+      expect(errors).toEqual([]);
+    }
     finally { await context.close(); }
   });
 });

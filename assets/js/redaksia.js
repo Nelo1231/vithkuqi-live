@@ -80,6 +80,8 @@
   }
 
   // Ruaj kopjen fillestare të data.js para bashkimit lokal, që hyrja live admini ta krahasojë saktë me GitHub-in.
+  // Harta pa internet: data.js nuk ruhet në pajisje me qëllim, vendet vijnë nga atlasi i ruajtur.
+  if (window.document?.getElementById('map')) window.VK_DATA ||= {};
   const rawData = JSON.stringify(window.VK_DATA);
   merge(window.VK_DATA);
   window.VKEditorial = {merge,atlas,fingerprint,rawData};

@@ -5,7 +5,8 @@
   'use strict';
   const rows = [
     {id:'gjurmet-e-qyranit', year:-300, endYear:-100, period:'Shek. III–II para erës sonë', title:'Gjurmët më të hershme, në Qyran', kind:'Fshati',
-      quote:'«Historiku i Vithkuqit» i daton objektet e gjetura në varre në shekujt III–II para erës sonë.', source:'places/Qyran', place:'Qyran'},
+      quote:'«Historiku i Vithkuqit» i daton objektet e gjetura në varre në shekujt III–II para erës sonë.', source:'places/Qyran', place:'Qyran',
+      note:'Studimi i Petraq Damkos (Iliria, 1991) për varret pranë kodrës së Shën Pjetrit i vendos gjetjet në shekujt IV–III para erës sonë.', more:'articles/gjetje-rasti-nga-vithkuqi'},
     {id:'shen-athanasi', year:1162, period:'1162', title:'Kisha e Shën Athanasit, sipas mbishkrimit', kind:'Kisha dhe manastire',
       quote:'Sipas mbishkrimit që ndodhej dikur në narteksin e kishës, ajo datohet në vitin 1162.', source:'materials/poster-kishat-e-tjera',
       place:'Kisha e Shën Athanasit', image:'media/foto/DE9t8EKIOCh.webp', note:'Mbishkrimi nuk ruhet më.'},
