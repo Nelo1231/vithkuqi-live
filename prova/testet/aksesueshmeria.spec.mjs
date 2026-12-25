@@ -45,6 +45,7 @@ test('dritarja e mban fokusin dhe e kthen te butoni që e hapi', async ({page, i
   const card = page.locator('#kreu button[data-matview]:visible').first(); await card.focus(); await page.keyboard.press('Enter'); await expect(page.locator('#modal')).toHaveClass(/open/);
   for (const key of ['Tab', 'Shift+Tab']) for (let i = 0; i < 12; i++) { await page.keyboard.press(key); const at = await focus(page); expect(at.modal, key + ' ' + at.name).toBe(true); }
   await page.keyboard.press('Escape'); await expect(page.locator('#modal')).not.toHaveClass(/open/); await expect(card).toBeFocused();
+  await expect.poll(() => new URL(page.url()).pathname).toBe('/dokumente'); await page.waitForTimeout(300); // mbyllja bën një hap mbrapa te historia
   // Edhe kur hapet nga adresa, Tab nis brenda dritares.
   await page.goto('/figurat/naum-veqilharxhi'); await settled(page); await page.keyboard.press('Tab'); expect((await focus(page)).modal).toBe(true);
 });
