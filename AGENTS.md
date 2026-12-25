@@ -34,6 +34,8 @@ Rreshti i parë është koment, pastaj `window.VK_DATA = { … };` me JSON të v
 - Biblioteka të rënda (3D, PDF, galeria, kërkimi) ngarkohen vetëm kur duhen, nga `assets/vendor/`. Lista e skedarëve të vonuar shkruhet te `data-skedare="…"` në HTML. Asnjë skript nuk merret nga një CDN: CSP-ja e ndalon.
 - Adresat vijnë nga `assets/js/adresat.js` (`VKAdresa`). Titujt, përshkrimet, kopertinat për ndarje, `sitemap.xml` dhe ridrejtimet i jep Worker-i: `cloudflare/faqe.mjs`.
 - Paleta e parazgjedhur është te `assets/js/paleta-init.js` dhe `assets/css/paleta.css`. Fotoja e ballinës është te `assets/js/pamja.js`; kopjet e saj sipas ekranit nisin te `assets/js/nisja.js`, ndaj ndryshohen bashkë, dhe maska e qiellit te `assets/js/drita.js`.
+- Ngjyrat e ndërfaqes shkruhen `var(--vk-remap-<hex>,#<hex>)`: vlera e dytë është paleta "Pyll", ndërsa `paleta.css` jep vlerën për secilën paletë tjetër, me të njëjtin ndriçim. Një ngjyrë e re shtohet te të pesë blloqet. Blloqet `iris`, `rose`, `amber` dhe `mint` dalin te `paletat.bundle.css`, që shkarkohet vetëm kur zgjidhet njëra prej tyre.
+- Pozicioni i fotove te kartat ruhet te `settings.photoPositions` (`assets/js/photo-position.js`) dhe del me publikimin e zakonshëm, bashkë me çdo ndryshim tjetër. Nuk ka më një publikim të veçantë vetëm për prerjet.
 - Skedarët e panelit (`admin*.js`, `*-admin.js`) nuk hyjnë në bundle-t e vizitorëve.
 - Kur paneli fsheh një zë, fotot e tij dhe kopjet e tyre te `assets/foto/` dalin nga depoja publike (`depo-admin.js`, sipas tabelës `data/fotot.js`). Mos krijo kopje të tjera të fotove jashtë kësaj tabele: do të mbeteshin të hapura.
 - Një tekst i ri i ndërfaqes merr edhe rreshtin e vet «shqip|anglisht» te `assets/js/gjuha-en.js`; kur ndryshon teksti shqip, ndrysho edhe atë rresht.
