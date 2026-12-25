@@ -1632,8 +1632,11 @@ for (const l of layers) new MutationObserver(() => {
     // Libri hapet nga një dritare që mbyllet në të njëjtën kohë: kthimi shkon te karta e parë.
     for (let up; (up = layers.find(x => x !== l && !isOpen(x) && l.from && x.el.contains(l.from)));) l.from = up.from;
     if (l.el === menu) l.from = burger; else if (!l.el.contains(at)) focusLayer(l.el);
-  } else if (l.from?.isConnected && (at === document.body || l.el.contains(at))) {
-    const back = l.from, give = () => back.focus({ preventScroll: true });
+  } else if (l.from && (at === document.body || l.el.contains(at))) {
+    // Lista mund të jetë rivizatuar ndërsa karta ishte e hapur: fokusi shkon te e njëjta kartë, jo te kopja e hequr.
+    const back = l.from.isConnected ? l.from : l.from.matches('a.karte-lidhje') && $$('a.karte-lidhje').find(a => a.href === l.from.href && a.offsetParent);
+    if (!back) return;
+    const give = () => back.focus({ preventScroll: true });
     // Sa kohë që filmi është në ekran të plotë, faqja pas tij nuk merr fokus.
     if (document.fullscreenElement) document.addEventListener('fullscreenchange', give, { once: true }); else give();
   }

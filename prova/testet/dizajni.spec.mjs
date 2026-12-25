@@ -17,6 +17,13 @@ test.describe('me tastierë', () => {
     await page.keyboard.press('Escape'); await expect(page.locator(layer)).toHaveCount(0); await expect(link).toBeFocused();
   });
 
+  test('fokusi kthehet te e njëjta kartë edhe kur lista rivizatohet ndërkohë', async ({page}) => {
+    await open(page, '/arkivi'); const link = page.locator('#kreu .vk-kronike-card a.karte-lidhje:visible').nth(1), href = await link.getAttribute('href');
+    await link.focus(); await page.keyboard.press('Enter'); await expect(page.locator(layer).first()).toBeVisible();
+    await page.evaluate(() => { for (const c of document.querySelectorAll('#kreu .vk-kronike-card')) c.replaceWith(c.cloneNode(true)); });
+    await page.keyboard.press('Escape'); await expect(page.locator(layer)).toHaveCount(0); await expect.poll(() => page.evaluate(() => document.activeElement.getAttribute('href'))).toBe(href);
+  });
+
   test('menuja e mban fokusin dhe e kthen te butoni i saj', async ({page}) => {
     await open(page, '/'); await page.locator('#burger').focus(); await page.keyboard.press('Enter'); await expect(page.locator('#menu')).toHaveClass(/open/);
     for (let i = 0; i < 40; i++) { await page.keyboard.press('Tab'); expect(await page.evaluate(() => !!document.activeElement.closest('#menu,#top'))).toBe(true); }

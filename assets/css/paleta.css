@@ -40,7 +40,7 @@ html[data-palette=river] #menu .menu__links a[aria-current=page]{
  border-color:color-mix(in srgb,var(--ember) 65%,transparent);
  background-color:color-mix(in srgb,var(--ember) 13%,transparent)
 }
-html[data-palette=river] #menu .menu__links a:hover{background-color:color-mix(in srgb,var(--ember) 9%,transparent)}
+@media(hover:hover){html[data-palette=river] #menu .menu__links a:hover{background-color:color-mix(in srgb,var(--ember) 9%,transparent)}}
 html[data-palette=river][data-theme=dark] :is(#lajme,#figurat){background:radial-gradient(ellipse 76% 320px at 6% 0%,var(--vk-glow),transparent),linear-gradient(135deg,var(--bg2),var(--bg) 76%)}
 html[data-palette=river] :is(#newsGrid .vk-kronike-card,.fig__card,.acard,.ref-card,.mat,.word-card,.book-showcase,.museum-card,.room-page .collection-controls,.forum__new){
  background:var(--vk-pane);border-color:var(--vk-rim);box-shadow:var(--vk-depth)
@@ -55,17 +55,18 @@ html[data-palette=river] body #top #weatherDetails{
  background:var(--vk-float);border-color:#c4e5ff45;color:#f7fbff;
  text-shadow:0 1px 5px #091a2edb
 }
-html[data-palette=river] :is(.btn--primary,.chip.on,#floatTools #searchBtn,.atlas-launch:hover){
+html[data-palette=river] :is(.btn--primary,.chip.on,#floatTools #searchBtn){
  background:linear-gradient(145deg,#e4f3ff,#a5d1fa);
  color:var(--vk-ink-deep);border-color:#a5d1fa
 }
+@media(hover:hover){html[data-palette=river] .atlas-launch:hover{background:linear-gradient(145deg,#e4f3ff,#a5d1fa);color:var(--vk-ink-deep);border-color:#a5d1fa}}
 html[data-palette=river] #heroTitle .ink-tail{color:#cde8ff}
 html[data-palette=river] #kreu #hero:not([data-fit=icon]) .atlas-launch{
  background:linear-gradient(135deg,#e4f2ff20,transparent),#102b477e;
  color:#f7fbff;border-color:#e2f1ff75
 }
 html[data-palette=river] #kreu #hero:not([data-fit=icon]) .atlas-launch svg{color:#c9e7ff}
-html[data-palette=river] #kreu #hero:not([data-fit=icon]) .atlas-launch:hover{background-color:#254f79bd}
+@media(hover:hover){html[data-palette=river] #kreu #hero:not([data-fit=icon]) .atlas-launch:hover{background-color:#254f79bd}}
 html[data-palette=river] #kreu #hero:not([data-fit=icon]){background:#0b1f35}
 html[data-palette=river] #kreu #hero:not([data-fit=icon])::after{
  background:linear-gradient(to top,#091a2eed,rgba(9,26,46,.65) 14%,rgba(12,36,58,.21) 32%,transparent 48%,transparent 85%,#112d493b)
@@ -117,7 +118,7 @@ html[data-palette=river] body:has(#familySoon) .primary{
 html[data-palette=river] #map .leaflet-popup-content-wrapper,
 html[data-palette=river] #map .leaflet-popup-tip{background:var(--bg2);color:var(--text)}
 html[data-palette=river] .place-pin.cluster i{background:var(--bg2);border-color:var(--vk-color);color:var(--vk-color);box-shadow:0 0 0 4px #9bcaff26,0 2px 8px #0006}
-html[data-palette=river] .place-pin.cluster:hover i{background:var(--vk-color);color:var(--vk-ink-deep)}
+@media(hover:hover){html[data-palette=river] .place-pin.cluster:hover i{background:var(--vk-color);color:var(--vk-ink-deep)}}
 html[data-palette=river] body:has(#familySoon) #viewport{
  background:radial-gradient(#87b8e552 .9px,transparent 1.1px) 0 0/22px 22px,var(--bg2)
 }
