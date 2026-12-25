@@ -154,7 +154,7 @@ body:has(#viewport) .filters{padding:14px}
 #kreu #alfabeti{display:block}
 #kreu #alfabeti .alpha__copy{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 32px;margin-bottom:28px}
 #alfabeti .alpha__copy>*{margin:0;grid-column:1}
-#alfabeti .alpha__copy p:not(.eyebrow){font:500 clamp(14px,1.14vw,18px)/1.65 var(--sans);max-width:68ch}
+#alfabeti .alpha__copy p:not(.eyebrow){font:500 clamp(14px,1.14vw,18px)/1.65 var(--sans);max-width:56ch}
 #alfabeti .alpha__copy .alpha__cta{grid-column:2;grid-row:2/4;justify-content:end;max-width:420px}
 #kreu #alfabeti .alpha__copy .open-collection{display:none}
 #kreu #alfabeti #alphaGrid{

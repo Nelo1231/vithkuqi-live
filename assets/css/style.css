@@ -8,7 +8,7 @@
   --ember:#ff6b3a; --ember2:#ffb067; --moss:#b9dc6e; --sky:#90b8ff;
   --paper:#efe7d4; --paperInk:#1b1a14;
   --glass:rgba(20,22,16,.62);
-  --r:22px; --r2:34px;
+  --r:24px; --r2:34px;
   --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
   --gut:clamp(16px,4vw,56px);
   --serif:"Fraunces","Fraunces Rezerve",Georgia,serif; --sans:"Manrope","Manrope Rezerve",system-ui,sans-serif; --vith:"Noto Sans Vithkuqi",var(--sans);
@@ -405,15 +405,15 @@ textarea{resize:vertical}
 .modal.open{pointer-events:auto}
 .modal.open .modal__scrim{opacity:1}
 .modal.open .modal__sheet{transform:none}
-.modal__close{position:sticky;top:14px;float:right;margin:14px 14px 0 0;z-index:3;width:42px;height:42px;border-radius:50%;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line2);transition:transform .4s var(--spring)}
+.modal__close{position:sticky;top:14px;float:right;margin:14px 14px 0 0;z-index:3;width:44px;height:44px;border-radius:50%;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line2);transition:transform .4s var(--spring)}
 .modal__close:hover{transform:rotate(90deg)}
 .modal__body{padding:0 clamp(18px,4vw,48px) 48px}
-.modal__hero{margin:0 calc(-1 * clamp(18px,4vw,48px)) 24px;max-height:56svh;overflow:hidden;background:#000}
+.modal__hero{margin:0 calc(-1 * clamp(18px,4vw,48px)) 24px;max-height:56svh;overflow:hidden;background:var(--bg2);border-radius:var(--r)}
 .modal__hero img,.modal__hero video{width:100%;max-height:56svh;object-fit:contain;margin:auto}
 .modal__hero iframe{width:100%;aspect-ratio:16/9;border:0}
 .modal__hero.ig iframe{aspect-ratio:auto;height:min(80svh,720px);max-width:540px;margin:auto;background:#fff}
 .modal h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.4vw,56px);line-height:1.02;letter-spacing:-.025em;margin:20px 0 12px;clear:none}
-.prose{font-size:17.5px;line-height:1.75;max-width:68ch}
+.prose{font-size:17.5px;line-height:1.75;max-width:58ch}
 .prose p{margin-bottom:1.1em}
 .prose p:first-child::first-letter{font-family:var(--serif);font-size:3.4em;float:left;line-height:.85;padding:6px 10px 0 0;color:var(--ember);font-weight:700}
 @media (min-width:900px){.modal{align-items:center}.modal__sheet{border-radius:var(--r2);transform:translateY(40px) scale(.96);opacity:0;transition:transform .6s var(--spring),opacity .4s}.modal.open .modal__sheet{transform:none;opacity:1}}
@@ -569,9 +569,9 @@ main,.foot{overflow-x:clip}
 .fig h3{font-family:var(--serif);font-size:24px;line-height:1.1;font-weight:600}
 .fig small{color:var(--ember);font-weight:700}
 .fig p{color:var(--mute);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.figd{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:26px;align-items:end;padding-top:60px;margin-bottom:24px}
-.figd__img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;box-shadow:0 30px 60px -25px rgba(0,0,0,.6)}
-.figd__quote{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2vw,24px);line-height:1.35;border-left:3px solid var(--ember);padding-left:16px;margin-top:16px;color:var(--text)}
+.figd{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:26px;align-items:end;padding-top:14px;margin-bottom:24px}
+.figd__img{width:100%;height:auto;object-fit:cover;border-radius:18px;box-shadow:0 30px 60px -25px rgba(0,0,0,.6)}
+.figd__quote{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2vw,24px);line-height:1.35;border-left:3px solid var(--ember);padding-left:16px;margin-top:16px;color:var(--text);text-wrap:pretty}
 .figd__legacy{margin-top:10px;padding:18px 20px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
 .figd__legacy p{color:var(--mute);margin-top:4px}
 @media (max-width:760px){
@@ -589,17 +589,17 @@ main,.foot{overflow-x:clip}
 .paper__txt p{font-size:15.5px;line-height:1.55;text-align:justify;hyphens:auto}
 .paper__leadtxt p{font-size:18px;line-height:1.55}
 .paper__leadtxt p:first-child::first-letter{float:left;font-size:4.2em;line-height:.8;font-weight:900;padding:6px 8px 0 0}
-.bookd{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:24px;align-items:start;padding-top:60px}
+.bookd{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:24px;align-items:start;padding-top:14px}
 .paper__leadtxt p:not(:first-child)::first-letter{float:none;font-size:inherit;line-height:inherit;padding:0;font-weight:inherit}
 
 /* ===== Postera & fletëpalosje ===== */
 .mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:24px}
 .mat{cursor:pointer;display:flex;flex-direction:column;background:transparent;border:0;overflow:visible}
 .mat:hover{box-shadow:none}
-.mat__paper{position:relative;aspect-ratio:3/4;border-radius:6px;background:var(--paper);box-shadow:0 18px 40px -18px rgba(0,0,0,.55);transition:transform .7s var(--spring)}
-.mat__paper img{position:relative;width:100%;height:100%;object-fit:contain;object-position:center;border-radius:6px}
+.mat__paper{position:relative;aspect-ratio:3/4;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0;background:var(--paper);transition:transform .7s var(--spring)}
+.mat__paper img{position:relative;width:100%;height:100%;object-fit:contain;object-position:center;border-radius:inherit}
 .mat:hover .mat__paper{transform:translateY(-4px)}
-.mat__body{padding:22px 4px 0;display:grid;gap:8px}
+.mat__body{padding:18px 20px 20px;display:grid;gap:8px}
 .mat__tags{display:flex;gap:8px;align-items:center}
 .mat h3{font-family:var(--serif);font-size:22px;line-height:1.12;font-weight:600}
 .mat small{color:var(--ember);font-weight:700}
@@ -1164,6 +1164,15 @@ body.lock .top{background:var(--bg2);box-shadow:0 1px 0 var(--line)}
   box-sizing:border-box;
   padding-bottom:max(32px,env(safe-area-inset-bottom));
   overflow-wrap:anywhere;
+}
+/* Leximi rri në mes të ekranit. Pamjet e gjera (postimet, dokumentet) mbajnë gjithë gjerësinë. */
+#modal:not(.wide):has(.modal__body :is(.prose,.figd,.bookd)) .modal__body{width:min(100%,880px)}
+.modal__sheet:focus{outline:none}
+/* Kur teksti rrëshqet, shuhet butë poshtë butonit të mbylljes. */
+@supports(animation-timeline:scroll()){
+  #modal .modal__sheet::before{content:"";display:block;position:sticky;top:0;height:64px;margin-bottom:-64px;z-index:9;pointer-events:none;
+    background:linear-gradient(var(--bg) 35%,transparent);opacity:0;animation:modalTop linear both;animation-timeline:scroll(nearest);animation-range:0 64px}
+  @keyframes modalTop{to{opacity:1}}
 }
 @media (orientation:landscape) and (max-height:520px){
   #cinema .cinema__bar{padding-block: max(4px,env(safe-area-inset-top)) 4px}

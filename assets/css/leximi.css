@@ -1,8 +1,8 @@
-/* Tekstet rrëfyese. Ruaj titujt, etiketat dhe rreshtat e origjinalit. */
-body :is(.prose,.read__body,.rbook__pbody,.fig__body,.acard__body,.card__body,.ccard__body,
- .book-showcase__body,.ref-card,.thread__top,.reply,.curated,.local-context,.word-card,
- #biopic,#quarter,#place3D,#tree,.sot-grid,.sot-article,.mat__body) p:not(.meta,.fine,.eyebrow,.verse),
-body :is(.vk-kronike-text,.vkig-full__text,.muz-description,.museum-history) {
+/* Tekstet rrëfyese. Ruaj titujt, etiketat dhe rreshtat e origjinalit.
+   Kartat rreshtohen majtas: në kolonat e tyre të ngushta drejtimi në dy anët hapte vrima deri në 10 hapësira mes fjalëve. */
+body :is(#biopic,#quarter,#place3D,#tree) p:not(.meta,.fine,.eyebrow,.verse),
+body :is(.prose,.read__body,.rbook__pbody,.curated,.local-context,.word-card,.sot-article) p:not(.meta,.fine,.eyebrow,.verse),
+body :is(.vkig-full__text,.muz-description,.museum-history) {
   text-align:justify;
   text-align-last:start;
   text-indent:clamp(1em,2.4vw,1.55em);
@@ -11,6 +11,13 @@ body :is(.vk-kronike-text,.vkig-full__text,.muz-description,.museum-history) {
   word-break:normal;
   text-wrap:wrap;
 }
+/* Shkronja e parë e madhe rri ngjitur me fjalën e saj. */
+body .prose p:first-child:not(.meta,.fine,.eyebrow,.verse){text-indent:0}
+@media(max-width:900px){
+  body:has(#kreu) :is(.prose,.read__body,.rbook__pbody,.curated,.local-context,.word-card,.sot-article) p:not(.meta,.fine,.eyebrow,.verse),
+  body:has(#kreu) :is(.vkig-full__text,.muz-description,.museum-history){text-align:start}
+}
+body :is(.card,.fig,.vk-kronike-card,.ref-card,.book-showcase,.sot-card) p{overflow-wrap:break-word}
 #readingGrid [hidden],#menuLinks a[hidden],#collections .room[hidden],#kreu>section[hidden],
 #forumPin[hidden],#kreu .unavailable>:not(.section-notice){display:none!important}
 body.front #kreu #collections:has(.room[hidden]){grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}

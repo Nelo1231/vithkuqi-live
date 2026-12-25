@@ -12,7 +12,6 @@
 #menu.vk-leaving .menu__inner{visibility:visible}
 #menu .menu__links a{opacity:1;transform:none;transition:background-color .2s,color .22s,border-color .2s,translate .3s var(--arrive);position:relative}
 #menu{background:radial-gradient(ellipse at 0% 0%,#54b0a225,transparent 60%),radial-gradient(ellipse at 100% 85%,#8a8db120,transparent 65%),var(--bg)}
-#menu .menu__links a small{color:var(--tint);font-variant-numeric:tabular-nums}
 #menu .menu__links a[aria-current=page]{border-color:#89eabe8a;background-color:#a5efbc18}
 #menu .menu__links a:nth-child(2n){--stagger:20ms}
 #menu .menu__links a:nth-child(-n+4){--stagger:55ms}

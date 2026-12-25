@@ -109,12 +109,10 @@ function setAddress(el, subject) {
   el.dataset.adresa = window.VKAdresa.item(kind, id, photo);
 }
 // Lexuesi i dokumenteve lëshon PDF-në kur dritarja mbyllet ose merr përmbajtje tjetër.
-let leaveDoc = null, opener = null;
+let leaveDoc = null;
 const dropDoc = () => { const leave = leaveDoc; leaveDoc = null; leave?.(); };
 function openModal(html, cls = '', record = null, subject = record) {
   dropDoc();
-  // Studimi hapet nga brenda artikullit: fokusi kthehet te elementi që hapi dritaren e parë.
-  if (!modal.classList.contains('open')) opener = document.activeElement;
   setAddress(modal, subject);
   $('#modalBody').innerHTML = (record?editAction(record[0],record[1]):'')+html;
   $('#modalBody').querySelectorAll('[data-album][data-subject]').forEach(el=>window.VKFillAlbum?.(el));
@@ -122,6 +120,9 @@ function openModal(html, cls = '', record = null, subject = record) {
   modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('lock');
   $('.modal__sheet').scrollTop = 0;
+  modal.setAttribute('aria-label', $('#modalBody h2')?.textContent.trim() || 'Dritare');
+  // Një dritare që ndërron përmbajtje humbet elementin me fokus bashkë me të vjetrën.
+  if (document.activeElement === document.body) focusLayer(modal);
   // "Të lidhura" shtohet në fund pasi dritarja është hapur (kerko.js).
   if (['figures', 'materials', 'books', 'articles'].includes(subject?.[0])) {
     const shown = $('#modalBody').firstElementChild;
@@ -129,14 +130,12 @@ function openModal(html, cls = '', record = null, subject = record) {
   }
 }
 function closeModal() {
-  const at = document.activeElement, back = $('.pdfv', modal) && (at === document.body || modal.contains(at)) ? opener : null;
   dropDoc();
   $$('audio,video',modal).forEach(v=>v.pause());
   setAddress(modal, null);
   modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('lock');
   setTimeout(() => { if (!modal.classList.contains('open')) $('#modalBody').innerHTML = ''; }, 600);
-  if (back?.isConnected) back.focus({ preventScroll: true });
 }
 modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
 addEventListener('keydown', e => {
@@ -501,7 +500,7 @@ async function openMaterialLight(m) {
     <div class="pdfv__pages notranslate" translate="no" id="pdfPages" hidden></div>
     <div class="pdfv__text read" id="pdfText"><div class="pdfv__load"><span></span>Duke përgatitur tekstin…</div></div><div data-album="${esc(m.title)}" data-subject="poster" hidden></div></div>`, 'wide',['materials',m.id]);
   const box = $('#pdfPages'), tbox = $('#pdfText'), at = docPage(), sheet = $('.modal__sheet');
-  sheet.tabIndex = -1; sheet.style.outline = 'none'; sheet.focus({ preventScroll: true });
+  sheet.focus({ preventScroll: true });
   const all = await matData();
   const dataOf = x => all.find(y => y.id === x.tekst) || {};
   let d = dataOf(cur);
@@ -1604,6 +1603,37 @@ burger.addEventListener('click', () => {
   if(o)menu.scrollTop=0;
 });
 $$('#menuLinks a').forEach(a => a.addEventListener('click', closeMenu));
+
+/* Fokusi hyn te dritarja që hapet, qarkullon brenda saj me Tab dhe kthehet te elementi që e hapi. */
+const layers = [menu, $('#viewer'), $('#bookViewer'), $('#cinema'), modal].filter(Boolean).map(el => ({ el, open: false, from: null }));
+const isOpen = l => l.el.classList.contains('open');
+$('.modal__sheet').tabIndex = -1;
+function focusLayer(el) { (el === modal ? $('.modal__sheet') : $('[aria-label="Mbyll"]', el))?.focus({ preventScroll: true }); }
+document.addEventListener('focusin', e => { for (const l of layers) if (!isOpen(l)) l.from = e.target; });
+document.addEventListener('focusout', e => { if (!e.relatedTarget) for (const l of layers) if (!isOpen(l) && !l.el.contains(e.target)) l.from = null; });
+for (const l of layers) new MutationObserver(() => {
+  const now = isOpen(l), at = document.activeElement;
+  if (now === l.open) return;
+  l.open = now;
+  if (now) {
+    // Libri hapet nga një dritare që mbyllet në të njëjtën kohë: kthimi shkon te karta e parë.
+    for (let up; (up = layers.find(x => x !== l && !isOpen(x) && l.from && x.el.contains(l.from)));) l.from = up.from;
+    if (l.el === menu) l.from = burger; else if (!l.el.contains(at)) focusLayer(l.el);
+  } else if (l.from?.isConnected && (at === document.body || l.el.contains(at))) {
+    const back = l.from, give = () => back.focus({ preventScroll: true });
+    // Sa kohë që filmi është në ekran të plotë, faqja pas tij nuk merr fokus.
+    if (document.fullscreenElement) document.addEventListener('fullscreenchange', give, { once: true }); else give();
+  }
+}).observe(l.el, { attributes: true, attributeFilter: ['class'] });
+addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || e.defaultPrevented) return;
+  const at = document.activeElement, top = layers.filter(isOpen), l = top.find(x => x.el.contains(at) || (x.el === menu && at === burger)) || (at === document.body && top.at(-1));
+  if (!l) return; // sipër është një dritare tjetër: kërkimi, galeria ose paneli
+  const all = [...(l.el === menu ? [burger] : []), ...$$('a[href],button,input,select,textarea,summary,iframe,video[controls],audio[controls],[tabindex="0"]', l.el)]
+    .filter(x => !x.disabled && x.getClientRects().length && getComputedStyle(x).visibility !== 'hidden');
+  const n = all.indexOf(at);
+  if (all.length && (e.shiftKey ? n <= 0 : n === all.length - 1 || at === document.body)) { e.preventDefault(); all.at(e.shiftKey ? -1 : 0).focus(); }
+});
 
 // Pamja (e çelët / e errët / auto) — zgjidhet te Menyja › Cilësimet
 const sysLight = matchMedia('(prefers-color-scheme: light)');

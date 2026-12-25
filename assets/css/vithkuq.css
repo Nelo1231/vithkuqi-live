@@ -133,7 +133,7 @@
 #figTimeline .fig p{display:block;line-height:1.6}
 #figTimeline .fig h3{font-size:clamp(23px,2vw,32px)}
 #figTimeline .empty{grid-column:1/-1}
-.figd:not(:has(img)){grid-template-columns:minmax(0,1fr);padding-top:32px}
+.figd:not(:has(img)){grid-template-columns:minmax(0,1fr)}
 .figd>div,.acard__body,.acard,.mat,.figd{min-width:0}
 body :is(h1,h2,h3,h4,.figd h2,.fig h3,.menu__links a,.acard h3,.mat h3,.adm-row b){text-wrap:balance;hyphens:none;word-break:normal;overflow-wrap:normal;line-height:1.14}
 body :is(p,.meta,.tag,.chip,.btn span){hyphens:none;word-break:normal;text-wrap:pretty}
