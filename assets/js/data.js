@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 25.12.2026, 9:26:43 m.d. */
+/* Vithkuqi___ — publikuar 25.12.2026, 9:48:27 m.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1270,35 +1270,7 @@ window.VK_DATA = {
    "amount": -4000
   }
  ],
- "promos": [
-  {
-   "id": "p1",
-   "name": "Shembull: Mjaltë mali",
-   "category": "Produkt vendor",
-   "description": "Promovim shembull — shto bizneset dhe produktet e Vithkuqit.",
-   "image": "",
-   "link": "",
-   "phone": ""
-  },
-  {
-   "id": "p2",
-   "name": "Shembull: Bujtinë tradicionale",
-   "category": "Akomodim",
-   "description": "Promovim shembull.",
-   "image": "",
-   "link": "",
-   "phone": ""
-  },
-  {
-   "id": "p3",
-   "name": "Shembull: Guidë malore",
-   "category": "Shërbim",
-   "description": "Promovim shembull.",
-   "image": "",
-   "link": "",
-   "phone": ""
-  }
- ],
+ "promos": [],
  "quarters": {
   "Cilia": {
    "history": "Në jugperëndim të Rusasit shtrihej Prençka, e njohur edhe si Cilia. Nga ndërtesa e ish-muzeut deri te Shkëmbi i Maces, përballë Korijes së Shën e Premtes, rriteshin arra, mollë, gorrica, dardha, thana e kumbulla. Më vonë u mbollën edhe kumbulla të zeza tropojane.\n\nPrençka e merrte ujin nga Kroi i Vashës. Historiku përmend gjurmët e një ujësjellësi prej «tylyni» pranë burimit dhe praninë e bakrit dhe të bronzit në këtë zonë. Banorët e Prençkës, ashtu si ata të Rusasit, i kishin varrezat te Shën e Premtja.",
@@ -1511,7 +1483,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798230403473,
+ "_published": 1798231707679,
  "_withheld": {},
  "words": [
   {
