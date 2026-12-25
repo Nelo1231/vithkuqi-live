@@ -18,7 +18,7 @@
 <script defer src="assets/js/emertimet.js?v=k-ff3c8800c300"></script>
 <script defer src="data/redaksia/lagjet.js"></script>
 <script defer src="assets/js/admin-vault.js?v=k-b0595bd15305"></script>
-<script defer src="assets/js/fiset.js?v=k-f9b98648a112"></script>
+<script defer src="assets/js/fiset.js?v=k-60369b2ff304"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/icon-192.png">
 <link rel="stylesheet" href="assets/css/rete.css?v=k-40fc947a6784">
@@ -33,7 +33,10 @@
 <main id="familyPrivate" hidden>
 <div class="row">
 <div><small>VITHKUQ &nbsp; / &nbsp; GJENEALOGJI</small><h1>Fiset Vithkuqare</h1></div>
+<div class="row" aria-label="Veprime të regjistrit">
 <button class="primary" id="add" disabled>＋ Shto person</button>
+<button id="merge" disabled>↑ Importo fis (JSON)</button>
+</div>
 </div>
 <p id="intro">Ndiq lidhjet mes fiseve, shtëpive dhe brezave të Vithkuqit.</p>
 <section class="filters" aria-label="Kërkimi në regjistër">
@@ -68,10 +71,10 @@
 <button id="share" class="primary" hidden>↓ Shkarko për ndarje</button></div>
 </section>
 <details id="backup"><summary>Kopja private dhe rikthimi</summary>
-<p>Regjistri ruhet vetëm në këtë shfletues. Kopja private përmban të gjithë personat dhe skedarët, pa enkriptim. Mbaje në një vend të sigurt.</p>
+<p>Regjistri ruhet vetëm në këtë shfletues. Kopja private përmban të gjithë personat dhe skedarët, pa enkriptim. Mbaje në një vend të sigurt. Me Importo fis (JSON), pranë Shto person, ruan personat ekzistues.</p>
 <div class="row">
 <button id="save" disabled>↓ Shkarko kopjen private</button>
-<button id="restore" disabled>↑ Ngarko kopjen JSON</button>
+<button id="restore" disabled>↑ Zëvendëso me kopjen JSON</button>
 <button id="undo" hidden>Rikthe gjendjen para importit</button>
 <input type="file" id="file" accept=".json,application/json" hidden>
 </div></details>

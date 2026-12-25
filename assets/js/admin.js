@@ -74,6 +74,7 @@ const SCHEMA = {
     ['html', 'Prezantimi 3D (skedari .html)', 'html'], ['link', 'ose link i prezantimit (nëse është i hostuar diku tjetër)', 'url']] },
   materials: { label: 'Postera & Fletëpalosje', icon: '📄', title: 'title', fields: [VISIBILITY_FIELD,
     ['title', 'Titulli', 'text', 1], ['kind', 'Lloji', 'select', 0, ['Fletëpalosje', 'Poster', 'Tjetër']],
+    ['topic', 'Tema e përbashkët (p.sh. apostujt-pjeter-pavel; e njëjtë për posterin dhe broshurën)', 'text'],
     ['about', 'Për kë / çfarë (p.sh. Kisha e Shën Pjetrit, Shën Nikodhimi)', 'text'], ['date', 'Data', 'date'], SCHED_FIELD,
     ['pdf', 'Skedari PDF', 'pdf'], ['cover', 'Kopertina (krijohet vetë nga faqja e parë e PDF-së)', 'image'],
     ['description', 'Përshkrim i shkurtër', 'textarea']] },
@@ -754,8 +755,8 @@ function list(col) {
   }
   const main = $('#admMain');
   main.innerHTML = `<div class="adm-bar"><h2>${s.icon} ${s.label}</h2><div style="display:flex;gap:8px;flex-wrap:wrap">
-    ${col === 'materials' ? '<label class="btn btn--ghost" style="cursor:pointer"><span>📚 Ngarko disa PDF njëherësh</span><input type="file" accept="application/pdf,.pdf" multiple hidden data-bulk></label>' : ''}
-    <button class="btn btn--primary" data-new><span>Shto të re</span><i>+</i></button></div></div>
+    ${col === 'materials' ? '<button class="btn btn--primary" data-mat-new="Poster">+ Shto poster</button><button class="btn btn--primary" data-mat-new="Fletëpalosje">+ Shto broshurë</button><label class="btn btn--ghost" style="cursor:pointer"><span>📚 Ngarko disa PDF njëherësh</span><input type="file" accept="application/pdf,.pdf" multiple hidden data-bulk></label><button class="btn btn--ghost" data-mat-pub>Ruaj &amp; Publiko</button>' : '<button class="btn btn--primary" data-new><span>Shto të re</span><i>+</i></button>'}</div></div>
+    ${col==='materials'?'<p class="fine">Shto, ndrysho ose zëvendëso PDF-në deri në 95 MB (16 faqe). Kontrollo parapamjen; “Ruaj &amp; Publiko” përditëson faqen. Origjinalet mbeten në arkivin privat.</p>':''}
     ${col === 'museum' ? '<div class="adm-museum-find"><input type="search" data-museum-find aria-label="Kërko në regjistrin e muzeut" placeholder="Kërko titull, nr. inventari ose ekspozitë…"><output class="fine"></output><a class="btn btn--ghost btn--sm" href="index.html?faqja=muzeu&amp;tur=3d" target="_blank" rel="noopener">Hap turin 3D ↗</a></div>' : ''}
     ${col==='museumRooms'?'<p class="fine">Shto dhomën, pastaj zgjidhe te “Libra” ose “Muzeu dhe dëshmitë”. Ndrysho dukshmërinë e muzeut te Cilësimet.</p>':''}
     ${col==='forum'?'<p class="fine">'+(depot?'Serveri privat u lidh. ':'Lidh serverin te Publikimi. ')+'Forumi · '+esc(V.DB.settings.forumStatus)+'. Ndrysho dukshmërinë e forumit te Cilësimet.</p>':''}
@@ -764,32 +765,41 @@ function list(col) {
       const samp = V.isSampleItem?.(it, col), sch = V.isScheduledFuture?.(it);
       return `<div class="adm-row"${samp || sch ? ' style="border-style:dashed;opacity:.88"' : ''}>
       ${thumbOf(it)?`<img ${col==='museum'?'loading="lazy" decoding="async"':''} src="${esc(thumbOf(it))}" alt="">`:'<span></span>'}<div><b>${it.pinned?'📌 ':''}${esc(it[s.title] || '(pa titull)')}</b><span>${sch ? `<em style="color:#90b8ff;font-style:normal;font-weight:700">🕒 Skeduluar: ${esc(V.fmtSched(it.publishAt))}</em> · ` : ''}${samp ? '<em style="color:var(--ember);font-style:normal;font-weight:700">👁 Shembull (i fshehur për vizitorët)</em> · ' : ''}${esc(itemInfo(col,it))}</span></div>
-      <button data-edit="${it.id}" title="Ndrysho">✎</button><button data-del="${it.id}" title="Fshi">🗑</button></div>`;
+      <button data-edit="${it.id}" title="Ndrysho">${col==='materials'?'Ndrysho / zëvendëso':'✎'}</button><button data-del="${it.id}" title="Fshi">${col==='materials'?'Fshi':'🗑'}</button></div>`;
     }).join('') : '<div class="empty">Bosh. Shto të parin!</div>'}</div>`;
   if(col==='museum')filterMuseum(main);
   main.onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
 
-    if (b.hasAttribute('data-new')) edit(col);
+    if (b.dataset.matNew) edit(col,null,{kind:b.dataset.matNew,date:new Date().toISOString().slice(0,10),download:b.dataset.matNew==='Fletëpalosje'});
+    else if (b.hasAttribute('data-mat-pub')) quickPublish();
+    else if (b.hasAttribute('data-new')) edit(col);
     else if (b.dataset.edit) edit(col, b.dataset.edit);
     else if (b.dataset.del) remove(col, b.dataset.del);
   };
   const bulk = $('[data-bulk]', main);
   if (bulk) bulk.onchange = async e => {
     const files = [...e.target.files]; if (!files.length) return;
-    let n = 0;
-    for (const fl of files) {
-      V.toast(`Duke përpunuar ${fl.name}…`);
-      let pdf, cover = '', pages = 0;
-      try { pdf = await storeBig(fl); } catch { V.toast(`${fl.name}: nuk u ruajt (hapësira plot?)`); continue; }
-      try { const th = await V.pdfThumb(fl); cover = th.cover; pages = th.pages; } catch {}
-      const kind = kindFromFile(fl.name);
-      V.DB.materials ||= [];
-      V.DB.materials.push({ id: V.uid(), title: titleFromFile(fl.name), kind, about: '', date: new Date().toISOString().slice(0, 10), pdf, cover, pages, description: '', download: kind === 'Fletëpalosje' });
-      n++;
-    }
-    if (n) { await commit(); V.toast(`✓ U shtuan ${n} PDF — kontrollo titujt dhe llojin`); }
-    panel('materials');
+    bulk.disabled=true;
+    const added=[], errors=[];
+    try {
+      for (const fl of files) {
+        V.toast(`Duke përpunuar ${fl.name}…`);
+        try{
+          const prepared=await V.prepareMaterialPDF(fl);
+          const pdf=await storeBig(fl.type?fl:new File([fl],fl.name,{type:'application/pdf'}));
+          const kind=kindFromFile(fl.name);
+          added.push({id:V.uid(),title:titleFromFile(fl.name),kind,about:'',date:new Date().toISOString().slice(0,10),pdf,...prepared,description:'',download:kind==='Fletëpalosje'});
+        }catch(err){errors.push(fl.name+': '+err.message);}
+      }
+      const previous=V.DB.materials||[];
+      if(added.length){
+        V.DB.materials=[...previous,...added];
+        try{await commit();}catch(err){V.DB.materials=previous;throw err;}
+      }
+      V.toast(`U shtuan ${added.length} PDF. ${errors.length?errors.join(' · '):'Kontrollo titujt dhe publiko.'}`);
+    }catch(err){V.toast('Nuk u ruajtën: '+err.message);}
+    finally{bulk.disabled=false;if(curTab==='materials')panel('materials');}
   };
 }
 
@@ -804,7 +814,7 @@ function itemInfo(col,it) {
 }
 async function remove(col, id) {
   const it = (V.DB[col] || []).find(x => x.id === id); if (!it) return;
-  const warning = col==='museumRooms' ? 'Librat dhe objektet e saj mbeten në arkiv, jashtë turit 3D.' : 'Ky veprim nuk kthehet pas.';
+  const warning = col==='materials' ? 'Hiqet nga lista; publiko ndryshimin që të mos shfaqet më për vizitorët.' : col==='museumRooms' ? 'Librat dhe objektet e saj mbeten në arkiv, jashtë turit 3D.' : 'Ky veprim nuk kthehet pas.';
   if (!confirm(`Ta fshij "${it[SCHEMA[col].title] || 'këtë'}"? ${warning}`)) return;
   const previous = {[col]:V.DB[col]};
   if(col==='museumRooms') for(const key of ['books','museum']) {
@@ -814,7 +824,7 @@ async function remove(col, id) {
       {...row,roomId:'',...(key==='museum'?{gallerySlot:''}:{})});
   }
   V.DB[col] = V.DB[col].filter(x => x.id !== id);
-  try { await commit(); V.toast('U fshi'); }
+  try { await commit(); V.toast(col==='materials'?'U fshi nga lista. Ruaj & Publiko.':'U fshi'); }
   catch { Object.assign(V.DB,previous); V.toast('Nuk u ruajt ndryshimi.'); return; }
   if (root.classList.contains('open')) panel(col);
 }
@@ -1079,6 +1089,33 @@ function wire(f, onChange, base = {}) {
 
   $$('[data-pdffield]', f).forEach(box => {
     const k = box.dataset.pdffield, info = $('[data-info]', box), txt = $('input[type=text]', box);
+    if(f.hasAttribute('data-materials')){
+      const file=$('input[type=file]',box),clear=$('[data-clear]',box);
+      txt.hidden=true;clear.hidden=true;
+      info.textContent=base.tekst||base.materialData?.faqet?.length||base.pdf?'✓ Dokumenti ekzistues. Ngarko një PDF për ta zëvendësuar.':'Zgjidh PDF-në.';
+      file.onchange=async()=>{
+        const fl=file.files[0];if(!fl)return;
+        file.value='';file.disabled=true;
+        const oldInfo=info.textContent;
+        try{
+          const prepared=await V.prepareMaterialPDF(fl,(page,total)=>{info.textContent=`Duke përpunuar faqen ${page}/${total}…`;});
+          const pdf=await storeBig(fl.type?fl:new File([fl],fl.name,{type:'application/pdf'}));
+          if(!f.isConnected)return;
+          f._materialPrepared=prepared.materialData;
+          const keep=f.elements.keepMaterialText;
+          if(keep){keep.checked=false;keep.disabled=false;keep.closest('label').hidden=false;}
+          blobs.pdf=pdf;blobs.cover=prepared.cover;txt.value='';
+          f.dataset.pages=prepared.pages;
+          if(!f.elements.title.value)f.elements.title.value=titleFromFile(fl.name);
+          const cover=$('[data-imgfield="cover"]',f);
+          if(cover){f.elements.cover.value='';const old=cover.querySelector('img,video');const im=document.createElement('img');im.src=prepared.cover;if(old)old.replaceWith(im);}
+          info.textContent=`✓ ${fl.name} · ${prepared.pages} faqe · ${(fl.size/1048576).toFixed(1)} MB. Kontrollo pamjen.`;
+          onChange();
+        }catch(err){info.textContent=oldInfo;V.toast(err.message||'PDF-ja nuk u përpunua; dokumenti i mëparshëm mbeti i paprekur.');}
+        finally{file.disabled=false;}
+      };
+      return;
+    }
     $('input[type=file]', box).onchange = async e => {
       const fl = e.target.files[0]; if (!fl) return;
       info.textContent = 'Duke ruajtur PDF-në…';
@@ -1172,7 +1209,7 @@ function edit(col, id, draft) {
   main.innerHTML = `<div class="adm-bar"><h2>${it ? 'Ndrysho' : 'Shto'} · ${s.label}</h2></div>
     <div class="adm-edit ${pv ? '' : 'nopv'}" data-view="form">
       ${pv ? `<div class="adm-tabs"><div class="seg"><button type="button" class="on" data-v="form">✎ Formulari</button><button type="button" data-v="pv">👁 Pamja</button></div></div>` : ''}
-      <form class="adm-form" id="admForm" ${col==='covers'?'data-covers':''}>${col==='covers'?coverGuide:''}${s.fields.map(f => fieldHTML(f, base[f[0]], it?.id)).join('')}
+      <form class="adm-form" id="admForm" ${col==='covers'?'data-covers':col==='materials'?'data-materials':''}>${col==='covers'?coverGuide:''}${s.fields.map(f => fieldHTML(f, base[f[0]], it?.id)).join('')}
         <div class="adm-actions"><button class="btn btn--primary"><span>Ruaj</span><i>✓</i></button>
         <button type="button" class="btn btn--ghost" data-savepub><span>☁️ Ruaj & Publiko</span></button>
         <button type="button" class="btn btn--ghost" data-back><span>Anulo</span></button>
@@ -1182,6 +1219,15 @@ function edit(col, id, draft) {
   main.onclick = null;
   const f = $('#admForm'), wrap = $('.adm-edit', main);
   if (s.fields.includes(VISIBILITY_FIELD)) f.elements.visibility.closest('label').insertAdjacentHTML('afterend',VISIBILITY_NOTE);
+  if (col==='materials') {
+    f.insertAdjacentHTML('afterbegin','<p class="fine">Ngarko PDF-në e re, kontrollo faqet e saj te Pamja dhe publiko. Për posterin e broshurën e së njëjtës kishë përdor të njëjtën temë.</p>');
+    if(it&&!base.topic)f.elements.topic.value=String(it.id).replace(/^(poster|broshure)-/,'');
+    if(base.tekst||base.previousText){
+      // Mos etiketo tekstin e nxjerrë mekanikisht si shqip apo anglisht të redaktuar.
+      // Vetëm autori vendos nëse teksti i kontrolluar përputhet me dokumentin e ri.
+      $('.adm-actions',f).insertAdjacentHTML('beforebegin','<label class="fine" '+(base.materialData?'':'hidden')+'><input type="checkbox" name="keepMaterialText" '+(base.materialData&&base.tekst?'checked ':'')+(base.materialData?'':'disabled')+'> Ruaj tekstin e mëparshëm të redaktuar (shqip/anglisht), vetëm nëse përputhet me PDF-në e re.</label>');
+    }
+  }
   if (col==='music') f.insertAdjacentHTML('afterbegin','<p class="fine">Ngarko audio deri në 12 MB ose video deri në 25 MB. Mund të vendosësh edhe të dyja, me skedarë ose lidhje direkte.</p>');
   if (col==='museum') {
     const {roomId, gallerySlot} = f.elements;
@@ -1206,6 +1252,10 @@ function edit(col, id, draft) {
     const d = collect(f, s.fields, base); d.id = d.id || 'draft';
     if (col === 'churches' && !d.html && base.html && !('html' in htmls)) d.html = base.html;
     box.innerHTML = pv(d);
+    if(col==='materials'){
+      const pages=(f._materialPrepared||d.materialData)?.faqet||[];
+      if(pages.length)box.insertAdjacentHTML('beforeend',`<section><h3>Parapamje · ${pages.length} faqe</h3>${pages.map((p,i)=>`<figure><img style="width:100%;height:auto" src="${esc(p.s)}" alt="Faqja ${i+1}"><figcaption>Faqja ${i+1}</figcaption></figure>`).join('')}</section>`);
+    }
     $$('[data-reveal]', box).forEach(x => x.classList.add('in'));
     $$('.meter i', box).forEach(m => m.style.transform = `scaleX(${m.dataset.pct / 100})`);
     $$('[data-bind]', box).forEach(el => {
@@ -1221,6 +1271,19 @@ function edit(col, id, draft) {
     if (!f.reportValidity()) return false;
     const out = collect(f, s.fields, it ? { ...it } : { ...base, id: base.id || V.uid() });
     if (!out.id) out.id = V.uid();
+    if(col==='materials'){
+      if($('[data-pdffield] input[type=file]',f).disabled){V.toast('Prit të përfundojë përpunimi i PDF-së.');return false;}
+      if(f._materialPrepared){out.materialData=f._materialPrepared;}
+      else if(it?.pdf&&!out.pdf)out.pdf=it.pdf;
+      if(out.materialData&&f.elements.keepMaterialText){
+        const reviewed=base.tekst||base.previousText;
+        if(reviewed)out.previousText=reviewed;
+        if(reviewed&&f.elements.keepMaterialText.checked)out.tekst=reviewed;
+        else delete out.tekst;
+      }else if(f._materialPrepared)delete out.tekst;
+      if(!out.materialData?.faqet?.length&&!out.tekst&&!out.pdf){V.toast('Ngarko një PDF para ruajtjes.');return false;}
+      if(!out.cover){V.toast('Vendos kopertinën.');return false;}
+    }
     if (col==='museumRooms' && (!out.name || V.DB.museumRooms.some(room=>room.id!==out.id && museumKey(room.name)===museumKey(out.name)))) {
       f.elements.name.focus(); V.toast('Vendos një emër të veçantë për dhomën.'); return false;
     }
@@ -1513,6 +1576,7 @@ async function connectPrivate(head,single=false){
   const copy=V.clone(V.DB);
   const posts=await next.load(copy,head,!PUBLIC,single);
   V.DB=copy;depot=next;
+  V.privateMaterialPDF=ref=>{if(!isIn()||!depot)throw Error('Hyr në panelin privat.');return depot.original(ref);};
   window.vkChroniclesAPI?.restorePosts(posts);
 }
 

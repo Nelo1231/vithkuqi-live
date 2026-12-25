@@ -1060,6 +1060,16 @@ window.VK_DATA = {
  ],
  "articles": [
   {
+   "id": "gjetje-rasti-nga-vithkuqi",
+   "title": "Gjetje rasti nga Vithkuqi",
+   "author": "Sipas studimit të Petraq Damkos",
+   "date": "2026-12-24",
+   "cover": "assets/uploads/gjetje-rasti-nga-vithkuqi.jpg",
+   "excerpt": "Varre dhe objekte të shekujve IV–III p.e.s. pranë kodrës së Shën Pjetrit dëshmojnë shkëmbimet e hershme të Vithkuqit me qendrat antike.",
+   "body": "Zbulimet arkeologjike të Vithkuqit hedhin dritë mbi një periudhë shumë më të hershme se ajo e monumenteve kishtare që njohim sot. Në studimin e botuar më 1991 në revistën shkencore Iliria, arkeologu Petraq Damko përshkruan gjetjet e rastësishme të disa varreve pranë kodrës së Shën Pjetrit, gjatë ndërtimit të një furre gëlqereje.\n\nVerifikimi në terren solli identifikimin e një varri tjetër. Skeleti ishte vendosur drejt, me kokën nga veriu, në një gropë të kufizuar me gurë. Pranë kokës u gjetën dy vathë argjendi, ndërsa në kraharor dy fibula, kapëse zbukuruese të veshjes, prej të njëjtit metal. Studiuesi mendon se vendi mund të ketë qenë një varrezë e sheshtë.\n\nMateriali i mbledhur përfshin enë qeramike të veshura me ngjyrë të zezë, pjesë enësh prej bronzi, fibula, stoli argjendi dhe objekte hekuri. Veçanërisht të rrallë janë vathët prej argjendi në formë shporte me figura sfinksash. Damko i krahason ata me ekzemplarë nga Belshi i Elbasanit dhe Pelagonia, duke i lidhur me prodhimet e gjysmës së dytë të shekullit IV p.e.s.\n\nPërmes krahasimit tipologjik të objekteve me gjetje nga vendbanime dhe nekropole të tjera, autori e vendos tërësinë e materialit në shekujt IV–III p.e.s. Rëndësia e këtij zbulimi qëndron te dëshmia e kontakteve kulturore dhe materiale ndërmjet një zone malore si Vithkuqi dhe qendrave të zhvilluara të antikitetit. Gjetjet nuk përcaktojnë vetvetiu përmasat apo kufijtë e një vendbanimi të lashtë, por përbëjnë një dëshmi të rëndësishme për kërkimet e mëtejshme.\n\nReferenca bibliografike: Petraq Damko, Gjetje rasti nga Vithkuqi, Iliria, vëll. 21, nr. 1–2, 1991, f. 275–277. Botimi origjinal me tabelën e vizatimeve arkeologjike: https://doi.org/10.3406/iliri.1991.1596",
+   "tags": "Vithkuq, arkeologji, antikitet, Petraq Damko, Iliria"
+  },
+  {
    "id": "a1",
    "title": "Ëvetari (1844): kur Vithkuqi i dha shqipes shkronjat dhe abetaren e parë",
    "author": "Naum Panajot Veqilharxhi · Redaksia",
