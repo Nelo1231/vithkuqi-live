@@ -229,7 +229,7 @@ test.describe('Botimi i ndërprerë', () => {
   const short = (rows, id = 'fg-naum') => rows.figures.find(f => f.id === id).short;
 
   for (const [name, status, text, action] of [['401', 401, 'pavlefshëm ose ka skaduar', 'Rilidh GitHub'], ['403', 403, 'Contents: Read and write', 'Rilidh GitHub'], ['404 te shkrimi', 404, 'Contents: Read and write', 'Rilidh GitHub'],
-    ['409', 409, 'Dikush tjetër publikoi ndërkohë', 'Rifresko faqen'], ['500', 503, 'GitHub nuk po përgjigjet', 'Provo sërish'], ['skedar i refuzuar', 'blob', 'assets/js/data.js', 'Provo sërish'], ['pa rrjet', 0, 'Nuk ka lidhje me GitHub', 'Provo sërish']])
+    ['409', 409, 'Dikush tjetër publikoi ndërkohë', 'Rifresko faqen'], ['500', 503, 'GitHub nuk po përgjigjet', 'Provo sërish'], ['skedar i refuzuar', 'blob', 'GitHub e refuzoi skedarin data/postime.json', 'Provo sërish'], ['pa rrjet', 0, 'Nuk ka lidhje me GitHub', 'Provo sërish']])
     test('mesazhi dhe drafti kur dështon: ' + name, async ({page}) => {
       const me = identity(), hub = await fakeGitHub(page, me), words = 'Draft ' + me.pin, start = hub.data(); await signIn(page, me); await manual(page); await change(page, words);
       const cut = r => r.abort('internetdisconnected');
