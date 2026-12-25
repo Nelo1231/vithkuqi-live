@@ -8,7 +8,11 @@ window.VKEnglish = {
     [/^(\d+) nga (\d+)$/, '$1 of $2'], [/^Faqja (\d+)( \/ \d+)?$/, 'Page $1$2'], [/^Pjesa (\d+)$/, 'Part $1'], [/^Galeria · (\d+)$/, 'Gallery · $1'], [/^Nga arkivi · (\d+)$/, 'From the archive · $1'],
     [/^Shiko më shumë · (\d+)$/, 'Show more · $1'], [/^Të gjitha ngjarjet · (\d+)$/, 'All events · $1'], [/^(\d+) ditë më parë$/, (_, n) => n + (n === '1' ? ' day ago' : ' days ago')], [/^(\d+) min lexim$/, '$1 min read'],
     [/^(\d+) vendbanime$/, '$1 settlements'], [/^(\d+) vende · pozicione të përafërta$/, '$1 places · approximate positions'], [/^(\d+) vende · zmadho$/, '$1 places · zoom in'], [/^(\d+) \/ (\d+) vende$/, '$1 / $2 places'],
-    [/^(\d+) (?:eksponat|eksponate)$/, (_, n) => n + (n === '1' ? ' exhibit' : ' exhibits')], [/^Tur virtual · (\d+) sall(?:ë|a)$/, (_, n) => 'Virtual tour · ' + n + (n === '1' ? ' room' : ' rooms')], [/^✦ Shfleto 3D · (\d+) f\.$/, '✦ 3D book · $1 pp.']
+    [/^(\d+) (?:eksponat|eksponate)$/, (_, n) => n + (n === '1' ? ' exhibit' : ' exhibits')], [/^Tur virtual · (\d+) sall(?:ë|a)$/, (_, n) => 'Virtual tour · ' + n + (n === '1' ? ' room' : ' rooms')], [/^✦ Shfleto 3D · (\d+) f\.$/, '✦ 3D book · $1 pp.'],
+    // Postimet e ditës: ora, dita dhe numri i fotove.
+    [/^(Sot|Dje|Nesër), (\d\d:\d\d)$/, (_, day, hour) => ({Sot:'Today', Dje:'Yesterday', Nesër:'Tomorrow'})[day] + ', ' + hour], [/^(\d+) foto$/, '$1 photos'], [/^(\d+) postime?$/, (_, n) => n + (n === '1' ? ' post' : ' posts')],
+    [/^(e (?:diel|hënë|martë|mërkurë|enjte|premte|shtunë)), (\d+) (janar|shkurt|mars|prill|maj|qershor|korrik|gusht|shtator|tetor|nëntor|dhjetor)$/, (_, day, n, month) => ({'e diel':'Sunday', 'e hënë':'Monday', 'e martë':'Tuesday', 'e mërkurë':'Wednesday', 'e enjte':'Thursday', 'e premte':'Friday', 'e shtunë':'Saturday'})[day] + ', ' + n + ' ' +
+      ({janar:'January', shkurt:'February', mars:'March', prill:'April', maj:'May', qershor:'June', korrik:'July', gusht:'August', shtator:'September', tetor:'October', nëntor:'November', dhjetor:'December'})[month]]
   ],
   words:new Map(`Arkivi|Archive
 Libra dhe artikuj|Books and articles

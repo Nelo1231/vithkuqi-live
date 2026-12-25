@@ -25,7 +25,7 @@
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link id="paletat" rel="alternate" type="text/css" href="assets/css/paletat.bundle.css?v=k-1cc1484475b1">
 <script src="assets/js/faqja-koka.bundle.js?v=k-7518d2afd365"></script>
-<link rel="stylesheet" href="assets/css/faqja.bundle.css?v=k-3f3a3fbc1f99">
+<link rel="stylesheet" href="assets/css/faqja.bundle.css?v=k-e2d1877c30c3">
 
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/icon-192.png">
@@ -72,7 +72,7 @@
         <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo ↗</a>
       </div>
     </div>
-    <select aria-label="Gjuha" translate="no" data-language data-skedare="assets/js/gjuha-en.js?v=k-b9f50ce861d6" class="vk-code"></select>
+    <select aria-label="Gjuha" translate="no" data-language data-skedare="assets/js/gjuha-en.js?v=k-14e6b4889f70" class="vk-code"></select>
     
     <button class="burger" id="burger" aria-label="Menyja" aria-expanded="false"><span></span><span></span></button>
   </div>
@@ -146,6 +146,9 @@
     </div>
   </section>
 
+  <!-- Postimet e ditës dalin të parat; kur s'ka asnjë, seksioni nuk zë vend. Biblioteka e videove hapet vetëm kur administratori zgjedh një video. -->
+  <section class="sec" id="sot" data-skedare="assets/vendor/video.js?v=k-e7f9f66e54af" hidden></section>
+
   <section class="discover" id="zbulo" aria-label="Kategoritë e hartës">
     <div class="discover-head"><h2>Zbulo Vithkuqin</h2></div>
     <div class="destinations">
@@ -172,7 +175,6 @@
   <section id="diaspora" class="sec room-page"><h2>Vithkuqarët në botë</h2><div id="worldRoom"></div></section>
   <!-- NEWS -->
   <section class="sec cmp" id="krahaso" aria-label="Krahaso fotografitë" hidden></section>
-  <section class="sec" id="sot" hidden></section>
   <section class="sec" id="lajme">
     <div class="sec__head">
       <p class="eyebrow" data-reveal>01 — Kronika, foto dhe video</p>
@@ -473,7 +475,7 @@
 <div class="toasts" id="toasts"></div>
 
 <!-- Admin -->
-<div class="admin notranslate" translate="no" id="admin" aria-hidden="true" data-skedare="data/koha.js assets/css/kujdes-admin.css?v=k-ca7848de190b assets/js/ndarja.js?v=k-9c5dbc501a26 assets/js/depo-admin.js?v=k-bdb72c156b85 assets/js/zgjedhja.js?v=k-e4751a5d4e60 assets/js/admin-vault.js?v=k-35a397c82de1 assets/js/admin.js?v=k-a8f3720d05fa assets/js/kujdes-admin.js?v=k-fad6bd4534b5 assets/js/emertimet-admin.js?v=k-a1eca64c6130 assets/js/agjent-admin.js?v=k-1a99ca37d709"></div>
+<div class="admin notranslate" translate="no" id="admin" aria-hidden="true" data-skedare="data/koha.js assets/css/kujdes-admin.css?v=k-ca7848de190b assets/js/ndarja.js?v=k-9c5dbc501a26 assets/js/depo-admin.js?v=k-bdb72c156b85 assets/js/zgjedhja.js?v=k-e4751a5d4e60 assets/js/admin-vault.js?v=k-35a397c82de1 assets/js/admin.js?v=k-6e878068d2b5 assets/css/sot-admin.css?v=k-3a4bb6865e0a assets/js/sot-admin.js?v=k-e4f2f37718f4 assets/js/kujdes-admin.js?v=k-fad6bd4534b5 assets/js/emertimet-admin.js?v=k-a1eca64c6130 assets/js/agjent-admin.js?v=k-1a99ca37d709"></div>
 <div id="gt" hidden></div>
 
 <script defer src="assets/js/faqja-hyrje.bundle.js?v=k-5b152d2eeaed"></script>
@@ -484,9 +486,9 @@
 <script defer src="assets/js/lokal.js"></script>
 <div id="pageWeather" aria-hidden="true"></div>
 <script defer src="assets/js/rete.js?v=k-309e4252ba83"></script>
-<script defer src="assets/js/faqja-baze.bundle.js?v=k-37b3cde926c6"></script>
+<script defer src="assets/js/faqja-baze.bundle.js?v=k-18def2c4d08e"></script>
 <script defer src="assets/js/alfabet-shkruaj.js?v=k-07cd3142035a"></script>
-<script defer src="assets/js/faqja-media.bundle.js?v=k-e7052a07f0d2"></script>
+<script defer src="assets/js/faqja-media.bundle.js?v=k-6074e529add8"></script>
 <script defer src="assets/js/faqja-fund.bundle.js?v=k-0bf8e338573b"></script>
 <script defer src="assets/js/levizja.js?v=k-f51bef52eafb"></script>
 </body>

@@ -30,6 +30,7 @@ Rreshti i parë është koment, pastaj `window.VK_DATA = { … };` me JSON të v
 
 ## Kodi
 
+- "Postimet e ditës" (`sot.js`) është seksioni i parë pas kreut; pas tij vijnë butonat, pastaj "Bardhezi dhe me ngjyra" dhe arkivi. Një postim qëndron aty 24 orë nga `publishAt` ose `publishedAt`, pastaj kalon vetë në arkiv. Kutia "Posto sot" (`sot-admin.js`) ruan me të njëjtat kontrolle si formulari (`V.posting`) dhe e kthen videon në MP4 pa të dhënat e vendndodhjes. Fotot e tjera të një postimi ruhen te `photos:[{image, caption}]`.
 - Te `/fiset`, "Udhëtimi i brezave" (`fiset.js`) mban në qendër djalin e parëlindur; kur s'ka djem, vajzën e parëlindur. Gjinia vjen vetëm nga fusha "Gjinia", kurrë nga emri. Viti që mungon përdoret vetëm për vendin në vizatim dhe nuk shfaqet.
 - Ndrysho skedarët burimorë te `assets/js/` dhe `assets/css/`, kurrë `*.bundle.js` ose `*.bundle.css`. Pastaj ekzekuto `node cloudflare/bashko.mjs`: bashkon bundle-t dhe vendos versionet `?v=k-…` në faqe dhe te `sw.js`.
 - Biblioteka të rënda (3D, PDF, galeria, kërkimi) ngarkohen vetëm kur duhen, nga `assets/vendor/`. Lista e skedarëve të vonuar shkruhet te `data-skedare="…"` në HTML. Asnjë skript nuk merret nga një CDN: CSP-ja e ndalon.

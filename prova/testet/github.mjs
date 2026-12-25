@@ -19,7 +19,7 @@ const parse = text => JSON.parse(text.slice(text.indexOf('window.VK_DATA =') + 1
 function depot(name, secret, push) {
   const files = new Map(), blobs = new Map(), trees = new Map(), commits = new Map();
   const put = (path, body) => { const buffer = Buffer.from(body), id = sha(buffer); files.set(path, id); blobs.set(id, buffer); };
-  const repo = {files, trees, commits, put, head:sha('fillimi ' + name), published:0, text:path => blobs.get(files.get(path))?.toString()};
+  const repo = {files, trees, commits, put, head:sha('fillimi ' + name), published:0, text:path => blobs.get(files.get(path))?.toString(), bytes:path => blobs.get(files.get(path))};
   repo.answer = (method, rest, body) => {
     if (method === 'GET') {
       if (!rest) return [200, {full_name:'Nelo1231/' + name, private:secret, permissions:{push}}];

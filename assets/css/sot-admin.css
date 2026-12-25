@@ -1,0 +1,52 @@
+/* Kutia "Posto sot" (sot-admin.js). Vetëm administratori e shkarkon. */
+#sot .sot-posto:not([hidden]){margin-bottom:clamp(12px,1.2vw,18px)}
+.posto{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--vk-rim);border-radius:20px;background:var(--vk-pane);box-shadow:var(--vk-depth)}
+.posto:focus-within,.posto.mbi{border-color:var(--ember)}
+.posto textarea{display:block;width:100%;min-height:34px;max-height:46svh;padding:4px 2px;resize:none;border:0;outline:0;background:none;color:var(--text);font:500 17px/1.5 var(--sans)}
+.posto textarea::placeholder{color:var(--mute);opacity:1}
+.posto-rresht{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}
+.posto :is(.posto-mjet,select,.posto-dergo){min-height:36px;border-radius:18px;font:600 13.5px/1.3 var(--sans)}
+.posto textarea:is(:focus,:focus-visible){outline:none!important;box-shadow:none!important}
+.posto:has(textarea:focus-visible){outline:2px solid var(--ember);outline-offset:1px}
+.posto-mjet{position:relative;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;padding:0 10px;color:var(--text);cursor:pointer}
+.posto-mjet input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.posto-mjet:has(:focus-visible){outline:3px solid var(--ember);outline-offset:1px}
+.posto-mjet:has(:disabled){opacity:.5}
+.posto-mjet svg{color:var(--ember)}
+.posto select{width:auto;max-width:110px;field-sizing:content;padding:0 8px;border:0;background:transparent;color:var(--mute)}
+.posto select option{color:#132238;background:#fff}
+.posto-dergo{margin-inline-start:auto;padding:0 20px;border:0;background:var(--ember);color:var(--bg);font-weight:750}
+.posto-dergo:disabled{opacity:.55}
+.posto :is(select,.posto-dergo,.posto-media button):focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.posto-ndihme,.posto-gjendja{margin:0;color:var(--mute);font:500 13px/1.5 var(--sans)}
+.posto-ndihme{display:none}
+.posto:focus-within .posto-ndihme,.posto:has(textarea:not(:placeholder-shown)) .posto-ndihme{display:block}
+.posto-gjendja:empty{display:none}
+.posto-gjendja{color:var(--text)}
+.posto-gjendja.keq{color:var(--blush)}
+.posto-media{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.posto-media[hidden]{display:none}
+.posto-media li{position:relative;display:grid;align-content:end;width:84px;height:84px;border-radius:12px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.posto-media .posto-pdf{width:min(210px,100%);padding:10px 40px 10px 12px;align-content:center;gap:2px}
+.posto-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.posto-media b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 13px/1.4 var(--sans)}
+.posto-media small{position:relative;color:var(--mute);font:650 12px/1.4 var(--sans)}
+.posto-media :is(.posto-video,.posto-foto) small{padding:3px 8px;background:#0b1420c9;color:#fff}
+.posto-media [data-punon] img{opacity:.45}
+.posto-media button{position:absolute;top:3px;right:3px;display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:#0b1420c9;color:#fff;font:700 12px/1 var(--sans)}
+@media(pointer:coarse){.posto :is(.posto-mjet,select,.posto-dergo){min-height:44px;border-radius:22px}.posto select{font-size:16px}.posto-media button{width:34px;height:34px}}
+/* Në telefon shiriti i administratorit zë një rresht dhe tërhiqet ndërsa shkruan. */
+@media(max-width:650px){
+ body #vkAdminBar{flex-wrap:nowrap;gap:5px;padding:5px;border-radius:18px}
+ body #vkAdminBar strong{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+ body #vkAdminBar button{padding:8px 9px;font-size:11.5px}
+ body:has(.posto :focus) #vkAdminBar{display:none!important}
+}
+@media(max-width:480px){
+ .posto-rresht{gap:4px 2px}
+ .posto-mjet{padding-inline:6px}
+ .posto-pdf-mjet{padding-inline:11px}
+ .posto-pdf-mjet span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .posto select{padding-inline:4px}
+ .posto-dergo{padding-inline:16px}
+}

@@ -257,6 +257,8 @@ test.describe('Krahasimi', () => {
 
   test('fotot vijnë kur afrohet, të dyja bashkë, në kornizë me masë të caktuar', async ({page}) => {
     const files = []; page.on('request', r => files.push(r.url()));
+    // Në kompjuter seksioni është pak nën ekran; këtu shtyhet larg, që të duket se fotot presin afrimin.
+    await page.addInitScript(() => addEventListener('DOMContentLoaded', () => document.getElementById('krahaso')?.style.setProperty('margin-top', '1200px')));
     await page.goto('/'); await ready(page);
     const box = page.locator('#krahaso .cmp-stage'); await expect(box).toBeAttached({timeout:15000}); await page.waitForTimeout(500);
     expect(files.filter(f => /c-k(?:trglsge9|s6ibsz_e)_slide/i.test(f))).toEqual([]);

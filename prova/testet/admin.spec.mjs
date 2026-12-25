@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {test, expect, ready} from './ndihme.mjs';
 import {admin, fakeGitHub, fill, identity, openLogin, signIn, tab} from './github.mjs';
 
-const PANEL = /\/assets\/(?:js|css)\/(?:admin|admin-vault|ndarja|depo-admin|zgjedhja|kujdes-admin|emertimet-admin|agjent-admin)\.(?:js|css)/;
+const PANEL = /\/assets\/vendor\/video\.js|\/assets\/(?:js|css)\/(?:admin|sot-admin|admin-vault|ndarja|depo-admin|zgjedhja|kujdes-admin|emertimet-admin|agjent-admin)\.(?:js|css)/;
 const requests = page => { const list = []; page.on('request', r => list.push(new URL(r.url()).pathname)); return list; };
 const toast = (page, text) => expect(page.locator('#toasts')).toContainText(text, {timeout:15000});
 
@@ -38,7 +38,7 @@ test.describe('Vizitori', () => {
     const files = requests(page); await go(page);
     await expect(page.locator('#admLogin')).toBeVisible({timeout:15000});
     await expect(page.locator('#admLogin [name="first"]')).toBeFocused();
-    expect(files.filter(f => PANEL.test(f)).length).toBe(9);
+    expect(files.filter(f => PANEL.test(f)).length).toBe(11);
     expect(new URL(page.url()).hash).toBe('');
     await expect(page.locator('body')).not.toHaveClass(/is-admin/);
     await page.locator('#admLogin [data-x]').click();

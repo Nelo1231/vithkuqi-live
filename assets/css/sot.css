@@ -1,73 +1,86 @@
-/* Postimet e ditës */
-.sot-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px}
-#sot .sot-format{display:inline-flex;align-self:start;border:1px solid var(--vk-rim);border-radius:2em;padding:5px 12px;font-weight:750;font-size:13px;margin:16px 0 0 20px;color:var(--sot-accent)}
-#sot .sot-photo+.sot-format{position:absolute;top:0;left:0;color:#fff;background:#111b}
-#sot .sot-history{margin-inline-end:6px}
-.daily-archive{position:relative}
-.daily-archive .vk-kronike-title button{font:inherit;text-align:start;color:inherit}
-.daily-archive .vk-kronike-title button:after{content:"";position:absolute;inset:0}
-.sot-detail video{background:#000}
-#sot{container:sot / inline-size}
-#sot .sec__title{max-width:100%}
-#sot .admin-x{position:static;z-index:auto}
-#sot .admin-x button,#sot .sot-filters label,#sot .sot-more{
- display:inline-flex;align-items:center;justify-content:center;gap:9px;
- min-height:44px;width:fit-content;height:auto;padding:9px 16px;max-width:100%;
- border:1px solid var(--vk-rim);border-radius:30px;color:var(--text);
- background:var(--vk-pane);box-shadow:var(--vk-depth);font:650 14px/1.4 var(--sans)
-}
-#sot .sot-filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 22px}
-#sot .sot-filters label{min-width:0;flex-wrap:wrap;justify-content:start}
-#sot .sot-filters input{min-width:0;width:auto;max-width:100%;padding:0;line-height:1.5;background:transparent;border:none;color:inherit;font:inherit}
-#sot .sot-filters input:focus-visible{outline-offset:3px;border-radius:6px}
-#sot .sot-filters .chip[aria-pressed=true]{background:var(--ember);color:var(--bg);border-color:transparent}
-#sot .sot-clear{font:650 14px/1.4 var(--sans);color:var(--ember);min-height:44px;padding-inline:6px;text-decoration:underline;text-underline-offset:4px}
-#sot .sot-status{color:var(--mute)}
+/* Postimet e ditës: e para pas kreut, pastaj butonat e kategorive. */
+#kreu #sot{padding-block:clamp(20px,2.3vw,38px) clamp(4px,.6vw,10px)}
+#sot .sot-koka{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;margin-bottom:clamp(12px,1.2vw,18px)}
+#kreu #sot .sec__title{max-width:100%;margin-inline-end:auto;font-size:clamp(23px,1.85vw,34px)}
+#sot .sot-koka time{color:var(--mute);font:550 14px/1.4 var(--sans)}
 #sot .sot-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
-#sot .sot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.5vw,28px)}
+#sot .sot-status{color:var(--mute);font:500 14px/1.5 var(--sans)}
+
+#sot .sot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.2vw,20px)}
+#sot .sot-grid[hidden]{display:none}
+#sot .sot-grid[data-count="1"]{grid-template-columns:minmax(0,1fr)}
 #sot .sot-grid[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 #sot .sot-card{
  --sot-accent:var(--tint);position:relative;display:flex;flex-direction:column;min-width:0;
- border:1px solid var(--vk-rim);border-radius:24px;overflow:hidden;
- background:var(--vk-pane);box-shadow:var(--vk-depth);backdrop-filter:blur(16px) saturate(1.2);
- -webkit-backdrop-filter:blur(16px) saturate(1.2)
+ border:1px solid var(--vk-rim);border-radius:20px;overflow:hidden;
+ background:var(--vk-pane);box-shadow:var(--vk-depth);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)
 }
 #sot .sot-card[data-kind="Thirrje"]{--sot-accent:var(--blush)}
 #sot .sot-card[data-kind="Njoftim"]{--sot-accent:var(--mist)}
 #sot .sot-card[data-pin]{border-color:color-mix(in srgb,var(--sot-accent) 44%,transparent)}
-#sot .sot-card[data-pin] .sot-copy{background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--sot-accent) 12%,transparent),transparent 65%)}
-#sot .sot-photo{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
-#sot .sot-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:15px;padding:clamp(18px,2.2vw,34px);min-width:0;overflow-wrap:anywhere}
-:is(#sot,.sot-detail) .sot-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;font:700 13px/1.45 var(--sans);color:var(--sot-accent,var(--tint))}
+#sot .sot-photo{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--bg2)}
+#sot .sot-format{display:inline-flex;align-self:start;margin:14px 0 0 14px;padding:4px 10px;border-radius:2em;font:700 12px/1.5 var(--sans);color:var(--sot-accent);border:1px solid var(--vk-rim)}
+#sot .sot-photo+.sot-format{position:absolute;top:0;left:0;margin:12px;color:#fff;background:#0b1420b8;border-color:#ffffff38}
+#sot .sot-photo[hidden]+.sot-format{position:static;margin-bottom:0;background:none;color:var(--sot-accent)}
+#sot .sot-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px 16px;min-width:0;overflow-wrap:anywhere}
+:is(#sot,.sot-detail) .sot-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font:700 13px/1.45 var(--sans);color:var(--sot-accent,var(--tint))}
 :is(#sot,.sot-detail) .sot-meta time{color:var(--mute);font-weight:550}
 :is(#sot,.sot-detail) .sot-meta strong{color:var(--ember)}
-:is(#sot,.sot-detail) .sot-pin{display:inline-flex;align-items:center;gap:6px}
-:is(#sot,.sot-detail) svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#sot .sot-copy h3{font:600 clamp(22px,2vw,34px)/1.15 var(--serif);letter-spacing:-.03em;text-wrap:balance}
-#sot .sot-copy p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--mute);font-size:16px;line-height:1.6}
-#sot .sot-read{margin-top:auto;display:inline-flex;align-items:center;gap:10px;color:var(--sot-accent);font:700 14px/1.35 var(--sans);min-height:42px}
-#sot .sot-read::after{content:'';position:absolute;inset:0}
-#sot .sot-card .admin-x{position:relative;inset:auto;z-index:2}
-#sot .sot-card:focus-within{border-color:var(--ember)}
-@media(hover:hover){#sot .sot-card:has(.sot-read:hover),#sot .sot-more:hover,#sot .admin-x button:hover{border-color:var(--ember)}}
-#sot .sot-more{display:flex;margin:26px auto 0}
-#sot .sot-grid[data-count="1"]{grid-template-columns:minmax(0,1fr)}
+:is(#sot,.sot-detail) .sot-pin{display:inline-flex;align-items:center;gap:5px}
+:is(#sot,.sot-detail) svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#sot .sot-copy h3{font:600 clamp(19px,1.45vw,26px)/1.24 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+/* Titulli është butoni; prekja kudo te karta e hap postimin. */
+#sot .sot-read{font:inherit;letter-spacing:inherit;color:inherit;text-align:start}
+#sot .sot-read::after{content:'';position:absolute;inset:0;border-radius:inherit}
+#sot .sot-read:focus-visible{outline:none}
+#sot .sot-read:focus-visible::after{outline:3px solid var(--ember);outline-offset:-4px;border-radius:20px}
+#sot .sot-copy p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--mute);font-size:15px;line-height:1.55}
+@media(hover:hover){#sot .sot-card:has(.sot-read:hover){border-color:var(--ember)}}
+@media(max-width:1020px){#sot .sot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:651px){
+ #sot .sot-photo{height:clamp(170px,16vw,280px);aspect-ratio:auto}
+ .sot-detail .sot-photo{height:auto}
+ #sot .sot-grid[data-count="1"] .sot-card:has(.sot-photo:not([hidden])){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+ #sot .sot-grid[data-count="1"] :is(.sot-photo,.vk-photo-wrap){height:100%;min-height:220px;max-height:330px;aspect-ratio:auto}
+ #sot .sot-grid[data-count="1"] .sot-copy{justify-content:center;padding:clamp(16px,2vw,30px)}
+ #sot .sot-grid[data-count="1"] .sot-copy h3{font-size:clamp(22px,2vw,34px)}
+}
+/* Në telefon disa postime rrëshqasin anash: butonat poshtë mbeten afër. */
+@media(max-width:650px){
+ #sot .sot-grid,#sot .sot-grid[data-count="2"]{
+  display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(80%,330px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+  scroll-padding-inline:var(--gut);margin-inline:calc(var(--gut)*-1);padding:2px var(--gut) 12px;scrollbar-width:none
+ }
+ #sot .sot-grid::-webkit-scrollbar{display:none}
+ #sot .sot-grid[hidden]{display:none}
+ #sot .sot-grid[data-count="1"]{grid-auto-columns:100%}
+ #sot .sot-card{scroll-snap-align:start}
+}
+
+/* Lidhjet dhe filtrat e administratorit */
+#sot :is(.sot-lidhje,.sot-ndrysho span){display:flex;flex-wrap:wrap;gap:2px 16px}
+#sot :is(.sot-lidhje button,.sot-ndrysho button,.sot-clear){min-height:32px;padding:0;color:var(--ember);font:600 13.5px/1.4 var(--sans);text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent);text-underline-offset:4px}
+#sot .sot-ndrysho{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 14px;width:100%;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+#sot .sot-ndrysho small{color:var(--mute);font:500 12.5px/1.45 var(--sans)}
+#sot .sot-filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#sot .sot-filters .chip{padding:7px 13px}
+#sot .sot-filters .chip[aria-pressed=true]{background:var(--ember);color:var(--bg);border-color:transparent}
+#sot .sot-filters label{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 13px;border:1px solid var(--vk-rim);border-radius:30px;font:600 13.5px/1.4 var(--sans)}
+#sot .sot-filters input{min-width:0;width:auto;max-width:100%;padding:0;background:transparent;border:none;color:inherit;font:inherit}
+#sot .sot-filters input:focus-visible{outline-offset:3px;border-radius:6px}
+@media(pointer:coarse){#sot :is(.sot-lidhje button,.sot-ndrysho button,.sot-clear,.sot-filters .chip,.sot-filters label){min-height:44px}#sot .sot-filters input{font-size:16px}}
+
+/* Postimi i hapur dhe karta e tij në arkiv */
 .sot-detail{padding-top:64px;overflow-wrap:anywhere}
 .sot-detail .sot-photo{display:block;width:100%;max-height:65svh;object-fit:contain;margin:22px auto;border-radius:12px}
+.sot-detail video{background:#000}
 .sot-detail .prose p{white-space:pre-wrap}
-@media(max-width:1020px){#sot .sot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container sot (min-width:700px){
- #sot .sot-grid[data-count="1"] .sot-card:has(.sot-photo:not([hidden])){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
- #sot .sot-grid[data-count="1"] .sot-photo{height:100%;min-height:230px;aspect-ratio:auto;max-height:370px}
-}
-@media(max-width:650px){
- #sot .sot-grid,#sot .sot-grid[data-count="2"]{grid-template-columns:minmax(0,1fr)}
- #sot .sot-filters{gap:7px}
- #sot .sot-filters .chip{padding:9px 12px}
- #sot .sot-filters input{font-size:16px}
-}
-@media(prefers-reduced-motion:no-preference){
- #sot .sot-read svg{transition:translate .25s ease}
- @media(hover:hover){#sot .sot-read:hover svg{translate:4px 0}}
- #sot .sot-card{transition:border-color .3s ease}
-}
+.sot-album{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin:18px 0}
+.sot-album figure{margin:0;min-width:0}
+.sot-album .foto-hap{display:block;width:100%}
+.sot-detail .sot-album .sot-photo{height:auto;max-height:none;aspect-ratio:1;object-fit:cover;margin:0}
+.sot-album figcaption{padding:6px 2px;color:var(--mute);font:500 13px/1.45 var(--sans)}
+.sot-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px}
+.daily-archive{position:relative}
+.daily-archive .vk-kronike-title button{font:inherit;text-align:start;color:inherit}
+.daily-archive .vk-kronike-title button:after{content:"";position:absolute;inset:0}

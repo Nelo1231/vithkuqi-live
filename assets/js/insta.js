@@ -909,7 +909,7 @@
   function archiveCard(p){
     if(!p.manual)return card(p);
     if(p.manual==='daily'){
-      const tag=(p.reel?'Reel':p.is_video?'Video':p.full?'Foto':p.category)+(p.attachment?' · PDF':'');
+      const tag=(p.reel?'Reel':p.is_video?'Video':p.photos>1?p.photos+' foto':p.full?'Foto':p.category)+(p.attachment?' · PDF':'');
       return `<article class="vk-kronike-card daily-archive">${V.editAction("daily",p.id)}
         ${p.full?imgTag(p.full,'vk-kronike-media',p.title,'loading="lazy" decoding="async"'):''}
         <div class="vk-kronike-body"><span class="vk-kronike-tag">${esc(tag)} · ${esc(p.date)}</span>

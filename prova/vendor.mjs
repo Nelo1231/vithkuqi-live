@@ -16,7 +16,9 @@ export const LIBS = {
   kerkim:["export {default as MiniSearch} from 'minisearch'", ['minisearch'], 'VKMiniSearch'],
   galeri:["import 'photoswipe/style.css'; export {default as PhotoSwipe} from 'photoswipe'", ['photoswipe'], 'VKPhotoSwipe'],
   pastro:["export {default as DOMPurify} from 'dompurify'", ['dompurify'], 'VKPurify'],
-  gjeo:["export {length, along, lineString, point, distance, bbox, featureCollection, nearestPointOnLine, bearing} from '@turf/turf'", ['@turf/turf'], 'VKTurf']
+  gjeo:["export {length, along, lineString, point, distance, bbox, featureCollection, nearestPointOnLine, bearing} from '@turf/turf'", ['@turf/turf'], 'VKTurf'],
+  // Vetëm për administratorin: videoja e telefonit kthehet në MP4 (H.264) deri në 25 MB, pa dalë nga pajisja (sot-admin.js).
+  video:["export {Input, Output, Conversion, BlobSource, BufferTarget, Mp4OutputFormat, MP4, QTFF, WEBM, MATROSKA, Quality, CanvasSink} from 'mediabunny'", ['mediabunny'], 'VKVideo']
 };
 // Nga TimelineJS merret vetëm boshti kohor. Pjesët për Twitter, YouTube, Google etj. nuk hyjnë fare në faqe.
 const TIMELINE = '@knight-lab/timelinejs/src/js/';

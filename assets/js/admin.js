@@ -19,8 +19,8 @@ const VISIBILITY_NOTE = '<p class="fine">Pas “Ruaj & Publiko”, përmbajtja e
 const SCHEMA = {
   daily:{label:'Postimet e ditës',icon:'◉',title:'title',fields:[
     ['title','Titulli','text',1],['kind','Lloji','select',0,['Lajm','Thirrje','Njoftim']],['date','Data','date',1],
-    ['body','Përmbajtja','longtext',1],['format','Në arkiv · Auto zgjedh sipas skedarit','select',0,['Auto','Foto','Video','Reel']],
-    ['image','Foto ose kopertinë e videos','image'],['video','Video ose Reel · MP4 deri në 25 MB','video'],
+    ['body','Përmbajtja','longtext'],['format','Në arkiv · Auto zgjedh sipas skedarit','select',0,['Auto','Foto','Video','Reel']],
+    ['image','Foto ose kopertinë e videos','image'],['photos','Foto të tjera të këtij postimi','list'],['video','Video ose Reel · MP4 deri në 25 MB','video'],
     ['attachment','Dokument publik · PDF deri në 8 MB','attachment'],
     ['instagramUrl','Postimi në Instagram (opsional) · instagram.com/p/… ose /reel/…','url'],
     ['pinned','Mbaje në krye','check'],VISIBILITY_FIELD,SCHED_FIELD]},
@@ -352,7 +352,7 @@ async function open() {
 function resetLiveState(){
   clearTimeout(autoT);autoPending=false;liveVerified=false;activeSessionId='';activeToken='';liveSha='';liveStamp='';depot=null;
   clearTimeout(unsavedT);unsavedT=0;unsaved.clear();attempt=null;offlineStop=false;notice();
-  try{sessionStorage.removeItem('vk_admin')}catch{}
+  try{sessionStorage.removeItem('vk_admin');sessionStorage.removeItem('vk_posto')}catch{}
   document.body.classList.remove('is-admin');syncAdminBar();
 }
 async function logout(){
@@ -948,10 +948,10 @@ function imgBox(key, label, v, accept = 'image/*', name = '') {
 
 function rowHTML(k, r = {}) {
   const key = 'r' + (++rowSeq);
-  return `<div class="adm-li" data-key="${key}"><div class="adm-li__head"><b>Foto ose video</b>
+  return `<div class="adm-li" data-key="${key}"><div class="adm-li__head"><b>${k==='photos'?'Foto':'Foto ose video'}</b>
     <button type="button" data-up title="Lart">↑</button><button type="button" data-down title="Poshtë">↓</button><button type="button" data-rm title="Hiq">✕</button></div>
     <input data-f="caption" placeholder="Diçitura" value="${esc(r.caption || '')}">
-    ${imgBox(`${k}:${key}`, '', r.image || '', 'image/*,video/mp4,video/webm')}</div>`;
+    ${imgBox(`${k}:${key}`, '', r.image || '', k==='photos'?'image/*':'image/*,video/mp4,video/webm')}</div>`;
 }
 
 function fieldHTML([k, label, type, req, opts], val, ownerId) {
@@ -1016,7 +1016,7 @@ function fieldHTML([k, label, type, req, opts], val, ownerId) {
     case 'list': {
       const rows = Array.isArray(v) ? v : [];
       return `<div><label>${label}</label><div class="adm-lst" data-list="${k}">${rows.map(x => rowHTML(k, x)).join('')}</div>
-        <button type="button" class="btn btn--ghost btn--sm" data-add="${k}" style="margin-top:10px"><span>+ Shto foto ose video</span></button></div>`;
+        <button type="button" class="btn btn--ghost btn--sm" data-add="${k}" style="margin-top:10px"><span>+ Shto foto${k==='photos'?'':' ose video'}</span></button></div>`;
     }
     case 'attachment':
     case 'pdf': {
@@ -1417,6 +1417,8 @@ function dailyProblem(row) {
   if(!validTrack(row.video,'video'))return 'Përdor një video MP4 ose lidhjen direkte të saj.';
   if(row.image && !/^(?:data:image\/(?:jpeg|png|webp|gif);base64,|https:\/\/|(?:assets|media|materiale)\/)/i.test(row.image))
     return 'Ngarko një fotografi ose përdor lidhje HTTPS.';
+  if((row.photos||[]).some(x=>!/^(?:data:image\/(?:jpeg|png|webp|gif);base64,|https:\/\/|(?:assets|media|materiale)\/)/i.test(x?.image||'') || /\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(x.image)))
+    return 'Te “Foto të tjera” vendos vetëm fotografi.';
   if(row.format==='Foto' && (!row.image || row.video))return 'Për formatin Foto duhet një fotografi pa video.';
   if((row.format==='Video'||row.format==='Reel') && !row.video)return 'Për këtë format duhet një video MP4.';
 }
@@ -1549,7 +1551,7 @@ function edit(col, id, draft) {
     }
     if(col==='daily'){
       const problem=dailyProblem(out);
-      if(problem)return fail(/Instagram/.test(problem)?'instagramUrl':/PDF/.test(problem)?'attachment':/MP4/.test(problem)?'video':'image',problem);
+      if(problem)return fail(/Instagram/.test(problem)?'instagramUrl':/PDF/.test(problem)?'attachment':/MP4/.test(problem)?'video':/tjera/.test(problem)?'photos':'image',problem);
       if((out.visibility||'Publikuar')==='Publikuar'&&!out.publishAt&&(!it||it.visibility==='Fshehur'||it.visibility==='Së shpejti'))out.publishedAt=new Date().toISOString();
     }
     if (col==='museum' && out.roomId) out.gallerySlot='auto';
@@ -2287,8 +2289,21 @@ async function quickPublish() {
   if (!g.token) { V.toast('Lidh GitHub në këtë sesion për të publikuar'); return panel('publish'); }
   // Formulari i hapur ruhet më parë: publikohet ajo që sheh në ekran.
   if (current?.f.isConnected && current.dirty()) { const col = current.col; if (!await current.save()) return; panel(col); }
-  await publishGH($('#ghStatus'));
+  return publishGH($('#ghStatus'));
 }
+/* Kutia "Posto sot" te ballina (sot-admin.js) përdor të njëjtat kontrolle, të njëjtën ruajtje dhe të njëjtin publikim si formulari. */
+V.posting = Object.freeze({
+  live:PUBLIC, isIn, photoProblem, resize, readURL, isPDF:dailyPDF,
+  async save(row) {
+    if (!isIn()) throw Error('Hyr sërish si administrator.');
+    const problem = dailyProblem(row); if (problem) throw Error(problem);
+    V.DB.daily ||= []; V.DB.daily.push(row);
+    try { await commit(); }
+    catch { V.DB.daily = V.DB.daily.filter(x => x !== row); V.renderAll(); throw Error('Ruajtja dështoi. Hapësira e pajisjes mund të jetë plot.'); }
+  },
+  // Kthen true vetëm kur postimi doli te faqja. Pret publikimin që mund të jetë duke u kryer.
+  async publish() { while (pubBusy) await new Promise(done => setTimeout(done, 300)); return await quickPublish() === true; }
+});
 
 function download(name, text, type = 'text/javascript') {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
@@ -2365,7 +2380,7 @@ function publish() {
 
 /* ---------- Butonat ✎ / ✕ mbi kartat e faqes ---------- */
 document.addEventListener('click', async e => {
-  const b = e.target.closest('.admin-x button'); if (!b || !isIn()) return;
+  const b = e.target.closest('.admin-x button,#sot :is([data-aedit],[data-adel])'); if (!b || !isIn()) return;
   e.preventDefault(); e.stopPropagation();
   const col = b.dataset.aedit || b.dataset.adel, id = b.dataset.id;
   if (col === 'userforum') {
