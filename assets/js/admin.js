@@ -357,6 +357,9 @@ function adjustInlineCover(act){
   clearTimeout(coverTimer);coverTimer=setTimeout(()=>{flushInlineCover().catch(()=>V.toast('Nuk u ruajt pozicioni. Provo përsëri.'));},200);
 }
 addEventListener('vk-cover-ready',syncCoverControls);
+window.VKPhotoPosition?.configure(()=>isIn()&&document.body.classList.contains('is-admin')&&!root.classList.contains('open')&&!pubBusy,()=>{
+  clearTimeout(coverTimer);coverTimer=setTimeout(()=>{flushInlineCover().catch(()=>V.toast('Nuk u ruajt pozicioni. Provo përsëri.'));},200);
+});
 function syncAdminBar(){
   syncCoverControls();
   let bar=$('#vkAdminBar');
@@ -1819,6 +1822,10 @@ function publicCopy(source) {
     ig.ov = Object.fromEntries(Object.entries(ig.ov || {}).filter(([id]) => !gone.has(id)));
     ig.custom = (ig.custom || []).filter(p => !gone.has(p.id) && p.imja !== false && (!p.prit || ok.has(p.id)));
   }
+  if(data.settings.photoPositions&&window.VKPhotoPosition){
+    const P=window.VKPhotoPosition,positions=data.settings.photoPositions;
+    data.settings.photoPositions=Object.fromEntries(Object.entries(positions).filter(([k])=>P.row(data,k)).map(([k,v])=>[k,P.safe(v)]));
+  }
   return data;
 }
 async function publicFile(key) {
@@ -1834,7 +1841,7 @@ async function publicFile(key) {
 async function publishPublicCoverCrop(headSha,head,branch,say){
   if(!PUBLIC||!isIn()||!activeSessionId||!window.VKCoverPosition)return false;
   const visible=c=>c&&typeof c.image==='string'&&c.image&&!c.private&&!c.draft&&c.visibility!=='Fshehur'&&c.visibility!=='Së shpejti'&&(!c.publishAt||Date.parse(c.publishAt)<=Date.now());
-  const local=(V.DB.covers||[]).find(visible);if(!local||local.iconFit)return false;
+  const local=(V.DB.covers||[]).find(visible);
   const C=window.VKCoverPosition;
   const info=await ghApi('/contents/assets/js/data.js?ref='+encodeURIComponent(headSha));
   if(!info?.sha||info.sha!==liveSha)return false;
@@ -1847,32 +1854,49 @@ async function publishPublicCoverCrop(headSha,head,branch,say){
   const fallback=C.FALLBACK;
   const configured=remote.settings.heroImage;
   const source=current?.image||((configured&&configured!=='assets/img/ballina.webp')?configured:fallback);
+  let coverRow=null,hasChanges=false;
   // Asnjë URL ose përmbajtje e ardhur vetëm nga drafti nuk publikohet.
-  if(source!==local.image||current?.iconFit||(current&&current.id!==local.id))return false;
-  if(!current&&source!==fallback&&!(typeof configured==='string'&&configured===source))return false;
-  const crop=C.serialize(local),previous=C.serialize(current||{});
-  if(JSON.stringify(crop)===JSON.stringify(previous))return false;
-  const row=current||{id:'cover-ballina',title:'Kopertina e ballinës',image:source};
-  if(!current)remote.covers.unshift(row);
-  for(const k of ['focus','focusX','focusY','focusZoom'])delete row[k];
-  Object.assign(row,crop);
+  if(local&&!local.iconFit&&source===local.image&&!current?.iconFit&&(!current||current.id===local.id)&&(current||source===fallback||configured===source)){
+    const crop=C.serialize(local),previous=C.serialize(current||{});
+    if(JSON.stringify(crop)!==JSON.stringify(previous)){
+      coverRow=current||{id:'cover-ballina',title:'Kopertina e ballinës',image:source};
+      if(!current)remote.covers.unshift(coverRow);
+      for(const k of ['focus','focusX','focusY','focusZoom'])delete coverRow[k];
+      Object.assign(coverRow,crop);hasChanges=true;
+    }
+  }
+  const P=window.VKPhotoPosition,localPos=V.DB.settings?.photoPositions;
+  if(P&&localPos&&typeof localPos==='object'&&!Array.isArray(localPos)){
+    const original=remote.settings.photoPositions||{},result={...original};
+    for(const key of new Set([...Object.keys(localPos),...Object.keys(original)])){
+      const a=P.row(remote,key),b=P.row(V.DB,key);
+      if(!a||!b||a.item[a.field]!==b.item[b.field])continue;
+      const old=Object.hasOwn(original,key)?P.safe(original[key]):null;
+      const next=Object.hasOwn(localPos,key)?P.safe(localPos[key]):null;
+      if(JSON.stringify(old)===JSON.stringify(next))continue;
+      if(next)result[key]=next;else delete result[key];
+      hasChanges=true;
+    }
+    if(hasChanges&&JSON.stringify(result)!==JSON.stringify(original))remote.settings.photoPositions=result;
+  }
+  if(!hasChanges)return false;
   const published=Date.now(),oldStamp=liveStamp;
   remote._published=published;
   const content='/* Vithkuqi___ — publikuar '+new Date().toLocaleString('sq-AL')+' */\nwindow.VK_DATA = '+JSON.stringify(remote,null,1)+';\n';
-  say('Po fiksojmë vetëm pozicionin e kopertinës publike…');
+  say('Po fiksojmë vetëm pozicionet e fotografive publike…');
   const blob=await ghApi('/git/blobs',{method:'POST',body:JSON.stringify({content,encoding:'utf-8'})});
   const tree=await ghApi('/git/trees',{method:'POST',body:JSON.stringify({base_tree:head.tree.sha,tree:[{path:'assets/js/data.js',mode:'100644',type:'blob',sha:blob.sha}]})});
-  const commit=await ghApi('/git/commits',{method:'POST',body:JSON.stringify({message:'Fikso pozicionin e kopertinës publike',tree:tree.sha,parents:[headSha]})});
+  const commit=await ghApi('/git/commits',{method:'POST',body:JSON.stringify({message:'Fikso pozicionet e fotografive publike',tree:tree.sha,parents:[headSha]})});
   const latest=await ghApi('/git/ref/heads/'+branch);if(latest?.object?.sha!==headSha)throw Error('Faqja ndryshoi ndërkohë. Rifresko dhe provo përsëri.');
   await ghApi('/git/refs/heads/'+branch,{method:'PATCH',body:JSON.stringify({sha:commit.sha,force:false})});
   // Mbaji të gjitha ndryshimet e tjera në draftin lokal. Mos përdor kopjen lokale si burim publik.
-  local.id=row.id;V.DB._published=published;liveSha=blob.sha;liveStamp=[liveSha,...oldStamp.split(':').slice(1)].join(':');
+  if(coverRow&&local)local.id=coverRow.id;V.DB._published=published;liveSha=blob.sha;liveStamp=[liveSha,...oldStamp.split(':').slice(1)].join(':');
   if(window.VKEditorial)window.VKEditorial.rawData=JSON.stringify(remote);
-  if(window.VK_DATA){window.VK_DATA.covers=V.clone(remote.covers);window.VK_DATA._published=published;}
+  if(window.VK_DATA){window.VK_DATA.covers=V.clone(remote.covers);if(remote.settings.photoPositions)window.VK_DATA.settings.photoPositions=V.clone(remote.settings.photoPositions);window.VK_DATA._published=published;}
   try{if(await V.saveSessionDraft())await window.VKAdminVault.clearDraft(activeSessionId,oldStamp);}catch{}
   lsSet('vk_gh_last',{at:published,uploads:1});
-  say('✓ Pozicioni i kopertinës u publikua. Ndryshimet e tjera mbeten në draft.');
-  V.toast('✓ Pozicioni i kopertinës u publikua. Ndryshimet e tjera mbeten në draft.');
+  say('✓ Pozicionet u publikuan. Ndryshimet e tjera mbeten në draft.');
+  V.toast('✓ Pozicionet u publikuan. Ndryshimet e tjera mbeten në draft.');
   return true;
 }
 async function publishGH(status) {
