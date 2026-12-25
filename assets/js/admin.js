@@ -1824,7 +1824,8 @@ function publicCopy(source) {
   }
   if(data.settings.photoPositions&&window.VKPhotoPosition){
     const P=window.VKPhotoPosition,positions=data.settings.photoPositions;
-    data.settings.photoPositions=Object.fromEntries(Object.entries(positions).filter(([k])=>P.row(data,k)).map(([k,v])=>[k,P.safe(v)]));
+    let old={};try{old=JSON.parse(window.VKEditorial?.rawData||'{}')?.settings?.photoPositions||{}}catch{}
+    data.settings.photoPositions=Object.fromEntries(Object.entries(positions).filter(([k,v])=>P.row(data,k)||(k.startsWith('post/thumb/')&&P.validKey(k)&&Object.hasOwn(old,k)&&JSON.stringify(P.safe(old[k]))===JSON.stringify(P.safe(v))&&!data.ig?.del?.includes(k.split('/')[2])&&(!data.settings.section_lajme||data.settings.section_lajme==='Publikuar'))).map(([k,v])=>[k,P.safe(v)]));
   }
   return data;
 }
@@ -1868,8 +1869,14 @@ async function publishPublicCoverCrop(headSha,head,branch,say){
   const P=window.VKPhotoPosition,localPos=V.DB.settings?.photoPositions;
   if(P&&localPos&&typeof localPos==='object'&&!Array.isArray(localPos)){
     const original=remote.settings.photoPositions||{},result={...original};
-    for(const key of new Set([...Object.keys(localPos),...Object.keys(original)])){
-      const a=P.row(remote,key),b=P.row(V.DB,key);
+    const keys=new Set([...Object.keys(localPos),...Object.keys(original)]);let postRows;
+    if([...keys].some(key=>key.startsWith('post/thumb/'))){
+      const posts=await ghApi('/contents/data/postime.json?ref='+encodeURIComponent(headSha));
+      if(posts?.sha){const file=await ghApi('/git/blobs/'+posts.sha);postRows=JSON.parse(fromB64(file.content));}
+      if(!Array.isArray(postRows))postRows=[];
+    }
+    for(const key of keys){
+      const a=P.row(remote,key,postRows),b=P.row(V.DB,key,postRows);
       if(!a||!b||a.item[a.field]!==b.item[b.field])continue;
       const old=Object.hasOwn(original,key)?P.safe(original[key]):null;
       const next=Object.hasOwn(localPos,key)?P.safe(localPos[key]):null;
