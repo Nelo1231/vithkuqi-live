@@ -50,7 +50,8 @@ export async function fakeGitHub(page, me, {push = true, edit = data => data, ar
   live.put('assets/js/data.js', `window.VK_DATA = ${JSON.stringify(edit(parse(readFileSync(root + 'assets/js/data.js', 'utf8'))))};\n`);
   vault.put('forumi.json', '{"version":1,"threads":[]}');
   await page.route(/\/assets\/js\/data\.js(?:\?|$)/, r => r.fulfill({contentType:'text/javascript; charset=utf-8', body:live.text('assets/js/data.js')}));
-  const hub = {live, vault, log, archive, fail:null, data:() => parse(live.text('assets/js/data.js')), writes:() => log.filter(x => x.method !== 'GET').map(x => x.method + ' ' + x.path)};
+  const hub = {live, vault, log, archive, fail:null, data:() => parse(live.text('assets/js/data.js')), writes:() => log.filter(x => x.method !== 'GET' && !(/vithkuqi-privat\/git\/blobs$/.test(x.path) && x.body?.content === '\n')) // prova e lejes nuk ndryshon asgjë
+    .map(x => x.method + ' ' + x.path)};
   await page.route(url => url.host === 'api.github.com', async route => {
     const request = route.request(), method = request.method(), path = new URL(request.url()).pathname;
     const send = (status, body = {}) => route.fulfill({status, contentType:'application/json', headers:{'access-control-allow-origin':'*', 'access-control-allow-headers':'*', 'access-control-allow-methods':'*'}, body:JSON.stringify(body)});

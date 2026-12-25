@@ -6,8 +6,8 @@
   function create(token, publicApi, toB64, fromB64, canWrite=async()=>true) {
     let single=false, live={}, notes={}, state, aux, forumSha, saved, pending = Promise.resolve();
     const previous = new Map();
-    const request = async (path, payload, method='POST') => {
-      if(payload&&!(await canWrite()))throw Error('Sesioni i administratorit është mbyllur.');
+    const request = async (path, payload, method='POST', probe=false) => {
+      if(payload&&!probe&&!(await canWrite()))throw Error('Sesioni i administratorit është mbyllur.');
       const r=await fetch(endpoint+path,{
         method:payload?method:'GET',cache:'no-store',credentials:'omit',redirect:'error',
         headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',
@@ -17,7 +17,7 @@
       if(r.status===401||r.status>=500)throw Object.assign(Error('GitHub '+r.status),{status:r.status});
       if(!r.ok)throw Object.assign(Error([409,422].includes(r.status)?
         'Ka ndryshime në server. Rifresko panelin përpara se të shkruash përsëri.':
-        'Depoja private nuk u hap ('+r.status+'). Kontrollo lejen Contents për vithkuqi-privat.'),{denied:[403,404].includes(r.status)});
+        'Depoja private nuk u hap ('+r.status+'). Kontrollo lejen Contents për vithkuqi-privat, ose rifresko panelin për të vazhduar vetëm me faqen live.'),{denied:[403,404].includes(r.status)});
       return r.json();
     };
     async function check(){
@@ -33,7 +33,11 @@
     // Arkivi lidhet vetë kur e lejon tokeni. Kur jo, paneli punon vetëm me live dhe nuk ndal asgjë.
     async function load(db,head,local=false){
       single=false;notes={};
-      try{await check();}catch(err){if(!err.denied)throw err;single=true;}
+      try{
+        await check();
+        // Një token që vetëm lexon e sheh arkivin, por refuzohet te shkrimi. Ky blob është gjithmonë i njëjti dhe nuk hyn në asnjë commit.
+        await request('/git/blobs',{content:'\n',encoding:'utf-8'},'POST',true).catch(err=>{if(err.denied||err.status!==undefined)throw err;});
+      }catch(err){if(!err.denied)throw err;single=true;}
       const forum=single?{value:{version:1,threads:db.forum||[]}}:await read('forumi.json');
       if(forum.value.version!==1||!Array.isArray(forum.value.threads))throw Error('Formati i forumit nuk njihet.');
       const ref=single?'':db._vault;

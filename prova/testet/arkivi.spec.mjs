@@ -94,6 +94,12 @@ for (const access of [false, true]) test(`kronika, posteri dhe fjala e re në nj
   await again(page); expect(await page.evaluate(([id, word]) => [VK.DB.ig.ov[id]?.customTitle, VK.DB.words.some(w => w.title === word), VK.DB.materials.find(m => m.id === 'poster-shen-maria')?.visibility, (VK.DB.ig.del || []).includes(id)], [picked.post, word])).toEqual(['Titulli im i ruajtur', true, 'Fshehur', false]);
 });
 
+test('tokeni e lexon arkivin, por nuk shkruan dot atje: publikimi nuk ndalet', async ({page}) => {
+  const me = identity(), hub = await fakeGitHub(page, me); hub.fail = (method, path, repo) => repo === 'vithkuqi-privat' && method !== 'GET' && 403; await signIn(page, me);
+  await open(page, 'figures', 'fg-petro'); await form(page).locator('[name="short"]').fill('Vetëm live'); await publish(page, hub, 1);
+  expect(hub.data().figures.find(f => f.id === 'fg-petro').short).toBe('Vetëm live'); expect(hub.vault.published).toBe(0); expect(hub.data().diaspora.length).toBeGreaterThan(0);
+});
+
 test.describe('Tokeni hap edhe arkivin', () => {
   test('lidhet vetë, pa asnjë kuti për të shënuar', async ({page}) => {
     const me = identity(), hub = await fakeGitHub(page, me); await signIn(page, me);

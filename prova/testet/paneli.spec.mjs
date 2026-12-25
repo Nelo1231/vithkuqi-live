@@ -219,7 +219,7 @@ test.describe('Botimi i ndërprerë', () => {
       const me = identity(), hub = await fakeGitHub(page, me), words = 'Draft ' + me.pin, start = hub.data(); await signIn(page, me); await manual(page); await change(page, words);
       const cut = r => r.abort('internetdisconnected');
       if (status === 0) await page.route(url => url.host === 'api.github.com', cut);
-      else hub.fail = (method, path) => status === 'blob' ? path === '/git/blobs' && method === 'POST' && 422 : status === 404 ? method === 'POST' && 404 : method === 'PATCH' && status;
+      else hub.fail = (method, path, repo) => repo === 'vithkuqi-live' && (status === 'blob' ? path === '/git/blobs' && method === 'POST' && 422 : status === 404 ? method === 'POST' && 404 : method === 'PATCH' && status);
       await publishNow(page); await expect(note(page)).toContainText(text, {timeout:15000}); await expect(note(page)).toContainText('ruajtur në këtë pajisje');
       await expect(note(page).getByRole('button', {name:action})).toBeVisible(); await expect(note(page)).not.toContainText(/Bad credentials|Prova e ndaloi|Failed to fetch|TypeError|undefined|null/);
       expect(hub.live.published).toBe(0); expect(hub.data()._published).toBe(start._published); expect(await page.evaluate(() => VK.DB.figures.find(f => f.id === 'fg-naum').short)).toBe(words);
