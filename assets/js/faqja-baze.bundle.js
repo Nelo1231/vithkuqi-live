@@ -3173,10 +3173,10 @@ boot();
     layer.width=Math.round(w*d);layer.height=Math.round(h*d);
     const ctx=layer.getContext('2d');if(!ctx)return;
     ctx.scale(d,d);layer.hidden=false;
-    const ratio=Math.max(w/photo.naturalWidth,h/photo.naturalHeight);
-    const W=photo.naturalWidth*ratio,H=photo.naturalHeight*ratio;
     const css=getComputedStyle(bg);
-    const ox=(w-W)*parseFloat(css.backgroundPositionX)/100,oy=(h-H)*parseFloat(css.backgroundPositionY)/100;
+    const crop=window.VKCoverPosition.geometry(w,h,photo.naturalWidth,photo.naturalHeight,Number(bg.dataset.coverZoom)||100,parseFloat(css.backgroundPositionX),parseFloat(css.backgroundPositionY));
+    if(!crop){layer.hidden=true;return;}
+    const {W,H,ox,oy}=crop;
     if(!scene&&canopy===undefined)canopy=coverMask(photo);
     if(!canopy&&ridge===undefined)ridge=skyline(photo);
     const night=state.phase==='night';
@@ -3917,7 +3917,7 @@ boot();
   const get = id => document.getElementById(id);
   const hero=get('hero'),bg=get('heroImg'),badge=get('coverMark');
 
-  const fallback='assets/img/ballina-dimer.webp';
+  const fallback=window.VKCoverPosition.FALLBACK;
   const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Tirane',year:'numeric',month:'2-digit',day:'2-digit'});
   const usable=s=>typeof s==='string'&&/^(?:data:image\/(?:png|webp|jpeg|gif);base64,|(?:assets|media|materiale)\/[^"'()\\]+$|https:\/\/[^"'()\\]+$)/i.test(s);
   function holiday(day){
@@ -3927,7 +3927,13 @@ boot();
     if(d==='01-06')return 'Theofania';
     return ''
   }
-  let day='',serial=0;
+  let day='',serial=0,coverPhoto=null,coverZoom=100;
+  function sizeCover(){
+    if(!coverPhoto||coverZoom===100||hero.dataset.fit==='icon'){bg.style.backgroundSize='';return;}
+    const b=window.VKCoverPosition.geometry(bg.clientWidth,bg.clientHeight,coverPhoto.naturalWidth,coverPhoto.naturalHeight,coverZoom);
+    if(b)bg.style.backgroundSize=b.W+'px '+b.H+'px';
+  }
+  if(bg)new ResizeObserver(sizeCover).observe(bg);
   const previewTheme=new Map([
     ['krishtlindje','Krishtlindje'],['viti-ri','Viti i Ri'],
     ['theofania','Theofania'],['fshati','Festë e fshatit']
@@ -3967,7 +3973,10 @@ boot();
     }else delete hero.dataset.fit;
     bg.dataset.custom=String(!photo.src.endsWith(fallback));
     bg.style.backgroundImage='url("'+photo.src+'")';
-    bg.style.backgroundPosition=fit?'center':({'Majtas':'0% 50%','Djathtas':'100% 50%','Lart':'50% 0%','Poshtë':'50% 100%','Qendër':'50% 50%'})[item.focus]||'';
+    const crop=window.VKCoverPosition.resolve(failed?{}:item,matchMedia('(max-width:650px)').matches,bg.dataset.custom==='true');
+    coverPhoto=photo;coverZoom=fit?100:crop.zoom;bg.dataset.coverZoom=String(coverZoom);
+    bg.style.backgroundPosition=fit?'center':crop.automatic?'':crop.x+'% '+crop.y+'%';
+    sizeCover();
     bg.setAttribute('role','img');
     bg.setAttribute('aria-label',failed||photo.src.endsWith(fallback)?'Panoramë dimërore e Vithkuqit':item.title||'Vithkuqi');
     window.VKLight.cover(photo);
