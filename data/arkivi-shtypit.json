@@ -113,18 +113,19 @@
     {
       "id": "pandora-1867-424",
       "collection": "press",
-      "type": "issue",
+      "type": "document",
       "title": "Περὶ τῆς ἐν Μακεδονίᾳ Κοριτσᾶς",
       "publication": "Πανδώρα (Pandora)",
       "date": "1867-11-15",
       "country": "Greqi",
       "language": "Greqisht",
       "issue": "Vëll. XVIII, nr. 424",
-      "pages": "ff. 318–320",
-      "note": "Numri i plotë i revistës, me 10 faqe PDF. Vithkuqi dhe lagjet përmenden drejtpërdrejt në ff. 319–320.",
+      "pages": "ff. 319–320 (PDF ff. 9–10, fragmente)",
+      "note": "Përshkrimi historik i Vithkuqit: ujërat, klima, kishat e vitit të botimit, figura dhe 24 lagje të përmendura në burim. Ruhet lista me trajtat greke origjinale; shifrat dhe etimologjia janë dëshmi të vitit 1867, nuk zëvendësojnë historikun e portalit.",
       "url": "https://olympias.lib.uoi.gr/jspui/bitstream/123456789/2174/1/doc.pdf",
-      "rights": "Faksimile historike në bibliotekën universitare",
-      "sourceUrl": "https://olympias.lib.uoi.gr/jspui/handle/123456789/2174"
+      "rights": "Domen publik (teksti historik); faksimile Universiteti i Janinës, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); fragment i përzgjedhur dhe kopertinë nga origjinali.",
+      "sourceUrl": "https://olympias.lib.uoi.gr/jspui/handle/123456789/2174",
+      "excerpt": true
     },
     {
       "id": "pandora-1860-238",
@@ -162,35 +163,37 @@
     {
       "id": "leake-1814-researches",
       "collection": "books",
-      "type": "volume",
+      "type": "document",
       "title": "Researches in Greece",
       "publication": "John Booth, Londër",
       "author": "William Martin Leake",
       "date": "1814",
       "country": "Mbretëri e Bashkuar",
       "language": "Anglisht",
-      "pages": "f. 263",
-      "note": "Përmend Eustratin nga Vithkuqi (Viskuki) si bashkëpunëtor kryesor. Faksimilja e plotë historike përmban 508 faqe PDF.",
+      "pages": "ff. 258, 263–264, 290 (fragmente)",
+      "note": "Vetëm fragmentet ku William Martin Leake përmend Vithkuqin dhe kontributin e Eustratit nga Vithkuqi në gramatikën e fjalorin shqip. Botimi origjinal është i vitit 1814. Faqet e tjera nuk përfshihen.",
       "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Researches_in_Greece_%28IA_dli.granth.18023%29.pdf",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Researches_in_Greece_(IA_dli.granth.18023).pdf",
-      "rights": "Domen publik"
+      "rights": "Domen publik",
+      "excerpt": true
     },
     {
       "id": "pandora-1859-219",
       "collection": "press",
-      "type": "issue",
+      "type": "document",
       "title": "Shënime për Korçën",
       "publication": "Πανδώρα (Pandora)",
       "date": "1859-05-01",
       "country": "Greqi",
       "language": "Greqisht",
       "issue": "Vëll. X, nr. 219",
-      "pages": "ff. 69–70 (PDF, ff. 12–13)",
-      "note": "Numri i plotë i revistës. Vithkuqi përmendet në f. 69.",
+      "pages": "f. 69 (PDF f. 12, fragment)",
+      "note": "Polemikë e vitit 1859 me Panajot Aravantinos për përkatësinë dhe vendndodhjen e Vithkuqit. Pohimet përkatëse të autorit përkatësisht të shek. XIX paraqiten si dëshmi historike, jo si përcaktim aktual.",
       "url": "https://olympias.lib.uoi.gr/jspui/bitstream/123456789/1706/1/doc.pdf",
       "author": "Thimi Mitko (i atribuuar)",
       "sourceUrl": "https://olympias.lib.uoi.gr/jspui/handle/123456789/1706",
-      "rights": "Faksimile historike në bibliotekën universitare"
+      "rights": "Domen publik (teksti historik); faksimile Universiteti i Janinës, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); fragment i përzgjedhur dhe kopertinë nga origjinali.",
+      "excerpt": true
     },
     {
       "id": "ngjallja-2009-04",
@@ -239,18 +242,19 @@
     {
       "id": "iorga-1919-balcanica",
       "collection": "books",
-      "type": "volume",
+      "type": "document",
       "title": "Istoria românilor din Peninsula Balcanică",
       "publication": "Botim historik",
       "author": "Nicolae Iorga",
       "date": "1919",
       "country": "Rumani",
       "language": "Rumanisht",
-      "pages": "PDF, f. 75 (hartë)",
-      "note": "Harta historike shënon Vithkuqin me emrin Bitcuchi.",
+      "pages": "PDF f. 75 (hartë)",
+      "note": "Vetëm harta historike e botimit ku shënohet Vithkuqi me emrin Bitcuchi. Klasifikimet etnike në hartë pasqyrojnë interpretimin historik të burimit, jo një përcaktim editorial aktual.",
       "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Nicolae_Iorga_-_Istoria_rom%C3%AEnilor_din_Peninsula_Balcanic%C4%83_-_Albania%2C_Macedonia%2C_Epir%2C_Tesalia%2C_etc..pdf#page=75",
       "sourceUrl": "https://www.armanami.org/blog/wp-content/uploads/2019/04/nicolae-iorga-istoria-romanilor-din-peninsula-balcanica-1919.pdf#page=75",
-      "rights": "Domen publik (Wikimedia Commons)"
+      "rights": "Domen publik (Wikimedia Commons)",
+      "excerpt": true
     },
     {
       "id": "elsie-1991-greek-script",
@@ -269,18 +273,19 @@
     {
       "id": "pandora-1860-235",
       "collection": "press",
-      "type": "issue",
+      "type": "document",
       "title": "Vithkuqi dhe manastiri (shënim për Korçën)",
       "publication": "Πανδώρα (Pandora)",
       "date": "1860-01-01",
       "country": "Greqi",
       "language": "Greqisht",
       "issue": "Vëll. X, nr. 235",
-      "pages": "ff. 447–450 (PDF, ff. 9–11)",
-      "note": "Numri i plotë i revistës; Vithkuqi dhe manastiri përmenden në f. 447. Titulli shqip është përshkrues.",
+      "pages": "f. 447 (PDF f. 9, fragment)",
+      "note": "Shënimi për rrënojat e fortifikimeve në rajonin e Korçës, përfshirë Manastirin e Apostujve Pjetër dhe Pavël në Vithkuq; këto janë vëzhgime historike të botimit, jo identifikim arkeologjik i konfirmuar sot.",
       "url": "https://olympias.lib.uoi.gr/jspui/bitstream/123456789/2809/1/doc.pdf",
       "sourceUrl": "https://olympias.lib.uoi.gr/jspui/handle/123456789/2809",
-      "rights": "Faksimile historike në bibliotekën universitare"
+      "rights": "Domen publik (teksti historik); faksimile Universiteti i Janinës, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); fragment i përzgjedhur dhe kopertinë nga origjinali.",
+      "excerpt": true
     },
     {
       "id": "ngjallja-2011-04",
@@ -877,36 +882,38 @@
     {
       "id": "gazeta-de-transilvania-1845-04-23",
       "collection": "press",
-      "type": "issue",
+      "type": "document",
       "title": "Ëvetari i Naum Veqilharxhit (përmendje)",
       "publication": "Gazeta de Transilvania",
       "date": "1845-04-23",
       "country": "Rumani",
       "language": "Rumanisht",
       "issue": "Nr. 33",
-      "pages": "f. 132 (PDF, f. 4)",
-      "note": "Faksimile origjinale e numrit të plotë (4 faqe PDF), nga Biblioteka Qendrore Universitare Cluj; përmendja e Ëvetarit është dokumentuar nga një citim akademik.",
+      "pages": "f. 132 (fragment nga PDF f. 4)",
+      "note": "Faksimile e shkrimit «Shqiptarët dhe gjuha e tyre» me përmendjen e Naum Veqilharxhit. Nga Biblioteka Qendrore Universitare Cluj. Janë hequr materialet e tjera të numrit.",
       "url": "https://dspace.bcucluj.ro/handle/123456789/143835",
       "sourceUrl": "https://dspace.bcucluj.ro/bitstream/123456789/143835/1/BCUCLUJ_FCS_SION_P16_1845_008_0033.pdf",
       "author": "George Bariț (sipas citimit akademik)",
-      "rights": "Domen publik, katalogu BCU Cluj"
+      "rights": "Domen publik, katalogu BCU Cluj",
+      "excerpt": true
     },
     {
       "id": "gazeta-de-transilvania-1845-06-25",
       "collection": "press",
-      "type": "issue",
+      "type": "document",
       "title": "Ëvetari i Naum Veqilharxhit (përmendje)",
       "publication": "Gazeta de Transilvania",
       "date": "1845-06-25",
       "country": "Rumani",
       "language": "Rumanisht",
       "issue": "Nr. 51",
-      "pages": "f. 204 (PDF, f. 4)",
-      "note": "Faksimile origjinale e numrit të plotë (4 faqe PDF), nga Biblioteka Qendrore Universitare Cluj; përmendja e Ëvetarit është dokumentuar nga një citim akademik.",
+      "pages": "f. 204 (fragment nga PDF f. 4)",
+      "note": "Vetëm njoftimi letrar për pritjen e alfabetarit të Naum Veqilharxhit nga filologët gjermanë. Nga Biblioteka Qendrore Universitare Cluj.",
       "url": "https://dspace.bcucluj.ro/handle/123456789/143853",
       "sourceUrl": "https://dspace.bcucluj.ro/bitstream/123456789/143853/1/BCUCLUJ_FCS_SION_P16_1845_008_0051.pdf",
       "author": "George Bariț (sipas citimit akademik)",
-      "rights": "Domen publik, katalogu BCU Cluj"
+      "rights": "Domen publik, katalogu BCU Cluj",
+      "excerpt": true
     },
     {
       "id": "faulmann-1880-das-buch-der-schrift",
@@ -926,7 +933,7 @@
     {
       "id": "hahn-1854-albanesische-studien",
       "collection": "books",
-      "type": "volume",
+      "type": "document",
       "title": "Albanesische Studien",
       "publication": "F. Mauko, Jena",
       "author": "Johann Georg von Hahn",
@@ -934,11 +941,12 @@
       "country": "Gjermani",
       "language": "Gjermanisht",
       "issue": "3 vëllime",
-      "note": "Faksimile origjinale e plotë e botimit të vitit 1854, përfshin pjesën mbi alfabetin shqip të Veqilharxhit. Hapja në lexues u verifikua.",
+      "note": "Pjesa ku Hahn përmend krijimin e alfabetit nga një shqiptar i quajtur «Büthakukje», emërtim historik i Naum Veqilharxhit; pohimi nuk duhet ngatërruar me alfabetin e Elbasanit që trajton autori në pjesën tjetër.",
       "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Albanesische_studien_%28IA_ahy9953.0001.001.umich.edu%29.pdf",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albanesische_studien_(IA_ahy9953.0001.001.umich.edu).pdf",
-      "pages": "807 faqe PDF (vëllimet e bashkuara)",
-      "rights": "Domen publik, Wikimedia Commons"
+      "pages": "Vëll. I, ff. 292–293 (fragment)",
+      "rights": "Domen publik, Wikimedia Commons",
+      "excerpt": true
     },
     {
       "id": "balcania-1938-victor-papacostea",
@@ -1060,7 +1068,8 @@
       "note": "Studim shkencor i plotë, i ndryshëm nga abstrakti i konferencës. DOI: 10.56318/as/1.2025.71. Interpretimet e autores janë pjesë e studimit origjinal.",
       "url": "https://arch-studies.com.ua/web/uploads/pdf/Architectural%20Studies%2C%20Vol%2011%2C%20No%201%2C%202025-71-83.pdf",
       "sourceUrl": "https://doi.org/10.56318/as/1.2025.71",
-      "rights": "CC BY 4.0; © Rozela Dhimgjini, kopje origjinale pa ndryshime."
+      "rights": "CC BY 4.0; © Rozela Dhimgjini, kopje origjinale pa ndryshime.",
+      "excerpt": false
     }
   ]
 }

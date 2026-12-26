@@ -1,37 +1,77 @@
 {
   "schema": 1,
   "checkedAt": "2026-12-26",
-  "policy": "Vetëm PDF origjinale me qasje CORS të konfirmuar ose kopje lokale të lejuara, të shkarkuara dhe renderuara.",
+  "policy": "Vetëm artikujt ose fragmentet për Vithkuqin dhe personalitetet e tij; PDF të verifikuara dhe kopertina nga origjinali. Burimi i plotë ruhet si referencë.",
   "records": {
     "gazeta-de-transilvania-1845-04-23": {
-      "pdf": "../assets/pdf/arkivi-shtypit/transilvania-1845-33.pdf#page=4",
-      "pages": 4,
-      "sha256": "210272701b6746ef960c62a35027edc23ca32a89113f3ea52d17bc48bf2cef57"
+      "pdf": "../assets/pdf/arkivi-shtypit/transilvania-1845-33-fragment.pdf",
+      "pages": 2,
+      "sha256": "dee070d88144dcb09c09d399411cb06275b301286969fb977302a3c00c2238d1",
+      "cover": "../assets/img/arkivi-shtypit/transilvania-1845-33.jpg",
+      "originalPages": 4,
+      "originalSha256": "210272701b6746ef960c62a35027edc23ca32a89113f3ea52d17bc48bf2cef57"
     },
     "gazeta-de-transilvania-1845-06-25": {
-      "pdf": "../assets/pdf/arkivi-shtypit/transilvania-1845-51.pdf#page=4",
-      "pages": 4,
-      "sha256": "49ad7a35456ad799a5c4e95a65b172cc09700f128d2c2c6008929649f38c1606"
+      "pdf": "../assets/pdf/arkivi-shtypit/transilvania-1845-51-fragment.pdf",
+      "pages": 1,
+      "sha256": "161e6f0e47f76c2d443f2622ae29b66c43c9b97c44395927c38f992edf715389",
+      "cover": "../assets/img/arkivi-shtypit/transilvania-1845-51.jpg",
+      "originalPages": 4,
+      "originalSha256": "49ad7a35456ad799a5c4e95a65b172cc09700f128d2c2c6008929649f38c1606"
     },
     "dhimgjini-2025-iconography": {
       "pdf": "../assets/pdf/arkivi-shtypit/dhimgjini-2025.pdf",
       "pages": 13,
-      "sha256": "db882015c51744fe29ff74f473c5d35b3dc6468d7b7e5fb805c8a83c824ea917"
+      "sha256": "db882015c51744fe29ff74f473c5d35b3dc6468d7b7e5fb805c8a83c824ea917",
+      "cover": "../assets/img/arkivi-shtypit/dhimgjini-2025.jpg"
     },
     "leake-1814-researches": {
-      "pdf": "https://upload.wikimedia.org/wikipedia/commons/4/41/Researches_in_Greece_%28IA_dli.granth.18023%29.pdf",
-      "pages": 508,
-      "sha256": "58776741010864a4f54594271eda9a55da9facb5c564067f20a9078273705966"
+      "pdf": "../assets/pdf/arkivi-shtypit/leake-1814-fragment.pdf",
+      "pages": 3,
+      "sha256": "42bc36932a0e7fc56ee091e8a258cf5e78bc1ca548c11fc9af9c6043b9a45e22",
+      "cover": "../assets/img/arkivi-shtypit/leake-1814.jpg",
+      "originalPages": 508,
+      "originalSha256": "58776741010864a4f54594271eda9a55da9facb5c564067f20a9078273705966"
     },
     "iorga-1919-balcanica": {
-      "pdf": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Nicolae_Iorga_-_Istoria_rom%C3%AEnilor_din_Peninsula_Balcanic%C4%83_-_Albania%2C_Macedonia%2C_Epir%2C_Tesalia%2C_etc..pdf#page=75",
-      "pages": 76,
-      "sha256": "946af71b3c5c475c4d7be5835ce81296cbaf7b39c98b4166a61b561c496e4d5e"
+      "pdf": "../assets/pdf/arkivi-shtypit/iorga-1919-fragment.pdf",
+      "pages": 1,
+      "sha256": "9252b781cc4e14f8686016d7566737054d6727eb94ec1ca0b12c17f993840e2b",
+      "cover": "../assets/img/arkivi-shtypit/iorga-1919.jpg",
+      "originalPages": 76,
+      "originalSha256": "946af71b3c5c475c4d7be5835ce81296cbaf7b39c98b4166a61b561c496e4d5e"
     },
     "hahn-1854-albanesische-studien": {
-      "pdf": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Albanesische_studien_%28IA_ahy9953.0001.001.umich.edu%29.pdf",
-      "pages": 807,
-      "sha256": "56a0a81021c0f98b1c0bb60df0978cdc5761b16df5b302ee33a2160996055ad8"
+      "pdf": "../assets/pdf/arkivi-shtypit/hahn-1854-fragment.pdf",
+      "pages": 1,
+      "sha256": "4c0784d468b2c559ab3c935b6de4a28f0083da5ce3704e17e50be8bba3f8626a",
+      "cover": "../assets/img/arkivi-shtypit/hahn-1854.jpg",
+      "originalPages": 807,
+      "originalSha256": "56a0a81021c0f98b1c0bb60df0978cdc5761b16df5b302ee33a2160996055ad8"
+    },
+    "pandora-1859-219": {
+      "pdf": "../assets/pdf/arkivi-shtypit/pandora-1859-219-fragment.pdf",
+      "pages": 1,
+      "sha256": "d7ecd13831a1ad19d79859b54389c00c13fda865fad7e1b7e724b0aec5dfb9a1",
+      "cover": "../assets/img/arkivi-shtypit/pandora-1859-219.jpg",
+      "originalPages": 14,
+      "originalSha256": "4e57f9073819cb4b312eb74e93eeebf5af570c4eb2553799b7be3b560cc43686"
+    },
+    "pandora-1860-235": {
+      "pdf": "../assets/pdf/arkivi-shtypit/pandora-1860-235-fragment.pdf",
+      "pages": 1,
+      "sha256": "881c1dadd58504b4167816e3876f8289bf80f2c9970bc850013a50b860398ae5",
+      "cover": "../assets/img/arkivi-shtypit/pandora-1860-235.jpg",
+      "originalPages": 14,
+      "originalSha256": "2d13720745dd792f9b994c17ce8ba9fc32af4f9118d2b4ac6df5a8c9b7ab2caa"
+    },
+    "pandora-1867-424": {
+      "pdf": "../assets/pdf/arkivi-shtypit/pandora-1867-424-fragment.pdf",
+      "pages": 2,
+      "sha256": "568d51c64ca951a512ec8665b8c20403a3721a41b6229181cfaf4dc0bc16d5cf",
+      "cover": "../assets/img/arkivi-shtypit/pandora-1867-424.jpg",
+      "originalPages": 10,
+      "originalSha256": "4ef1d0e91d0266ad443451f25d20469b80c24d8c6e2b1ce7febedb10801f2c78"
     }
   }
 }

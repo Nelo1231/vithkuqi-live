@@ -107,7 +107,7 @@
     details.append(content);intro.append(details);
   }
   function metadata(r,intro) {
-    intro.append(element('p','press-badge',labels[r.type][0]),element('h2','',r.title));
+    intro.append(element('p','press-badge',r.excerpt?'Fragment i origjinalit':labels[r.type][0]),element('h2','',r.title));
     const d = element('dl','press-detail');
     const pair=(key,value)=>d.append(element('dt','',key),element('dd','',value));
     pair('Autori',r.author || 'Autor i papërcaktuar');
@@ -166,7 +166,7 @@
         if(!live())return;
         if(go)go.disabled=root.dataset.gjendja!=='gati';
         if(root.dataset.gjendja==='gabim')failed();
-        else if(root.dataset.gjendja==='gati'){message.textContent='PDF-ja origjinale. Përdor numrat e faqeve, kërkimin dhe zmadhimin.';temporarilyUnavailable.delete(r.id);render();}
+        else if(root.dataset.gjendja==='gati'){message.textContent=r.excerpt?'Faksimile e fragmentit. Numrat e faqeve të origjinalit janë shënuar në dokument.':'PDF-ja origjinale. Përdor numrat e faqeve, kërkimin dhe zmadhimin.';temporarilyUnavailable.delete(r.id);render();}
         else if(root.dataset.gjendja==='ngarkim')message.textContent='Po hapet PDF-ja origjinale në lexuesin e faqes…';
       });
       stateWatch.observe(root,{attributes:true,attributeFilter:['data-gjendja']});
@@ -203,11 +203,23 @@
     options('pressLanguage',sorted('language'),'Të gjitha gjuhët');
     options('pressType',types,'Të gjitha llojet');
   }
+  function coverImage(r) {
+    if (typeof r.cover !== 'string' || !/^\.\.\/assets\/img\/arkivi-shtypit\/[a-z0-9-]+\.jpg$/.test(r.cover)) return null;
+    const address = new URL(r.cover, catalogUrl);
+    if (address.origin !== catalogUrl.origin) return null;
+    const frame = element('div','press-cover');
+    const img = element('img','press-cover-image');
+    img.src = address.href; img.alt = 'Kopertina ose faqja e parë e origjinalit: ' + r.publication;
+    img.loading='lazy'; img.decoding='async';
+    img.addEventListener('error',()=>frame.remove(),{once:true});
+    frame.append(img); return frame;
+  }
   function renderCard(r) {
     const card = element('article','press-card');
     card.id = 'shtypi-' + r.id;
+    const cover = coverImage(r); if (cover) card.append(cover);
     const meta = element('div','press-meta');
-    const badge = element('span','press-badge',labels[r.type][0]);
+    const badge = element('span','press-badge',r.excerpt?'Fragment i origjinalit':labels[r.type][0]);
     badge.dataset.kind = r.type;
     meta.append(badge,element('span','',displayDate(r)));
     card.append(meta,element('h4','',r.title),element('p','press-publication',r.publication));
@@ -253,7 +265,7 @@
       if (!row || !/^[a-z0-9-]+$/.test(row.id || '') || seen.has(row.id) || !['press','books'].includes(row.collection) ||
         !Object.hasOwn(labels,row.type) || !row.title || !row.publication || !link(row.url) || addresses.has(row.url)) continue;
       const proof = verified.records[row.id];
-      const item = {...row,url:link(row.url),sourceUrl:link(row.sourceUrl),readerPdf:proof?.pdf};
+      const item = {...row,url:link(row.url),sourceUrl:link(row.sourceUrl),readerPdf:proof?.pdf,cover:proof?.cover};
       if (!proof || !Number.isInteger(proof.pages) || proof.pages < 1 || !/^[a-f0-9]{64}$/.test(proof.sha256 || '') || !pdfSource(item)) continue;
       seen.add(row.id); addresses.add(row.url); rows.push(item);
     }

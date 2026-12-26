@@ -50,3 +50,7 @@
 .press-reader .lexues__tabs button[hidden]{display:none!important}
 .press-reader button:disabled{opacity:.5;cursor:default}
 @media(max-width:560px){.press-reader-intro .press-detail{grid-template-columns:minmax(78px,auto) 1fr;font-size:13px}.press-native-frame{height:65vh}}
+
+/* Kopertina e dokumentit autentik, pa prerë titullin. */
+.press-cover{height:clamp(150px,25vw,248px);background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;place-items:center}
+.press-cover-image{width:100%;height:100%;object-fit:contain;display:block}
