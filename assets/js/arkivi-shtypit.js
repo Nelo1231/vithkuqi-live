@@ -45,6 +45,130 @@
     const a = element('a','btn btn--ghost btn--sm',caption + ' ↗');
     a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a;
   };
+  // Leximi në dritaren e portalit; përdor të njëjtin lexues si posterat.
+  const modal = $('modal');
+  const body = $('modalBody');
+  const pdfOrigins = new Set(["https://albanianhistory.org","https://albanianorthodox.com","https://biblioteca-digitala.ro","https://dinitrandu.com","https://drtkkorce.com","https://dspace.bcucluj.ro","https://ekolevizja.wordpress.com","https://he.duth.gr","https://luc.devroye.org","https://media.ems.gr","https://mihaiandreialdea.org","https://olympias.lib.uoi.gr","https://orthodoxalbania.org","https://pdf.bjt.ro","https://shqiptarja.com","https://sot.com.al","https://upload.wikimedia.org","https://veteraniobvl.org","https://www.acadsudest.ro","https://www.armanami.org","https://www.byzantinestudies.gr","https://www.miscarea.net","https://www.mod.gov.al","https://www.orthodoxianewsagency.gr","https://www.veteraniobvl.org","https://zhurma.press"]);
+  const pdfSource = r => {
+    if (!['issue','volume','document','catalog'].includes(r.type)) return '';
+    const isPdf = v => /\.pdf(?:[?#]|$)|[?&](?:filename|file)=[^&]*\.pdf(?:[#&]|$)|\/pdf\.php(?:\?|$)/i.test(v || '');
+    const source = isPdf(r.url) ? r.url : (isPdf(r.sourceUrl) ? r.sourceUrl : '');
+    return source && pdfOrigins.has(new URL(source).origin) ? source : '';
+  };
+  const originalPage = url => Math.max(1, parseInt(new URL(url).hash.match(/(?:^#|&)page=(\d+)/i)?.[1] || '1',10));
+  const isOpenText = r => /domen publik|CC0|faksimile historike/i.test(r.rights || '') || !!r.date && Number(r.date.slice(0,4)) <= 1880;
+  let activeReader = null, readerLoad;
+  const closeReader = () => { const old = activeReader; activeReader = null; old?.close(); };
+  function loadReader() {
+    if (window.VKLexues?.open) return Promise.resolve(window.VKLexues);
+    if (readerLoad) return readerLoad;
+    const paths = (modal?.dataset.skedare || '').split(/\s+/).filter(x=>/lexues-pdf\.(?:js|css)/.test(x));
+    if (!paths.some(x=>/\.js(?:\?|$)/.test(x))) return Promise.reject(Error('Lexuesi nuk u gjet'));
+    readerLoad = Promise.all(paths.map(path => {
+      const css = /\.css(?:\?|$)/.test(path), address = new URL(path,document.baseURI).href;
+      const found = Array.from(document.querySelectorAll(css?'link[rel=stylesheet]':'script[src]')).find(x=>(css?x.href:x.src)===address);
+      if (css && found?.sheet || !css && window.VKLexues?.open) return Promise.resolve();
+      return new Promise((resolve,reject)=>{
+        const node = found || document.createElement(css?'link':'script');
+        node.addEventListener('load',resolve,{once:true});
+        node.addEventListener('error',()=>{if (!found) node.remove();reject(Error('Lexuesi nuk u ngarkua'));},{once:true});
+        if (!found) { if (css) { node.rel='stylesheet';node.href=address; } else node.src=address; document.head.append(node); }
+      });
+    })).then(()=>{if(!window.VKLexues?.open)throw Error('Lexuesi nuk u ngarkua');return window.VKLexues;}).catch(error=>{readerLoad=null;throw error;});
+    return readerLoad;
+  }
+  function citation(r, intro) {
+    const cite = [r.author || 'Autor i papërcaktuar', '«' + r.title + '»', r.publication, displayDate(r), r.issue, r.pages].filter(Boolean).join('. ') + '.';
+    const div = element('div','press-citation');
+    div.append(element('strong','','Citimi bibliografik'),element('p','',cite));
+    const source = external('Burimi origjinal · lidhje e jashtme',r.url);
+    source.className='press-source-link';
+    div.append(source,element('p','press-source-url',r.url));
+    if (r.sourceUrl) {
+      const second = external('Burimi / katalogu shtesë · lidhje e jashtme',r.sourceUrl);
+      second.className='press-source-link';
+      div.append(second,element('p','press-source-url',r.sourceUrl));
+    }
+    intro.append(div);
+  }
+  function metadata(r,intro) {
+    intro.append(element('p','press-badge',labels[r.type][0]),element('h2','',r.title));
+    const d = element('dl','press-detail');
+    const pair=(key,value)=>d.append(element('dt','',key),element('dd','',value));
+    pair('Autori',r.author || 'Autor i papërcaktuar');
+    pair('Data e botimit',displayDate(r)); pair('Botimi',r.publication);
+    pair('Numri / vëllimi',r.issue || 'I papërcaktuar'); pair('Faqet',r.pages || 'Të papërcaktuara');
+    pair('Shteti',r.country || 'I papërcaktuar'); pair('Gjuha',r.language || 'E papërcaktuar');
+    if(r.rights)pair('Qasja',r.rights);
+    intro.append(d);
+    if(r.note)intro.append(element('p','press-description','Shënim i katalogut: '+r.note));
+    citation(r,intro);
+  }
+  function openDetail(r) {
+    if (!window.VK?.openModal || !modal || !body) return;
+    closeReader();
+    window.VK.openModal('<div class="pdfv press-reader"><div class="pdfv__intro press-reader-intro"></div></div>','wide');
+    const root = body.querySelector('.press-reader'), intro = root?.querySelector('.press-reader-intro');
+    if (!root || !intro) return;
+    metadata(r,intro); modal.setAttribute('aria-label',r.title);
+    const src = pdfSource(r);
+    let leave = null, stateWatch = null, closed = false;
+    const live = ()=>!closed && root.isConnected && modal.classList.contains('open');
+    const stopPdf=()=>{stateWatch?.disconnect();stateWatch=null;const old=leave;leave=null;old?.();};
+    const watcher = new MutationObserver(()=>{if(!live())closeReader();});
+    watcher.observe(modal,{attributes:true,attributeFilter:['class']});
+    watcher.observe(body,{childList:true});
+    activeReader = {close(){if(closed)return;closed=true;watcher.disconnect();stopPdf();}};
+    if (!src) {
+      const msg = r.type==='digital'
+        ? 'Teksti i plotë në pritje të një PDF-je ose të lejes së botuesit. Nuk është riprodhuar nga lidhja e jashtme.'
+        : 'Dokumenti origjinal nuk është verifikuar ende në format PDF të hapshëm. Referenca bibliografike ruhet më sipër.';
+      intro.append(element('p','press-reader-status',msg));
+      modal.querySelector('.modal__close')?.focus({preventScroll:true});
+      return;
+    }
+    const message = element('p','press-reader-status','Po hapet PDF-ja origjinale në lexuesin e faqes…');
+    message.setAttribute('role','status'); intro.append(message);
+    let fallback = null;
+    const showNative = ()=>{
+      if (!live()) return;
+      stopPdf();root.classList.remove('lexues');root.classList.add('press-native');
+      message.textContent='Parapamje e PDF-së origjinale brenda faqes. Nëse botuesi nuk lejon shfaqjen, përdor lidhjen e burimit vetëm nëse dëshiron.';
+      fallback?.remove();
+      const iframe = element('iframe','press-native-frame');
+      iframe.title='PDF-ja origjinale: '+r.title; iframe.referrerPolicy='no-referrer';
+      iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-downloads'); iframe.src=src;
+      root.replaceChildren(intro,iframe);
+    };
+    const failed = ()=>{
+      if(!live())return;
+      message.textContent='PDF-ja nuk u lexua nga lexuesi i faqes. Botuesi mund të kufizojë qasjen ndërmjet faqeve ose për momentin nuk përgjigjet.';
+      if(!fallback){fallback=element('button','btn btn--ghost btn--sm','Provo parapamjen e PDF-së këtu');fallback.type='button';fallback.addEventListener('click',showNative);intro.append(fallback);}
+    };
+    loadReader().then(kit=>{
+      if(!live())return;
+      leave=kit.open(root,{title:r.title,src:()=>src.split('#')[0],page:1,text:false,menu:()=>false});
+      const citedPage=originalPage(src);
+      let go;
+      if(citedPage>1){
+        go=element('button','btn btn--ghost btn--sm','Shko te faqja '+citedPage+' e PDF-së');
+        go.type='button';go.disabled=root.dataset.gjendja!=='gati';
+        go.addEventListener('click',()=>{const input=root.querySelector('.lexues__nr input');if(input){input.value=String(citedPage);input.dispatchEvent(new Event('change',{bubbles:true}));}});
+        intro.append(go);
+      }
+      // Për tekstet jo të lira, shfaqim vetëm PDF-në e botuesit, jo riprodhim të tekstit.
+      if(!isOpenText(r))root.querySelector('button[data-pamja=txt]')?.setAttribute('hidden','');
+      stateWatch=new MutationObserver(()=>{
+        if(!live())return;
+        if(go)go.disabled=root.dataset.gjendja!=='gati';
+        if(root.dataset.gjendja==='gabim')failed();
+        else if(root.dataset.gjendja==='gati'){message.textContent='PDF-ja origjinale. Përdor numrat e faqeve, kërkimin dhe zmadhimin.';fallback?.remove();fallback=null;}
+        else if(root.dataset.gjendja==='ngarkim')message.textContent='Po hapet PDF-ja origjinale në lexuesin e faqes…';
+      });
+      stateWatch.observe(root,{attributes:true,attributeFilter:['data-gjendja']});
+      if(root.dataset.gjendja==='gabim')failed();
+    }).catch(failed);
+  }
   const listPage = 18;
   let rows = [], collection = 'press', limit = listPage;
   function filtered() {
@@ -88,11 +212,11 @@
     detail('Shteti',r.country); detail('Gjuha',r.language); detail('Numri / vëllimi',r.issue);
     detail('Faqet',r.pages); if (r.rights) detail('Qasja',r.rights);
     card.append(details);
-    if (r.note) card.append(element('p','press-description',r.note));
     const actions = element('div','press-links');
-    actions.append(external(labels[r.type][1],r.url));
-    if (r.sourceUrl) actions.append(external('Burimi / katalogu',r.sourceUrl));
-    card.append(actions);
+    const action = element('button','btn btn--ghost btn--sm',pdfSource(r) ? 'Lexo PDF-në këtu' : 'Hap dokumentin');
+    action.type = 'button'; action.addEventListener('click',()=>openDetail(r));
+    actions.append(action);card.append(actions);
+    card.addEventListener('click',e=>{if(!e.target.closest('button,a'))openDetail(r);});
     return card;
   }
   function render() {
