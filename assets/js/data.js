@@ -4,14 +4,14 @@ window.VK_DATA = {
   "siteName": "Vithkuqi___",
   "eyebrow": "Korçë · Shqipëri · 1 200 m mbi det",
   "heroSub": "Fshati që i dha shqipes një alfabet. Tani zëri i tij jeton edhe këtu — lajme, kujtesë, ide dhe investime për të nesërmen.",
-  "footer": "Komuniteti online i Vithkuqit — kujtesë, lajme dhe ide për fshatin tonë.",
+  "footer": "",
   "instagram": "https://www.instagram.com/vithkuqi___/",
   "tiktok": "https://www.tiktok.com/@vithkuqi__",
   "youtube": "https://youtube.com/@vithkuqi__",
   "logo": "assets/img/logo.webp",
   "email": "",
   "phone": "",
-  "followers": 500,
+  "followers": 506,
   "currency": "€",
   "visitorPosts": false,
   "forumStatus": "Fshehur",
@@ -1483,7 +1483,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798278844618,
+ "_published": 1798280191533,
  "_withheld": {},
  "words": [
   {
