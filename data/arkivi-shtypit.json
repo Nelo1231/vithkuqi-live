@@ -65,7 +65,7 @@
       "language": "Rumanisht",
       "issue": "Vëll. XXXI",
       "pages": "PDF, f. 146",
-      "note": "Përmendet një dorëshkrim i Kavaliotit i vitit 1743 në bibliotekën e Manastirit të Shën Pjetrit në Vithkuq.",
+      "note": "Përmendet një dorëshkrim i Kavaliotit i vitit 1743 në bibliotekën e Manastirit të Apostujve Pjetër dhe Pavël në Vithkuq.",
       "url": "https://biblioteca-digitala.ro/reviste/Buletinul-Comisiunii-Monumentelor-Istorice/Buletinul-Comisiunii-Monumentelor-Istorice-1938-anul-XXXI.pdf#page=146"
     },
     {
@@ -196,14 +196,14 @@
       "id": "ngjallja-2009-04",
       "collection": "press",
       "type": "issue",
-      "title": "Shën Mëhilli në Vithkuq (pamje në ballinë)",
+      "title": "Kisha e Kryeengjëjve Mikael dhe Gabriel në Vithkuq (pamje në ballinë)",
       "publication": "Ngjallja",
       "date": "2009-04",
       "country": "Shqipëri",
       "language": "Shqip",
       "issue": "Nr. 4 (195)",
       "pages": "f. 1",
-      "note": "Numri i plotë i gazetës i disponueshëm te botuesi; ballina ka fotografi dhe përshkrim të Shën Mëhillit në Vithkuq.",
+      "note": "Numri i plotë i gazetës i disponueshëm te botuesi; ballina ka fotografi dhe përshkrim të kishës së Kryeengjëjve Mikael dhe Gabriel në Vithkuq. Titulli i kartës është përshkrues.",
       "url": "https://orthodoxalbania.org/2020/wp-content/uploads/2020/11/GAZETA-Prill-2009.pdf#page=1",
       "rights": "Lidhje te PDF-ja origjinale e botuesit"
     },
@@ -538,7 +538,7 @@
       "id": "sot-2024-07-13",
       "collection": "press",
       "type": "issue",
-      "title": "Dyert e Bukura të Shën Mëhillit",
+      "title": "Dyert e Bukura të Kishës së Kryeengjëjve Mikael dhe Gabriel",
       "publication": "SOT",
       "date": "2024-07-13",
       "country": "Shqipëri",
@@ -747,11 +747,12 @@
       "title": "Programi ikonografik dhe stili i piktorëve të panjohur në kishën e Shën Mëhillit në Vithkuq",
       "publication": "Book of Abstracts – Byzantine Studies",
       "date": "2025",
-      "country": "Greqi",
+      "country": "Shqipëri",
       "language": "Shqip / Anglisht",
-      "pages": "PDF, f. 38",
-      "note": "Libri i plotë i abstrakteve të konferencës; përfshin abstraktin e studimit, jo tekstin e plotë të kumtesës.",
-      "url": "https://www.byzantinestudies.gr/wp-content/uploads/2025/12/Book-of-Abstracts_3.12.2025.pdf#page=38"
+      "pages": "ff. 74–75 (PDF, f. 38)",
+      "note": "Libri i plotë i abstrakteve të konferencës «Shqipëria në periudhën bizantine», Tiranë, 5–6 dhjetor 2025; përfshin abstraktin e studimit, jo tekstin e plotë të kumtesës. Titulli origjinal është ruajtur.",
+      "url": "https://www.byzantinestudies.gr/wp-content/uploads/2025/12/Book-of-Abstracts_3.12.2025.pdf#page=38",
+      "author": "Rozela Dhimgjini"
     },
     {
       "id": "ngjallja-2007-06",
