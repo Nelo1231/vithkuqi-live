@@ -32,7 +32,7 @@
  },
  {
   "id": "vk-arkiv-muzike-03",
-  "title": "Djali në dyqan",
+  "title": "Djalka në dyqan",
   "artist": "Sotiraq Tona dhe Koço Qirjo",
   "year": "",
   "description": "",

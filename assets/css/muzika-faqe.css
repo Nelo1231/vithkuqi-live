@@ -1,0 +1,11 @@
+/* Faqja e veçantë e arkivit — trashëgon paletën dhe kartat e portalit. */
+body.muz-standalone{min-height:100dvh;background:radial-gradient(ellipse at 10% 0%,var(--bg3),transparent 58%),var(--bg);color:var(--text);margin:0}
+.music-page-head{position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 16px max(18px,env(safe-area-inset-left));background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.music-brand,.music-back{display:inline-flex;align-items:center;gap:9px;color:var(--text);text-decoration:none;border-radius:40px;border:1px solid var(--vk-rim);background:var(--vk-pane);box-shadow:var(--vk-depth);padding:10px 16px;font:650 15px/1.25 var(--sans);min-height:44px;white-space:nowrap}
+.music-brand .ridge-logo{width:32px;height:25px;color:var(--vk-color);flex:none}
+.music-page-main{width:min(1200px,100%);padding:clamp(14px,4vw,50px);margin:0 auto 70px}
+.music-page-main #muzika{display:block;width:100%;padding:0;margin:0;min-height:0;opacity:1;transform:none}
+.music-page-main .sec__head{margin:8px 0 22px}.music-page-main #musicTitle{font-size:clamp(28px,5.5vw,52px);margin:0;line-height:1.05}
+.music-page-main #muzika .muz-list{gap:12px}.music-page-main #muzika .muz-track{min-height:90px}
+.muz-modal-open{overflow:hidden} .music-back:focus-visible,.music-brand:focus-visible{outline:2px solid var(--vk-color);outline-offset:3px}
+@media(max-width:420px){.music-brand,.music-back{padding:9px 12px;font-size:14px}.music-page-main #muzika input{width:100%}.music-page-main #muzika .muz-list{grid-template-columns:1fr}}

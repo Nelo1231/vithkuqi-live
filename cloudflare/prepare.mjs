@@ -5,7 +5,7 @@ import {dirname} from 'node:path';
 
 // Build from a clean Git checkout. Never stage arbitrary files or previous output.
 const paths=execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(p=>
-  /^(?:assets\/|data\/|materiale\/|media\/|kishat\/|(?:index|harta|fiset|404)\.html$|manifest\.webmanifest$|sw\.js$|robots\.txt$|sitemap\.xml$)/.test(p));
+  /^(?:assets\/|data\/|materiale\/|media\/|kishat\/|(?:index|harta|fiset|muzika|404)\.html$|manifest\.webmanifest$|sw\.js$|robots\.txt$|sitemap\.xml$)/.test(p));
 const out='.cf-public', videos={}, chunk=16*1024*1024;
 if(existsSync(out))throw Error('Use a fresh checkout to avoid stale public files.');
 for(const path of paths){
