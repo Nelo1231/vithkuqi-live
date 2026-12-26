@@ -23,15 +23,15 @@
       "pages": 508,
       "sha256": "58776741010864a4f54594271eda9a55da9facb5c564067f20a9078273705966"
     },
-    "papahagi-1935-aromanii-moscopoleni": {
-      "pdf": "https://mihaiandreialdea.org/wp-content/uploads/2019/03/valeriu-papahagi-aromc3a2nii-moscopleni-si-comertul-venetian-a.pdf#page=23",
-      "pages": 246,
-      "sha256": "91f9c35b6066462d07d77a8299a0f1f9c7f70d095bf2eef2f4ff630d32c6f36f"
-    },
     "iorga-1919-balcanica": {
       "pdf": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Nicolae_Iorga_-_Istoria_rom%C3%AEnilor_din_Peninsula_Balcanic%C4%83_-_Albania%2C_Macedonia%2C_Epir%2C_Tesalia%2C_etc..pdf#page=75",
       "pages": 76,
       "sha256": "946af71b3c5c475c4d7be5835ce81296cbaf7b39c98b4166a61b561c496e4d5e"
+    },
+    "hahn-1854-albanesische-studien": {
+      "pdf": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Albanesische_studien_%28IA_ahy9953.0001.001.umich.edu%29.pdf",
+      "pages": 807,
+      "sha256": "56a0a81021c0f98b1c0bb60df0978cdc5761b16df5b302ee33a2160996055ad8"
     }
   }
 }
