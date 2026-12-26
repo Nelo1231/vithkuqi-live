@@ -926,17 +926,19 @@
     {
       "id": "hahn-1854-albanesische-studien",
       "collection": "books",
-      "type": "catalog",
+      "type": "volume",
       "title": "Albanesische Studien",
-      "publication": "Botim historik",
+      "publication": "F. Mauko, Jena",
       "author": "Johann Georg von Hahn",
       "date": "1854",
-      "country": "E papërcaktuar",
+      "country": "Gjermani",
       "language": "Gjermanisht",
       "issue": "3 vëllime",
-      "note": "Vepër historike që shërben si referencë për alfabetin e Veqilharxhit. PDF-ja e lidhur nga burimi nuk është verifikuar ende drejtpërdrejt.",
-      "url": "https://albanianorthodox.com/albanesische-studien-1854/",
-      "sourceUrl": "https://albanianorthodox.com/wp-content/uploads/Hahn-1854-4.pdf"
+      "note": "Faksimile origjinale e plotë e botimit të vitit 1854, përfshin pjesën mbi alfabetin shqip të Veqilharxhit. Hapja në lexues u verifikua.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Albanesische_studien_%28IA_ahy9953.0001.001.umich.edu%29.pdf",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albanesische_studien_(IA_ahy9953.0001.001.umich.edu).pdf",
+      "pages": "807 faqe PDF (vëllimet e bashkuara)",
+      "rights": "Domen publik, Wikimedia Commons"
     },
     {
       "id": "balcania-1938-victor-papacostea",
