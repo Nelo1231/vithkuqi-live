@@ -30,6 +30,7 @@
 
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="stylesheet" href="assets/css/arkivi-shtypit.css?v=k-bdd2b7573195">
 </head>
 <body>
 
@@ -199,6 +200,9 @@
       <p class="eyebrow" data-reveal>02 — Histori dhe kulturë</p>
       <h2 class="sec__title" id="biblioteka" data-split>Libra dhe <em>artikuj</em></h2>
     </div>
+    <div class="press-jump">
+      <a id="pressArchiveLink" class="btn btn--ghost btn--sm" href="index.html?faqja=artikuj#arkivi-shtypit"><span>Arkivi i shtypit dhe i burimeve</span><i aria-hidden="true">↗</i></a>
+    </div>
     <div id="readingGrid">
       <div id="articlesGrid"></div>
       <div id="shelf"></div>
@@ -209,6 +213,29 @@
         <article class="ref-card" id="arumanisht-kodiku" data-kind="study"><small>Studime filologjike · Gjuhësi</small><h3>Arumanisht në kodikun e Kostë Cepi-Vithkuqarit</h3><p>Studim për tekstet në gjuhën arumune të ruajtura në kodik.</p><a href="https://albanica.al/studime_filologjike/article/view/3223" target="_blank" rel="noopener noreferrer">Lexo në Albanica ↗</a></article>
       </div>
     </div>
+    <section id="arkivi-shtypit" class="press-archive" aria-labelledby="pressTitle" hidden>
+      <header class="press-head">
+        <p class="eyebrow">Biblioteka historike</p>
+        <h3 id="pressTitle">Arkivi i <em>shtypit</em> dhe i burimeve</h3>
+        <p>Gazeta, revista, libra dhe dokumente për Vithkuqin, nga botimet më të reja te ato historike. Kur numri i plotë nuk është gjetur, paraqitet referenca e verifikuar, jo një kopje e hamendësuar.</p>
+      </header>
+      <div class="press-switch" role="group" aria-label="Koleksioni">
+        <button type="button" data-press-collection="press" aria-pressed="true">Gazeta dhe revista <span id="pressCountIssues"></span></button>
+        <button type="button" data-press-collection="books" aria-pressed="false">Libra dhe dokumente <span id="pressCountBooks"></span></button>
+      </div>
+      <div class="press-filters" aria-label="Filtrat e arkivit">
+        <label class="press-search">Kërko<input type="search" id="pressSearch" placeholder="Titulli, autori, gazeta, emri i vendit…" autocomplete="off"></label>
+        <label>Viti<select id="pressYear"><option value="">Të gjitha vitet</option></select></label>
+        <label>Shteti<select id="pressCountry"><option value="">Të gjitha shtetet</option></select></label>
+        <label>Gjuha<select id="pressLanguage"><option value="">Të gjitha gjuhët</option></select></label>
+        <label>Lloji i burimit<select id="pressType"><option value="">Të gjitha llojet</option></select></label>
+        <button type="button" id="pressReset" class="btn btn--ghost btn--sm">Pastro filtrat</button>
+      </div>
+      <p class="press-status" id="pressStatus" role="status" aria-live="polite">Po ngarkohet katalogu…</p>
+      <div id="pressRecords" class="press-grid"></div>
+      <button type="button" class="btn btn--ghost" id="pressMore" hidden>Shfaq më shumë</button>
+      <p class="press-note">Lidhjet hapin skedarët ose katalogët e institucioneve dhe botuesve. Për materialet që nuk janë në domen publik, arkivi ruan vetëm të dhënat dhe lidhjen te burimi.</p>
+    </section>
   </section>
 
   <!-- CHURCHES -->
@@ -492,5 +519,6 @@
 <script defer src="assets/js/faqja-media.bundle.js?v=k-6074e529add8"></script>
 <script defer src="assets/js/faqja-fund.bundle.js?v=k-0bf8e338573b"></script>
 <script defer src="assets/js/levizja.js?v=k-f51bef52eafb"></script>
+<script defer src="assets/js/arkivi-shtypit.js?v=k-a3b616dfe9b4"></script>
 </body>
 </html>
