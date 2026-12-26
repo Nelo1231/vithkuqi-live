@@ -220,7 +220,7 @@ export const secure = headers => {
   headers.set('Strict-Transport-Security', 'max-age=31536000');
   return headers;
 };
-const htmlHeaders = () => secure(new Headers({'Content-Type':'text/html; charset=UTF-8', 'Cache-Control':'public, max-age=0, must-revalidate'}));
+const htmlHeaders = (noindex = false) => secure(new Headers({'Content-Type':'text/html; charset=UTF-8', 'Cache-Control':'public, max-age=0, must-revalidate', ...(noindex ? {'X-Robots-Tag':'noindex, follow'} : {})}));
 
 function dress(html, meta, home) {
   const link = home.origin + meta.path, cover = meta.image || home.origin + '/assets/img/share.jpg', shared = meta.share || cover;
@@ -230,7 +230,7 @@ function dress(html, meta, home) {
   const graph = [{'@type':'BreadcrumbList', itemListElement:crumbs.map(([name, path], i) => ({'@type':'ListItem', position:i + 1, name, item:home.origin + path}))},
     ...(meta.facts ? [{...meta.facts, image:cover, url:link}] : meta.path === '/' ? [{'@type':'WebSite', name:'Vithkuqi___', url:link, inLanguage:'sq'}] : [])];
   const tags = [
-    `<meta name="vk-adresa" content="${esc(new URLSearchParams(meta.query))}">`, `<link rel="canonical" href="${esc(link)}">`, meta.noindex ? '<meta name="robots" content="noindex">' : '',
+    `<meta name="vk-adresa" content="${esc(new URLSearchParams(meta.query))}">`, `<link rel="canonical" href="${esc(link)}">`, meta.noindex ? '<meta name="robots" content="noindex, follow">' : '',
     `<meta name="description" content="${esc(meta.description)}">`,
     ...Object.entries(og).map(([key, value]) => `<meta property="${key}" content="${esc(value)}">`), ...Object.entries(twitter).map(([key, value]) => `<meta name="${key}" content="${esc(value)}">`),
     `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org', '@graph':graph}).replaceAll('<', '\\u003c')}</script>`].filter(Boolean).join('\n');
@@ -248,7 +248,7 @@ function dress(html, meta, home) {
   return page;
 }
 export async function notFound(request, env) {
-  const headers = secure(new Headers({'Cache-Control':'no-store'}));
+  const headers = secure(new Headers({'Cache-Control':'no-store', 'X-Robots-Tag':'noindex, follow'}));
   if (!/text\/html/.test(request.headers.get('Accept') || '')) return new Response(null, {status:404, headers});
   const page = await env.ASSETS.fetch(new Request(new URL('/404', request.url)));
   if (!page.ok) return new Response(null, {status:404, headers});
@@ -287,21 +287,11 @@ async function legacy(url, path, request, env, ctx) {
   return path === '/fiset.html' ? move(rest('/fiset')) : null;
 }
 
+// Në Google indeksohet vetëm kreu; adresat e brendshme mbeten të hapura dhe të ndashme.
 export async function sitemap(request, env, ctx) {
-  const url = new URL(request.url), home = site(url, env), db = await database(env, url), map = await atlas(env, url), rows = [['/'], ['/harta']];
-  for (const page of Object.keys(A.PAGES)) if (open(db, page) && !['kishat','investime','promovim'].includes(page)) rows.push(['/' + A.PAGES[page]]);
-  for (const [section, kind] of [['kishat','churches'],['investime','investments'],['promovim','promos']]) if (open(db, section) && (db[kind] || []).some(visible)) rows.push(['/' + A.PAGES[section]]);
-  for (const kind of Object.keys(A.ITEMS)) {
-    const list = await rowsFor(kind, request, env, ctx, db), index = A.index(kind, list);
-    for (const row of list) rows.push(['/' + A.ITEMS[kind] + '/' + index.byId.get(String(row.id)), A.day(row.date)]);
-  }
-  const places = A.placeIndex(points(db, map)).all();
-  for (const path of new Set(places.map(([key]) => key.split('/')[0]))) rows.push(['/' + path]);
-  for (const [key] of places) rows.push(['/' + key]);
-  const today = new Date().toISOString().slice(0, 10);
-  const body = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    rows.map(([path, date]) => `<url><loc>${esc(home.origin + path)}</loc>${date && date <= today ? `<lastmod>${date}</lastmod>` : ''}</url>`).join('\n') + '\n</urlset>\n';
-  return new Response(body, {headers:secure(new Headers({'Content-Type':'application/xml; charset=UTF-8', 'Cache-Control':'public, max-age=3600'}))});
+  const home = site(new URL(request.url), env);
+  const body = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>' + esc(home.origin + '/') + '</loc></url>\n</urlset>\n';
+  return new Response(body, {headers:secure(new Headers({'Content-Type':'application/xml; charset=UTF-8', 'Cache-Control':'public, max-age=0, must-revalidate'}))});
 }
 export const robots = (request, env) => new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /parts/\n\nSitemap: ${site(new URL(request.url), env).origin}/sitemap.xml\n`,
   {headers:secure(new Headers({'Content-Type':'text/plain; charset=UTF-8', 'Cache-Control':'public, max-age=3600'}))});
@@ -310,7 +300,11 @@ export const robots = (request, env) => new Response(`User-agent: *\nAllow: /\nD
 export async function page(request, env, ctx, path) {
   const url = new URL(request.url), document = /^\/(?:index|harta|fiset)\.html$/.test(path);
   // Kopja për lexim pa internet kërkon skedarin vetë, pa ridrejtim.
-  if (document && (request.headers.get('Sec-Fetch-Mode') || 'navigate') !== 'navigate') return env.ASSETS.fetch(new Request(new URL(path === '/index.html' ? '/' : path.slice(0, -5), url)));
+  if (document && (request.headers.get('Sec-Fetch-Mode') || 'navigate') !== 'navigate') {
+    const asset = await env.ASSETS.fetch(new Request(new URL(path === '/index.html' ? '/' : path.slice(0, -5), url)));
+    const headers = new Headers(asset.headers); headers.set('X-Robots-Tag', 'noindex, follow');
+    return new Response(asset.body, {status:asset.status, statusText:asset.statusText, headers});
+  }
   const old = await legacy(url, path.replace(/(.)\/+$/, '$1'), request, env, ctx);
   if (old) return old;
   const route = A.parse(path);
@@ -349,9 +343,13 @@ async function posted(env, url) {
 async function shellPage(request, env, url, route, meta) {
   const shell = await env.ASSETS.fetch(new Request(new URL(route.file === 'index' ? '/' : '/' + route.file, url)));
   if (!shell.ok) return shell;
-  if (request.method === 'HEAD') return new Response(null, {headers:htmlHeaders()});
+  // Vetëm https://vithkuqi.com/ (pa nëndegë ose parametra) mund të indeksohet.
+  const noindex = !!meta.noindex || meta.path !== '/' || (url.origin !== HOME.origin && !['localhost','127.0.0.1'].includes(url.hostname)) || url.pathname !== '/' || !!url.search;
+  meta = {...meta, noindex};
+  const headers = htmlHeaders(noindex);
+  if (request.method === 'HEAD') return new Response(null, {headers});
   meta.share = await lighter(meta.image, env, url);
   meta.size = await coverSize(meta.share || HOME.origin + '/assets/img/share.jpg', env, url);
   const today = meta.path === '/' && await posted(env, url).catch(() => false), html = dress(await shell.text(), meta, site(url, env));
-  return new Response(today ? html.replace('<html ', '<html data-sot ') : html, {headers:htmlHeaders()});
+  return new Response(today ? html.replace('<html ', '<html data-sot ') : html, {headers});
 }

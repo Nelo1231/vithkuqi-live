@@ -109,6 +109,8 @@ export function pieces(request,reply){
 // Skedarët me shenjën e ndërtimit (?v=k-…) nuk ndryshojnë kurrë. Fotot rifreskohen në sfond.
 function dressed(reply,url,path){
   const headers=secure(new Headers(reply.headers));
+  // Edhe dokumentet statike nuk duhet të konkurrojnë me kreun në kërkim.
+  if (/\b(?:text\/html|application\/pdf)\b/i.test(headers.get('Content-Type')||'') && path!=='/') headers.set('X-Robots-Tag','noindex, follow');
   if(reply.ok||reply.status===304){
     if(/^k-[a-f0-9]{12}$/.test(url.searchParams.get("v")||"")||/^\/assets\/fonts\/[\w-]+-\d+\.\d+\.\d+[\w-]*\.woff2$/.test(path))headers.set('Cache-Control','public, max-age=31536000, immutable');
     else if(/\.(?:webp|avif|png|jpe?g|gif|svg|woff2|mp3|pdf)$/i.test(path))headers.set('Cache-Control','public, max-age=86400, stale-while-revalidate=604800');

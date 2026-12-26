@@ -1,4 +1,4 @@
-// Koka e çdo adrese të sitemap-it, e krahasuar me vetë të dhënat: titulli, përshkrimi, kopertina, JSON-LD, ridrejtimet dhe përmbajtja e fshehur.
+// Koka e çdo adrese publike, e krahasuar me vetë të dhënat: titulli, përshkrimi, kopertina, JSON-LD, ridrejtimet dhe përmbajtja e fshehur.
 //   VK_MEDIA=<dosja me media/> node prova/koka.mjs          (hap vetë serverin te PORT; BASE=http://localhost:5520 përdor një të hapur)
 //   node prova/koka.mjs --te-gjitha   rreshton çdo gjetje, jo vetëm pesë të parat e çdo kontrolli
 import {spawn} from 'node:child_process';
@@ -59,7 +59,7 @@ export function head(text) {
 }
 // Si një shfletues që hap një lidhje. fetch() e Node-it shton vetë "Sec-Fetch-Mode: cors", ndaj përdoret http.
 const ask = link => new Promise((done, stop) => http.get(link, {headers:{Accept:'text/html', 'Sec-Fetch-Mode':'navigate'}}, reply => {
-  let text = ''; reply.setEncoding('utf8').on('data', part => { text += part; }).on('end', () => done({status:reply.statusCode, to:reply.headers.location || '', text}));
+  let text = ''; reply.setEncoding('utf8').on('data', part => { text += part; }).on('end', () => done({status:reply.statusCode, to:reply.headers.location || '', robotsHeader:reply.headers['x-robots-tag'] || '', text}));
 }).on('error', stop));
 // Kopja e lehtë për ndarjen → fotoja e vetë zërit.
 const shares = new Map(Object.entries(object('data/fotot.js')).filter(([, row]) => row[5]).map(([src, row]) => [`assets/foto/${row[2]}-${row[5]}.webp`, src])), original = path => shares.get(path) || path;
@@ -77,7 +77,13 @@ export async function audit(base) {
   const found = new Map(), add = (check, path, note = '') => { if (!found.has(check)) found.set(check, []); found.get(check).push(path + (note ? '  ' + note : '')); };
   const get = path => ask(base + path);
   const {all, hidden, db} = expected();
-  const xml = (await get('/sitemap.xml')).text, entries = [...xml.matchAll(/<url><loc>https:\/\/vithkuqi\.com([^<]*)<\/loc>(?:<lastmod>([^<]*)<\/lastmod>)?<\/url>/g)].map(m => [decode(m[1]), m[2]]);
+  const xml = (await get('/sitemap.xml')).text, sitemapEntries = [...xml.matchAll(/<url><loc>https:\/\/vithkuqi\.com([^<]*)<\/loc>(?:<lastmod>([^<]*)<\/lastmod>)?<\/url>/g)].map(m => [decode(m[1]), m[2]]);
+  if (sitemapEntries.length !== 1 || sitemapEntries[0][0] !== '/') add('sitemap vetëm me kreun', '/sitemap.xml');
+  const closed = key => ['Fshehur','Së shpejti'].includes(key === 'muzeu' ? db.settings.museumStatus : key === 'forumi' ? db.settings.forumStatus || 'Fshehur' : db.settings['section_' + key]);
+  const sections = Object.keys(A.PAGES).filter(key => !closed(key) && (!['kishat','investime','promovim'].includes(key) || (db[{kishat:'churches',investime:'investments',promovim:'promos'}[key]] || []).some(visible))).map(key => '/' + A.PAGES[key]);
+  const items = [...all.entries()].filter(([path, item]) => item.kind === 'place' || !closed({daily:'sot',music:'muzika',figures:'figurat',books:'artikuj',articles:'artikuj',materials:'materiale'}[item.kind] || 'lajme'));
+  const paths = new Set(['/', '/harta', ...sections, ...items.map(([path]) => path), ...items.filter(([,item]) => item.kind === 'place').map(([path]) => path.split('/').slice(0,2).join('/'))]);
+  const entries = [...paths].map(path => [path]);
   const seen = {title:new Map(), description:new Map()}, today = new Date().toISOString().slice(0, 10), lengths = [];
   const once = async ([path, lastmod]) => {
     const reply = await get(path); if (reply.status !== 200) return add('përgjigja 200', path, String(reply.status));
@@ -85,7 +91,7 @@ export async function audit(base) {
     for (const key of ['title', 'description', 'canonical', 'og:title', 'og:description', 'og:image', 'og:url', 'twitter:card', 'json']) if (h[key].length !== 1) add('çdo shenjë një herë', path, key + ' ×' + h[key].length);
     const [title] = h.title, [description = ''] = h.description, [image = ''] = h['og:image'];
     if (h.canonical[0] !== HOME + path || h['og:url'][0] !== HOME + path) add('canonical dhe og:url', path, h.canonical[0]);
-    if (h.robots.length) add('noindex jashtë sitemap-it', path);
+    if (path === '/' ? h.robots.some(value => /noindex/.test(value)) || /noindex/.test(reply.robotsHeader) : h.robots.length !== 1 || !h.robots[0].includes('noindex') || !/noindex/.test(reply.robotsHeader)) add('vetëm kreu indeksohet', path);
     if (h['og:description'][0] !== description || h['twitter:description'][0] !== description || h['twitter:title'][0] !== h['og:title'][0] || h['twitter:image'][0] !== image) add('ndarja njësoj me faqen', path);
     for (const [key, value] of [['title', title], ['description', description]]) { const twin = all.get(seen[key].get(value)), told = x => letters(x?.kind === 'post' ? x.row.body || x.name : x?.texts.join('') || x?.name); if (seen[key].has(value) && !(key === 'description' && twin && told(twin) === told(item))) add(key === 'title' ? 'titull i veçantë' : 'përshkrim i veçantë', path, '= ' + seen[key].get(value) + ' «' + value.slice(0, 60) + '»'); else seen[key].set(value, path); }
     for (const value of [title, description]) if (/undefined|null\b|NaN|\[object|\*\*|\]\(|#(?:\s|\p{L}|$)|&(?:amp|lt|quot);|<\w|^\s*$/u.test(value)) add('pa mbetje', path, '«' + value.slice(0, 90) + '»');
@@ -127,9 +133,7 @@ export async function audit(base) {
   };
   const queue = [...entries]; await Promise.all(Array.from({length:8}, async () => { while (queue.length) await once(queue.shift()); }));
 
-  // Çdo zë i dukshëm është në sitemap, dhe asgjë tjetër.
-  const listed = new Set(entries.map(([p]) => p)), closed = key => ['Fshehur', 'Së shpejti'].includes(db.settings['section_' + key]);
-  for (const [path, {kind}] of all) if (!listed.has(path) && !(kind !== 'place' && closed({daily:'sot', music:'muzika', figures:'figurat', books:'artikuj', articles:'artikuj', materials:'materiale'}[kind] || 'lajme'))) add('çdo zë në sitemap', path);
+  // Sitemap-i përmban vetëm kreun; verifikimi i zërave vazhdon me listën e të dhënave.
   // Përmbajtja e fshehur: as në sitemap, as me adresë, as me id.
   for (const {kind, id, title} of hidden) for (const path of new Set(['/' + A.ITEMS[kind] + '/' + A.slug(id), title && '/' + A.ITEMS[kind] + '/' + A.slug(title), '/?lloji=' + kind + '&id=' + encodeURIComponent(id)].filter(Boolean))) {
     const reply = await get(path); if (reply.status === 404) continue;
