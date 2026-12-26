@@ -89,6 +89,23 @@
     }
     intro.append(div);
   }
+  let translations = {};
+  function translation(r,intro) {
+    const tr = translations[r.id];
+    if(!tr || !Array.isArray(tr.sections)) return;
+    const details = element('details','press-translation');
+    details.append(element('summary','btn btn--primary btn--sm','Lexo në shqip'));
+    const content = element('section','press-translation-content');
+    content.append(element('h3','',tr.title),element('p','press-description','Përkthim në shqip · ' + [tr.author,tr.publication,tr.date,tr.pages].filter(Boolean).join(' · ')));
+    if(tr.originalTitle)content.append(element('p','press-description','Titulli origjinal: '+tr.originalTitle));
+    for(const section of tr.sections) {
+      if(section.heading)content.append(element('h4','',section.heading));
+      for(const paragraph of section.paragraphs || [])if(typeof paragraph==='string')content.append(element('p','',paragraph));
+    }
+    for(const note of tr.notes || [])if(typeof note==='string')content.append(element('p','press-description','Shënim: '+note));
+    if(tr.license)content.append(element('p','press-description',tr.license));
+    details.append(content);intro.append(details);
+  }
   function metadata(r,intro) {
     intro.append(element('p','press-badge',labels[r.type][0]),element('h2','',r.title));
     const d = element('dl','press-detail');
@@ -100,7 +117,7 @@
     if(r.rights)pair('Qasja',r.rights);
     intro.append(d);
     if(r.note)intro.append(element('p','press-description','Shënim i katalogut: '+r.note));
-    citation(r,intro);
+    citation(r,intro); translation(r,intro);
   }
   function openDetail(r) {
     if (!window.VK?.openModal || !modal || !body) return;
@@ -228,7 +245,8 @@
     if (!response.ok) throw Error('HTTP ' + response.status);
     return response.json();
   });
-  Promise.all([readJson(catalogUrl),readJson(new URL('arkivi-shtypit-verified.json',catalogUrl))]).then(([data,verified])=>{
+  Promise.all([readJson(catalogUrl),readJson(new URL('arkivi-shtypit-verified.json',catalogUrl)),readJson(new URL('arkivi-shtypit-perkthime.json',catalogUrl)).catch(()=>({records:{}}))]).then(([data,verified,translated])=>{
+    translations=translated?.records && typeof translated.records==='object' ? translated.records : {};
     if (!Array.isArray(data.records) || !verified.records || typeof verified.records !== 'object') throw Error('Katalog i pavlefshëm');
     const seen = new Set(), addresses = new Set();
     for (const row of data.records) {
