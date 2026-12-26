@@ -4,9 +4,9 @@ window.VK_HISTORY = [
     "id": "p-5392-2813",
     "name": "Bredhas",
     "base": {
-      "history": "1023-14dec236"
+      "history": "950-330dd5fa"
     },
-    "history": "Në rrugën nga Vithkuqi për në Shtyllë, pak para Qafës së Bredhit, hapet një shesh i vogël. Këtu shtrihej Bredhasi. Nga veriu dhe verilindja, trualli bie thikë drejt Osumit, rreth 200 deri në 300 metra më poshtë, aty ku lumi formon pellgun e Dobërdolit.\n\nMes rrënojave, vendasit kanë përcaktuar vendin e shtëpisë së familjes Bredhi. Me këtë shtëpi lidhet familja e Naum Panajot Bredhit, i njohur si Veqilharxhi. Në oborr u gjet edhe pusi nga i cili familja merrte ujin e pijshëm.\n\nUji ishte i pakët në këtë lartësi. Kroi i Kanellave, sipër rrugës, nuk u mjaftonte banorëve. Nga burimet e qafës ata e sillnin ujin përmes një kanali të mbuluar me pllaka guri. Historiku përcjell dëshmitë e fshatarëve që kishin dalluar pjesë të kanalit mes rrënojave. Varrezat e Bredhasit ishin te kisha e Shën Mëhillit.\n\nNë vitin 2018, pranë rrugës, u ngrit një memorial për Naum Veqilharxhin. Prej andej mund të orientohesh drejt vendit ku ngrihej dikur shtëpia e tij.",
+    "history": "Në rrugën nga Vithkuqi për në Shtyllë, pak para Qafës së Bredhit, hapet një shesh i vogël. Këtu shtrihej Bredhasi. Nga veriu dhe verilindja, trualli bie thikë drejt Osumit, rreth 200 deri në 300 metra më poshtë, aty ku lumi formon pellgun e Dobërdolit.\n\nMes rrënojave, vendasit kanë përcaktuar vendin e shtëpisë së familjes Bredhi. Me këtë shtëpi lidhet familja e Naum Panajot Bredhit, i njohur si Veqilharxhi. Në oborr u gjet edhe pusi nga i cili familja merrte ujin e pijshëm.\n\nUji ishte i pakët në këtë lartësi. Kroi i Kanellave, sipër rrugës, nuk u mjaftonte banorëve. Nga burimet e qafës ata e sillnin ujin përmes një kanali të mbuluar me pllaka guri. Historiku përcjell dëshmitë e fshatarëve që kishin dalluar pjesë të kanalit mes rrënojave. Varrezat e Bredhasit ishin te kisha e Kryeengjëjve Mikael dhe Gabriel.\n\nNë vitin 2018, pranë rrugës, u ngrit një memorial për Naum Veqilharxhin. Prej andej mund të orientohesh drejt vendit ku ngrihej dikur shtëpia e tij.",
     "cat": "Lagje",
     "sourceNote": "Historiku i Vithkuqit (1981); dëshmi të botuara të komunitetit Së bashku për Vithkuqin."
   },
@@ -33,9 +33,9 @@ window.VK_HISTORY = [
     "id": "p-14902-3501",
     "name": "Nano",
     "base": {
-      "history": "543-11a750b2"
+      "history": "448-82f6e754"
     },
-    "history": "Në veriperëndim të Manastirit të Shën Pjetrit, në bregun e majtë të Osumit, shtrihej lagjja Nano. Nga ana e Borishtit, pika më e lehtë për t’u dalluar mbi të është Shkëmbi i Dërrasës, i shënuar në hartën vendase edhe si Drrasa.\n\nPranë shkëmbit del burimi me të njëjtin emër. Prej tij banorët e Nanos merrnin ujin e pijshëm. Në perëndim të lagjes ndodhej kisha e Shën Kostandinit. Sipas historikut, pranë saj mund të kenë qenë edhe varrezat e Nanos.",
+    "history": "Në veriperëndim të Manastirit të Apostujve Pjetër dhe Pavël, në bregun e majtë të Osumit, shtrihej lagjja Nano. Nga ana e Borishtit, pika më e lehtë për t’u dalluar mbi të është Shkëmbi i Dërrasës, i shënuar në hartën vendase edhe si Drrasa.\n\nPranë shkëmbit del burimi me të njëjtin emër. Prej tij banorët e Nanos merrnin ujin e pijshëm. Në perëndim të lagjes ndodhej kisha e Shën Kostandinit. Sipas historikut, pranë saj mund të kenë qenë edhe varrezat e Nanos.",
     "cat": "Lagje",
     "sourceNote": "Historiku i Vithkuqit (1981); dëshmi të botuara të komunitetit Së bashku për Vithkuqin."
   },
@@ -43,9 +43,9 @@ window.VK_HISTORY = [
     "id": "p-18278-3279",
     "name": "Borisht",
     "base": {
-      "history": "1260-d1278d1e"
+      "history": "1241-53a7f27a"
     },
-    "history": "Nga bregu i Osumit, në hyrje të Leshnjës, deri në Qafën e Ujkut, lugina e Borishtit ishte e mbrojtur nga erërat. Uji i bollshëm, pemishtet dhe shtrirja e rrënojave u kanë lënë vendasve kujtimin e një prej lagjeve më të mëdha të Vithkuqit. Emri i lagjes ruhet edhe te Kroi i Borishtit.\n\nNë veriperëndim kalonte rruga e karvanëve për në Voskopojë. Historiku përmend pjesë të kalldrëmit pranë lagjes dhe përtej Qafës së Ujkut. Në këtë anë të Vithkuqit gjendej edhe kisha e vjetër e Shën Thanasit, pranë së cilës mendohet se ishin varrezat e banorëve.\n\nNë kodikun e kishave, Atë Gjergj Deti shënoi se Shën Thanasi u dogj më 28 gusht 1943. Pranë rrënojave, familja e Thanas Jorgji Hanxharës ngriti më vonë një kishëz me të njëjtin emër.\n\nMbi lagje ngrihet Manastiri i Apostujve Pjetër dhe Pavël. Nga Borishti ishte Haxhi Athanasi, që financoi punimet e para më 1709. Pranë manastirit gjendet kisha e shenjtorëve Kozma dhe Damian. Vendasit e quajnë edhe Qimitiri, sepse aty ruhen eshtra të vithkuqarëve.\n\nPanairi tradicional i Shën Pjetrit kremtohet më 29 qershor. Tradita e kremtimit dokumentohet në kodik edhe në vitin 1936, para Luftës së Dytë Botërore. Manastiri është monument kulture dhe ka qenë objekt punimesh restaurimi në vitet e fundit.",
+    "history": "Nga bregu i Osumit, në hyrje të Leshnjës, deri në Qafën e Ujkut, lugina e Borishtit ishte e mbrojtur nga erërat. Uji i bollshëm, pemishtet dhe shtrirja e rrënojave u kanë lënë vendasve kujtimin e një prej lagjeve më të mëdha të Vithkuqit. Emri i lagjes ruhet edhe te Kroi i Borishtit.\n\nNë veriperëndim kalonte rruga e karvanëve për në Voskopojë. Historiku përmend pjesë të kalldrëmit pranë lagjes dhe përtej Qafës së Ujkut. Në këtë anë të Vithkuqit gjendej edhe kisha e vjetër e Shën Thanasit, pranë së cilës mendohet se ishin varrezat e banorëve.\n\nNë kodikun e kishave, Atë Gjergj Deti shënoi se Shën Thanasi u dogj më 28 gusht 1943. Pranë rrënojave, familja e Thanas Jorgji Hanxharës ngriti më vonë një kishëz me të njëjtin emër.\n\nMbi lagje ngrihet Manastiri i Apostujve Pjetër dhe Pavël. Nga Borishti ishte Haxhi Athanasi, që financoi punimet e para më 1709. Pranë manastirit gjendet kisha e shenjtorëve Kozma dhe Damian. Vendasit e quajnë edhe Qimitiri, sepse aty ruhen eshtra të vithkuqarëve.\n\nPanairi tradicional i Apostujve Pjetër dhe Pavël kremtohet më 29 qershor. Tradita e kremtimit dokumentohet në kodik edhe në vitin 1936, para Luftës së Dytë Botërore. Manastiri është monument kulture dhe ka qenë objekt punimesh restaurimi në vitet e fundit.",
     "cat": "Lagje",
     "sourceNote": "Historiku i Vithkuqit (1981); dëshmi të botuara të komunitetit Së bashku për Vithkuqin."
   },
@@ -73,9 +73,9 @@ window.VK_HISTORY = [
     "id": "p-5057-6415",
     "name": "Matkas",
     "base": {
-      "history": "636-ebfa4681"
+      "history": "541-9e30b91f"
     },
-    "history": "Në «Historikun e Vithkuqit» kjo lagje del me emrin Shurbas. Vendasit e kanë quajtur edhe Matkas, sepse shtëpitë shtriheshin mes dy vendeve që mbanin këta emra. Në hartë Matkasi gjendet mes Mëllezës dhe Çërmëçit, në perëndim të Grekasit, poshtë burimeve të Fejasit.\n\nDy punime të shekullit XX ndryshuan pamjen e këtij vendi. Më 1934 këtu u punua për kanalin e hidrocentralit të Vithkuqit. Gjashtë vjet më pas u ndërtua depoja e ujit që furnizonte Korçën dhe një pjesë të Grekasit.\n\nBanorët e lagjes i kishin varrezat te kisha e Shën Mëhillit.",
+    "history": "Në «Historikun e Vithkuqit» kjo lagje del me emrin Shurbas. Vendasit e kanë quajtur edhe Matkas, sepse shtëpitë shtriheshin mes dy vendeve që mbanin këta emra. Në hartë Matkasi gjendet mes Mëllezës dhe Çërmëçit, në perëndim të Grekasit, poshtë burimeve të Fejasit.\n\nDy punime të shekullit XX ndryshuan pamjen e këtij vendi. Më 1934 këtu u punua për kanalin e hidrocentralit të Vithkuqit. Gjashtë vjet më pas u ndërtua depoja e ujit që furnizonte Korçën dhe një pjesë të Grekasit.\n\nBanorët e lagjes i kishin varrezat te kisha e Kryeengjëjve Mikael dhe Gabriel.",
     "cat": "Lagje",
     "sourceNote": "Historiku i Vithkuqit (1981); dëshmi të botuara të komunitetit Së bashku për Vithkuqin."
   },
@@ -83,9 +83,9 @@ window.VK_HISTORY = [
     "id": "p-5901-6996",
     "name": "Stratanj",
     "base": {
-      "history": "952-daaa488e"
+      "history": "857-428532d0"
     },
-    "history": "Përgjatë rrjedhës së Fejasit, mbi Lias, shtrihej Stratanji. Në fund të lagjes dalin shkëmbinjtë e çërmëçit, prej të cilëve nxirrej gur për ndërtim. Emrin e gurit e mbajnë edhe përroi dhe ura aty pranë. Nëpër kopshte rriteshin arra, kumbulla e thana.\n\nUji vinte në lëvizje mullinjtë e blojës, dërstilat dhe batanet e Stratanjit e të Shores fqinje. Në mullinj bluhej drithi, ndërsa në batane rrihej pëlhura e leshit. Prej kësaj pune mbeti emri Vendi i Batanit.\n\nHistoriku i vitit 1981 përmend dy sëpata guri të gjetura mes rrënojave dhe të ruajtura atëherë në Muzeun e Vithkuqit. Banorët e Stratanjit i kishin varrezat te Shën Mëhilli.\n\nSipas traditës gojore, këtu lindi mësuesi dhe gjuhëtari Jan Evstrat Vithkuqari. Puna e çoi nga Vithkuqi e Voskopoja deri në Janinë, ku i mësoi shqipen William Martin Leake dhe bashkëpunoi me të për një fjalor në tri gjuhë.",
+    "history": "Përgjatë rrjedhës së Fejasit, mbi Lias, shtrihej Stratanji. Në fund të lagjes dalin shkëmbinjtë e çërmëçit, prej të cilëve nxirrej gur për ndërtim. Emrin e gurit e mbajnë edhe përroi dhe ura aty pranë. Nëpër kopshte rriteshin arra, kumbulla e thana.\n\nUji vinte në lëvizje mullinjtë e blojës, dërstilat dhe batanet e Stratanjit e të Shores fqinje. Në mullinj bluhej drithi, ndërsa në batane rrihej pëlhura e leshit. Prej kësaj pune mbeti emri Vendi i Batanit.\n\nHistoriku i vitit 1981 përmend dy sëpata guri të gjetura mes rrënojave dhe të ruajtura atëherë në Muzeun e Vithkuqit. Banorët e Stratanjit i kishin varrezat te kisha e Kryeengjëjve Mikael dhe Gabriel.\n\nSipas traditës gojore, këtu lindi mësuesi dhe gjuhëtari Jan Evstrat Vithkuqari. Puna e çoi nga Vithkuqi e Voskopoja deri në Janinë, ku i mësoi shqipen William Martin Leake dhe bashkëpunoi me të për një fjalor në tri gjuhë.",
     "cat": "Lagje",
     "sourceNote": "Historiku i Vithkuqit (1981); dëshmi të botuara të komunitetit Së bashku për Vithkuqin."
   },
@@ -102,9 +102,9 @@ window.VK_HISTORY = [
     "id": "p-7667-7522",
     "name": "Turkat",
     "base": {
-      "history": "408-ba4fb354"
+      "history": "313-bbd6839a"
     },
-    "history": "Turkat gjenden pranë kishës së Kryeengjëjve Mikael dhe Gabriel, që vendasit e quajnë edhe Shën Mëhilli. Në hartën vendase, Caushkat mbeten në perëndim dhe vendi i njohur si Varri i Pagëzimit në lindje.\n\nNë historikun e Shores përmendet edhe Sheshi Turkas. Gojëdhëna për ndërtimin e një xhamie lidhet me atë shesh.",
+    "history": "Turkat gjenden pranë kishës së Kryeengjëjve Mikael dhe Gabriel. Në hartën vendase, Caushkat mbeten në perëndim dhe vendi i njohur si Varri i Pagëzimit në lindje.\n\nNë historikun e Shores përmendet edhe Sheshi Turkas. Gojëdhëna për ndërtimin e një xhamie lidhet me atë shesh.",
     "cat": "Toponime",
     "sourceNote": "Historiku i Vithkuqit (1981); dëshmi të botuara të komunitetit Së bashku për Vithkuqin."
   },
@@ -112,9 +112,9 @@ window.VK_HISTORY = [
     "id": "p-9923-7780",
     "name": "Grekas (Krekas)",
     "base": {
-      "history": "1128-a6b5e32"
+      "history": "1033-8cd434d4"
     },
-    "history": "Në Grekas, shtëpitë ngjiten grupe-grupe në shpatin shkëmbor poshtë Goricës së Fshatit. Edhe sot lagjja njihet me emrin Krekas. Në historikun e vitit 1981 haset edhe emërtimi Thanë. Bashkë me Dukasin dhe Saraqin, Grekasi është një nga tri lagjet e sotme të Vithkuqit.\n\nÇdo grup shtëpish mbante emrin e një fisi. Mes tyre kujtohen Shorellarët, Dunllarët, Detllarët, Stratanjtë, Kotranjtë, Xhekallarët e Kitallarët. Rrugicat me kalldrëm lidhnin oborret me dy kalimet kryesore, rrugën e Nasto Kroit dhe atë që i binte lagjes nga fundi në krye.\n\nBanorët merrnin ujë te Nasto Kroi, Kroi i Dhosit dhe Kroi i Pogonecit. Kur nuk mjaftonin këto burime, një kanal i mbuluar me pllaka guri sillte ujë nga Fejasi. Në copat e dheut mes shkëmbinjve rriteshin arra, mollë, dardha, thana dhe kumbulla.\n\nNë dalje të Grekasit ngrihet kisha e Shën Mëhillit, pranë së cilës ishin varrezat e lagjes. Për të parë si renditeshin shtëpitë në vitin 1930, në arkivin e Vithkuqit ruhen dy pamje të Vangjush Mios, njëra nga lëmi i Kolacit dhe tjetra nga spitali.",
+    "history": "Në Grekas, shtëpitë ngjiten grupe-grupe në shpatin shkëmbor poshtë Goricës së Fshatit. Edhe sot lagjja njihet me emrin Krekas. Në historikun e vitit 1981 haset edhe emërtimi Thanë. Bashkë me Dukasin dhe Saraqin, Grekasi është një nga tri lagjet e sotme të Vithkuqit.\n\nÇdo grup shtëpish mbante emrin e një fisi. Mes tyre kujtohen Shorellarët, Dunllarët, Detllarët, Stratanjtë, Kotranjtë, Xhekallarët e Kitallarët. Rrugicat me kalldrëm lidhnin oborret me dy kalimet kryesore, rrugën e Nasto Kroit dhe atë që i binte lagjes nga fundi në krye.\n\nBanorët merrnin ujë te Nasto Kroi, Kroi i Dhosit dhe Kroi i Pogonecit. Kur nuk mjaftonin këto burime, një kanal i mbuluar me pllaka guri sillte ujë nga Fejasi. Në copat e dheut mes shkëmbinjve rriteshin arra, mollë, dardha, thana dhe kumbulla.\n\nNë dalje të Grekasit ngrihet kisha e Kryeengjëjve Mikael dhe Gabriel, pranë së cilës ishin varrezat e lagjes. Për të parë si renditeshin shtëpitë në vitin 1930, në arkivin e Vithkuqit ruhen dy pamje të Vangjush Mios, njëra nga lëmi i Kolacit dhe tjetra nga spitali.",
     "cat": "Lagje",
     "sourceNote": "Historiku i Vithkuqit (1981); dëshmi të botuara të komunitetit Së bashku për Vithkuqin."
   },
@@ -122,9 +122,9 @@ window.VK_HISTORY = [
     "id": "p-15645-6864",
     "name": "Skënderas",
     "base": {
-      "history": "569-53b3683f"
+      "history": "474-55492109"
     },
-    "history": "Në të djathtë të Osumit, në perëndim të Urës së Zotos, dikur shtriheshin livadhet e Shën Pjetrit. Këtu ishte Skënderasi. Në fund të lagjes, një urë e gurtë lidhte banorët me Kovaçasin dhe me pjesën tjetër të Vithkuqit.\n\nKodra në veriperëndim të lagjes dhe burimi që del në shpatin e saj mbajnë të dy emrin Skënderas. Prej burimit familjet merrnin ujin e pijshëm.\n\nNë anën e Shën Pjetrit, pranë Osumit, gjendej lagjja Qyran. Atje i kishin varrezat edhe banorët e Skënderasit.",
+    "history": "Në të djathtë të Osumit, në perëndim të Urës së Zotos, dikur shtriheshin livadhet e Manastirit të Apostujve Pjetër dhe Pavël. Këtu ishte Skënderasi. Në fund të lagjes, një urë e gurtë lidhte banorët me Kovaçasin dhe me pjesën tjetër të Vithkuqit.\n\nKodra në veriperëndim të lagjes dhe burimi që del në shpatin e saj mbajnë të dy emrin Skënderas. Prej burimit familjet merrnin ujin e pijshëm.\n\nNë anën e Manastirit të Apostujve Pjetër dhe Pavël, pranë Osumit, gjendej lagjja Qyran. Atje i kishin varrezat edhe banorët e Skënderasit.",
     "cat": "Lagje",
     "sourceNote": "Historiku i Vithkuqit (1981); dëshmi të botuara të komunitetit Së bashku për Vithkuqin."
   },
@@ -142,9 +142,9 @@ window.VK_HISTORY = [
     "id": "p-4489-7780",
     "name": "Shore",
     "base": {
-      "history": "885-8c894e30"
+      "history": "790-cf94ff96"
     },
-    "history": "Përtej kishës së Shën Mëhillit, në perëndim të Grekasit, fillonin kopshtet me thana, arra e kumbulla të Shores. Emrin e lagjes e ruajnë Gorica e Shores dhe Burimi i Kol’ Shores. Më vonë në këtë truall kaloi kanali i hidrocentralit të Vithkuqit dhe u ndërtuan depot e ujit.\n\nMe Sheshin Turkas lidhet një gojëdhënë e fshatit. Të moshuarit rrëfenin se aty Mirahor Iliaz Beu deshi të ngrinte një xhami. Çfarë ndërtonin muratorët ditën, vithkuqarët e prishnin natën. Sipas rrëfimit, ndërtesa mbeti e papërfunduar.\n\nNga vitet e kooperativës ka mbetur një tjetër dëshmi. Duke punuar tokën në thellësi pranë vendit të quajtur Shoret, banorët ndeshën furra pjekjeje dhe objekte të vjetra poçarie. Historiku përshkruan gjetjet pa i datuar.\n\nVarrezat e Shores ndodheshin pranë kishës së Shën Mëhillit.",
+    "history": "Përtej kishës së Kryeengjëjve Mikael dhe Gabriel, në perëndim të Grekasit, fillonin kopshtet me thana, arra e kumbulla të Shores. Emrin e lagjes e ruajnë Gorica e Shores dhe Burimi i Kol’ Shores. Më vonë në këtë truall kaloi kanali i hidrocentralit të Vithkuqit dhe u ndërtuan depot e ujit.\n\nMe Sheshin Turkas lidhet një gojëdhënë e fshatit. Të moshuarit rrëfenin se aty Mirahor Iliaz Beu deshi të ngrinte një xhami. Çfarë ndërtonin muratorët ditën, vithkuqarët e prishnin natën. Sipas rrëfimit, ndërtesa mbeti e papërfunduar.\n\nNga vitet e kooperativës ka mbetur një tjetër dëshmi. Duke punuar tokën në thellësi pranë vendit të quajtur Shoret, banorët ndeshën furra pjekjeje dhe objekte të vjetra poçarie. Historiku përshkruan gjetjet pa i datuar.\n\nVarrezat e Shores ndodheshin pranë kishës së Kryeengjëjve Mikael dhe Gabriel.",
     "cat": "Lagje",
     "sourceNote": "Historiku i Vithkuqit (1981); dëshmi të botuara të komunitetit Së bashku për Vithkuqin."
   },
@@ -162,9 +162,9 @@ window.VK_HISTORY = [
     "id": "p-7218-8127",
     "name": "Kaplëkurë",
     "base": {
-      "history": "948-f481e6ad"
+      "history": "853-361e72db"
     },
-    "history": "Rreth kishës së Shën Mëhillit shtrihej Kaplëkura, e quajtur në historikun e vitit 1981 edhe Kaplëkuras. Ujin e pijshëm banorët e merrnin nga burimi i Kaplëkurës. Mund të ketë qenë pikërisht ky burim që i dha emrin lagjes.\n\nPranë kishës hapet Sheshi i Shën Mëhillit, që disa e quajnë edhe Luadhi i Shën Mëhillit. Pak më lart gjendet një vend me dy emra, Gurët e Pishës dhe Vendi i Pazarit.\n\nTë moshuarit kujtonin një ditë të javës kur këtu mblidheshin tregtarë nga Voskopoja, Korça, Kolonja dhe fshatrat përreth. Dita e tregut të Vithkuqit ishte zgjedhur që të mos përkonte me pazaret e Korçës dhe të Kolonjës. Kështu tregtarët mund të sillnin mallrat e tyre në të tria tregjet.\n\nMes arrave, thanave e kumbullave, kisha ishte edhe vendi ku banorët kishin varrezat. Në traditën gojore Shën Mëhilli kujtohet si selia e dikurshme e Mitropolisë së Vithkuqit.",
+    "history": "Rreth kishës së Kryeengjëjve Mikael dhe Gabriel shtrihej Kaplëkura, e quajtur në historikun e vitit 1981 edhe Kaplëkuras. Ujin e pijshëm banorët e merrnin nga burimi i Kaplëkurës. Mund të ketë qenë pikërisht ky burim që i dha emrin lagjes.\n\nPranë kishës hapet Sheshi i Shën Mëhillit, që disa e quajnë edhe Luadhi i Shën Mëhillit. Pak më lart gjendet një vend me dy emra, Gurët e Pishës dhe Vendi i Pazarit.\n\nTë moshuarit kujtonin një ditë të javës kur këtu mblidheshin tregtarë nga Voskopoja, Korça, Kolonja dhe fshatrat përreth. Dita e tregut të Vithkuqit ishte zgjedhur që të mos përkonte me pazaret e Korçës dhe të Kolonjës. Kështu tregtarët mund të sillnin mallrat e tyre në të tria tregjet.\n\nMes arrave, thanave e kumbullave, kisha ishte edhe vendi ku banorët kishin varrezat. Në traditën gojore kisha e Kryeengjëjve Mikael dhe Gabriel kujtohet si selia e dikurshme e Mitropolisë së Vithkuqit.",
     "cat": "Lagje",
     "sourceNote": "Historiku i Vithkuqit (1981); dëshmi të botuara të komunitetit Së bashku për Vithkuqin."
   },
@@ -172,9 +172,9 @@ window.VK_HISTORY = [
     "id": "p-8223-8187",
     "name": "Cicpemë",
     "base": {
-      "history": "388-efea2855"
+      "history": "293-36e9a6d3"
     },
-    "history": "Midis Kaplëkurës dhe Grekasit, pranë Gurëve të Pishës, në hartë shënohet Cicpemë. Në veri të saj ndodhet kisha e Shën Mëhillit.\n\nGurët e Pishës ndihmojnë për ta gjetur këtë vend edhe në rrëfimet e vjetra. Në kujtimet e banorëve të Kaplëkurës ata përmenden me një emër të dytë, Vendi i Pazarit.",
+    "history": "Midis Kaplëkurës dhe Grekasit, pranë Gurëve të Pishës, në hartë shënohet Cicpemë. Në veri të saj ndodhet kisha e Kryeengjëjve Mikael dhe Gabriel.\n\nGurët e Pishës ndihmojnë për ta gjetur këtë vend edhe në rrëfimet e vjetra. Në kujtimet e banorëve të Kaplëkurës ata përmenden me një emër të dytë, Vendi i Pazarit.",
     "cat": "Toponime",
     "sourceNote": "Historiku i Vithkuqit (1981); dëshmi të botuara të komunitetit Së bashku për Vithkuqin."
   },
@@ -333,9 +333,9 @@ window.VK_HISTORY = [
     "name": "Qyran",
     "cat": "Lagje",
     "base": {
-      "history": "111-6b030601"
+      "history": "586-6e38ea1a"
     },
-    "history": "Qyrani shtrihej në perëndim të Urës së Zotos, rrëzë kodrës së Shën Pjetrit, në bregun e majtë të Osumit. Këtu dalloheshin gërmadhat e lagjes së vjetër. Banorët e Qyranit shfrytëzonin ujërat e lumit.\n\nGjatë hapjes së një rruge dhe ndërtimit të një furre gëlqereje në Qyran, dolën në dritë themelet e një kishe të vjetër. Emri i saj nuk u përcaktua. Përreth themeleve u zbuluan më pas disa varre.\n\n«Historiku i Vithkuqit» i daton objektet e gjetura në varre në shekujt III–II para erës sonë. Në kohën e hartimit të tij, ato ruheshin në Muzeun e Vithkuqit dhe në Muzeun Historik të Korçës.",
+    "history": "Qyrani shtrihej në perëndim të Urës së Zotos, rrëzë kodrës së Manastirit të Apostujve Pjetër dhe Pavël, në bregun e majtë të Osumit. Këtu dalloheshin gërmadhat e lagjes së vjetër. Banorët e Qyranit shfrytëzonin ujërat e lumit.\n\nGjatë hapjes së një rruge dhe ndërtimit të një furre gëlqereje në Qyran, dolën në dritë themelet e një kishe të vjetër. Emri i saj nuk u përcaktua. Përreth themeleve u zbuluan më pas disa varre.\n\n«Historiku i Vithkuqit» i daton objektet e gjetura në varre në shekujt III–II para erës sonë. Në kohën e hartimit të tij, ato ruheshin në Muzeun e Vithkuqit dhe në Muzeun Historik të Korçës.",
     "sourceNote": "Historiku i Vithkuqit (1981); dëshmi të botuara të komunitetit Së bashku për Vithkuqin."
   },
   {
