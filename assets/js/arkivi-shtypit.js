@@ -46,10 +46,15 @@
   const body = $('modalBody');
   const pdfOrigins = new Set(["https://albanianhistory.org","https://albanianorthodox.com","https://biblioteca-digitala.ro","https://dinitrandu.com","https://drtkkorce.com","https://dspace.bcucluj.ro","https://ekolevizja.wordpress.com","https://he.duth.gr","https://luc.devroye.org","https://media.ems.gr","https://mihaiandreialdea.org","https://olympias.lib.uoi.gr","https://orthodoxalbania.org","https://pdf.bjt.ro","https://shqiptarja.com","https://sot.com.al","https://upload.wikimedia.org","https://veteraniobvl.org","https://www.acadsudest.ro","https://www.armanami.org","https://www.byzantinestudies.gr","https://www.miscarea.net","https://www.mod.gov.al","https://www.orthodoxianewsagency.gr","https://www.veteraniobvl.org","https://zhurma.press"]);
   const pdfSource = r => {
-    if (!['issue','volume','document','catalog'].includes(r.type)) return '';
-    const isPdf = v => /\.pdf(?:[?#]|$)|[?&](?:filename|file)=[^&]*\.pdf(?:[#&]|$)|\/pdf\.php(?:\?|$)/i.test(v || '');
-    const source = isPdf(r.url) ? r.url : (isPdf(r.sourceUrl) ? r.sourceUrl : '');
-    return source && pdfOrigins.has(new URL(source).origin) ? source : '';
+    if (!['issue','volume','document','catalog'].includes(r.type) || typeof r.readerPdf !== 'string') return '';
+    try {
+      if (/^\.\.\/assets\/pdf\/arkivi-shtypit\/[a-z0-9-]+\.pdf(?:#page=\d+)?$/.test(r.readerPdf)) {
+        const u = new URL(r.readerPdf,catalogUrl);
+        return u.origin === catalogUrl.origin ? u.href : '';
+      }
+      const source = link(r.readerPdf);
+      return source && pdfOrigins.has(new URL(source).origin) && /\.pdf(?:[?#]|$)/i.test(source) ? source : '';
+    } catch { return ''; }
   };
   const originalPage = url => Math.max(1, parseInt(new URL(url).hash.match(/(?:^#|&)page=(\d+)/i)?.[1] || '1',10));
   const isOpenText = r => /domen publik|CC0|faksimile historike/i.test(r.rights || '') || !!r.date && Number(r.date.slice(0,4)) <= 1880;
@@ -122,21 +127,10 @@
     }
     const message = element('p','press-reader-status','Po hapet PDF-ja origjinale në lexuesin e faqes…');
     message.setAttribute('role','status'); intro.append(message);
-    let fallback = null;
-    const showNative = ()=>{
-      if (!live()) return;
-      stopPdf();root.classList.remove('lexues');root.classList.add('press-native');
-      message.textContent='Parapamje e PDF-së origjinale brenda faqes. Nëse botuesi nuk lejon shfaqjen, dokumenti mbetet për t’u siguruar në arkiv.';
-      fallback?.remove();
-      const iframe = element('iframe','press-native-frame');
-      iframe.title='PDF-ja origjinale: '+r.title; iframe.referrerPolicy='no-referrer';
-      iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-downloads'); iframe.src=src;
-      root.replaceChildren(intro,iframe);
-    };
     const failed = ()=>{
       if(!live())return;
-      message.textContent='PDF-ja nuk u lexua nga lexuesi i faqes. Botuesi mund të kufizojë qasjen ndërmjet faqeve ose për momentin nuk përgjigjet.';
-      if(!fallback){fallback=element('button','btn btn--ghost btn--sm','Provo parapamjen e PDF-së këtu');fallback.type='button';fallback.addEventListener('click',showNative);intro.append(fallback);}
+      temporarilyUnavailable.add(r.id); render();
+      message.textContent='Ky PDF nuk po hapet për momentin. U hoq përkohësisht nga lista e leximit, derisa të mund të verifikohet përsëri.';
     };
     loadReader().then(kit=>{
       if(!live())return;
@@ -155,7 +149,7 @@
         if(!live())return;
         if(go)go.disabled=root.dataset.gjendja!=='gati';
         if(root.dataset.gjendja==='gabim')failed();
-        else if(root.dataset.gjendja==='gati'){message.textContent='PDF-ja origjinale. Përdor numrat e faqeve, kërkimin dhe zmadhimin.';fallback?.remove();fallback=null;}
+        else if(root.dataset.gjendja==='gati'){message.textContent='PDF-ja origjinale. Përdor numrat e faqeve, kërkimin dhe zmadhimin.';temporarilyUnavailable.delete(r.id);render();}
         else if(root.dataset.gjendja==='ngarkim')message.textContent='Po hapet PDF-ja origjinale në lexuesin e faqes…';
       });
       stateWatch.observe(root,{attributes:true,attributeFilter:['data-gjendja']});
@@ -164,11 +158,12 @@
   }
   const listPage = 18;
   let rows = [], collection = 'press', limit = listPage;
+  const temporarilyUnavailable = new Set();
   function filtered() {
     const query = norm($('pressSearch').value).trim().split(/\s+/).filter(Boolean);
     const year = $('pressYear').value, country = $('pressCountry').value, language = $('pressLanguage').value, type = $('pressType').value;
     return rows.filter(r => {
-      if (r.collection !== collection || (year && yearOf(r) !== year) || (country && r.country !== country) ||
+      if (temporarilyUnavailable.has(r.id) || r.collection !== collection || (year && yearOf(r) !== year) || (country && r.country !== country) ||
         (language && r.language !== language) || (type && r.type !== type)) return false;
       const haystack = norm([r.title,r.publication,r.author,r.date,displayDate(r),r.country,r.language,r.issue,r.pages,r.note,r.rights].join(' '));
       return query.every(word => haystack.includes(word));
@@ -229,17 +224,20 @@
   for (const id of fields) $(id).addEventListener('input',()=>{limit=listPage;render();});
   $('pressReset').addEventListener('click',()=>{clear();render();});
   more.addEventListener('click',()=>{limit += listPage;render();});
-  fetch(catalogUrl,{credentials:'omit',cache:'no-cache'}).then(response=>{
+  const readJson = url => fetch(url,{credentials:'omit',cache:'no-cache'}).then(response=>{
     if (!response.ok) throw Error('HTTP ' + response.status);
     return response.json();
-  }).then(data=>{
-    if (!Array.isArray(data.records)) throw Error('Katalog i pavlefshëm');
+  });
+  Promise.all([readJson(catalogUrl),readJson(new URL('arkivi-shtypit-verified.json',catalogUrl))]).then(([data,verified])=>{
+    if (!Array.isArray(data.records) || !verified.records || typeof verified.records !== 'object') throw Error('Katalog i pavlefshëm');
     const seen = new Set(), addresses = new Set();
     for (const row of data.records) {
       if (!row || !/^[a-z0-9-]+$/.test(row.id || '') || seen.has(row.id) || !['press','books'].includes(row.collection) ||
         !Object.hasOwn(labels,row.type) || !row.title || !row.publication || !link(row.url) || addresses.has(row.url)) continue;
-      seen.add(row.id); addresses.add(row.url);
-      rows.push({...row,url:link(row.url),sourceUrl:link(row.sourceUrl)});
+      const proof = verified.records[row.id];
+      const item = {...row,url:link(row.url),sourceUrl:link(row.sourceUrl),readerPdf:proof?.pdf};
+      if (!proof || !Number.isInteger(proof.pages) || proof.pages < 1 || !/^[a-f0-9]{64}$/.test(proof.sha256 || '') || !pdfSource(item)) continue;
+      seen.add(row.id); addresses.add(row.url); rows.push(item);
     }
     rows.sort((a,b)=>(b.sortDate||b.date||'').localeCompare(a.sortDate||a.date||'') || a.title.localeCompare(b.title,'sq'));
     $('pressCountIssues').textContent = '(' + rows.filter(r=>r.collection==='press').length + ')';

@@ -248,7 +248,9 @@
       "language": "Rumanisht",
       "pages": "PDF, f. 75 (hartë)",
       "note": "Harta historike shënon Vithkuqin me emrin Bitcuchi.",
-      "url": "https://www.armanami.org/blog/wp-content/uploads/2019/04/nicolae-iorga-istoria-romanilor-din-peninsula-balcanica-1919.pdf#page=75"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Nicolae_Iorga_-_Istoria_rom%C3%AEnilor_din_Peninsula_Balcanic%C4%83_-_Albania%2C_Macedonia%2C_Epir%2C_Tesalia%2C_etc..pdf#page=75",
+      "sourceUrl": "https://www.armanami.org/blog/wp-content/uploads/2019/04/nicolae-iorga-istoria-romanilor-din-peninsula-balcanica-1919.pdf#page=75",
+      "rights": "Domen publik (Wikimedia Commons)"
     },
     {
       "id": "elsie-1991-greek-script",
@@ -874,7 +876,7 @@
     {
       "id": "gazeta-de-transilvania-1845-04-23",
       "collection": "press",
-      "type": "catalog",
+      "type": "issue",
       "title": "Ëvetari i Naum Veqilharxhit (përmendje)",
       "publication": "Gazeta de Transilvania",
       "date": "1845-04-23",
@@ -882,14 +884,16 @@
       "language": "Rumanisht",
       "issue": "Nr. 33",
       "pages": "f. 132 (PDF, f. 4)",
-      "note": "Përmendja e Ëvetarit është dokumentuar nga një citim akademik. Katalogu i bibliotekës së universitetit në Cluj liston numrin e plotë, 4 faqe PDF; faksimilja nuk është verifikuar vizualisht.",
+      "note": "Faksimile origjinale e numrit të plotë (4 faqe PDF), nga Biblioteka Qendrore Universitare Cluj; përmendja e Ëvetarit është dokumentuar nga një citim akademik.",
       "url": "https://dspace.bcucluj.ro/handle/123456789/143835",
-      "sourceUrl": "https://dspace.bcucluj.ro/bitstream/123456789/143835/1/BCUCLUJ_FCS_SION_P16_1845_008_0033.pdf"
+      "sourceUrl": "https://dspace.bcucluj.ro/bitstream/123456789/143835/1/BCUCLUJ_FCS_SION_P16_1845_008_0033.pdf",
+      "author": "George Bariț (sipas citimit akademik)",
+      "rights": "Domen publik, katalogu BCU Cluj"
     },
     {
       "id": "gazeta-de-transilvania-1845-06-25",
       "collection": "press",
-      "type": "catalog",
+      "type": "issue",
       "title": "Ëvetari i Naum Veqilharxhit (përmendje)",
       "publication": "Gazeta de Transilvania",
       "date": "1845-06-25",
@@ -897,9 +901,11 @@
       "language": "Rumanisht",
       "issue": "Nr. 51",
       "pages": "f. 204 (PDF, f. 4)",
-      "note": "Përmendja e Ëvetarit është dokumentuar nga një citim akademik. Katalogu i bibliotekës së universitetit në Cluj liston numrin e plotë, 4 faqe PDF; faksimilja nuk është verifikuar vizualisht.",
+      "note": "Faksimile origjinale e numrit të plotë (4 faqe PDF), nga Biblioteka Qendrore Universitare Cluj; përmendja e Ëvetarit është dokumentuar nga një citim akademik.",
       "url": "https://dspace.bcucluj.ro/handle/123456789/143853",
-      "sourceUrl": "https://dspace.bcucluj.ro/bitstream/123456789/143853/1/BCUCLUJ_FCS_SION_P16_1845_008_0051.pdf"
+      "sourceUrl": "https://dspace.bcucluj.ro/bitstream/123456789/143853/1/BCUCLUJ_FCS_SION_P16_1845_008_0051.pdf",
+      "author": "George Bariț (sipas citimit akademik)",
+      "rights": "Domen publik, katalogu BCU Cluj"
     },
     {
       "id": "faulmann-1880-das-buch-der-schrift",
@@ -1035,6 +1041,23 @@
       "pages": "f. 17 (PDF, f. 23)",
       "note": "Referencë historike që përmend Vithkuqin.",
       "url": "https://mihaiandreialdea.org/wp-content/uploads/2019/03/valeriu-papahagi-aromc3a2nii-moscopleni-si-comertul-venetian-a.pdf#page=23"
+    },
+    {
+      "id": "dhimgjini-2025-iconography",
+      "collection": "books",
+      "type": "document",
+      "title": "Some iconographic features of the mural paintings in the churches of Vithkuq",
+      "publication": "Architectural Studies",
+      "author": "Rozela Dhimgjini",
+      "date": "2025",
+      "country": "Ukrainë",
+      "language": "Anglisht",
+      "issue": "Vëll. 11, nr. 1",
+      "pages": "ff. 71–83",
+      "note": "Studim shkencor i plotë, i ndryshëm nga abstrakti i konferencës. DOI: 10.56318/as/1.2025.71. Interpretimet e autores janë pjesë e studimit origjinal.",
+      "url": "https://arch-studies.com.ua/web/uploads/pdf/Architectural%20Studies%2C%20Vol%2011%2C%20No%201%2C%202025-71-83.pdf",
+      "sourceUrl": "https://doi.org/10.56318/as/1.2025.71",
+      "rights": "CC BY 4.0; © Rozela Dhimgjini, kopje origjinale pa ndryshime."
     }
   ]
 }

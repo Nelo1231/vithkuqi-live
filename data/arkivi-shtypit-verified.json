@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-26",
+  "policy": "Vetëm PDF origjinale me qasje CORS të konfirmuar ose kopje lokale të lejuara, të shkarkuara dhe renderuara.",
+  "records": {
+    "gazeta-de-transilvania-1845-04-23": {
+      "pdf": "../assets/pdf/arkivi-shtypit/transilvania-1845-33.pdf#page=4",
+      "pages": 4,
+      "sha256": "210272701b6746ef960c62a35027edc23ca32a89113f3ea52d17bc48bf2cef57"
+    },
+    "gazeta-de-transilvania-1845-06-25": {
+      "pdf": "../assets/pdf/arkivi-shtypit/transilvania-1845-51.pdf#page=4",
+      "pages": 4,
+      "sha256": "49ad7a35456ad799a5c4e95a65b172cc09700f128d2c2c6008929649f38c1606"
+    },
+    "dhimgjini-2025-iconography": {
+      "pdf": "../assets/pdf/arkivi-shtypit/dhimgjini-2025.pdf",
+      "pages": 13,
+      "sha256": "db882015c51744fe29ff74f473c5d35b3dc6468d7b7e5fb805c8a83c824ea917"
+    },
+    "leake-1814-researches": {
+      "pdf": "https://upload.wikimedia.org/wikipedia/commons/4/41/Researches_in_Greece_%28IA_dli.granth.18023%29.pdf",
+      "pages": 508,
+      "sha256": "58776741010864a4f54594271eda9a55da9facb5c564067f20a9078273705966"
+    },
+    "papahagi-1935-aromanii-moscopoleni": {
+      "pdf": "https://mihaiandreialdea.org/wp-content/uploads/2019/03/valeriu-papahagi-aromc3a2nii-moscopleni-si-comertul-venetian-a.pdf#page=23",
+      "pages": 246,
+      "sha256": "91f9c35b6066462d07d77a8299a0f1f9c7f70d095bf2eef2f4ff630d32c6f36f"
+    },
+    "iorga-1919-balcanica": {
+      "pdf": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Nicolae_Iorga_-_Istoria_rom%C3%AEnilor_din_Peninsula_Balcanic%C4%83_-_Albania%2C_Macedonia%2C_Epir%2C_Tesalia%2C_etc..pdf#page=75",
+      "pages": 76,
+      "sha256": "946af71b3c5c475c4d7be5835ce81296cbaf7b39c98b4166a61b561c496e4d5e"
+    }
+  }
+}
