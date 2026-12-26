@@ -41,10 +41,6 @@
     if (value != null) el.textContent = value;
     return el;
   };
-  const external = (caption,url) => {
-    const a = element('a','btn btn--ghost btn--sm',caption + ' ↗');
-    a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a;
-  };
   // Leximi në dritaren e portalit; përdor të njëjtin lexues si posterat.
   const modal = $('modal');
   const body = $('modalBody');
@@ -81,13 +77,10 @@
     const cite = [r.author || 'Autor i papërcaktuar', '«' + r.title + '»', r.publication, displayDate(r), r.issue, r.pages].filter(Boolean).join('. ') + '.';
     const div = element('div','press-citation');
     div.append(element('strong','','Citimi bibliografik'),element('p','',cite));
-    const source = external('Burimi origjinal · lidhje e jashtme',r.url);
-    source.className='press-source-link';
-    div.append(source,element('p','press-source-url',r.url));
+    const host = new URL(r.url).hostname;
+    div.append(element('p','press-source-url','Burimi origjinal: ' + r.publication + ' (' + host + ').'));
     if (r.sourceUrl) {
-      const second = external('Burimi / katalogu shtesë · lidhje e jashtme',r.sourceUrl);
-      second.className='press-source-link';
-      div.append(second,element('p','press-source-url',r.sourceUrl));
+      div.append(element('p','press-source-url','Katalogu / burimi plotësues: ' + new URL(r.sourceUrl).hostname + '.'));
     }
     intro.append(div);
   }
@@ -121,7 +114,7 @@
     activeReader = {close(){if(closed)return;closed=true;watcher.disconnect();stopPdf();}};
     if (!src) {
       const msg = r.type==='digital'
-        ? 'Teksti i plotë në pritje të një PDF-je ose të lejes së botuesit. Nuk është riprodhuar nga lidhja e jashtme.'
+        ? 'Teksti i plotë në pritje të një PDF-je ose të lejes së botuesit. Citimi bibliografik është ruajtur në arkiv.'
         : 'Dokumenti origjinal nuk është verifikuar ende në format PDF të hapshëm. Referenca bibliografike ruhet më sipër.';
       intro.append(element('p','press-reader-status',msg));
       modal.querySelector('.modal__close')?.focus({preventScroll:true});
@@ -133,7 +126,7 @@
     const showNative = ()=>{
       if (!live()) return;
       stopPdf();root.classList.remove('lexues');root.classList.add('press-native');
-      message.textContent='Parapamje e PDF-së origjinale brenda faqes. Nëse botuesi nuk lejon shfaqjen, përdor lidhjen e burimit vetëm nëse dëshiron.';
+      message.textContent='Parapamje e PDF-së origjinale brenda faqes. Nëse botuesi nuk lejon shfaqjen, dokumenti mbetet për t’u siguruar në arkiv.';
       fallback?.remove();
       const iframe = element('iframe','press-native-frame');
       iframe.title='PDF-ja origjinale: '+r.title; iframe.referrerPolicy='no-referrer';
