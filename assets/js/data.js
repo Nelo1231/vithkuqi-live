@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 26.12.2026, 10:50:02 p.d. */
+/* Vithkuqi___ — publikuar 26.12.2026, 10:51:36 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1483,7 +1483,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798278602768,
+ "_published": 1798278696018,
  "_withheld": {},
  "words": [
   {
@@ -1950,6 +1950,17 @@ window.VK_DATA = {
    "xy": [
     20.5826674,
     40.5273777
+   ]
+  },
+  {
+   "id": "p-18140-4913",
+   "cat": "Kisha",
+   "period": "unknown",
+   "name": "Kisha e Anargjendëve Kozma dhe Damian",
+   "notes": "",
+   "xy": [
+    20.5996992,
+    40.5311707
    ]
   }
  ],
