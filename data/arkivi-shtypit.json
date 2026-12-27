@@ -404,7 +404,7 @@
       "language": "Greqisht",
       "issue": "Vëll. XVIII, nr. 417",
       "pages": "ff. 175–177",
-      "note": "Numri i plotë me 14 faqe PDF. Cituar nga studiuesit Rembeci dhe Çunga për kontekstin historik të Vithkuqit; përmendja e drejtpërdrejtë nuk është konfirmuar.",
+      "note": "Faqet 175–177 të numrit janë verifikuar në skanin origjinal: shkrimi trajton Korçën dhe rrethinat; nuk u gjet përmendje e drejtpërdrejtë e Vithkuqit në këto faqe. Zëri qëndron i fshehur si referencë konteksti.",
       "url": "https://olympias.lib.uoi.gr/jspui/bitstream/123456789/3127/1/doc.pdf",
       "sourceUrl": "https://olympias.lib.uoi.gr/jspui/handle/123456789/3127",
       "rights": "Faksimile historike në bibliotekën universitare"
@@ -918,17 +918,19 @@
     {
       "id": "faulmann-1880-das-buch-der-schrift",
       "collection": "books",
-      "type": "volume",
+      "type": "document",
       "title": "Das Buch der Schrift",
-      "publication": "Botimi II, Vjenë",
+      "publication": "Kaiserlich-königliche Hof- und Staatsdruckerei, Vjenë, botimi II",
       "author": "Carl Faulmann",
       "date": "1880",
       "country": "Austri",
       "language": "Gjermanisht",
-      "pages": "f. 182",
-      "note": "Pjesa për alfabetin e Veqilharxhit, me emërtimin historik «Schrift Büthakukye’s». Botimi është i vitit 1880, pavarësisht emrit teknik të skedarit.",
-      "url": "https://luc.devroye.org/CarlFaulmann-DasBuchDerSchrift-1878.pdf",
-      "rights": "Vepër historike në domen publik"
+      "pages": "f. 182 (PDF origjinal, f. 199)",
+      "note": "Tabela e alfabetit të Naum Veqilharxhit paraqitet si «Schrift Büthakukye’s». Faulmann ngatërron emrin e vendit, Vithkuqin, me emrin e krijuesit; tabela historike ruhet e pandryshuar.",
+      "url": "https://luc.devroye.org/CarlFaulmann-DasBuchderSchriift1880.pdf",
+      "rights": "Domen publik: vepër e vitit 1880, Carl Faulmann (1835–1894); faksimile historike.",
+      "sourceUrl": "https://books.google.com/books?id=3XMIAAAAQAAJ",
+      "excerpt": true
     },
     {
       "id": "hahn-1854-albanesische-studien",
@@ -1070,6 +1072,24 @@
       "sourceUrl": "https://doi.org/10.56318/as/1.2025.71",
       "rights": "CC BY 4.0; © Rozela Dhimgjini, kopje origjinale pa ndryshime.",
       "excerpt": false
+    },
+    {
+      "id": "taylor-1883-the-alphabet",
+      "collection": "books",
+      "type": "document",
+      "title": "The Alphabet: An Account of the Origin and Development of Letters",
+      "publication": "Kegan Paul, Trench & Co., Londër",
+      "author": "Isaac Taylor",
+      "date": "1883",
+      "country": "Mbretëri e Bashkuar",
+      "language": "Anglisht",
+      "issue": "Vëll. II, § 7 — The Albanian Alphabets",
+      "pages": "ff. 207–209 (PDF origjinal, ff. 223–225; f. 207 fragment)",
+      "note": "Tekst dhe tabelë krahasuese e alfabetit të Naum Veqilharxhit (Büthakukye) dhe alfabetit të Elbasanit. Identifikimi i Büthakukye si emër personi dhe hipotezat e autorit janë historike, jo vlerësime shkencore të sotme.",
+      "url": "https://archive.org/download/alphabetaccounto02tayluoft/alphabetaccounto02tayluoft.pdf",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_History_of_the_Alphabet_II_(1883)_Toronto.djvu",
+      "rights": "Domen publik (botim 1883; faksimile historike, Biblioteka e Universitetit të Torontos / Internet Archive).",
+      "excerpt": true
     }
   ]
 }

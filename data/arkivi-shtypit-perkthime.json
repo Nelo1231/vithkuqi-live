@@ -364,6 +364,65 @@
         "Trajtat e lagjeve janë transliterime të formave historike greke, jo zëvendësime të emërtimeve të verifikuara të portalit. Përshkrimi i karakterit, data, shifrat dhe etimologjia janë fjalët e autorit të vitit 1867."
       ],
       "license": "Teksti historik në domen publik; faksimile Universiteti i Janinës, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Përkthim dhe përzgjedhje e fragmenteve."
+    },
+    "faulmann-1880-das-buch-der-schrift": {
+      "title": "Shkrimi i Büthakukye-s",
+      "originalTitle": "Schrift Büthakukye’s",
+      "author": "Carl Faulmann",
+      "publication": "Das Buch der Schrift, botimi II, Vjenë",
+      "date": "1880",
+      "pages": "f. 182",
+      "license": "Domen publik. Përkthim shqip i shënimit në faksimilen e vitit 1880.",
+      "sections": [
+        {
+          "heading": "Tabela dhe shënimi i autorit",
+          "paragraphs": [
+            "Shkrimi i Büthakukye-s. Shenja – Vlera.",
+            "Shkrimi i Veso Beut. Shenja – Vlera.",
+            "Shqiptaro-greqisht. Shenja – Vlera.",
+            "I pari nga shkrimet e paraqitura këtu është vendas në qytetin e Elbasanit; thuhet se kuptohet dhe përdoret edhe në qytetin fqinj jugor, Berat. I dyti thuhet se është shpikur nga një shqiptar me emrin Büthakukye; të tretin, një prijës i nderuar, Veso Beu, e mësoi nga mësuesi i tij, i cili ishte gjithashtu shqiptar."
+          ]
+        }
+      ],
+      "notes": [
+        "Shënim editorial: Büthakukye është emërtim historik i Vithkuqit, jo emri i krijuesit. Alfabeti u krijua nga Naum Panajot Bredhi (Veqilharxhi). Shih propozimin e kodimit të shkrimit Vithkuqi, Unicode N5138R2 (2020), § 3. Germat dhe vlerat e tabelave lexohen në origjinal; nuk janë modernizuar."
+      ]
+    },
+    "taylor-1883-the-alphabet": {
+      "title": "Alfabetet shqiptare",
+      "originalTitle": "The Albanian Alphabets",
+      "author": "Isaac Taylor",
+      "publication": "The Alphabet, vëll. II, Londër",
+      "date": "1883",
+      "pages": "ff. 207–209",
+      "license": "Domen publik. Përkthim shqip nga faksimilja origjinale, § 7.",
+      "sections": [
+        {
+          "heading": "§ 7. Alfabetet shqiptare",
+          "paragraphs": [
+            "Shqiptarët, të cilët e quajnë veten Skipetar, ose «malësorë», ndahen në dy fise: gegët, që zënë krahinën veriore, e cila pjesërisht përkon me Ilirinë e lashtë, dhe toskët, territori i të cilëve përkon pothuajse me kufijtë e Epirit. Rreth gjysma e shqiptarëve janë nominalisht të krishterë. Në veri ata i nënshtrohen autoritetit të Romës dhe kanë përvetësuar alfabetin latin; në jug i përmbahen bashkësisë orthodhokse dhe përdorin një formë të modifikuar të shkrimit të vogël grek, të përshtatur me nevojat e të folurit shqip nëpërmjet pikave diakritike dhe futjes së dy a tri shkronjave latine.",
+            "Udhëtari gjerman von Hahn, kërkimeve të të cilit filologjia shqiptare u detyrohet kaq shumë, arriti, rreth tridhjetë vjet më parë, të zbulonte dy alfabete shqiptare më të hershme; njërin e gjeti në përdorim ndër toskët e Elbasanit dhe të Beratit, kurse tjetrin e mori nga një shqiptar me emrin Büthakukye. Këto alfabete janë, me sa duket, derivate të degjeneruara të shkrimit kursiv ose të shkrimit të vogël grek dhe janë me interes kryesisht sepse dëshmojnë deformimin alfabetik që ndodh ndër popuj të izoluar, të cilëve u mungon letërsia. Do të kemi rastin më tej të vërejmë degradime paralele të alfabeteve indiane, që gjenden ndër disa nga popujt malajzë.",
+            "Meqë format e hershme të alfabeteve shqiptare nuk njihen, prejardhja e shkronjave, ndër të cilat disa, sidoqoftë, janë qartazi thjesht ligatura,¹ nuk mund të përcaktohet me siguri.² Prandaj tabela e mëposhtme duhet marrë vetëm si një përpjekje paraprake."
+          ]
+        },
+        {
+          "heading": "Shënimet e autorit",
+          "paragraphs": [
+            "1. Shih von Hahn, Albanesische Studien, f. 281.",
+            "2. Alfabeti Büthakukye duket se rrjedh, në një periudhë jo shumë të largët, nga greqishtja e re. Në alfabetin e Elbasanit, i cili qartazi është shumë më i vjetër, disa forma janë të ngjashme me ato të glagolitikut ilir. Krahasoni, për shembull, v, e, l, s, r, n me tipat glagolitikë të po atyre shkronjave."
+          ]
+        },
+        {
+          "heading": "Titujt e tabelave",
+          "paragraphs": [
+            "Alfabetet shqiptare. Vlerat – Büthakukye – Elbasani – Prototipet e mundshme greke.",
+            "Ligaturat. Elbasani – Büthakukye."
+          ]
+        }
+      ],
+      "notes": [
+        "Shënim editorial: përkthimi ruan terminologjinë dhe gjykimet e autorit të vitit 1883, jo vlerësimin e redaksisë. Büthakukye i referohet Vithkuqit, jo emrit të personit; krijuesi ishte Naum Veqilharxhi. Hipotezat e Taylor-it mbi burimin e shkronjave dhe ligaturat janë historike e të pasigurta (shih Unicode N5139R2, figura 2). Tabelat janë të plota në faksimilen e faqes 209."
+      ]
     }
   }
 }

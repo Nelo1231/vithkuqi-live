@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-26",
+  "checkedAt": "2026-12-27",
   "policy": "Vetëm artikujt ose fragmentet për Vithkuqin dhe personalitetet e tij; PDF të verifikuara dhe kopertina nga origjinali. Burimi i plotë ruhet si referencë.",
   "records": {
     "gazeta-de-transilvania-1845-04-23": {
@@ -72,6 +72,22 @@
       "cover": "../assets/img/arkivi-shtypit/pandora-1867-424.jpg",
       "originalPages": 10,
       "originalSha256": "4ef1d0e91d0266ad443451f25d20469b80c24d8c6e2b1ce7febedb10801f2c78"
+    },
+    "faulmann-1880-das-buch-der-schrift": {
+      "pdf": "../assets/pdf/arkivi-shtypit/faulmann-1880-fragment.pdf",
+      "pages": 1,
+      "sha256": "4731842dba99a98071b68e2c202a1c2f3d62bc06b60482d479f2d275789c435d",
+      "cover": "../assets/img/arkivi-shtypit/faulmann-1880.jpg",
+      "originalPages": 308,
+      "originalSha256": "bf1a0987a04e162359da5bf351939b79a6080389c6d40375bea4310f2b3bff86"
+    },
+    "taylor-1883-the-alphabet": {
+      "pdf": "../assets/pdf/arkivi-shtypit/taylor-1883-fragment.pdf",
+      "pages": 3,
+      "sha256": "2fd6985d77194c5c61158cbeeec3d7eb4a76b5e9d8206711961677ece47016c3",
+      "cover": "../assets/img/arkivi-shtypit/taylor-1883.jpg",
+      "originalPages": 422,
+      "originalSha256": "9cd08b360648392948d8b7d67b62f1f3cfdbb7218149fa5194a5aaa35b7744af"
     }
   }
 }
