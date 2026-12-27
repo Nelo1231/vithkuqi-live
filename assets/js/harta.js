@@ -704,7 +704,7 @@
         addText(text,'small','Në listë · pa koordinata');
         const source=window.VK_TOPONIM_BURIME?.[p.name];
         if(source){
-          addText(text,'small', '«'+source.section+'», f. '+source.page);
+          if(editor)addText(text,'small', '«'+source.section+'», f. '+source.page);
           if(source.category==='Përrenj')addText(text,'small',source.category);
         }
         if(editor&&p.cat==='Toponime'){addText(text,'small','Fshi toponimin');row.onclick=()=>editor.deleteToponym(p);}
