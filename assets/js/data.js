@@ -1716,6 +1716,23 @@ window.VK_DATA = {
  },
  "daily": [
   {
+   "id": "harta-austro-hungareze-vithkuq-1898",
+   "title": "Vithkuqi në hartën austro-hungareze të vitit 1898",
+   "kind": "Histori",
+   "date": "2026-12-27",
+   "body": "Në hartën austro-hungareze të vitit 1898, Vithkuqi shënohet me emrin historik «Viskok». Pranë tij, harta shënon edhe Manastirin e Apostujve Pjetër dhe Pavël («Mon. Sin Petro»), duke na dhënë një dëshmi kartografike të peizazhit kulturor të krahinës në fund të shekullit XIX.\n\nFleta e hartës Elbasan 38–41, e hartuar nga autoriteti ushtarak hartografik i Austro-Hungarisë në shkallën 1:200 000, paraqet relievin, vendbanimet dhe lidhjet rrugore të krahinës. Këto shënime na ndihmojnë të krahasojmë emërtimet historike me hartën e sotme, pa i interpretuar si kufij administrativë apo koordinata të sakta të ditëve tona.\n\nPo ndajmë një fragment të përqendruar te Vithkuqi dhe fletën origjinale të plotë, për të gjithë ata që duan të njohin vendlindjen përmes dokumenteve të kohës.\n\nBurimi: Autoriteti ushtarak hartografik i Austro-Hungarisë, Generalkarte von Mitteleuropa, Elbasan 38–41, 1898, 1:200 000. Digjitalizimi: koleksioni i László Zentai, Wikimedia Commons, «Elbasan - 38-41.jpg». Vepër në domenin publik (PDM 1.0).",
+   "format": "Foto",
+   "image": "assets/uploads/harta-vithkuq-1898-fragment.webp",
+   "photos": [
+    {
+     "image": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Elbasan_-_38-41.jpg",
+     "caption": "Faksimilja e plotë e hartës Elbasan 38–41 (1898), shkalla 1:200 000. Wikimedia Commons, domen publik."
+    }
+   ],
+   "visibility": "Publikuar",
+   "publishedAt": "2026-12-27T07:30:00Z"
+  },
+  {
    "id": "urimi-krishtlindje-2026-viti-ri-2027",
    "title": "Gëzuar Krishtlindjen dhe Vitin e Ri 2027!",
    "kind": "Njoftim",
