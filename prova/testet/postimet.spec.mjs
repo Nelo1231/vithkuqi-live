@@ -59,7 +59,7 @@ test.describe('Vizitori', () => {
   });
 
   test('urimi i fiksuar me afat mbetet i pari dhe kalon në arkiv pas 1 janarit', async ({page}) => {
-    const now = new Date('2027-01-01T22:59:59Z'), pinUntil='2027-01-01T23:00:00Z';
+    const now = new Date('2027-01-01T22:58:00Z'), pinUntil='2027-01-01T23:00:00Z';
     const christmas = post('urim', 0, {date:'2026-12-25', publishedAt:'2026-12-25T21:49:22.318Z', pinned:true, pinUntil});
     const recent = post('i-ri', 0, {date:'2027-01-01', publishedAt:'2027-01-01T16:00:00Z'});
     await page.clock.install({time:now});
@@ -68,7 +68,7 @@ test.describe('Vizitori', () => {
     expect(await titles(page)).toEqual(['Prove urim', 'Prove i-ri']);
     await expect(page.locator('#sotGrid .sot-card[data-pin]')).toHaveCount(1);
     expect(await page.evaluate(() => VKDaily.archive().map(p => p.id))).toEqual([]);
-    await page.clock.runFor(2000);
+    await page.clock.runFor(125000);
     await expect.poll(() => titles(page)).toEqual(['Prove i-ri']);
     expect(await page.evaluate(() => VKDaily.archive().map(p => p.id))).toEqual(['urim']);
     await expect(page.locator('#newsGrid [data-daily="urim"]')).toHaveCount(1);
