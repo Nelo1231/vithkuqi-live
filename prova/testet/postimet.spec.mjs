@@ -58,6 +58,22 @@ test.describe('Vizitori', () => {
     await expect(page.locator('#newsGrid .daily-archive [data-daily="mbaron"]')).toHaveCount(1);
   });
 
+  test('urimi i fiksuar me afat mbetet i pari dhe kalon në arkiv pas 1 janarit', async ({page}) => {
+    const now = new Date('2027-01-01T22:59:59Z'), pinUntil='2027-01-01T23:00:00Z';
+    const christmas = post('urim', 0, {date:'2026-12-25', publishedAt:'2026-12-25T21:49:22.318Z', pinned:true, pinUntil});
+    const recent = post('i-ri', 0, {date:'2027-01-01', publishedAt:'2027-01-01T16:00:00Z'});
+    await page.clock.install({time:now});
+    await fakeGitHub(page, identity(), only([recent, christmas]));
+    await page.goto('/'); await ready(page);
+    expect(await titles(page)).toEqual(['Prove urim', 'Prove i-ri']);
+    await expect(page.locator('#sotGrid .sot-card[data-pin]')).toHaveCount(1);
+    expect(await page.evaluate(() => VKDaily.archive().map(p => p.id))).toEqual([]);
+    await page.clock.runFor(2000);
+    await expect.poll(() => titles(page)).toEqual(['Prove i-ri']);
+    expect(await page.evaluate(() => VKDaily.archive().map(p => p.id))).toEqual(['urim']);
+    await expect(page.locator('#newsGrid [data-daily="urim"]')).toHaveCount(1);
+  });
+
   test('arkivi i ndan postimet e kaluara në foto dhe video dhe i hap me gjithçka që kanë', async ({page}) => {
     await fakeGitHub(page, identity(), only([post('foto', 30, {image:PIC, photos:[{image:PIC, caption:''}, {image:PIC, caption:''}]}), post('video', 50, {image:PIC, video:'media/prove.mp4'}), post('sot', 3, {image:PIC})]));
     await page.route(/\/media\/prove\.mp4/, r => r.fulfill({status:200, contentType:'video/mp4', body:''}));
@@ -74,6 +90,8 @@ test('Worker-i i tregon ballinës kur ka postime sot', async () => {
   const open = async daily => { const env = {ASSETS:{fetch:async request => { const path = new URL(request.url).pathname; return path === '/' ? new Response('<html lang="sq"><head><title>x</title></head><body></body></html>', {headers:{'Content-Type':'text/html'}}) : /data\.js$/.test(path) ? new Response('window.VK_DATA = ' + JSON.stringify({settings:{}, daily}) + ';') : new Response('', {status:404}); }}};
     return (await page(new Request('https://prove-' + Math.random().toString(36).slice(2) + '.example/'), env, {waitUntil() {}}, '/')).text(); };
   expect(await open([post('sot', 2)])).toContain('<html data-sot '); expect(await open([post('dje', 25)])).not.toContain('data-sot'); expect(await open([post('fshehur', 2, {visibility:'Fshehur'})])).not.toContain('data-sot');
+  expect(await open([post('urim', 48, {pinned:true, pinUntil:new Date(Date.now()+3600000).toISOString()})])).toContain('<html data-sot ');
+  expect(await open([post('urim', 48, {pinned:true, pinUntil:new Date(Date.now()-3600000).toISOString()})])).not.toContain('data-sot');
 });
 
 test.describe('Kutia "Posto sot"', () => {

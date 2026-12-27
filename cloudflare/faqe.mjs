@@ -332,12 +332,14 @@ async function lighter(link, env, url) {
   const row = table && Object.hasOwn(table, path) ? table[path] : null;
   return row?.[5] ? `${HOME.origin}/assets/foto/${row[2]}-${row[5]}.webp` : link;
 }
-// A ka ballina postime të 24 orëve të fundit? Rregulli i saktë është te sot.js; këtu mjafton një shenjë para se të vijnë skriptet.
+// A ka ballina postime të 24 orëve të fundit ose postime të fiksuara me afat? Rregulli i saktë është te sot.js; këtu mjafton një shenjë para se të vijnë skriptet.
 async function posted(env, url) {
   const db = await database(env, url), now = Date.now();
   return ['Fshehur', 'Së shpejti'].includes(db.settings?.section_sot) ? false : (db.daily || []).some(p => {
     const start = Date.parse(p?.publishAt || p?.publishedAt || p?.date);
-    return start <= now && now < start + 864e5 && !p.private && !p.draft && (p.visibility || 'Publikuar') === 'Publikuar';
+    const pinEnd = p?.pinned ? Date.parse(p.pinUntil) : NaN;
+    const end = Math.max(start + 864e5, Number.isFinite(pinEnd) ? pinEnd : -Infinity);
+    return start <= now && now < end && !p.private && !p.draft && (p.visibility || 'Publikuar') === 'Publikuar';
   });
 }
 async function shellPage(request, env, url, route, meta) {

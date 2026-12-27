@@ -1,4 +1,4 @@
-/* Postimet e ditës: gjëja e parë pas kreut. Një postim qëndron këtu 24 orë nga çasti i botimit, pastaj kalon vetë në arkiv (insta.js, archiveRows).
+/* Postimet e ditës: gjëja e parë pas kreut. Një postim qëndron këtu 24 orë nga çasti i botimit, përveç postimeve të fiksuara me afat, pastaj kalon vetë në arkiv (insta.js, archiveRows).
    Kutia ku posto administratori është te sot-admin.js dhe vendoset te .sot-posto. */
 (() => {
   'use strict';
@@ -32,12 +32,16 @@
   }
   const starts=p=>timestamp(p.publishAt||p.publishedAt||p.date);
   const scheduled=p=>starts(p)>Date.now()||!Number.isFinite(starts(p));
-  const current=p=>!hidden(p)&&!coming(p)&&!scheduled(p)&&Date.now()<starts(p)+DAY_MS;
-  const expired=p=>!hidden(p)&&!coming(p)&&!scheduled(p)&&Date.now()>=starts(p)+DAY_MS;
+  // Një postim i fiksuar me afat mund të qëndrojë në ballinë më gjatë se 24 orë.
+  const pinUntil=p=>p.pinned?timestamp(p.pinUntil):NaN;
+  const pinned=p=>!!p.pinned&&(!p.pinUntil||Date.now()<pinUntil(p));
+  const ends=p=>Math.max(starts(p)+DAY_MS,Number.isFinite(pinUntil(p))?pinUntil(p):-Infinity);
+  const current=p=>!hidden(p)&&!coming(p)&&!scheduled(p)&&Date.now()<ends(p);
+  const expired=p=>!hidden(p)&&!coming(p)&&!scheduled(p)&&Date.now()>=ends(p);
   function rows(){
     if(!Array.isArray(window.VK.DB.daily))return [];
     return window.VK.visibleItems('daily').filter(p=>p&&p.id&&(admin()||(!hidden(p)&&!scheduled(p))))
-      .reverse().sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||(starts(b)||0)-(starts(a)||0)); // më i riu i pari
+      .reverse().sort((a,b)=>Number(pinned(b))-Number(pinned(a))||(starts(b)||0)-(starts(a)||0)); // më i riu i pari
   }
   const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
   const pin=icon('m15 3 6 6m-5-5-7 4-3-1-2 2 11 11 2-2-1-3 4-7M3 21l7-7');
@@ -55,11 +59,11 @@
     const when=exact&&Number.isFinite(t)?'<time datetime="'+new Date(t).toISOString()+'">'+moment(t)+'</time>':
       Number.isFinite(stamp)?'<time datetime="'+window.VK.esc(date)+'">'+written(date)+'</time>':'';
     const state=hidden(p)?'Fshehur':scheduled(p)?'Planifikuar':coming(p)?'Së shpejti':'';
-    return '<div class="sot-meta">'+(p.pinned?'<span class="sot-pin">'+pin+' Fiksuar</span>':'')+
+    return '<div class="sot-meta">'+(pinned(p)?'<span class="sot-pin">'+pin+' Fiksuar</span>':'')+
       '<span>'+window.VK.esc(p.kind||'Lajm')+'</span>'+when+(state?'<strong>'+state+'</strong>':'')+'</div>';
   }
   // Vetëm administratori e sheh se deri kur qëndron postimi këtu.
-  const stay=p=>current(p)?'Këtu deri '+moment(starts(p)+DAY_MS).toLowerCase()+' · pastaj në arkiv':expired(p)?'Në arkiv':'';
+  const stay=p=>current(p)?'Këtu deri '+moment(ends(p)).toLowerCase()+' · pastaj në arkiv':expired(p)?'Në arkiv':'';
   const PHOTO=/^(?:https:\/\/|(?:assets|media|materiale)\/|data:image\/(?:png|webp|jpe?g|avif|gif);base64,)/i;
   const MOVIE=/^(?:(?:https:\/\/|(?:assets|materiale)\/)[^<>"']+\.mp4(?:[?#].*)?$|data:video\/mp4;base64,|media\/[\w./-]+\.(?:mp4|webm)$|blob:)/i;
   function picture(p,name=''){
@@ -144,7 +148,7 @@
     const esc=window.VK.esc, id=esc(p.id), teaser=coming(p)&&!admin();
     const edit=admin()?'<div class="sot-ndrysho"><small>'+stay(p)+'</small><span><button type="button" data-aedit="daily" data-id="'+id+'" aria-label="Redakto: '+esc(p.title)+'">Redakto</button>'+
       '<button type="button" data-adel="daily" data-id="'+id+'" aria-label="Fshi: '+esc(p.title)+'">Fshi</button></span></div>':'';
-    return '<article class="sot-card" data-kind="'+esc(p.kind||'Lajm')+'"'+(p.pinned?' data-pin':'')+'>'+
+    return '<article class="sot-card" data-kind="'+esc(p.kind||'Lajm')+'"'+(pinned(p)?' data-pin':'')+'>'+
       (teaser?'':preview(p))+'<div class="sot-copy">'+(admin()?meta(p):'')+
       '<h3>'+(teaser?esc(p.title):'<button class="sot-read" type="button" data-daily="'+id+'">'+esc(p.title)+'</button>')+'</h3>'+
       edit+'</div></article>';
@@ -174,7 +178,7 @@
   }
   function render(){
     const now=Date.now();
-    next=Math.min(Infinity,...(window.VK.DB.daily||[]).flatMap(p=>[starts(p),starts(p)+DAY_MS]).filter(t=>t>now));
+    next=Math.min(Infinity,...(window.VK.DB.daily||[]).flatMap(p=>[starts(p),ends(p),pinUntil(p)]).filter(t=>t>now));
     clearTimeout(boundaryTimer);
     if(Number.isFinite(next))boundaryTimer=setTimeout(refresh,Math.min(2147483647,Math.max(1,next-now+10)));
     const boss=admin(), list=rows(), hasPosts=list.some(current);

@@ -1742,7 +1742,9 @@ window.VK_DATA = {
    "image": "assets/uploads/urimi-krishtlindje-viti-ri-2027.webp",
    "photos": [],
    "visibility": "Publikuar",
-   "publishedAt": "2026-12-25T21:49:22.318Z"
+   "publishedAt": "2026-12-25T21:49:22.318Z",
+   "pinned": true,
+   "pinUntil": "2027-01-01T23:00:00Z"
   }
  ],
  "music": [],
