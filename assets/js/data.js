@@ -635,13 +635,19 @@ window.VK_DATA = {
    "role": "Mjek okulist, diplomat në Konferencën e Paqes (1919) & anëtar i Këshillit të Lartë të Shtetit",
    "portrait": "assets/img/figurat/mihal-turtulli.webp",
    "short": "Mjek okulist dhe përfaqësues i Shqipërisë në Konferencën e Paqes në Paris më 1919, Mihal Turtulli u kujdes edhe për Manastirin e Apostujve në Vithkuq.",
-   "bio": "Familja Turtulli ruajti lidhjet me Vithkuqin edhe pasi u vendos në Korçë, rreth vitit 1823. Në historikun e Manastirit të Apostujve Pjetër dhe Pavël, emri i mjekut Mihal Turtulli përmendet mes kujdestarëve të tij. Si epitrop, ai kishte përgjegjësi për punët e manastirit.\n\nMihali u rrit mes shqiptarëve të Fajumit në Egjipt. Pas shkollimit në Aleksandri vazhdoi studimet për mjekësi në Greqi e në Francë, ku u specializua për sëmundjet e syve. Për shumë vjet punoi në spitalet e Kajros dhe mori pjesë në lëvizjen kombëtare shqiptare.\n\nNë qershor të vitit 1917 revista «Përparimi» e Nju Jorkut e quante «Plaku i palodhur». Dy vjet më vonë, në Konferencën e Paqes në Paris, Turtulli përfaqësoi Shqipërinë në përpjekjet për mbrojtjen e kufijve të saj.\n\nNë janar 1920, Kongresi i Lushnjës e zgjodhi një nga katër anëtarët e Këshillit të Lartë, organi që ushtronte detyrat e kreut të shtetit.",
+   "bio": "Familja Turtulli ruajti lidhjet me Vithkuqin edhe pasi u vendos në Korçë, rreth vitit 1823. Në historikun e Manastirit të Apostujve Pjetër dhe Pavël, emri i mjekut Mihal Turtulli përmendet mes kujdestarëve të tij. Si epitrop, ai kishte përgjegjësi për punët e manastirit.\n\nMihali u rrit mes shqiptarëve të Fajumit në Egjipt. Pas shkollimit në Aleksandri vazhdoi studimet për mjekësi në Greqi e në Francë, ku u specializua për sëmundjet e syve. Për shumë vjet punoi në spitalet e Kajros dhe mori pjesë në lëvizjen kombëtare shqiptare.\n\nNë qershor të vitit 1917 revista «Përparimi» e Nju Jorkut e quante «Plaku i palodhur». Dy vjet më vonë, në Konferencën e Paqes në Paris, Turtulli përfaqësoi Shqipërinë në përpjekjet për mbrojtjen e kufijve të saj.\n\nNë janar 1920, Kongresi i Lushnjës e zgjodhi një nga katër anëtarët e Këshillit të Lartë, organi që ushtronte detyrat e kreut të shtetit.\n\nNë dhjetor 1918, Kongresi i Durrësit e përfshiu Mihal Turtullin në përbërjen e qeverisë së përkohshme dhe e caktoi ndër anëtarët e delegacionit qeveritar për Konferencën e Paqes në Paris më 1919.\n\nBurimi plotësues: Akademia e Shkencave e Shqipërisë, Fjalor enciklopedik shqiptar, vëll. 2 (2008), ff. 1256–1257, «Kongresi i Durrësit».",
    "quote": "",
    "legacy": "Burrë shteti i Kongresit të Lushnjës, mbrojtës i çështjes shqiptare në Paris dhe bamirës e epitrop i Manastirit të Vithkuqit.",
    "photos": [
     {
      "src": "media/foto/C9CXG_wOUgH_slide_1.webp",
      "caption": "Faqja e parë e revistës “Përparimi” (Nju Jork, qershor 1917): “Plaku i palodhur – Dr. Mihal Turtulli”"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Akademia e Shkencave e Shqipërisë, Fjalor enciklopedik shqiptar, vëll. 2 (2008), ff. 1256–1257, «Kongresi i Durrësit».",
+     "url": "https://www.albanianheritage.al/1970/01/01/kongresi-i-durresit/"
     }
    ]
   },
@@ -688,7 +694,7 @@ window.VK_DATA = {
    "portraitCaption": "Grigor Cilka me Katerinën dhe të bijën, Eleni. New York Tribune, 26 prill 1903 · Wikimedia Commons.",
    "portraitSource": "https://commons.wikimedia.org/wiki/File:Grigor_Cilka_with_wife_Katerina_Stefanova-Cilka_and_their_baby.jpg",
    "short": "Klerik protestant dhe veprimtar i çështjes kombëtare, Grigor Cilka punoi për përhapjen e shqipes dhe mori pjesë në Kongresin e Manastirit.",
-   "bio": "Grigor Cilka ishte klerik protestant dhe veprimtar i lëvizjes kombëtare shqiptare, me lidhje familjare me Vithkuqin dhe Manastirin. Burimet japin vite të ndryshme për lindjen (1872 ose 1875) dhe vdekjen (1918 ose 1919).\n\nNë Korçë shërbeu si pastor dhe predikonte në mjediset e Shkollës së Vashave, ku bashkëshortja e tij, Katerina, punoi si mësuese. Nuk dokumentohet si mësues i kësaj shkolle.\n\nNë nëntor 1908 Cilka mori pjesë në Kongresin e Manastirit. Për lëvizjen arsimore shqiptare, marrëveshja për alfabetin kishte rëndësi të veçantë, sepse mundësonte përdorimin e një shkrimi të përbashkët në libra dhe shkolla.",
+   "bio": "Grigor Cilka ishte klerik protestant dhe veprimtar i lëvizjes kombëtare shqiptare, me lidhje familjare me Vithkuqin dhe Manastirin. Burimet japin vite të ndryshme për lindjen (1872 ose 1875) dhe vdekjen (1918 ose 1919).\n\nNë Korçë shërbeu si pastor dhe predikonte në mjediset e Shkollës së Vashave, ku bashkëshortja e tij, Katerina, punoi si mësuese. Nuk dokumentohet si mësues i kësaj shkolle.\n\nNë nëntor 1908 Cilka mori pjesë në Kongresin e Manastirit. Për lëvizjen arsimore shqiptare, marrëveshja për alfabetin kishte rëndësi të veçantë, sepse mundësonte përdorimin e një shkrimi të përbashkët në libra dhe shkolla.\n\nNë Kongresin Kombëtar të Elbasanit më 1909, Grigor Cilka ishte ndër delegatët. Mbledhja vendosi hapjen e shkollës normale për formimin e mësuesve të shqipes.\n\nBurimi plotësues: Akademia e Shkencave e Shqipërisë, Fjalor enciklopedik shqiptar, vëll. 2 (2008), f. 1261, «Kongresi Kombëtar i Elbasanit».",
    "sources": [
     {
      "title": "Xhelal Zejneli · Kongresi i Manastirit",
@@ -697,6 +703,10 @@ window.VK_DATA = {
     {
      "title": "Familja Cilka · Wikimedia Commons, domen publik",
      "url": "https://commons.wikimedia.org/wiki/File:Grigor_Cilka_with_wife_Katerina_Stefanova-Cilka_and_their_baby.jpg"
+    },
+    {
+     "title": "Akademia e Shkencave e Shqipërisë, Fjalor enciklopedik shqiptar, vëll. 2 (2008), f. 1261, «Kongresi Kombëtar i Elbasanit».",
+     "url": "https://www.albanianheritage.al/1970/01/01/kongresi-kombetar-i-elbasanit/"
     }
    ],
    "credit": "",
@@ -766,7 +776,7 @@ window.VK_DATA = {
    "portraitCaption": "Vangjush Mio në studio, vitet 1930. Foto nga Kristaq Sotiri · Wikimedia Commons.",
    "portraitSource": "https://commons.wikimedia.org/wiki/File:Vangjush_Mio_(in_his_studio).jpg",
    "short": "Piktori i peizazheve korçare e pa Vithkuqin edhe përmes aparatit fotografik. Në arkivin e tij ruhen pamje të Grekasit, Dukasit dhe Saraqit.",
-   "bio": "Nga lëmi i Kolacit, Vangjush Mio fotografoi Grekasin. Nga Miçuçi, në të njëjtën pamje përfshiu shtëpitë e Dukasit e të Saraqit dhe kishën e vjetër të Shën Parashqevisë. Kështu i identifikon arkivi i Vithkuqit disa prej fotografive të vitit 1930. Ato na lejojnë të krahasojmë si shtriheshin lagjet atëherë dhe si duken sot.\n\nVithkuqi ishte vendi i të parëve të piktorit. Sipas studiuesit Nazmi Seitaj, gjyshi i tij, Anastas Mihali, u shpërngul prej këtej në Korçë, ku Vangjushi lindi më 5 mars 1891. Seitaj e lidh edhe mbiemrin Mio me emrin Mihali.\n\nNë Bukuresht, krahas studimeve për pikturë, Mio përgatiti skenografi për «Besën» e Sami Frashërit dhe «Vdekjen e Pirros» të Mihal Gramenos. Më 1950, kur nisi punën teatri profesionist i Korçës, ai iu kthye skenës si skenograf. Regjisor ishte i vëllai, Sokrati.\n\nNë botime të ndryshme, datëlindja jepet më 3 ose 5 mars 1891. Vangjush Mio u nda nga jeta më 30 dhjetor 1957.",
+   "bio": "Nga lëmi i Kolacit, Vangjush Mio fotografoi Grekasin. Nga Miçuçi, në të njëjtën pamje përfshiu shtëpitë e Dukasit e të Saraqit dhe kishën e vjetër të Shën Parashqevisë. Kështu i identifikon arkivi i Vithkuqit disa prej fotografive të vitit 1930. Ato na lejojnë të krahasojmë si shtriheshin lagjet atëherë dhe si duken sot.\n\nVithkuqi ishte vendi i të parëve të piktorit. Sipas studiuesit Nazmi Seitaj, gjyshi i tij, Anastas Mihali, u shpërngul prej këtej në Korçë, ku Vangjushi lindi më 5 mars 1891. Seitaj e lidh edhe mbiemrin Mio me emrin Mihali.\n\nNë Bukuresht, krahas studimeve për pikturë, Mio përgatiti skenografi për «Besën» e Sami Frashërit dhe «Vdekjen e Pirros» të Mihal Gramenos. Më 1950, kur nisi punën teatri profesionist i Korçës, ai iu kthye skenës si skenograf. Regjisor ishte i vëllai, Sokrati.\n\nNë botime të ndryshme, datëlindja jepet më 3 ose 5 mars 1891. Vangjush Mio u nda nga jeta më 30 dhjetor 1957.\n\nKrahas formimit të tij në Bukuresht, Vangjush Mio studioi në Akademinë e Arteve të Bukura në Romë në vitet 1920–1924. Veprimtaria e tij artistike në Korçë lidhet edhe me mësimdhënien e vizatimit në Liceun Kombëtar në vitin 1934.\n\nBurimi plotësues: Robert Elsie, Albanian Art, «Vangjush Mio».",
    "sources": [
     {
      "title": "Nazmi Seitaj · Familja Mihali dhe Vithkuqi",
@@ -787,6 +797,10 @@ window.VK_DATA = {
     {
      "title": "Fototeka · Ura e Zotos",
      "url": "https://www.instagram.com/p/C6mIYBiMTlG/"
+    },
+    {
+     "title": "Robert Elsie, Albanian Art, «Vangjush Mio».",
+     "url": "https://albanianhistory.org/albanianart/painting/mio/mio_al.html"
     }
    ],
    "credit": "",
@@ -821,7 +835,7 @@ window.VK_DATA = {
    "role": "Prift i enorisë së Vithkuqit dhe kryetar i këshillit kishtar",
    "portrait": "",
    "short": "Në Kodikun e Vithkuqit, famullitari Gjergj Deti la të dhëna për kishat, ikonat dhe lagjet ku ndodheshin ato.",
-   "bio": "Më 7 janar 1943, Atë Gjergj Deti nënshkroi inventarin e kishës së Shën Minait si kryetar i këshillit kishtar. Për të treguar se ku ndodhej kisha, ai përdori emrat e dy lagjeve. E vendosi në zemër të Liasit, në veriperëndim të Grekasit.\n\nNë faqet e kodikut renditen ikonat e ikonostasit dhe përmenden figurat e dymbëdhjetë apostujve. Këto shënime na ndihmojnë të përfytyrojmë edhe brendësinë e kishës në kohën kur ai shërbente atje.\n\nNë një regjistrim të 13 janarit 1945, prifti i enorisë shënoi se kisha e Shën Thanasit ishte djegur më 28 gusht 1943. Në kodik nënshkrimi i tij del edhe në trajtën «Atë Gjergji Deti».\n\nSipas dëshmive vendase, ai lindi rreth vitit 1900 dhe u vra gjatë regjimit komunist më 1949. Datat e jetës dhe rrethanat e vdekjes presin ende konfirmim nga dokumentet arkivore.\n\nKujtimet e Mustafa Bakiasit, i cili studioi në Vithkuq më 1939, e përmendin priftin Gjergj Deti si njeri të afërt me banorët dhe familjet e fshatit. Më 19 mars 1945, këshilli manastirial e ngarkoi të drejtonte fushatën e rimëkëmbjes së Manastirit të Shën Pjetrit, të dëmtuar gjatë luftës.",
+   "bio": "Më 7 janar 1943, Atë Gjergj Deti nënshkroi inventarin e kishës së Shën Minait si kryetar i këshillit kishtar. Për të treguar se ku ndodhej kisha, ai përdori emrat e dy lagjeve. E vendosi në zemër të Liasit, në veriperëndim të Grekasit.\n\nNë faqet e kodikut renditen ikonat e ikonostasit dhe përmenden figurat e dymbëdhjetë apostujve. Këto shënime na ndihmojnë të përfytyrojmë edhe brendësinë e kishës në kohën kur ai shërbente atje.\n\nNë një regjistrim të 13 janarit 1945, prifti i enorisë shënoi se kisha e Shën Thanasit ishte djegur më 28 gusht 1943. Në kodik nënshkrimi i tij del edhe në trajtën «Atë Gjergji Deti».\n\nSipas dëshmive vendase, ai lindi rreth vitit 1900 dhe u vra gjatë regjimit komunist më 1949. Datat e jetës dhe rrethanat e vdekjes presin ende konfirmim nga dokumentet arkivore.\n\nKujtimet e Mustafa Bakiasit, i cili studioi në Vithkuq më 1939, e përmendin priftin Gjergj Deti si njeri të afërt me banorët dhe familjet e fshatit. Më 19 mars 1945, këshilli manastirial e ngarkoi të drejtonte fushatën e rimëkëmbjes së Manastirit të Shën Pjetrit, të dëmtuar gjatë luftës.\n\nRegjistrimi i 1 janarit 1943 në Kodikun e kishave të Vithkuqit mban emrin e Atë Gjergj Detit si prift i enorisë dhe kryetar i këshillit kishtar. Dokumenti dëshmon përgjegjësinë e tij për inventarizimin dhe ruajtjen e pasurisë së kishave.\n\nBurimi plotësues: Andrea Llukani, Kodiku i kishave të Vithkuqit (Tiranë, 2018), f. 4, regjistrimi i 1 janarit 1943.",
    "sources": [
     {
      "title": "Andrea Llukani · Kodiku i kishave të Vithkuqit, regjistrimi i Shën Minait",
@@ -830,6 +844,10 @@ window.VK_DATA = {
     {
      "title": "Fotografia në arkivin e Vithkuqit",
      "url": "https://www.instagram.com/p/C-mus0lO7RJ/"
+    },
+    {
+     "title": "Andrea Llukani, Kodiku i kishave të Vithkuqit (Tiranë, 2018), f. 4, regjistrimi i 1 janarit 1943.",
+     "url": "https://albanianorthodox.com/wp-content/uploads/KODIKU-VITHKUQ.pdf#page=4"
     }
    ],
    "credit": "",
@@ -852,7 +870,7 @@ window.VK_DATA = {
    "portraitCaption": "Sokrat Mio · Albanian Heritage.",
    "portraitSource": "https://www.albanianheritage.al/2023/10/18/sokrat-mio-2/",
    "short": "Sokrat Mio drejtoi aktorët e parë të teatrit profesionist të Korçës. Skenografinë e përgatiti i vëllai, Vangjushi.",
-   "bio": "Sokrati lindi në Korçë, në familjen Mio me prejardhje nga Vithkuqi. Vëllai i madh, Anastasi, shkruante për gjuhën shqipe, ndërsa Vangjushi iu kushtua pikturës. Sokrati zgjodhi teatrin dhe shkoi për studime në Paris.\n\nPas kthimit në Shqipëri mori pjesë në krijimin e Teatrit Popullor në Tiranë. Më 1950 u kthye në qytetin ku kishte lindur, në kohën kur po formohej trupa profesioniste e Korçës.\n\nNë fillimet e teatrit «Andon Zako Çajupi», të dy vëllezërit punuan për të njëjtën shfaqje. Si regjisor, Sokrati përgatiti me aktorët rolet dhe lëvizjet në skenë. Si skenograf, Vangjushi krijoi mjedisin ku zhvillohej veprimi.\n\nStudimet për teatër i përfundoi në Paris më 1934. Kontributi i tij në teatrin profesionist të Korçës dhe në skenën shqiptare u nderua me titullin «Artist i Merituar».",
+   "bio": "Sokrati lindi në Korçë, në familjen Mio me prejardhje nga Vithkuqi. Vëllai i madh, Anastasi, shkruante për gjuhën shqipe, ndërsa Vangjushi iu kushtua pikturës. Sokrati zgjodhi teatrin dhe shkoi për studime në Paris.\n\nPas kthimit në Shqipëri mori pjesë në krijimin e Teatrit Popullor në Tiranë. Më 1950 u kthye në qytetin ku kishte lindur, në kohën kur po formohej trupa profesioniste e Korçës.\n\nNë fillimet e teatrit «Andon Zako Çajupi», të dy vëllezërit punuan për të njëjtën shfaqje. Si regjisor, Sokrati përgatiti me aktorët rolet dhe lëvizjet në skenë. Si skenograf, Vangjushi krijoi mjedisin ku zhvillohej veprimi.\n\nStudimet për teatër i përfundoi në Paris më 1934. Kontributi i tij në teatrin profesionist të Korçës dhe në skenën shqiptare u nderua me titullin «Artist i Merituar».\n\nNë karrierën e tij teatrore, Sokrat Mio vuri në skenë dramën «Besa» të Sami Frashërit me nxënës të shkollës teknike në Tiranë dhe, më 1937, dramën «Armiku i popullit» të Henrik Ibsenit në Korçë. Pas luftës drejtoi shkollën dramatike dhe, nga viti 1950, punoi si regjisor në teatrin «Andon Zako Çajupi».\n\nBurimi plotësues: Akademia e Shkencave e Shqipërisë, Fjalor enciklopedik shqiptar, vëll. 2 (2008), f. 1729, «Sokrat Mio».",
    "sources": [
     {
      "title": "Gazeta Telegraf · Vëllezërit Mio",
@@ -877,6 +895,10 @@ window.VK_DATA = {
     {
      "title": "Licenca e fotografisë · CC BY-SA 4.0",
      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+     "title": "Akademia e Shkencave e Shqipërisë, Fjalor enciklopedik shqiptar, vëll. 2 (2008), f. 1729, «Sokrat Mio».",
+     "url": "https://www.albanianheritage.al/2023/10/18/sokrat-mio-2/"
     }
    ],
    "credit": "",
@@ -903,7 +925,7 @@ window.VK_DATA = {
    "photos": [],
    "alias": "",
    "short": "Baritoni Mihal Ciko këndoi në skenën e Operës dhe në koncertet që grupi korçar jepte në Vithkuq e Dardhë.",
-   "bio": "Mihal Ciko lindi në Korçë më 1902. Burimet japin data të ndryshme, 16 ose 29 gusht. E nisi udhën e këngëtarit në Bukuresht dhe më pas studioi në Milano. Në Shqipëri punoi në Radio Tirana dhe mori pjesë në themelimin e Teatrit të Operës dhe Baletit.\n\nNë historikun e teatrit ai përmendet si interpretuesi i parë në skenën e Operës shqiptare i rolit të Alfios në «Cavalleria rusticana» të Pietro Mascagnit.\n\nNjë kujtim i të birit, violinistit e dirigjentit Zhani Ciko, e sjell baritonin më pranë Vithkuqit. Kur grupi korçar nisej për koncerte në Vithkuq e në Dardhë, Mihali merrte me vete edhe të birin e vogël. Për Zhanin, ato udhëtime ishin ndër takimet e para me muzikën e të atit përpara një publiku.\n\nAi u nda nga jeta në janar 1986; në burime të ndryshme jepet data 23 ose 24 janar.",
+   "bio": "Mihal Ciko lindi në Korçë më 1902. Burimet japin data të ndryshme, 16 ose 29 gusht. E nisi udhën e këngëtarit në Bukuresht dhe më pas studioi në Milano. Në Shqipëri punoi në Radio Tirana dhe mori pjesë në themelimin e Teatrit të Operës dhe Baletit.\n\nNë historikun e teatrit ai përmendet si interpretuesi i parë në skenën e Operës shqiptare i rolit të Alfios në «Cavalleria rusticana» të Pietro Mascagnit.\n\nNjë kujtim i të birit, violinistit e dirigjentit Zhani Ciko, e sjell baritonin më pranë Vithkuqit. Kur grupi korçar nisej për koncerte në Vithkuq e në Dardhë, Mihali merrte me vete edhe të birin e vogël. Për Zhanin, ato udhëtime ishin ndër takimet e para me muzikën e të atit përpara një publiku.\n\nAi u nda nga jeta në janar 1986; në burime të ndryshme jepet data 23 ose 24 janar.\n\nNë Bukuresht, Mihal Ciko u aktivizua me shoqërinë artistike «Liria», fillimisht si korist dhe aktor, e më pas si dirigjent. Studimet e larta për këngëtar lirik i kreu në Konservatorin «Giuseppe Verdi» të Milanos. Kontribuoi edhe në drejtimin e koreve dhe mësimdhënien e zërit.\n\nBurimi plotësues: Teatri Kombëtar i Operës dhe Baletit, «Artistët e TKOB, në një mbrëmje kushtuar baritonit Mihal Ciko», 10 nëntor 2022.",
    "sources": [
     {
      "title": "Teatri Kombëtar i Operës dhe Baletit",
@@ -1058,6 +1080,324 @@ window.VK_DATA = {
    "publishAt": "",
    "quote": "",
    "legacy": ""
+  },
+  {
+   "id": "fg-thanas-papanaum-vithkuqari",
+   "name": "Thanas Papanaum Vithkuqari",
+   "role": "Mësues",
+   "born": "",
+   "died": "",
+   "short": "Thanas Papanaum Vithkuqari përmendet si mësues në Vithkuq në jetëshkrimin familjar të botuar nga Tatiana Kurtiqi.",
+   "bio": "Thanas Papanaum Vithkuqari përmendet si mësues në Vithkuq në jetëshkrimin familjar të botuar nga Tatiana Kurtiqi. Artikulli e lidh kontributin e tij me përpjekjet për mësimin e shqipes dhe përmend një këngë popullore kushtuar atij, të regjistruar në përmbledhjen e folklorit korçar të vitit 1982. Kjo dëshmi plotëson historikun vendor.\n\nBurime: Tatiana Kurtiqi, «Dhosi (Dhoskë) Papanaum Vithkuqari», Gazeta Dita, 25 shtator 2023 (kujtime familjare dhe referenca folklorike). Burim plotësues: fragmenti «Figura vithkuqare», f. 148–151; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "category": "Rilindas",
+   "portrait": "",
+   "photos": [],
+   "materials": [],
+   "quote": "",
+   "legacy": "",
+   "credit": "",
+   "sources": [
+    {
+     "title": "Tatiana Kurtiqi, «Dhosi (Dhoskë) Papanaum Vithkuqari», Gazeta Dita, 25 shtator 2023 (kujtime familjare dhe referenca folklorike).",
+     "url": "https://gazetadita.al/dhosi-dhoske-papanaum-vithkuqari/"
+    }
+   ]
+  },
+  {
+   "id": "fg-dhoske-papanaum-vithkuqari",
+   "name": "Dhoskë Papanaum Vithkuqari",
+   "role": "Figurë e kujtesës historike",
+   "born": "",
+   "died": "",
+   "short": "Dhoskë Papanaum Vithkuqari përmendet në historikun vendor dhe në një jetëshkrim familjar të botuar më 2023.",
+   "bio": "Dhoskë Papanaum Vithkuqari përmendet në historikun vendor dhe në një jetëshkrim familjar të botuar më 2023. Krijimtaria popullore e lidhur me të përmendet edhe në atë artikull në referencat për Valët e detit të Spiro Dines. Datat e jetës nuk vendosen në kartë, sepse burimet japin kronologji të ndryshme.\n\nBurime: Tatiana Kurtiqi, «Dhosi (Dhoskë) Papanaum Vithkuqari», Gazeta Dita, 25 shtator 2023 (kujtime familjare dhe referenca folklorike). Burim plotësues: fragmenti «Figura vithkuqare», f. 155–156; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "category": "Rilindas",
+   "portrait": "",
+   "photos": [],
+   "materials": [],
+   "quote": "",
+   "legacy": "",
+   "credit": "",
+   "sources": [
+    {
+     "title": "Tatiana Kurtiqi, «Dhosi (Dhoskë) Papanaum Vithkuqari», Gazeta Dita, 25 shtator 2023 (kujtime familjare dhe referenca folklorike).",
+     "url": "https://gazetadita.al/dhosi-dhoske-papanaum-vithkuqari/"
+    }
+   ]
+  },
+  {
+   "id": "fg-thimi-mice-cikozi",
+   "name": "Thimi (Miçe) Çikozi",
+   "role": "Veprimtar i jetës publike",
+   "born": "",
+   "died": "",
+   "short": "Thimi Çikozi figuron në botimin dokumentar të Kuvendit të Shqipërisë ndër anëtarët e Këshillit Kombëtar të vitit 1920 që përfaqësuan Korçën.",
+   "bio": "Thimi Çikozi figuron në botimin dokumentar të Kuvendit të Shqipërisë ndër anëtarët e Këshillit Kombëtar të vitit 1920 që përfaqësuan Korçën. Një dokument postar i Korçës i 2 korrikut 1918 mban nënshkrimin e Thimi Tchikozit si nëndrejtor. Historiku i Vithkuqit e përmend edhe me emrin Miçe.\n\nBurime: Kuvendi i Shqipërisë, Ligjvënësit shqiptarë dhe firmëtarët e Aktit të Pavarësisë 1912–2021, f. 57. Korytsa (2ème période, timbres français), dokumenti i zyrës postare, 2 korrik 1918, PDF f. 43. Burim plotësues: fragmenti «Figura vithkuqare», f. 166–167; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "category": "Atdhetar",
+   "portrait": "",
+   "photos": [],
+   "materials": [],
+   "quote": "",
+   "legacy": "",
+   "credit": "",
+   "sources": [
+    {
+     "title": "Kuvendi i Shqipërisë, Ligjvënësit shqiptarë dhe firmëtarët e Aktit të Pavarësisë 1912–2021, f. 57.",
+     "url": "https://kuvendiwebfiles.blob.core.windows.net/webfiles/202404171241218731Ligjv%C3%ABn%C3%ABsit%20shqiptar%C3%AB%20dhe%20firm%C3%ABtar%C3%ABt%20e%20Aktit%20t%C3%AB%20Pavar%C3%ABsis%C3%AB%201912-2021.pdf#page=57"
+    },
+    {
+     "title": "Korytsa (2ème période, timbres français), dokumenti i zyrës postare, 2 korrik 1918, PDF f. 43.",
+     "url": "https://www.pvgriekenland.nl/publications/Exhibit%2012%20-%20Levant%20Francais%201916-1923%20%28french%29.pdf#page=43"
+    }
+   ]
+  },
+  {
+   "id": "fg-sotir-koste-grabocka-kurtiqi",
+   "name": "Sotir Kostë Grabocka-Kurtiqi",
+   "role": "Mjeshtër ndërtimi, veprimtar i diasporës",
+   "born": "",
+   "died": "",
+   "short": "Në kujtimet e botuara të Gjikë Kurtiqit, Sotir Grabocka-Kurtiqi paraqitet si mjeshtër ndërtimi dhe mërgimtar në Shtetet e Bashkuara.",
+   "bio": "Në kujtimet e botuara të Gjikë Kurtiqit, Sotir Grabocka-Kurtiqi paraqitet si mjeshtër ndërtimi dhe mërgimtar në Shtetet e Bashkuara. Kujtimet e lidhin me Vëllazërinë Vithkuqare dhe me punimet e rindërtimit të teqesë së Backës, pasi u kthye në Shqipëri. Datëlindja mbetet e pakonfirmuar për shkak të dallimit ndërmjet fragmentit dhe dëshmisë familjare.\n\nBurime: «Ja e vërteta historike e shqiponjës së gdhendur në teqenë e Backës?», Orakujt e Tomorrit (kujtime të Gjikë Kurtiqit). Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Burim plotësues: fragmenti «Figura vithkuqare», f. 168–171; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "category": "Atdhetar",
+   "portrait": "",
+   "photos": [],
+   "materials": [],
+   "quote": "",
+   "legacy": "",
+   "credit": "",
+   "sources": [
+    {
+     "title": "«Ja e vërteta historike e shqiponjës së gdhendur në teqenë e Backës?», Orakujt e Tomorrit (kujtime të Gjikë Kurtiqit).",
+     "url": "https://orakujtetomorrit.al/ja-e-verteta-historike-e-shqiponjes-se-gdhendur-ne-teqene-e-backes/"
+    },
+    {
+     "title": "Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar).",
+     "url": "https://gazetadita.al/nje-memorial-ne-nderim-e-kujtim-te-cdo-patrioti-mergimtar/"
+    }
+   ]
+  },
+  {
+   "id": "fg-thimi-thanas-prifti",
+   "name": "Thimi Thanas Prifti",
+   "role": "Veprimtar i diasporës",
+   "born": "",
+   "died": "",
+   "short": "Në kujtimet e botuara mbi mërgimtarët vithkuqarë, Thimi Thanas Prifti përmendet ndër shqiptarët e kthyer nga Shtetet e Bashkuara në Shqipëri në fillim të shekullit XX.",
+   "bio": "Në kujtimet e botuara mbi mërgimtarët vithkuqarë, Thimi Thanas Prifti përmendet ndër shqiptarët e kthyer nga Shtetet e Bashkuara në Shqipëri në fillim të shekullit XX. Historiku vendor e lidh me Vëllazërinë Vithkuqare në Southbridge. Emri i tij del gjithashtu në jetëshkrimin familjar të Dhoskë Papanaum Vithkuqarit.\n\nBurime: Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Tatiana Kurtiqi, «Dhosi (Dhoskë) Papanaum Vithkuqari», Gazeta Dita, 25 shtator 2023 (kujtime familjare dhe referenca folklorike). Burim plotësues: fragmenti «Figura vithkuqare», f. 174–176; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "category": "Atdhetar",
+   "portrait": "",
+   "photos": [],
+   "materials": [],
+   "quote": "",
+   "legacy": "",
+   "credit": "",
+   "sources": [
+    {
+     "title": "Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar).",
+     "url": "https://gazetadita.al/nje-memorial-ne-nderim-e-kujtim-te-cdo-patrioti-mergimtar/"
+    },
+    {
+     "title": "Tatiana Kurtiqi, «Dhosi (Dhoskë) Papanaum Vithkuqari», Gazeta Dita, 25 shtator 2023 (kujtime familjare dhe referenca folklorike).",
+     "url": "https://gazetadita.al/dhosi-dhoske-papanaum-vithkuqari/"
+    }
+   ]
+  },
+  {
+   "id": "fg-koli-thanas-prifti",
+   "name": "Koli Thanas Prifti",
+   "role": "Bashkëthemelues i kishës së Shën Kollit",
+   "born": "",
+   "died": "",
+   "short": "Në historikun kishtar të përgatitur nga Fan Noli, Koli Thanas Prifti përmendet me trajtën Koli Thanas Vithkuki ndër themeluesit e kishës së Shën Kollit në Southbridge, Massachusetts, e ndërtuar më 1912.",
+   "bio": "Në historikun kishtar të përgatitur nga Fan Noli, Koli Thanas Prifti përmendet me trajtën Koli Thanas Vithkuki ndër themeluesit e kishës së Shën Kollit në Southbridge, Massachusetts, e ndërtuar më 1912. Dëshmia e botuar e Gjikë Kurtiqit e lidh gjithashtu me veprimtarinë e mërgatës vithkuqare.\n\nBurime: Fan S. Noli (përg.), Fiftieth Anniversary Book of the Albanian Orthodox Church in America 1908–1958 (Boston, 1960), ff. 171–172. Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Burim plotësues: fragmenti «Figura vithkuqare», f. 177–178; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "category": "Atdhetar",
+   "portrait": "",
+   "photos": [],
+   "materials": [],
+   "quote": "",
+   "legacy": "",
+   "credit": "",
+   "sources": [
+    {
+     "title": "Fan S. Noli (përg.), Fiftieth Anniversary Book of the Albanian Orthodox Church in America 1908–1958 (Boston, 1960), ff. 171–172.",
+     "url": "https://albanianorthodox.com/wp-content/uploads/50-VJETORI.pdf#page=192"
+    },
+    {
+     "title": "Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar).",
+     "url": "https://gazetadita.al/nje-memorial-ne-nderim-e-kujtim-te-cdo-patrioti-mergimtar/"
+    }
+   ]
+  },
+  {
+   "id": "fg-peti-dhime-rrapo",
+   "name": "Peti Dhimë Rrapo",
+   "role": "Veprimtar i diasporës dhe arsimit",
+   "born": "",
+   "died": "5 shkurt 1959",
+   "short": "Në një kujtim të botuar më 2022, Gjikë Kurtiqi e përshkruan Peti Dhimë Rrapon si vithkuqar që emigroi në Amerikë më 1903 dhe mori pjesë në nismat e Vëllazërisë Vithkuqare.",
+   "bio": "Në një kujtim të botuar më 2022, Gjikë Kurtiqi e përshkruan Peti Dhimë Rrapon si vithkuqar që emigroi në Amerikë më 1903 dhe mori pjesë në nismat e Vëllazërisë Vithkuqare. Ai e lidh edhe me hapjen e një shkolle shqipe në Vithkuq më 1919. Regjistri i varrezave Graceland në Albany e shënon Peter Rappo të ndarë nga jeta më 5 shkurt 1959. Datëlindja është e pasigurt, ndaj nuk jepet.\n\nBurime: Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Graceland Cemetery, Albany, New York, regjistrat e zyrës së varrezave, transkriptim 2016, zëri Peter Rappo. Burim plotësues: fragmenti «Figura vithkuqare», f. 179–181; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "category": "Atdhetar",
+   "portrait": "",
+   "photos": [],
+   "materials": [],
+   "quote": "",
+   "legacy": "",
+   "credit": "",
+   "sources": [
+    {
+     "title": "Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar).",
+     "url": "https://gazetadita.al/nje-memorial-ne-nderim-e-kujtim-te-cdo-patrioti-mergimtar/"
+    },
+    {
+     "title": "Graceland Cemetery, Albany, New York, regjistrat e zyrës së varrezave, transkriptim 2016, zëri Peter Rappo.",
+     "url": "https://www.interment.net/data/us/ny/albany/graceland/cemetery-records-r.htm"
+    }
+   ]
+  },
+  {
+   "id": "fg-tasi-kita",
+   "name": "Tasi Kita",
+   "role": "Bashkëthemelues i kishës së Shën Kollit",
+   "born": "",
+   "died": "",
+   "short": "Fan Noli e përfshin Tasi Kitën, me trajtën Tasi Kita Vithkuki, në listën e themeluesve të kishës së Shën Kollit në Southbridge, Massachusetts, më 1912.",
+   "bio": "Fan Noli e përfshin Tasi Kitën, me trajtën Tasi Kita Vithkuki, në listën e themeluesve të kishës së Shën Kollit në Southbridge, Massachusetts, më 1912. Gjikë Kurtiqi e përmend po ashtu ndër veprimtarët e mërgatës vithkuqare.\n\nBurime: Fan S. Noli (përg.), Fiftieth Anniversary Book of the Albanian Orthodox Church in America 1908–1958 (Boston, 1960), ff. 171–172. Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Burim plotësues: fragmenti «Figura vithkuqare», f. 182–183; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "category": "Atdhetar",
+   "portrait": "",
+   "photos": [],
+   "materials": [],
+   "quote": "",
+   "legacy": "",
+   "credit": "",
+   "sources": [
+    {
+     "title": "Fan S. Noli (përg.), Fiftieth Anniversary Book of the Albanian Orthodox Church in America 1908–1958 (Boston, 1960), ff. 171–172.",
+     "url": "https://albanianorthodox.com/wp-content/uploads/50-VJETORI.pdf#page=192"
+    },
+    {
+     "title": "Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar).",
+     "url": "https://gazetadita.al/nje-memorial-ne-nderim-e-kujtim-te-cdo-patrioti-mergimtar/"
+    }
+   ]
+  },
+  {
+   "id": "fg-spiro-dhamo-treska",
+   "name": "Spiro Dhamo Treska",
+   "role": "Figurë e dokumentuar e Treskës",
+   "born": "",
+   "died": "",
+   "short": "Në listën e botuar në revistën Tradita më 2012, me të dhëna të përcjella nga Arkivi Qendror i Forcave të Armatosura, përmendet Spiro Dhami Treska nga Treska.",
+   "bio": "Në listën e botuar në revistën Tradita më 2012, me të dhëna të përcjella nga Arkivi Qendror i Forcave të Armatosura, përmendet Spiro Dhami Treska nga Treska. Kjo dëshmi përputhet me emrin dhe prejardhjen në historikun vendor.\n\nBurime: Tradita, qershor 2012, f. 5, lista emërore e përcjellë nga Komuna Mollaj sipas të dhënave të Arkivit Qendror të Forcave të Armatosura. Burim plotësues: fragmenti «Figura vithkuqare», f. 186–187; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "category": "Rilindas",
+   "portrait": "",
+   "photos": [],
+   "materials": [],
+   "quote": "",
+   "legacy": "",
+   "credit": "",
+   "sources": [
+    {
+     "title": "Tradita, qershor 2012, f. 5, lista emërore e përcjellë nga Komuna Mollaj sipas të dhënave të Arkivit Qendror të Forcave të Armatosura.",
+     "url": "https://www.yumpu.com/xx/document/view/5689891/qershor-2012-tradita/5"
+    }
+   ]
+  },
+  {
+   "id": "fg-tasi-moni-caci",
+   "name": "Tasi Moni Caci",
+   "role": "Bashkëthemelues i kishës së Shën Kollit",
+   "born": "",
+   "died": "",
+   "short": "Në historikun e Kishës Orthodhokse Shqiptare në Amerikë, Fan Noli rendit Tasi Moni Vithkukin ndër themeluesit e kishës së Shën Kollit në Southbridge më 1912.",
+   "bio": "Në historikun e Kishës Orthodhokse Shqiptare në Amerikë, Fan Noli rendit Tasi Moni Vithkukin ndër themeluesit e kishës së Shën Kollit në Southbridge më 1912. I njëjti emër figuron te kryetarët e këshillit kishtar për vitin 1957. Fragmenti i historikut vendor e identifikon si Tasi Moni Caci.\n\nBurime: Fan S. Noli (përg.), Fiftieth Anniversary Book of the Albanian Orthodox Church in America 1908–1958 (Boston, 1960), ff. 171–172. Fan S. Noli (përg.), Fiftieth Anniversary Book (1960), f. 177. Burim plotësues: fragmenti «Figura vithkuqare», f. 190–191; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "category": "Atdhetar",
+   "portrait": "",
+   "photos": [],
+   "materials": [],
+   "quote": "",
+   "legacy": "",
+   "credit": "",
+   "sources": [
+    {
+     "title": "Fan S. Noli (përg.), Fiftieth Anniversary Book of the Albanian Orthodox Church in America 1908–1958 (Boston, 1960), ff. 171–172.",
+     "url": "https://albanianorthodox.com/wp-content/uploads/50-VJETORI.pdf#page=192"
+    },
+    {
+     "title": "Fan S. Noli (përg.), Fiftieth Anniversary Book (1960), f. 177.",
+     "url": "https://albanianorthodox.com/wp-content/uploads/50-VJETORI.pdf#page=197"
+    }
+   ]
+  },
+  {
+   "id": "fg-ilo-jorgji-prifti",
+   "name": "Ilo Jorgji Prifti",
+   "role": "Anëtar i këshillit manastirial",
+   "born": "",
+   "died": "",
+   "short": "Ilo Jorgji Prifti dokumentohet në Kodikun e kishave të Vithkuqit si anëtar i këshillit të Manastirit të Apostujve Pjetër dhe Pavël në vitin 1924.",
+   "bio": "Ilo Jorgji Prifti dokumentohet në Kodikun e kishave të Vithkuqit si anëtar i këshillit të Manastirit të Apostujve Pjetër dhe Pavël në vitin 1924. Kodiku e lidh përmendjen e tij me regjistrimin e ndërtesave të manastirit. Historiku vendor e përmend gjithashtu në lidhje me diasporën vithkuqare.\n\nBurime: Andrea Llukani, Kodiku i kishave të Vithkuqit (Tiranë, 2018), f. 30 (kodiku i manastirit, f. 9). Burim plotësues: fragmenti «Figura vithkuqare», f. 193–194; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "category": "Atdhetar",
+   "portrait": "",
+   "photos": [],
+   "materials": [],
+   "quote": "",
+   "legacy": "",
+   "credit": "",
+   "sources": [
+    {
+     "title": "Andrea Llukani, Kodiku i kishave të Vithkuqit (Tiranë, 2018), f. 30 (kodiku i manastirit, f. 9).",
+     "url": "https://albanianorthodox.com/wp-content/uploads/KODIKU-VITHKUQ.pdf#page=30"
+    }
+   ]
+  },
+  {
+   "id": "fg-dhori-gaqi-koti",
+   "name": "Dhori Gaqi Koti",
+   "role": "Botues dhe shtypshkronjar",
+   "born": "",
+   "died": "",
+   "short": "Dhori Koti ishte i lidhur me veprimtarinë botuese në Korçë.",
+   "bio": "Dhori Koti ishte i lidhur me veprimtarinë botuese në Korçë. Bibliografia e Bibliotekës Kombëtare regjistron në emrin e shtypshkronjës dhe librarisë së tij botime të gjuhës shqipe, ndër to vepra të Naim Frashërit në vitet 1921 dhe 1923. Historiku i Bibliotekës «Thimi Mitko» e përmend ndër kontribuuesit në pasurimin e fondit të saj. Fragmenti vendor e lidh me familjen Koti të Vithkuqit.\n\nBurime: Biblioteka Kombëtare e Shqipërisë, Bibliografi e librit shqip 1913–1944, zërat 2230, 2232 dhe 2241. Qendra e Artit dhe Kulturës, Biblioteka «Thimi Mitko». Burim plotësues: fragmenti «Figura vithkuqare», f. 198–199; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "category": "Art & Kulturë",
+   "portrait": "",
+   "photos": [],
+   "materials": [],
+   "quote": "",
+   "legacy": "",
+   "credit": "",
+   "sources": [
+    {
+     "title": "Biblioteka Kombëtare e Shqipërisë, Bibliografi e librit shqip 1913–1944, zërat 2230, 2232 dhe 2241.",
+     "url": "https://www.bksh.al/bksh/LibriShqip1913.pdf"
+    },
+    {
+     "title": "Qendra e Artit dhe Kulturës, Biblioteka «Thimi Mitko».",
+     "url": "https://qak.al/biblioteka-thimi-mitko/"
+    }
+   ]
+  },
+  {
+   "id": "fg-nuci-vasil-tona",
+   "name": "Nuçi Vasil Tona",
+   "role": "Anëtar i këshillit manastirial",
+   "born": "",
+   "died": "",
+   "short": "Në Kodikun e kishave të Vithkuqit, botuar nga Andrea Llukani, përmendet Nuçi V.",
+   "bio": "Në Kodikun e kishave të Vithkuqit, botuar nga Andrea Llukani, përmendet Nuçi V. Tona ndër anëtarët e këshillit të Manastirit të Apostujve Pjetër dhe Pavël më 1924. Regjistrimi dokumenton përfshirjen e tij në jetën komunitare të manastirit. Historiku vendor e identifikon si Nuçi Vasil Tona.\n\nBurime: Andrea Llukani, Kodiku i kishave të Vithkuqit (Tiranë, 2018), f. 30 (kodiku i manastirit, f. 9). Burim plotësues: fragmenti «Figura vithkuqare», f. 204–205; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "category": "Atdhetar",
+   "portrait": "",
+   "photos": [],
+   "materials": [],
+   "quote": "",
+   "legacy": "",
+   "credit": "",
+   "sources": [
+    {
+     "title": "Andrea Llukani, Kodiku i kishave të Vithkuqit (Tiranë, 2018), f. 30 (kodiku i manastirit, f. 9).",
+     "url": "https://albanianorthodox.com/wp-content/uploads/KODIKU-VITHKUQ.pdf#page=30"
+    }
+   ]
   }
  ],
  "media": [
@@ -1483,7 +1823,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798280191533,
+ "_published": 1798402021236,
  "_withheld": {},
  "words": [
   {
