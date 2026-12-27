@@ -4,7 +4,7 @@
 const data=window.VKFjaloriPublik;if(!data)return;
 const norm=t=>String(t??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
-let kind='words',query=null,place=null;
+let kind='words',query=null;
 function addLine(host,label,value,cls){if(!value)return;const p=el('p',cls);if(label){const b=el('strong',null,label);p.append(b,document.createTextNode(' '+value));}else p.textContent=value;host.append(p);}
 function card(row,isSaying){
  const root=el('details','word-card'),summary=el('summary');root.dataset.entryId=row.id;
@@ -27,7 +27,7 @@ function init(){
  if(!room||!input||!where||!cards||input.dataset.vkFjalorEnhanced)return;
  input.dataset.vkFjalorEnhanced='1';
  const params=window.VKAdresa?.params?.()||new URLSearchParams(location.search);
- if(query===null){query=params.get('q')||input.value||'';kind=params.get('lloji')==='shprehje'?'sayings':'words';place=params.get('vendi')||where.value||'';}
+ if(query===null){query=params.get('q')||input.value||'';kind=params.get('lloji')==='shprehje'?'sayings':'words';}
  input.value=query;
  const controls=input.closest('.collection-controls'),count=room.querySelector('.collection-count');
  if(!controls||!count)return;
@@ -40,9 +40,8 @@ function init(){
  function paint(){
   const isSaying=kind==='sayings',all=isSaying?data.sayings:words;
   input.placeholder=isSaying?'Kërko një shprehje ose thënie…':'Kërko fjalën ose kuptimin…';input.setAttribute('aria-label',input.placeholder);
-  where.hidden=isSaying;where.value=place||'';
+  where.hidden=true;where.disabled=true;where.value='';
   const found=all.filter(row=>{
-   if(!isSaying&&place&&row.place!==place)return false;
    const hay=[row.title,row.body,row.example,row.origin,row.sourceForm,...(row.variants||[]).map(v=>v.text)].join(' ');
    return norm(hay).includes(norm(query));
   }).slice().sort((a,b)=>a.title.localeCompare(b.title,'sq'));
@@ -54,9 +53,9 @@ function init(){
   if(!found.length){cards.append(el('p','empty',isSaying?'Nuk u gjet asnjë shprehje.':'Nuk u gjet asnjë fjalë.'));return;}
   const fragment=document.createDocumentFragment();found.forEach(row=>fragment.append(card(row,isSaying)));cards.append(fragment);
  }
- input.oninput=()=>{query=input.value;paint();};where.onchange=()=>{place=where.value;paint();};
+ input.oninput=()=>{query=input.value;paint();};where.onchange=null;
  paint();
 }
-const style=el('style',null,'.vk-fjalor-tabs{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0 .55rem}.vk-fjalor-tab{border:1px solid currentColor;border-radius:999px;color:inherit;font:inherit;padding:.65rem 1rem;background:transparent;cursor:pointer;min-height:44px}.vk-fjalor-tab.on{background:var(--ink,#133047);color:var(--paper,#fff);border-color:transparent;font-weight:700}.vk-fjalor-tab:focus-visible{outline:2px solid currentColor;outline-offset:3px}.vk-fjalor-source{font-size:.88em;opacity:.85}.vk-fjalor-tabs+ .collection-controls [hidden]{display:none!important}#wordCards .word-card summary span{overflow-wrap:anywhere}#wordCards .word-card p{overflow-wrap:anywhere}@media(max-width:520px){.vk-fjalor-tab{font-size:.9rem;padding:.6rem .75rem;flex:1 1 auto}}');
+const style=el('style',null,'.vk-fjalor-tabs{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0 .55rem}.vk-fjalor-tab{border:1px solid currentColor;border-radius:999px;color:inherit;font:inherit;padding:.65rem 1rem;background:transparent;cursor:pointer;min-height:44px}.vk-fjalor-tab.on{background:var(--ink,#133047);color:var(--paper,#fff);border-color:transparent;font-weight:700}.vk-fjalor-tab:focus-visible{outline:2px solid currentColor;outline-offset:3px}.vk-fjalor-source{font-size:.88em;opacity:.85}.vk-fjalor-tabs+ .collection-controls [hidden]{display:none!important}.vk-fjalor-tabs + .collection-controls #lookupWord{flex:1 1 100%;width:100%;min-width:0}#wordCards .word-card summary span{overflow-wrap:anywhere}#wordCards .word-card p{overflow-wrap:anywhere}@media(max-width:520px){.vk-fjalor-tab{font-size:.9rem;padding:.6rem .75rem;flex:1 1 auto}}');
 document.head.append(style);window.addEventListener('vk-ready',init);window.addEventListener('vk-content',init);if(document.body.classList.contains('ready'))init();
 })();
