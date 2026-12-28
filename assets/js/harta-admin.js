@@ -2,12 +2,12 @@
 window.bindAtlasEditor = api => {
   const $=id=>document.getElementById(id);
   if(!new URLSearchParams(location.search).has('panel') || parent===window){
-    const link=document.createElement('a');
-    link.href='index.html#admin-harta';link.textContent='Redakto hartën · Admin';
-    link.style.cssText='display:block;padding:7px 6px 0;color:#b9c7c2';
-    document.querySelector('aside footer').append(link);
     (async()=>{
       if(!await window.VKAdminVault?.sessionAuthorized())return;
+      const link=document.createElement('a');
+      link.href='index.html#admin-harta';link.textContent='Redakto hartën · Admin';
+      link.style.cssText='display:block;padding:7px 6px 0;color:#b9c7c2';
+      document.querySelector('aside footer').append(link);
       const exit=document.createElement('button');exit.type='button';exit.textContent='Dil nga admini';
       exit.onclick=async()=>{await window.VKAdminVault.endSession();location.reload()};
       document.querySelector('aside footer').append(exit);
@@ -33,8 +33,9 @@ window.bindAtlasEditor = api => {
     })().catch(()=>{});
     return;
   }
-  addEventListener('message',function init(e){
+  addEventListener('message',async function init(e){
     if(e.source!==parent || (e.origin!==location.origin && !(location.protocol==='file:' && e.origin==='null')) || e.data?.type!=='vk-atlas' || !e.ports[0])return;
+    if(document.querySelector('meta[name="vk-public"][content="yes"]') && !await window.VKAdminVault?.sessionAuthorized())return;
     removeEventListener('message',init);
     const port=e.ports[0];
     const preview=edits=>window.VKEditorial.atlas(edits,e.data.textChoices,e.data.quarters,e.data.textVersions);
