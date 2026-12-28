@@ -1090,18 +1090,20 @@ window.VK_DATA = {
    "short": "Thanas Papanaum Vithkuqari përmendet si mësues në Vithkuq në jetëshkrimin familjar të botuar nga Tatiana Kurtiqi.",
    "bio": "Thanas Papanaum Vithkuqari përmendet si mësues në Vithkuq në jetëshkrimin familjar të botuar nga Tatiana Kurtiqi. Artikulli e lidh kontributin e tij me përpjekjet për mësimin e shqipes dhe përmend një këngë popullore kushtuar atij, të regjistruar në përmbledhjen e folklorit korçar të vitit 1982. Kjo dëshmi plotëson historikun vendor.\n\nBurime: Tatiana Kurtiqi, «Dhosi (Dhoskë) Papanaum Vithkuqari», Gazeta Dita, 25 shtator 2023 (kujtime familjare dhe referenca folklorike). Burim plotësues: fragmenti «Figura vithkuqare», f. 148–151; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
    "category": "Rilindas",
-   "portrait": "",
+   "portrait": "assets/img/figurat/kuqe/fg-thanas-papanaum-vithkuqari.webp",
    "photos": [],
    "materials": [],
    "quote": "",
    "legacy": "",
-   "credit": "",
+   "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
    "sources": [
     {
      "title": "Tatiana Kurtiqi, «Dhosi (Dhoskë) Papanaum Vithkuqari», Gazeta Dita, 25 shtator 2023 (kujtime familjare dhe referenca folklorike).",
      "url": "https://gazetadita.al/dhosi-dhoske-papanaum-vithkuqari/"
     }
-   ]
+   ],
+   "portraitSource": "Arkivi historik i Vithkuqit",
+   "portraitCaption": "Thanas Papanaum Vithkuqari"
   },
   {
    "id": "fg-dhoske-papanaum-vithkuqari",
@@ -1112,18 +1114,20 @@ window.VK_DATA = {
    "short": "Dhoskë Papanaum Vithkuqari përmendet në historikun vendor dhe në një jetëshkrim familjar të botuar më 2023.",
    "bio": "Dhoskë Papanaum Vithkuqari përmendet në historikun vendor dhe në një jetëshkrim familjar të botuar më 2023. Krijimtaria popullore e lidhur me të përmendet edhe në atë artikull në referencat për Valët e detit të Spiro Dines. Datat e jetës nuk vendosen në kartë, sepse burimet japin kronologji të ndryshme.\n\nBurime: Tatiana Kurtiqi, «Dhosi (Dhoskë) Papanaum Vithkuqari», Gazeta Dita, 25 shtator 2023 (kujtime familjare dhe referenca folklorike). Burim plotësues: fragmenti «Figura vithkuqare», f. 155–156; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
    "category": "Rilindas",
-   "portrait": "",
+   "portrait": "assets/img/figurat/kuqe/fg-dhoske-papanaum-vithkuqari.webp",
    "photos": [],
    "materials": [],
    "quote": "",
    "legacy": "",
-   "credit": "",
+   "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
    "sources": [
     {
      "title": "Tatiana Kurtiqi, «Dhosi (Dhoskë) Papanaum Vithkuqari», Gazeta Dita, 25 shtator 2023 (kujtime familjare dhe referenca folklorike).",
      "url": "https://gazetadita.al/dhosi-dhoske-papanaum-vithkuqari/"
     }
-   ]
+   ],
+   "portraitSource": "Arkivi historik i Vithkuqit",
+   "portraitCaption": "Dhoskë Papanaum Vithkuqari"
   },
   {
    "id": "fg-thimi-mice-cikozi",
@@ -1134,12 +1138,12 @@ window.VK_DATA = {
    "short": "Thimi Çikozi figuron në botimin dokumentar të Kuvendit të Shqipërisë ndër anëtarët e Këshillit Kombëtar të vitit 1920 që përfaqësuan Korçën.",
    "bio": "Thimi Çikozi figuron në botimin dokumentar të Kuvendit të Shqipërisë ndër anëtarët e Këshillit Kombëtar të vitit 1920 që përfaqësuan Korçën. Një dokument postar i Korçës i 2 korrikut 1918 mban nënshkrimin e Thimi Tchikozit si nëndrejtor. Historiku i Vithkuqit e përmend edhe me emrin Miçe.\n\nBurime: Kuvendi i Shqipërisë, Ligjvënësit shqiptarë dhe firmëtarët e Aktit të Pavarësisë 1912–2021, f. 57. Korytsa (2ème période, timbres français), dokumenti i zyrës postare, 2 korrik 1918, PDF f. 43. Burim plotësues: fragmenti «Figura vithkuqare», f. 166–167; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
    "category": "Atdhetar",
-   "portrait": "",
+   "portrait": "assets/img/figurat/kuqe/fg-thimi-mice-cikozi.webp",
    "photos": [],
    "materials": [],
    "quote": "",
    "legacy": "",
-   "credit": "",
+   "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
    "sources": [
     {
      "title": "Kuvendi i Shqipërisë, Ligjvënësit shqiptarë dhe firmëtarët e Aktit të Pavarësisë 1912–2021, f. 57.",
@@ -1149,7 +1153,9 @@ window.VK_DATA = {
      "title": "Korytsa (2ème période, timbres français), dokumenti i zyrës postare, 2 korrik 1918, PDF f. 43.",
      "url": "https://www.pvgriekenland.nl/publications/Exhibit%2012%20-%20Levant%20Francais%201916-1923%20%28french%29.pdf#page=43"
     }
-   ]
+   ],
+   "portraitSource": "Arkivi historik i Vithkuqit",
+   "portraitCaption": "Thimi (Miçe) Çikozi"
   },
   {
    "id": "fg-sotir-koste-grabocka-kurtiqi",
@@ -1160,12 +1166,12 @@ window.VK_DATA = {
    "short": "Në kujtimet e botuara të Gjikë Kurtiqit, Sotir Grabocka-Kurtiqi paraqitet si mjeshtër ndërtimi dhe mërgimtar në Shtetet e Bashkuara.",
    "bio": "Në kujtimet e botuara të Gjikë Kurtiqit, Sotir Grabocka-Kurtiqi paraqitet si mjeshtër ndërtimi dhe mërgimtar në Shtetet e Bashkuara. Kujtimet e lidhin me Vëllazërinë Vithkuqare dhe me punimet e rindërtimit të teqesë së Backës, pasi u kthye në Shqipëri. Datëlindja mbetet e pakonfirmuar për shkak të dallimit ndërmjet fragmentit dhe dëshmisë familjare.\n\nBurime: «Ja e vërteta historike e shqiponjës së gdhendur në teqenë e Backës?», Orakujt e Tomorrit (kujtime të Gjikë Kurtiqit). Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Burim plotësues: fragmenti «Figura vithkuqare», f. 168–171; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
    "category": "Atdhetar",
-   "portrait": "",
+   "portrait": "assets/img/figurat/kuqe/fg-sotir-koste-grabocka-kurtiqi.webp",
    "photos": [],
    "materials": [],
    "quote": "",
    "legacy": "",
-   "credit": "",
+   "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
    "sources": [
     {
      "title": "«Ja e vërteta historike e shqiponjës së gdhendur në teqenë e Backës?», Orakujt e Tomorrit (kujtime të Gjikë Kurtiqit).",
@@ -1175,7 +1181,9 @@ window.VK_DATA = {
      "title": "Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar).",
      "url": "https://gazetadita.al/nje-memorial-ne-nderim-e-kujtim-te-cdo-patrioti-mergimtar/"
     }
-   ]
+   ],
+   "portraitSource": "Arkivi historik i Vithkuqit",
+   "portraitCaption": "Sotir Kostë Grabocka-Kurtiqi"
   },
   {
    "id": "fg-thimi-thanas-prifti",
@@ -1186,12 +1194,12 @@ window.VK_DATA = {
    "short": "Në kujtimet e botuara mbi mërgimtarët vithkuqarë, Thimi Thanas Prifti përmendet ndër shqiptarët e kthyer nga Shtetet e Bashkuara në Shqipëri në fillim të shekullit XX.",
    "bio": "Në kujtimet e botuara mbi mërgimtarët vithkuqarë, Thimi Thanas Prifti përmendet ndër shqiptarët e kthyer nga Shtetet e Bashkuara në Shqipëri në fillim të shekullit XX. Historiku vendor e lidh me Vëllazërinë Vithkuqare në Southbridge. Emri i tij del gjithashtu në jetëshkrimin familjar të Dhoskë Papanaum Vithkuqarit.\n\nBurime: Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Tatiana Kurtiqi, «Dhosi (Dhoskë) Papanaum Vithkuqari», Gazeta Dita, 25 shtator 2023 (kujtime familjare dhe referenca folklorike). Burim plotësues: fragmenti «Figura vithkuqare», f. 174–176; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
    "category": "Atdhetar",
-   "portrait": "",
+   "portrait": "assets/img/figurat/kuqe/fg-thimi-thanas-prifti.webp",
    "photos": [],
    "materials": [],
    "quote": "",
    "legacy": "",
-   "credit": "",
+   "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
    "sources": [
     {
      "title": "Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar).",
@@ -1201,7 +1209,9 @@ window.VK_DATA = {
      "title": "Tatiana Kurtiqi, «Dhosi (Dhoskë) Papanaum Vithkuqari», Gazeta Dita, 25 shtator 2023 (kujtime familjare dhe referenca folklorike).",
      "url": "https://gazetadita.al/dhosi-dhoske-papanaum-vithkuqari/"
     }
-   ]
+   ],
+   "portraitSource": "Arkivi historik i Vithkuqit",
+   "portraitCaption": "Thimi Thanas Prifti"
   },
   {
    "id": "fg-koli-thanas-prifti",
@@ -1212,12 +1222,12 @@ window.VK_DATA = {
    "short": "Në historikun kishtar të përgatitur nga Fan Noli, Koli Thanas Prifti përmendet me trajtën Koli Thanas Vithkuki ndër themeluesit e kishës së Shën Kollit në Southbridge, Massachusetts, e ndërtuar më 1912.",
    "bio": "Në historikun kishtar të përgatitur nga Fan Noli, Koli Thanas Prifti përmendet me trajtën Koli Thanas Vithkuki ndër themeluesit e kishës së Shën Kollit në Southbridge, Massachusetts, e ndërtuar më 1912. Dëshmia e botuar e Gjikë Kurtiqit e lidh gjithashtu me veprimtarinë e mërgatës vithkuqare.\n\nBurime: Fan S. Noli (përg.), Fiftieth Anniversary Book of the Albanian Orthodox Church in America 1908–1958 (Boston, 1960), ff. 171–172. Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Burim plotësues: fragmenti «Figura vithkuqare», f. 177–178; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
    "category": "Atdhetar",
-   "portrait": "",
+   "portrait": "assets/img/figurat/kuqe/fg-koli-thanas-prifti.webp",
    "photos": [],
    "materials": [],
    "quote": "",
    "legacy": "",
-   "credit": "",
+   "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
    "sources": [
     {
      "title": "Fan S. Noli (përg.), Fiftieth Anniversary Book of the Albanian Orthodox Church in America 1908–1958 (Boston, 1960), ff. 171–172.",
@@ -1227,7 +1237,9 @@ window.VK_DATA = {
      "title": "Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar).",
      "url": "https://gazetadita.al/nje-memorial-ne-nderim-e-kujtim-te-cdo-patrioti-mergimtar/"
     }
-   ]
+   ],
+   "portraitSource": "Arkivi historik i Vithkuqit",
+   "portraitCaption": "Koli Thanas Prifti"
   },
   {
    "id": "fg-peti-dhime-rrapo",
@@ -1238,12 +1250,12 @@ window.VK_DATA = {
    "short": "Në një kujtim të botuar më 2022, Gjikë Kurtiqi e përshkruan Peti Dhimë Rrapon si vithkuqar që emigroi në Amerikë më 1903 dhe mori pjesë në nismat e Vëllazërisë Vithkuqare.",
    "bio": "Në një kujtim të botuar më 2022, Gjikë Kurtiqi e përshkruan Peti Dhimë Rrapon si vithkuqar që emigroi në Amerikë më 1903 dhe mori pjesë në nismat e Vëllazërisë Vithkuqare. Ai e lidh edhe me hapjen e një shkolle shqipe në Vithkuq më 1919. Regjistri i varrezave Graceland në Albany e shënon Peter Rappo të ndarë nga jeta më 5 shkurt 1959. Datëlindja është e pasigurt, ndaj nuk jepet.\n\nBurime: Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Graceland Cemetery, Albany, New York, regjistrat e zyrës së varrezave, transkriptim 2016, zëri Peter Rappo. Burim plotësues: fragmenti «Figura vithkuqare», f. 179–181; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
    "category": "Atdhetar",
-   "portrait": "",
+   "portrait": "assets/img/figurat/kuqe/fg-peti-dhime-rrapo.webp",
    "photos": [],
    "materials": [],
    "quote": "",
    "legacy": "",
-   "credit": "",
+   "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
    "sources": [
     {
      "title": "Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar).",
@@ -1253,7 +1265,9 @@ window.VK_DATA = {
      "title": "Graceland Cemetery, Albany, New York, regjistrat e zyrës së varrezave, transkriptim 2016, zëri Peter Rappo.",
      "url": "https://www.interment.net/data/us/ny/albany/graceland/cemetery-records-r.htm"
     }
-   ]
+   ],
+   "portraitSource": "Arkivi historik i Vithkuqit",
+   "portraitCaption": "Peti Dhimë Rrapo"
   },
   {
    "id": "fg-tasi-kita",
@@ -1264,12 +1278,12 @@ window.VK_DATA = {
    "short": "Fan Noli e përfshin Tasi Kitën, me trajtën Tasi Kita Vithkuki, në listën e themeluesve të kishës së Shën Kollit në Southbridge, Massachusetts, më 1912.",
    "bio": "Fan Noli e përfshin Tasi Kitën, me trajtën Tasi Kita Vithkuki, në listën e themeluesve të kishës së Shën Kollit në Southbridge, Massachusetts, më 1912. Gjikë Kurtiqi e përmend po ashtu ndër veprimtarët e mërgatës vithkuqare.\n\nBurime: Fan S. Noli (përg.), Fiftieth Anniversary Book of the Albanian Orthodox Church in America 1908–1958 (Boston, 1960), ff. 171–172. Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Burim plotësues: fragmenti «Figura vithkuqare», f. 182–183; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
    "category": "Atdhetar",
-   "portrait": "",
+   "portrait": "assets/img/figurat/kuqe/fg-tasi-kita.webp",
    "photos": [],
    "materials": [],
    "quote": "",
    "legacy": "",
-   "credit": "",
+   "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
    "sources": [
     {
      "title": "Fan S. Noli (përg.), Fiftieth Anniversary Book of the Albanian Orthodox Church in America 1908–1958 (Boston, 1960), ff. 171–172.",
@@ -1279,7 +1293,9 @@ window.VK_DATA = {
      "title": "Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar).",
      "url": "https://gazetadita.al/nje-memorial-ne-nderim-e-kujtim-te-cdo-patrioti-mergimtar/"
     }
-   ]
+   ],
+   "portraitSource": "Arkivi historik i Vithkuqit",
+   "portraitCaption": "Tasi Kita"
   },
   {
    "id": "fg-spiro-dhamo-treska",
@@ -1290,18 +1306,20 @@ window.VK_DATA = {
    "short": "Në listën e botuar në revistën Tradita më 2012, me të dhëna të përcjella nga Arkivi Qendror i Forcave të Armatosura, përmendet Spiro Dhami Treska nga Treska.",
    "bio": "Në listën e botuar në revistën Tradita më 2012, me të dhëna të përcjella nga Arkivi Qendror i Forcave të Armatosura, përmendet Spiro Dhami Treska nga Treska. Kjo dëshmi përputhet me emrin dhe prejardhjen në historikun vendor.\n\nBurime: Tradita, qershor 2012, f. 5, lista emërore e përcjellë nga Komuna Mollaj sipas të dhënave të Arkivit Qendror të Forcave të Armatosura. Burim plotësues: fragmenti «Figura vithkuqare», f. 186–187; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
    "category": "Rilindas",
-   "portrait": "",
+   "portrait": "assets/img/figurat/kuqe/fg-spiro-dhamo-treska.webp",
    "photos": [],
    "materials": [],
    "quote": "",
    "legacy": "",
-   "credit": "",
+   "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
    "sources": [
     {
      "title": "Tradita, qershor 2012, f. 5, lista emërore e përcjellë nga Komuna Mollaj sipas të dhënave të Arkivit Qendror të Forcave të Armatosura.",
      "url": "https://www.yumpu.com/xx/document/view/5689891/qershor-2012-tradita/5"
     }
-   ]
+   ],
+   "portraitSource": "Arkivi historik i Vithkuqit",
+   "portraitCaption": "Spiro Dhamo Treska"
   },
   {
    "id": "fg-tasi-moni-caci",
@@ -1312,12 +1330,12 @@ window.VK_DATA = {
    "short": "Në historikun e Kishës Orthodhokse Shqiptare në Amerikë, Fan Noli rendit Tasi Moni Vithkukin ndër themeluesit e kishës së Shën Kollit në Southbridge më 1912.",
    "bio": "Në historikun e Kishës Orthodhokse Shqiptare në Amerikë, Fan Noli rendit Tasi Moni Vithkukin ndër themeluesit e kishës së Shën Kollit në Southbridge më 1912. I njëjti emër figuron te kryetarët e këshillit kishtar për vitin 1957. Fragmenti i historikut vendor e identifikon si Tasi Moni Caci.\n\nBurime: Fan S. Noli (përg.), Fiftieth Anniversary Book of the Albanian Orthodox Church in America 1908–1958 (Boston, 1960), ff. 171–172. Fan S. Noli (përg.), Fiftieth Anniversary Book (1960), f. 177. Burim plotësues: fragmenti «Figura vithkuqare», f. 190–191; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
    "category": "Atdhetar",
-   "portrait": "",
+   "portrait": "assets/img/figurat/kuqe/fg-tasi-moni-caci.webp",
    "photos": [],
    "materials": [],
    "quote": "",
    "legacy": "",
-   "credit": "",
+   "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
    "sources": [
     {
      "title": "Fan S. Noli (përg.), Fiftieth Anniversary Book of the Albanian Orthodox Church in America 1908–1958 (Boston, 1960), ff. 171–172.",
@@ -1327,7 +1345,9 @@ window.VK_DATA = {
      "title": "Fan S. Noli (përg.), Fiftieth Anniversary Book (1960), f. 177.",
      "url": "https://albanianorthodox.com/wp-content/uploads/50-VJETORI.pdf#page=197"
     }
-   ]
+   ],
+   "portraitSource": "Arkivi historik i Vithkuqit",
+   "portraitCaption": "Tasi Moni Caci"
   },
   {
    "id": "fg-ilo-jorgji-prifti",
@@ -1338,18 +1358,20 @@ window.VK_DATA = {
    "short": "Ilo Jorgji Prifti dokumentohet në Kodikun e kishave të Vithkuqit si anëtar i këshillit të Manastirit të Apostujve Pjetër dhe Pavël në vitin 1924.",
    "bio": "Ilo Jorgji Prifti dokumentohet në Kodikun e kishave të Vithkuqit si anëtar i këshillit të Manastirit të Apostujve Pjetër dhe Pavël në vitin 1924. Kodiku e lidh përmendjen e tij me regjistrimin e ndërtesave të manastirit. Historiku vendor e përmend gjithashtu në lidhje me diasporën vithkuqare.\n\nBurime: Andrea Llukani, Kodiku i kishave të Vithkuqit (Tiranë, 2018), f. 30 (kodiku i manastirit, f. 9). Burim plotësues: fragmenti «Figura vithkuqare», f. 193–194; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
    "category": "Atdhetar",
-   "portrait": "",
+   "portrait": "assets/img/figurat/kuqe/fg-ilo-jorgji-prifti.webp",
    "photos": [],
    "materials": [],
    "quote": "",
    "legacy": "",
-   "credit": "",
+   "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
    "sources": [
     {
      "title": "Andrea Llukani, Kodiku i kishave të Vithkuqit (Tiranë, 2018), f. 30 (kodiku i manastirit, f. 9).",
      "url": "https://albanianorthodox.com/wp-content/uploads/KODIKU-VITHKUQ.pdf#page=30"
     }
-   ]
+   ],
+   "portraitSource": "Arkivi historik i Vithkuqit",
+   "portraitCaption": "Ilo Jorgji Prifti"
   },
   {
    "id": "fg-dhori-gaqi-koti",
@@ -1360,12 +1382,12 @@ window.VK_DATA = {
    "short": "Dhori Koti ishte i lidhur me veprimtarinë botuese në Korçë.",
    "bio": "Dhori Koti ishte i lidhur me veprimtarinë botuese në Korçë. Bibliografia e Bibliotekës Kombëtare regjistron në emrin e shtypshkronjës dhe librarisë së tij botime të gjuhës shqipe, ndër to vepra të Naim Frashërit në vitet 1921 dhe 1923. Historiku i Bibliotekës «Thimi Mitko» e përmend ndër kontribuuesit në pasurimin e fondit të saj. Fragmenti vendor e lidh me familjen Koti të Vithkuqit.\n\nBurime: Biblioteka Kombëtare e Shqipërisë, Bibliografi e librit shqip 1913–1944, zërat 2230, 2232 dhe 2241. Qendra e Artit dhe Kulturës, Biblioteka «Thimi Mitko». Burim plotësues: fragmenti «Figura vithkuqare», f. 198–199; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
    "category": "Art & Kulturë",
-   "portrait": "",
+   "portrait": "assets/img/figurat/kuqe/fg-dhori-gaqi-koti.webp",
    "photos": [],
    "materials": [],
    "quote": "",
    "legacy": "",
-   "credit": "",
+   "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
    "sources": [
     {
      "title": "Biblioteka Kombëtare e Shqipërisë, Bibliografi e librit shqip 1913–1944, zërat 2230, 2232 dhe 2241.",
@@ -1375,7 +1397,9 @@ window.VK_DATA = {
      "title": "Qendra e Artit dhe Kulturës, Biblioteka «Thimi Mitko».",
      "url": "https://qak.al/biblioteka-thimi-mitko/"
     }
-   ]
+   ],
+   "portraitSource": "Arkivi historik i Vithkuqit",
+   "portraitCaption": "Dhori Gaqi Koti"
   },
   {
    "id": "fg-nuci-vasil-tona",
@@ -1386,18 +1410,20 @@ window.VK_DATA = {
    "short": "Në Kodikun e kishave të Vithkuqit, botuar nga Andrea Llukani, përmendet Nuçi V.",
    "bio": "Në Kodikun e kishave të Vithkuqit, botuar nga Andrea Llukani, përmendet Nuçi V. Tona ndër anëtarët e këshillit të Manastirit të Apostujve Pjetër dhe Pavël më 1924. Regjistrimi dokumenton përfshirjen e tij në jetën komunitare të manastirit. Historiku vendor e identifikon si Nuçi Vasil Tona.\n\nBurime: Andrea Llukani, Kodiku i kishave të Vithkuqit (Tiranë, 2018), f. 30 (kodiku i manastirit, f. 9). Burim plotësues: fragmenti «Figura vithkuqare», f. 204–205; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
    "category": "Atdhetar",
-   "portrait": "",
+   "portrait": "assets/img/figurat/kuqe/fg-nuci-vasil-tona.webp",
    "photos": [],
    "materials": [],
    "quote": "",
    "legacy": "",
-   "credit": "",
+   "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
    "sources": [
     {
      "title": "Andrea Llukani, Kodiku i kishave të Vithkuqit (Tiranë, 2018), f. 30 (kodiku i manastirit, f. 9).",
      "url": "https://albanianorthodox.com/wp-content/uploads/KODIKU-VITHKUQ.pdf#page=30"
     }
-   ]
+   ],
+   "portraitSource": "Arkivi historik i Vithkuqit",
+   "portraitCaption": "Nuçi Vasil Tona"
   }
  ],
  "media": [

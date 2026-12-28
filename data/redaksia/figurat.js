@@ -541,12 +541,20 @@ window.VK_BIO = [
       "base": {
         "born": "",
         "died": "",
-        "year": null
+        "year": null,
+        "portrait": "",
+        "credit": "",
+        "portraitSource": null,
+        "portraitCaption": null
       },
       "values": {
         "born": "1840",
         "died": "1885",
-        "year": 1840
+        "year": 1840,
+        "portrait": "assets/img/figurat/kuqe/fg-thanas-papanaum-vithkuqari.webp",
+        "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
+        "portraitSource": "Arkivi historik i Vithkuqit",
+        "portraitCaption": "Thanas Papanaum Vithkuqari"
       }
     }
   },
@@ -557,12 +565,20 @@ window.VK_BIO = [
       "base": {
         "born": "",
         "died": "",
-        "year": null
+        "year": null,
+        "portrait": "",
+        "credit": "",
+        "portraitSource": null,
+        "portraitCaption": null
       },
       "values": {
         "born": "1862 (datim i diskutuar)",
         "died": "1900 (datim i diskutuar)",
-        "year": 1862
+        "year": 1862,
+        "portrait": "assets/img/figurat/kuqe/fg-dhoske-papanaum-vithkuqari.webp",
+        "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
+        "portraitSource": "Arkivi historik i Vithkuqit",
+        "portraitCaption": "Dhoskë Papanaum Vithkuqari"
       }
     }
   },
@@ -573,12 +589,20 @@ window.VK_BIO = [
       "base": {
         "born": "",
         "died": "",
-        "year": null
+        "year": null,
+        "portrait": "",
+        "credit": "",
+        "portraitSource": null,
+        "portraitCaption": null
       },
       "values": {
         "born": "1864",
         "died": "1930",
-        "year": 1864
+        "year": 1864,
+        "portrait": "assets/img/figurat/kuqe/fg-thimi-mice-cikozi.webp",
+        "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
+        "portraitSource": "Arkivi historik i Vithkuqit",
+        "portraitCaption": "Thimi (Miçe) Çikozi"
       }
     }
   },
@@ -589,12 +613,20 @@ window.VK_BIO = [
       "base": {
         "born": "",
         "died": "",
-        "year": null
+        "year": null,
+        "portrait": "",
+        "credit": "",
+        "portraitSource": null,
+        "portraitCaption": null
       },
       "values": {
         "born": "1870 (datim i diskutuar)",
         "died": "1964",
-        "year": 1870
+        "year": 1870,
+        "portrait": "assets/img/figurat/kuqe/fg-sotir-koste-grabocka-kurtiqi.webp",
+        "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
+        "portraitSource": "Arkivi historik i Vithkuqit",
+        "portraitCaption": "Sotir Kostë Grabocka-Kurtiqi"
       }
     }
   },
@@ -605,12 +637,20 @@ window.VK_BIO = [
       "base": {
         "born": "",
         "died": "",
-        "year": null
+        "year": null,
+        "portrait": "",
+        "credit": "",
+        "portraitSource": null,
+        "portraitCaption": null
       },
       "values": {
         "born": "1875",
         "died": "1960",
-        "year": 1875
+        "year": 1875,
+        "portrait": "assets/img/figurat/kuqe/fg-thimi-thanas-prifti.webp",
+        "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
+        "portraitSource": "Arkivi historik i Vithkuqit",
+        "portraitCaption": "Thimi Thanas Prifti"
       }
     }
   },
@@ -621,12 +661,20 @@ window.VK_BIO = [
       "base": {
         "born": "",
         "died": "",
-        "year": null
+        "year": null,
+        "portrait": "",
+        "credit": "",
+        "portraitSource": null,
+        "portraitCaption": null
       },
       "values": {
         "born": "1881",
         "died": "pas qershorit 1924",
-        "year": 1881
+        "year": 1881,
+        "portrait": "assets/img/figurat/kuqe/fg-koli-thanas-prifti.webp",
+        "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
+        "portraitSource": "Arkivi historik i Vithkuqit",
+        "portraitCaption": "Koli Thanas Prifti"
       }
     }
   },
@@ -637,12 +685,20 @@ window.VK_BIO = [
       "base": {
         "born": "",
         "died": "5 shkurt 1959",
-        "year": null
+        "year": null,
+        "portrait": "",
+        "credit": "",
+        "portraitSource": null,
+        "portraitCaption": null
       },
       "values": {
         "born": "1884 (datim i diskutuar)",
         "died": "5 shkurt 1959",
-        "year": 1884
+        "year": 1884,
+        "portrait": "assets/img/figurat/kuqe/fg-peti-dhime-rrapo.webp",
+        "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
+        "portraitSource": "Arkivi historik i Vithkuqit",
+        "portraitCaption": "Peti Dhimë Rrapo"
       }
     },
     "base": {
@@ -657,12 +713,20 @@ window.VK_BIO = [
       "base": {
         "born": "",
         "died": "",
-        "year": null
+        "year": null,
+        "portrait": "",
+        "credit": "",
+        "portraitSource": null,
+        "portraitCaption": null
       },
       "values": {
         "born": "1882",
         "died": "",
-        "year": 1882
+        "year": 1882,
+        "portrait": "assets/img/figurat/kuqe/fg-tasi-kita.webp",
+        "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
+        "portraitSource": "Arkivi historik i Vithkuqit",
+        "portraitCaption": "Tasi Kita"
       }
     }
   },
@@ -673,12 +737,20 @@ window.VK_BIO = [
       "base": {
         "born": "",
         "died": "",
-        "year": null
+        "year": null,
+        "portrait": "",
+        "credit": "",
+        "portraitSource": null,
+        "portraitCaption": null
       },
       "values": {
         "born": "rreth 1898–1899",
         "died": "",
-        "year": 1898
+        "year": 1898,
+        "portrait": "assets/img/figurat/kuqe/fg-spiro-dhamo-treska.webp",
+        "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
+        "portraitSource": "Arkivi historik i Vithkuqit",
+        "portraitCaption": "Spiro Dhamo Treska"
       }
     }
   },
@@ -689,12 +761,20 @@ window.VK_BIO = [
       "base": {
         "born": "",
         "died": "",
-        "year": null
+        "year": null,
+        "portrait": "",
+        "credit": "",
+        "portraitSource": null,
+        "portraitCaption": null
       },
       "values": {
         "born": "1887",
         "died": "1980",
-        "year": 1887
+        "year": 1887,
+        "portrait": "assets/img/figurat/kuqe/fg-tasi-moni-caci.webp",
+        "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
+        "portraitSource": "Arkivi historik i Vithkuqit",
+        "portraitCaption": "Tasi Moni Caci"
       }
     }
   },
@@ -705,12 +785,20 @@ window.VK_BIO = [
       "base": {
         "born": "",
         "died": "",
-        "year": null
+        "year": null,
+        "portrait": "",
+        "credit": "",
+        "portraitSource": null,
+        "portraitCaption": null
       },
       "values": {
         "born": "1892",
         "died": "1979",
-        "year": 1892
+        "year": 1892,
+        "portrait": "assets/img/figurat/kuqe/fg-ilo-jorgji-prifti.webp",
+        "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
+        "portraitSource": "Arkivi historik i Vithkuqit",
+        "portraitCaption": "Ilo Jorgji Prifti"
       }
     }
   },
@@ -721,12 +809,20 @@ window.VK_BIO = [
       "base": {
         "born": "",
         "died": "",
-        "year": null
+        "year": null,
+        "portrait": "",
+        "credit": "",
+        "portraitSource": null,
+        "portraitCaption": null
       },
       "values": {
         "born": "1880",
         "died": "",
-        "year": 1880
+        "year": 1880,
+        "portrait": "assets/img/figurat/kuqe/fg-dhori-gaqi-koti.webp",
+        "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
+        "portraitSource": "Arkivi historik i Vithkuqit",
+        "portraitCaption": "Dhori Gaqi Koti"
       }
     }
   },
@@ -737,12 +833,20 @@ window.VK_BIO = [
       "base": {
         "born": "",
         "died": "",
-        "year": null
+        "year": null,
+        "portrait": "",
+        "credit": "",
+        "portraitSource": null,
+        "portraitCaption": null
       },
       "values": {
         "born": "1885",
         "died": "1948 (?)",
-        "year": 1885
+        "year": 1885,
+        "portrait": "assets/img/figurat/kuqe/fg-nuci-vasil-tona.webp",
+        "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
+        "portraitSource": "Arkivi historik i Vithkuqit",
+        "portraitCaption": "Nuçi Vasil Tona"
       }
     }
   },

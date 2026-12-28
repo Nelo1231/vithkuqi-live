@@ -1,4 +1,4 @@
-/* Bashkon tekste dhe metadata të verifikuara. Nuk prek mediat ose koordinatat. */
+/* Bashkon tekste, metadata dhe portrete arkivore të verifikuara; nuk prek redaktimet e administratorit ose koordinatat. */
 (() => {
   'use strict';
   // Firma e një versioni për krahasim lokal, pa rol në autentikim.
@@ -31,11 +31,14 @@
     const changed = [];
     // Datat dhe klasifikimi: përditëso vetëm fushat që përputhen me bazën e audituar.
     // Një redaktim i mëvonshëm i administratorit ka përparësi.
-    const allowedMeta=new Set(['born','died','year','activeYears','role','category','legacy']);
+    const mediaMeta=new Set(['portrait','credit','portraitSource','portraitCaption']);
+    const allowedMeta=new Set(['born','died','year','activeYears','role','category','legacy',...mediaMeta]);
     for(const item of window.VK_BIO||[]){
       const obj=data.figures?.find(f=>f.id===item.id);
       if(!obj||!item.meta?.values||!item.meta?.base)continue;
+      const mediaMatches=!item.meta.values.portrait||(obj.portrait??null)===item.meta.base.portrait||obj.portrait===item.meta.values.portrait;
       for(const [k,v] of Object.entries(item.meta.values)){
+        if(mediaMeta.has(k)&&!mediaMatches)continue;
         if(!allowedMeta.has(k)||!(k in item.meta.base))continue;
         if(k==='year'?!Number.isInteger(v):typeof v!=='string')continue;
         if((obj[k]??null)===item.meta.base[k])obj[k]=v;
