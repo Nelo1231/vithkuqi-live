@@ -640,11 +640,15 @@ window.VK_BIO = [
         "year": null
       },
       "values": {
-        "born": "1884",
-        "died": "1950 (libri) / 1959 (regjistri)",
+        "born": "1884 (datim i diskutuar)",
+        "died": "5 shkurt 1959",
         "year": 1884
       }
-    }
+    },
+    "base": {
+      "bio": "742-e5802e8b"
+    },
+    "bio": "Në një kujtim të botuar më 2022, Gjikë Kurtiqi e përshkruan Peti Dhimë Rrapon si vithkuqar që emigroi në Amerikë më 1903 dhe mori pjesë në nismat e Vëllazërisë Vithkuqare. Ai e lidh edhe me hapjen e një shkolle shqipe në Vithkuq më 1919. Regjistri i varrezave Graceland në Albany shënon se Peter Rappo ndërroi jetë më 5 shkurt 1959 dhe u varros më 9 shkurt. Kujtimet e botuara të nipit të tij, Gjikë Kurtiqit, konfirmojnë se Peti Rrapo vdiq në Albany më 1959 dhe prehet në këto varreza, ku në vitin 2022 familja përuroi memorialin e tij. Datëlindja mbetet e diskutueshme: historiku vendor jep 1884, ndërsa kujtimi familjar jep 1876.\n\nBurime: Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Graceland Cemetery, Albany, New York, regjistrat e zyrës së varrezave, transkriptim 2016, zëri Peter Rappo. Burim plotësues: fragmenti «Figura vithkuqare», f. 179–181; të dhënat bibliografike të fragmentit ende të pakonfirmuara."
   },
   {
     "id": "fg-tasi-kita",
@@ -739,6 +743,20 @@ window.VK_BIO = [
         "born": "1885",
         "died": "1948 (?)",
         "year": 1885
+      }
+    }
+  },
+  {
+    "id": "fg-peti-dhime-rrapo",
+    "name": "Peti Dhimë Rrapo",
+    "meta": {
+      "base": {
+        "died": "1950 (libri) / 1959 (regjistri)",
+        "born": "1884"
+      },
+      "values": {
+        "died": "5 shkurt 1959",
+        "born": "1884 (datim i diskutuar)"
       }
     }
   }
