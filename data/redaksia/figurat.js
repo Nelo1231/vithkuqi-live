@@ -556,7 +556,11 @@ window.VK_BIO = [
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Thanas Papanaum Vithkuqari"
       }
-    }
+    },
+    "base": {
+      "bio": "595-6f107d32"
+    },
+    "bio": "Thanas Papanaum Vithkuqari përmendet si mësues në Vithkuq në jetëshkrimin familjar të botuar nga Tatiana Kurtiqi. Artikulli e lidh kontributin e tij me përpjekjet për mësimin e shqipes dhe përmend një këngë popullore kushtuar atij, të regjistruar në përmbledhjen e folklorit korçar të vitit 1982. Kjo dëshmi plotëson historikun vendor.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 148–151; Gazeta Dita, 25.09.2023."
   },
   {
     "id": "fg-dhoske-papanaum-vithkuqari",
@@ -580,7 +584,11 @@ window.VK_BIO = [
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Dhoskë Papanaum Vithkuqari"
       }
-    }
+    },
+    "base": {
+      "bio": "564-e63c14a8"
+    },
+    "bio": "Dhoskë Papanaum Vithkuqari përmendet në historikun vendor dhe në një jetëshkrim familjar të botuar më 2023. Krijimtaria popullore e lidhur me të përmendet edhe në atë artikull në referencat për Valët e detit të Spiro Dines. Burimet japin datime të ndryshme.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 155–156; Gazeta Dita, 25.09.2023."
   },
   {
     "id": "fg-thimi-mice-cikozi",
@@ -604,7 +612,11 @@ window.VK_BIO = [
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Thimi (Miçe) Çikozi"
       }
-    }
+    },
+    "base": {
+      "bio": "613-c5f480f9"
+    },
+    "bio": "Thimi Çikozi figuron në botimin dokumentar të Kuvendit të Shqipërisë ndër anëtarët e Këshillit Kombëtar të vitit 1920 që përfaqësuan Korçën. Një dokument postar i Korçës i 2 korrikut 1918 mban nënshkrimin e Thimi Tchikozit si nëndrejtor. Historiku i Vithkuqit e përmend edhe me emrin Miçe.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 166–167; Kuvendi i Shqipërisë; dokumenti postar i Korçës, 1918."
   },
   {
     "id": "fg-sotir-koste-grabocka-kurtiqi",
@@ -628,7 +640,11 @@ window.VK_BIO = [
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Sotir Kostë Grabocka-Kurtiqi"
       }
-    }
+    },
+    "base": {
+      "bio": "723-103dcf55"
+    },
+    "bio": "Në kujtimet e botuara të Gjikë Kurtiqit, Sotir Grabocka-Kurtiqi paraqitet si mjeshtër ndërtimi dhe mërgimtar në Shtetet e Bashkuara. Kujtimet e lidhin me Vëllazërinë Vithkuqare dhe me punimet e rindërtimit të teqesë së Backës, pasi u kthye në Shqipëri. Datëlindja mbetet e pakonfirmuar për shkak të dallimit ndërmjet librit dhe dëshmisë familjare.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 168–171; Kujtime të autorit."
   },
   {
     "id": "fg-thimi-thanas-prifti",
@@ -652,7 +668,11 @@ window.VK_BIO = [
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Thimi Thanas Prifti"
       }
-    }
+    },
+    "base": {
+      "bio": "699-6404dc1"
+    },
+    "bio": "Në kujtimet e botuara mbi mërgimtarët vithkuqarë, Thimi Thanas Prifti përmendet ndër shqiptarët e kthyer nga Shtetet e Bashkuara në Shqipëri në fillim të shekullit XX. Historiku vendor e lidh me Vëllazërinë Vithkuqare në Southbridge. Emri i tij del gjithashtu në jetëshkrimin familjar të Dhoskë Papanaum Vithkuqarit.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 174–176; Gazeta Dita, 11.11.2022 dhe 25.09.2023."
   },
   {
     "id": "fg-koli-thanas-prifti",
@@ -676,7 +696,11 @@ window.VK_BIO = [
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Koli Thanas Prifti"
       }
-    }
+    },
+    "base": {
+      "bio": "675-c8c9dd7c"
+    },
+    "bio": "Në historikun kishtar të përgatitur nga Fan Noli, Koli Thanas Prifti përmendet me trajtën Koli Thanas Vithkuki ndër themeluesit e kishës së Shën Kollit në Southbridge, Massachusetts, e ndërtuar më 1912. Dëshmia e botuar e Gjikë Kurtiqit e lidh gjithashtu me veprimtarinë e mërgatës vithkuqare.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 177–178; Fan S. Noli, Fiftieth Anniversary Book, ff. 171–172."
   },
   {
     "id": "fg-peti-dhime-rrapo",
@@ -704,7 +728,7 @@ window.VK_BIO = [
     "base": {
       "bio": "742-e5802e8b"
     },
-    "bio": "Në një kujtim të botuar më 2022, Gjikë Kurtiqi e përshkruan Peti Dhimë Rrapon si vithkuqar që emigroi në Amerikë më 1903 dhe mori pjesë në nismat e Vëllazërisë Vithkuqare. Ai e lidh edhe me hapjen e një shkolle shqipe në Vithkuq më 1919. Regjistri i varrezave Graceland në Albany shënon se Peter Rappo ndërroi jetë më 5 shkurt 1959 dhe u varros më 9 shkurt. Kujtimet e botuara të nipit të tij, Gjikë Kurtiqit, konfirmojnë se Peti Rrapo vdiq në Albany më 1959 dhe prehet në këto varreza, ku në vitin 2022 familja përuroi memorialin e tij. Datëlindja mbetet e diskutueshme: historiku vendor jep 1884, ndërsa kujtimi familjar jep 1876.\n\nBurime: Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Graceland Cemetery, Albany, New York, regjistrat e zyrës së varrezave, transkriptim 2016, zëri Peter Rappo. Burim plotësues: fragmenti «Figura vithkuqare», f. 179–181; të dhënat bibliografike të fragmentit ende të pakonfirmuara."
+    "bio": "Në një kujtim të botuar më 2022, Gjikë Kurtiqi e përshkruan Peti Dhimë Rrapon si vithkuqar që emigroi në Amerikë më 1903 dhe mori pjesë në nismat e Vëllazërisë Vithkuqare. Ai e lidh edhe me hapjen e një shkolle shqipe në Vithkuq më 1919. Regjistri i varrezave Graceland në Albany shënon se Peter Rappo ndërroi jetë më 5 shkurt 1959 dhe u varros më 9 shkurt. Kujtimet e botuara të nipit të tij, Gjikë Kurtiqit, konfirmojnë se Peti Rrapo vdiq në Albany më 1959 dhe prehet në këto varreza, ku në vitin 2022 familja përuroi memorialin e tij. Datëlindja mbetet e diskutueshme: historiku vendor jep 1884, ndërsa kujtimi familjar jep 1876.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 179–181; Regjistri i varrezave Graceland; Gazeta Dita, 11.11.2022."
   },
   {
     "id": "fg-tasi-kita",
@@ -728,7 +752,11 @@ window.VK_BIO = [
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Tasi Kita"
       }
-    }
+    },
+    "base": {
+      "bio": "606-96e9fd66"
+    },
+    "bio": "Fan Noli e përfshin Tasi Kitën, me trajtën Tasi Kita Vithkuki, në listën e themeluesve të kishës së Shën Kollit në Southbridge, Massachusetts, më 1912. Gjikë Kurtiqi e përmend po ashtu ndër veprimtarët e mërgatës vithkuqare.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 182–183; Fan S. Noli, Fiftieth Anniversary Book, ff. 171–172."
   },
   {
     "id": "fg-spiro-dhamo-treska",
@@ -752,7 +780,11 @@ window.VK_BIO = [
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Spiro Dhamo Treska"
       }
-    }
+    },
+    "base": {
+      "bio": "490-1f7c2de8"
+    },
+    "bio": "Në listën e botuar në revistën Tradita më 2012, me të dhëna të përcjella nga Arkivi Qendror i Forcave të Armatosura, përmendet Spiro Dhami Treska nga Treska. Kjo dëshmi përputhet me emrin dhe prejardhjen në historikun vendor.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 186–187; Tradita, qershor 2012, f. 5."
   },
   {
     "id": "fg-tasi-moni-caci",
@@ -776,7 +808,11 @@ window.VK_BIO = [
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Tasi Moni Caci"
       }
-    }
+    },
+    "base": {
+      "bio": "613-415fa45d"
+    },
+    "bio": "Në historikun e Kishës Orthodhokse Shqiptare në Amerikë, Fan Noli rendit Tasi Moni Vithkukin ndër themeluesit e kishës së Shën Kollit në Southbridge më 1912. I njëjti emër figuron te kryetarët e këshillit kishtar për vitin 1957. Gjikë Kurtiqi e identifikon si Tasi Moni Caci.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 190–191; Fan S. Noli, Fiftieth Anniversary Book, ff. 171–172, 177."
   },
   {
     "id": "fg-ilo-jorgji-prifti",
@@ -800,7 +836,11 @@ window.VK_BIO = [
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Ilo Jorgji Prifti"
       }
-    }
+    },
+    "base": {
+      "bio": "520-e8bdf150"
+    },
+    "bio": "Ilo Jorgji Prifti dokumentohet në Kodikun e kishave të Vithkuqit si anëtar i këshillit të Manastirit të Apostujve Pjetër dhe Pavël në vitin 1924. Kodiku e lidh përmendjen e tij me regjistrimin e ndërtesave të manastirit. Historiku vendor e përmend gjithashtu në lidhje me diasporën vithkuqare.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 193–194; Andrea Llukani, Kodiku i kishave të Vithkuqit, f. 30."
   },
   {
     "id": "fg-dhori-gaqi-koti",
@@ -824,7 +864,11 @@ window.VK_BIO = [
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Dhori Gaqi Koti"
       }
-    }
+    },
+    "base": {
+      "bio": "672-e2f9531c"
+    },
+    "bio": "Dhori Koti ishte i lidhur me veprimtarinë botuese në Korçë. Bibliografia e Bibliotekës Kombëtare regjistron në emrin e shtypshkronjës dhe librarisë së tij botime të gjuhës shqipe, ndër to vepra të Naim Frashërit në vitet 1921 dhe 1923. Historiku i Bibliotekës «Thimi Mitko» e përmend ndër kontribuuesit në pasurimin e fondit të saj. Gjikë Kurtiqi e lidh me familjen Koti të Vithkuqit.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 198–199; Bibliografia e librit shqip 1913–1944; Biblioteka «Thimi Mitko»."
   },
   {
     "id": "fg-nuci-vasil-tona",
@@ -848,7 +892,11 @@ window.VK_BIO = [
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Nuçi Vasil Tona"
       }
-    }
+    },
+    "base": {
+      "bio": "517-a18feb14"
+    },
+    "bio": "Në Kodikun e kishave të Vithkuqit, botuar nga Andrea Llukani, përmendet Nuçi V. Tona ndër anëtarët e këshillit të Manastirit të Apostujve Pjetër dhe Pavël më 1924. Regjistrimi dokumenton përfshirjen e tij në jetën komunitare të manastirit. Historiku vendor e identifikon si Nuçi Vasil Tona.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 204–205; Andrea Llukani, Kodiku i kishave të Vithkuqit, f. 30."
   },
   {
     "id": "fg-peti-dhime-rrapo",
