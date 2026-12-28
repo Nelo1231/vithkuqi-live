@@ -533,6 +533,214 @@ window.VK_BIO = [
         "born": "1934"
       }
     }
+  },
+  {
+    "id": "fg-thanas-papanaum-vithkuqari",
+    "name": "Thanas Papanaum Vithkuqari",
+    "meta": {
+      "base": {
+        "born": "",
+        "died": "",
+        "year": null
+      },
+      "values": {
+        "born": "1840",
+        "died": "1885",
+        "year": 1840
+      }
+    }
+  },
+  {
+    "id": "fg-dhoske-papanaum-vithkuqari",
+    "name": "Dhoskë Papanaum Vithkuqari",
+    "meta": {
+      "base": {
+        "born": "",
+        "died": "",
+        "year": null
+      },
+      "values": {
+        "born": "1862 (datim i diskutuar)",
+        "died": "1900 (datim i diskutuar)",
+        "year": 1862
+      }
+    }
+  },
+  {
+    "id": "fg-thimi-mice-cikozi",
+    "name": "Thimi (Miçe) Çikozi",
+    "meta": {
+      "base": {
+        "born": "",
+        "died": "",
+        "year": null
+      },
+      "values": {
+        "born": "1864",
+        "died": "1930",
+        "year": 1864
+      }
+    }
+  },
+  {
+    "id": "fg-sotir-koste-grabocka-kurtiqi",
+    "name": "Sotir Kostë Grabocka-Kurtiqi",
+    "meta": {
+      "base": {
+        "born": "",
+        "died": "",
+        "year": null
+      },
+      "values": {
+        "born": "1870 (datim i diskutuar)",
+        "died": "1964",
+        "year": 1870
+      }
+    }
+  },
+  {
+    "id": "fg-thimi-thanas-prifti",
+    "name": "Thimi Thanas Prifti",
+    "meta": {
+      "base": {
+        "born": "",
+        "died": "",
+        "year": null
+      },
+      "values": {
+        "born": "1875",
+        "died": "1960",
+        "year": 1875
+      }
+    }
+  },
+  {
+    "id": "fg-koli-thanas-prifti",
+    "name": "Koli Thanas Prifti",
+    "meta": {
+      "base": {
+        "born": "",
+        "died": "",
+        "year": null
+      },
+      "values": {
+        "born": "1881",
+        "died": "pas qershorit 1924",
+        "year": 1881
+      }
+    }
+  },
+  {
+    "id": "fg-peti-dhime-rrapo",
+    "name": "Peti Dhimë Rrapo",
+    "meta": {
+      "base": {
+        "born": "",
+        "died": "5 shkurt 1959",
+        "year": null
+      },
+      "values": {
+        "born": "1884",
+        "died": "1950 (libri) / 1959 (regjistri)",
+        "year": 1884
+      }
+    }
+  },
+  {
+    "id": "fg-tasi-kita",
+    "name": "Tasi Kita",
+    "meta": {
+      "base": {
+        "born": "",
+        "died": "",
+        "year": null
+      },
+      "values": {
+        "born": "1882",
+        "died": "",
+        "year": 1882
+      }
+    }
+  },
+  {
+    "id": "fg-spiro-dhamo-treska",
+    "name": "Spiro Dhamo Treska",
+    "meta": {
+      "base": {
+        "born": "",
+        "died": "",
+        "year": null
+      },
+      "values": {
+        "born": "rreth 1898–1899",
+        "died": "",
+        "year": 1898
+      }
+    }
+  },
+  {
+    "id": "fg-tasi-moni-caci",
+    "name": "Tasi Moni Caci",
+    "meta": {
+      "base": {
+        "born": "",
+        "died": "",
+        "year": null
+      },
+      "values": {
+        "born": "1887",
+        "died": "1980",
+        "year": 1887
+      }
+    }
+  },
+  {
+    "id": "fg-ilo-jorgji-prifti",
+    "name": "Ilo Jorgji Prifti",
+    "meta": {
+      "base": {
+        "born": "",
+        "died": "",
+        "year": null
+      },
+      "values": {
+        "born": "1892",
+        "died": "1979",
+        "year": 1892
+      }
+    }
+  },
+  {
+    "id": "fg-dhori-gaqi-koti",
+    "name": "Dhori Gaqi Koti",
+    "meta": {
+      "base": {
+        "born": "",
+        "died": "",
+        "year": null
+      },
+      "values": {
+        "born": "1880",
+        "died": "",
+        "year": 1880
+      }
+    }
+  },
+  {
+    "id": "fg-nuci-vasil-tona",
+    "name": "Nuçi Vasil Tona",
+    "meta": {
+      "base": {
+        "born": "",
+        "died": "",
+        "year": null
+      },
+      "values": {
+        "born": "1885",
+        "died": "1948 (?)",
+        "year": 1885
+      }
+    }
   }
 ];
 
