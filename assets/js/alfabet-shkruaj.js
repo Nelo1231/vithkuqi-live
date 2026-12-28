@@ -57,9 +57,6 @@
   const count=document.createElement('small');count.className='alpha-writer__count';
   input.after(count);
   const paper=out.parentElement;
-  const title=document.createElement('small');title.className='alpha-writer__paper-title';title.textContent='ALFABETI I VITHKUQIT · 1844';
-  const seal=document.createElement('small');seal.className='alpha-writer__paper-sign';seal.textContent='VITHKUQI.COM';
-  paper.prepend(title);paper.append(seal);
   const styles=document.createElement('style');
   styles.textContent=
     '#fjalori .alpha-writer{min-width:0;display:grid;gap:14px;margin:0 0 24px;padding:clamp(17px,3vw,30px);border:1px solid var(--vk-remap-ecffda-35,#ecffda35);border-radius:26px;background:linear-gradient(150deg,var(--vk-remap-2c4940-e6,#2c4940e6),var(--vk-remap-0c201e-f7,#0c201ef7));color:var(--vk-remap-f4f2e6,#f4f2e6)}'+
@@ -67,7 +64,6 @@
     '#alphaWriterInput{resize:vertical;min-height:6rem;line-height:1.55;font-weight:500}'+
     '.alpha-writer__count{justify-self:end;opacity:.8;font:500 12px/1.4 var(--sans);margin-top:-9px}'+
     '#alphaWriter .alpha-writer__paper{position:relative;display:grid;justify-items:center;gap:1rem;border:1px solid #b59d71;padding:clamp(24px,4vw,48px) clamp(22px,4vw,62px);min-height:210px;background:radial-gradient(ellipse at 35% 30%,#fffcf3,#f1e2c5);box-shadow:inset 0 0 0 5px #f4e6cb,inset 0 0 0 6.5px #8c3833,inset 0 0 0 10px #f4e6cb,inset 0 0 0 11px #af8757;color:#26394b;border-radius:12px;overflow:hidden}'+
-    '.alpha-writer__paper-title,.alpha-writer__paper-sign{font:600 clamp(10px,1.7vw,13px)/1.4 Georgia,serif;letter-spacing:.16em;color:#79342f;text-align:center}.alpha-writer__paper-sign{font-size:10px;letter-spacing:.21em}'+
     '#alphaWriterResult{width:100%;max-width:100%;font:400 clamp(27px,5.3vw,50px)/1.72 "Noto Sans Vithkuqi",Georgia,serif;word-spacing:.22em;color:#26394b;overflow-wrap:anywhere;white-space:pre-wrap}'+
     '#alphaWriterResult .vk-alpha-lower{font-size:.86em}#alphaWriterResult .alpha-writer__extra.vk-alpha-lower{width:.665em;height:.86em;vertical-align:-.1em;font-size:inherit}'+
     '.alpha-writer__keyboard{border:1px solid var(--vk-remap-e3efda-42,#e3efda42);border-radius:14px;padding:.55rem .7rem}.alpha-writer__keyboard summary{cursor:pointer;padding:.35rem;min-height:35px;font:600 14px/1.5 var(--sans)}'+
@@ -232,11 +228,8 @@
       ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.strokeRect(inset,inset,W-2*inset,h-2*inset);
     }
     corner(ctx,86,86,1,1);corner(ctx,W-86,86,-1,1);corner(ctx,86,h-86,1,-1);corner(ctx,W-86,h-86,-1,-1);
-    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=RED;
-    ctx.font='600 43px Georgia, serif';ctx.fillText('ALFABETI I VITHKUQIT',W/2,133);
-    ctx.font='italic 30px Georgia, serif';ctx.fillStyle=INK;ctx.fillText('Naum Veqilharxhi · 1844',W/2,181);
-    middleRule(ctx,220);middleRule(ctx,h-155);
-    ctx.fillStyle=RED;ctx.font='600 27px Georgia, serif';ctx.fillText('V I T H K U Q I . C O M',W/2,h-113);
+    // Vetëm korniza dhe teksti i shkruar nga vizitori; pa logo, titull apo filigran.
+    middleRule(ctx,145);middleRule(ctx,h-145);
   }
   download.addEventListener('click',async ()=>{
     const result=transliterate(input.value),text=result.text.trim();
