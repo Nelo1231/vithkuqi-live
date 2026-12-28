@@ -37,6 +37,10 @@ body:not(.is-admin) #adminEntry{display:none!important}
 #figTimeline .fig__img:has(img[src*="/uploads/figurat-kuqe/"]){aspect-ratio:auto!important;background:#f7faff!important}
 #figTimeline .fig__img img[src*="/uploads/figurat-kuqe/"]{display:block;width:100%;height:auto!important;object-fit:contain!important;object-position:center!important;background:transparent!important;filter:none!important;transform:none!important}
 .figd__img[src*="/uploads/figurat-kuqe/"]{background:#f7faff!important;object-fit:contain!important;height:auto!important;filter:none!important;max-width:100%}
+
+/* Nënshkrimi i portalit në nënfaqet që hapen si pamje të plota. */
+.vk-detail-credit{display:none}
+#modal:not(:has(.modal__body .pdfv)):has(.modal__body :is(.prose,.figd,.bookd,.modal__hero,.read__body,.vkig-full,.curated,.sot-detail)) .vk-detail-credit{display:block;width:min(100%,880px);box-sizing:border-box;margin:0 auto;padding:16px 12px max(24px,env(safe-area-inset-bottom));text-align:center;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -396,6 +400,7 @@ body:not(.is-admin) #adminEntry{display:none!important}
   <div class="modal__sheet">
     <button class="modal__close" data-close aria-label="Mbyll">✕</button>
     <div class="modal__body" id="modalBody"></div>
+    <footer class="vk-detail-credit" aria-label="Autorësia e portalit Vithkuqi Ynë"><strong>Autor: <span class="notranslate" translate="no">Minuel Çollaku</span></strong></footer>
   </div>
 </div>
 
