@@ -551,7 +551,7 @@ window.VK_BIO = [
         "born": "1840",
         "died": "1885",
         "year": 1840,
-        "portrait": "assets/img/figurat/kuqe/fg-thanas-papanaum-vithkuqari.webp",
+        "portrait": "assets/uploads/figurat-kuqe/fg-thanas-papanaum-vithkuqari.webp",
         "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Thanas Papanaum Vithkuqari"
@@ -575,7 +575,7 @@ window.VK_BIO = [
         "born": "1862 (datim i diskutuar)",
         "died": "1900 (datim i diskutuar)",
         "year": 1862,
-        "portrait": "assets/img/figurat/kuqe/fg-dhoske-papanaum-vithkuqari.webp",
+        "portrait": "assets/uploads/figurat-kuqe/fg-dhoske-papanaum-vithkuqari.webp",
         "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Dhoskë Papanaum Vithkuqari"
@@ -599,7 +599,7 @@ window.VK_BIO = [
         "born": "1864",
         "died": "1930",
         "year": 1864,
-        "portrait": "assets/img/figurat/kuqe/fg-thimi-mice-cikozi.webp",
+        "portrait": "assets/uploads/figurat-kuqe/fg-thimi-mice-cikozi.webp",
         "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Thimi (Miçe) Çikozi"
@@ -623,7 +623,7 @@ window.VK_BIO = [
         "born": "1870 (datim i diskutuar)",
         "died": "1964",
         "year": 1870,
-        "portrait": "assets/img/figurat/kuqe/fg-sotir-koste-grabocka-kurtiqi.webp",
+        "portrait": "assets/uploads/figurat-kuqe/fg-sotir-koste-grabocka-kurtiqi.webp",
         "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Sotir Kostë Grabocka-Kurtiqi"
@@ -647,7 +647,7 @@ window.VK_BIO = [
         "born": "1875",
         "died": "1960",
         "year": 1875,
-        "portrait": "assets/img/figurat/kuqe/fg-thimi-thanas-prifti.webp",
+        "portrait": "assets/uploads/figurat-kuqe/fg-thimi-thanas-prifti.webp",
         "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Thimi Thanas Prifti"
@@ -671,7 +671,7 @@ window.VK_BIO = [
         "born": "1881",
         "died": "pas qershorit 1924",
         "year": 1881,
-        "portrait": "assets/img/figurat/kuqe/fg-koli-thanas-prifti.webp",
+        "portrait": "assets/uploads/figurat-kuqe/fg-koli-thanas-prifti.webp",
         "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Koli Thanas Prifti"
@@ -695,7 +695,7 @@ window.VK_BIO = [
         "born": "1884 (datim i diskutuar)",
         "died": "5 shkurt 1959",
         "year": 1884,
-        "portrait": "assets/img/figurat/kuqe/fg-peti-dhime-rrapo.webp",
+        "portrait": "assets/uploads/figurat-kuqe/fg-peti-dhime-rrapo.webp",
         "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Peti Dhimë Rrapo"
@@ -723,7 +723,7 @@ window.VK_BIO = [
         "born": "1882",
         "died": "",
         "year": 1882,
-        "portrait": "assets/img/figurat/kuqe/fg-tasi-kita.webp",
+        "portrait": "assets/uploads/figurat-kuqe/fg-tasi-kita.webp",
         "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Tasi Kita"
@@ -747,7 +747,7 @@ window.VK_BIO = [
         "born": "rreth 1898–1899",
         "died": "",
         "year": 1898,
-        "portrait": "assets/img/figurat/kuqe/fg-spiro-dhamo-treska.webp",
+        "portrait": "assets/uploads/figurat-kuqe/fg-spiro-dhamo-treska.webp",
         "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Spiro Dhamo Treska"
@@ -771,7 +771,7 @@ window.VK_BIO = [
         "born": "1887",
         "died": "1980",
         "year": 1887,
-        "portrait": "assets/img/figurat/kuqe/fg-tasi-moni-caci.webp",
+        "portrait": "assets/uploads/figurat-kuqe/fg-tasi-moni-caci.webp",
         "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Tasi Moni Caci"
@@ -795,7 +795,7 @@ window.VK_BIO = [
         "born": "1892",
         "died": "1979",
         "year": 1892,
-        "portrait": "assets/img/figurat/kuqe/fg-ilo-jorgji-prifti.webp",
+        "portrait": "assets/uploads/figurat-kuqe/fg-ilo-jorgji-prifti.webp",
         "credit": "© K. Raka · gravurë nga historiku i Vithkuqit, përpunuar në të kuqe.",
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Ilo Jorgji Prifti"
@@ -819,7 +819,7 @@ window.VK_BIO = [
         "born": "1880",
         "died": "",
         "year": 1880,
-        "portrait": "assets/img/figurat/kuqe/fg-dhori-gaqi-koti.webp",
+        "portrait": "assets/uploads/figurat-kuqe/fg-dhori-gaqi-koti.webp",
         "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Dhori Gaqi Koti"
@@ -843,7 +843,7 @@ window.VK_BIO = [
         "born": "1885",
         "died": "1948 (?)",
         "year": 1885,
-        "portrait": "assets/img/figurat/kuqe/fg-nuci-vasil-tona.webp",
+        "portrait": "assets/uploads/figurat-kuqe/fg-nuci-vasil-tona.webp",
         "credit": "Foto: arkivi historik i Vithkuqit · variant grafik në të kuqe.",
         "portraitSource": "Arkivi historik i Vithkuqit",
         "portraitCaption": "Nuçi Vasil Tona"
@@ -861,6 +861,162 @@ window.VK_BIO = [
       "values": {
         "died": "5 shkurt 1959",
         "born": "1884 (datim i diskutuar)"
+      }
+    }
+  },
+  {
+    "id": "fg-thanas-papanaum-vithkuqari",
+    "name": "Thanas Papanaum Vithkuqari",
+    "meta": {
+      "base": {
+        "portrait": "assets/img/figurat/kuqe/fg-thanas-papanaum-vithkuqari.webp"
+      },
+      "values": {
+        "portrait": "assets/uploads/figurat-kuqe/fg-thanas-papanaum-vithkuqari.webp"
+      }
+    }
+  },
+  {
+    "id": "fg-dhoske-papanaum-vithkuqari",
+    "name": "Dhoskë Papanaum Vithkuqari",
+    "meta": {
+      "base": {
+        "portrait": "assets/img/figurat/kuqe/fg-dhoske-papanaum-vithkuqari.webp"
+      },
+      "values": {
+        "portrait": "assets/uploads/figurat-kuqe/fg-dhoske-papanaum-vithkuqari.webp"
+      }
+    }
+  },
+  {
+    "id": "fg-thimi-mice-cikozi",
+    "name": "Thimi (Miçe) Çikozi",
+    "meta": {
+      "base": {
+        "portrait": "assets/img/figurat/kuqe/fg-thimi-mice-cikozi.webp"
+      },
+      "values": {
+        "portrait": "assets/uploads/figurat-kuqe/fg-thimi-mice-cikozi.webp"
+      }
+    }
+  },
+  {
+    "id": "fg-sotir-koste-grabocka-kurtiqi",
+    "name": "Sotir Kostë Grabocka-Kurtiqi",
+    "meta": {
+      "base": {
+        "portrait": "assets/img/figurat/kuqe/fg-sotir-koste-grabocka-kurtiqi.webp"
+      },
+      "values": {
+        "portrait": "assets/uploads/figurat-kuqe/fg-sotir-koste-grabocka-kurtiqi.webp"
+      }
+    }
+  },
+  {
+    "id": "fg-thimi-thanas-prifti",
+    "name": "Thimi Thanas Prifti",
+    "meta": {
+      "base": {
+        "portrait": "assets/img/figurat/kuqe/fg-thimi-thanas-prifti.webp"
+      },
+      "values": {
+        "portrait": "assets/uploads/figurat-kuqe/fg-thimi-thanas-prifti.webp"
+      }
+    }
+  },
+  {
+    "id": "fg-koli-thanas-prifti",
+    "name": "Koli Thanas Prifti",
+    "meta": {
+      "base": {
+        "portrait": "assets/img/figurat/kuqe/fg-koli-thanas-prifti.webp"
+      },
+      "values": {
+        "portrait": "assets/uploads/figurat-kuqe/fg-koli-thanas-prifti.webp"
+      }
+    }
+  },
+  {
+    "id": "fg-peti-dhime-rrapo",
+    "name": "Peti Dhimë Rrapo",
+    "meta": {
+      "base": {
+        "portrait": "assets/img/figurat/kuqe/fg-peti-dhime-rrapo.webp"
+      },
+      "values": {
+        "portrait": "assets/uploads/figurat-kuqe/fg-peti-dhime-rrapo.webp"
+      }
+    }
+  },
+  {
+    "id": "fg-tasi-kita",
+    "name": "Tasi Kita",
+    "meta": {
+      "base": {
+        "portrait": "assets/img/figurat/kuqe/fg-tasi-kita.webp"
+      },
+      "values": {
+        "portrait": "assets/uploads/figurat-kuqe/fg-tasi-kita.webp"
+      }
+    }
+  },
+  {
+    "id": "fg-spiro-dhamo-treska",
+    "name": "Spiro Dhamo Treska",
+    "meta": {
+      "base": {
+        "portrait": "assets/img/figurat/kuqe/fg-spiro-dhamo-treska.webp"
+      },
+      "values": {
+        "portrait": "assets/uploads/figurat-kuqe/fg-spiro-dhamo-treska.webp"
+      }
+    }
+  },
+  {
+    "id": "fg-tasi-moni-caci",
+    "name": "Tasi Moni Caci",
+    "meta": {
+      "base": {
+        "portrait": "assets/img/figurat/kuqe/fg-tasi-moni-caci.webp"
+      },
+      "values": {
+        "portrait": "assets/uploads/figurat-kuqe/fg-tasi-moni-caci.webp"
+      }
+    }
+  },
+  {
+    "id": "fg-ilo-jorgji-prifti",
+    "name": "Ilo Jorgji Prifti",
+    "meta": {
+      "base": {
+        "portrait": "assets/img/figurat/kuqe/fg-ilo-jorgji-prifti.webp"
+      },
+      "values": {
+        "portrait": "assets/uploads/figurat-kuqe/fg-ilo-jorgji-prifti.webp"
+      }
+    }
+  },
+  {
+    "id": "fg-dhori-gaqi-koti",
+    "name": "Dhori Gaqi Koti",
+    "meta": {
+      "base": {
+        "portrait": "assets/img/figurat/kuqe/fg-dhori-gaqi-koti.webp"
+      },
+      "values": {
+        "portrait": "assets/uploads/figurat-kuqe/fg-dhori-gaqi-koti.webp"
+      }
+    }
+  },
+  {
+    "id": "fg-nuci-vasil-tona",
+    "name": "Nuçi Vasil Tona",
+    "meta": {
+      "base": {
+        "portrait": "assets/img/figurat/kuqe/fg-nuci-vasil-tona.webp"
+      },
+      "values": {
+        "portrait": "assets/uploads/figurat-kuqe/fg-nuci-vasil-tona.webp"
       }
     }
   }
