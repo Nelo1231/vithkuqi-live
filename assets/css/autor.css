@@ -1,0 +1,6 @@
+/* Nënshkrimi i projektit Vithkuqi Ynë, në fund të faqeve të veçanta. */
+.vk-page-credit{box-sizing:border-box;text-align:center;padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));color:var(--mute,#c2d5e4);font:500 12px/1.5 var(--sans,system-ui,sans-serif);border-top:1px solid var(--line,#ffffff26);margin-top:auto}
+.vk-page-credit strong{font-weight:700;color:inherit}
+body:has(#familySoon),body.muz-standalone{display:flex;flex-direction:column;min-height:100dvh}
+body:has(#map)>main{bottom:calc(24px + env(safe-area-inset-bottom))}
+body:has(#map)>.vk-page-credit{position:fixed;inset:auto 0 0;z-index:3;height:calc(24px + env(safe-area-inset-bottom));padding:3px 6px env(safe-area-inset-bottom);font-size:11px;line-height:17px;background:var(--vk-remap-090f0e,#091a2e);color:#c9dcea;pointer-events:none}
