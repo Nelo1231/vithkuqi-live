@@ -6,7 +6,105 @@
 (()=>{"use strict";if(window.VKMark)return;const h=/\.(webp|jpe?g|png|avif)(?:[?#]|$)/i,g=`img{-webkit-touch-callout:none;-webkit-user-drag:none}
 .vk-dl{position:fixed;z-index:2147483000;display:flex;gap:6px;align-items:center;padding:9px 14px;border:0;border-radius:999px;
 background:#0d1f22f2;color:#fff;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 8px 28px #0007;cursor:pointer}
-.vk-dl:focus-visible{outline:2px solid #c9f27a;outline-offset:2px}`;try{const e=new CSSStyleSheet;e.replaceSync(g),document.adoptedStyleSheets=[...document.adoptedStyleSheets,e]}catch{const e=document.createElement("style");e.textContent=g,document.head.append(e)}function b(e,t,o,n){const i=n/1300*6,r=(c,d,l,u,I)=>{e.save(),e.translate(t,o),e.scale(i,i);const y=`rgba(${d},${d},${d},${c/255})`;e.fillStyle=y,e.strokeStyle=y,e.lineWidth=I,e.lineJoin="round",e.lineCap="round",e.font='bold 35px "Segoe UI",system-ui,sans-serif',e.textBaseline="top",e.fillText("Vithkuqi",55+l,u+3),e.translate(4+l,5+u);const S=M=>{e.beginPath(),M.forEach(([E,L],C)=>C?e.lineTo(E,L):e.moveTo(E,L)),e.stroke()};S([[2,32],[20,4],[30,20],[36,11],[49,32],[38,32],[20,4]]),S([[11,32],[20,18],[29,32]]),e.beginPath(),e.arc(33,4,3,0,Math.PI*2),e.fill(),e.restore()};r(29,10,-.65,.2,4),r(43,10,.85,1.3,4.3),r(99,255,0,0,3.1)}async function R(e){const t=new Image;t.decoding="async",t.src=e,await t.decode();const o=t.naturalWidth,n=t.naturalHeight,i=document.createElement("canvas");i.width=o,i.height=n;const r=i.getContext("2d");r.drawImage(t,0,0);const c=Math.max(32,Math.min(o*.235,n*.38));return b(r,(o-c)/2,(n-c*300/1300)/2,c),new Promise((d,l)=>i.toBlob(u=>u?d(u):l(Error("Fotoja nuk u përgatit.")),"image/jpeg",.92))}function U(e){return"vithkuqi-"+decodeURIComponent(e.split(/[?#]/)[0].split("/").pop()||"foto").replace(/\.[a-z0-9]+$/i,"").replace(/[^\w-]+/g,"-").slice(0,60)+".jpg"}const k=()=>document.body.classList.contains("is-admin"),m=e=>new URL(e,document.baseURI).pathname.match(/\/media\/video\/([\w.-]+\.mp4)$/i)?.[1];async function w(e){const t=m(e);if(t||k()){const o=new URL(e,document.baseURI);if(o.origin!==location.origin&&!e.startsWith("blob:"))return;const n=document.createElement("a");n.href=e,n.download=t||o.pathname.split("/").pop(),document.body.append(n),n.click(),n.remove();return}try{const o=await R(e),n=document.createElement("a");n.href=URL.createObjectURL(o),n.download=U(e),document.body.append(n),n.click(),n.remove(),setTimeout(()=>URL.revokeObjectURL(n.href),3e4)}catch{(window.VK?.toast||alert)("Kjo foto nuk mund të shkarkohet këtu.")}}function p(e){if(!e||e.closest("#admin,.adm-login,[contenteditable],input,textarea"))return"";if(e.tagName==="VIDEO"){const t=e.currentSrc||e.src;return t&&window.VKCloud&&m(t)?t:""}if(e.tagName==="IMG"){const t=e.currentSrc||e.src||"";return h.test(t)&&!/^data:|^blob:/.test(t)?t:""}for(let t=e;t&&t!==document.body;t=t.parentElement){const o=/url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(t).backgroundImage||"");if(o&&h.test(o[1]))return new URL(o[1],document.baseURI).href;if(t.matches?.("a,button,section,article,main"))break}return""}let a;function s(){a?.remove(),a=null}function v(e,t,o){s(),a=document.createElement("button"),a.type="button",a.className="vk-dl",a.textContent=k()?"↓ Shkarko pa logo":m(e)?"↓ Shkarko videon":"↓ Shkarko foton me logo",(document.fullscreenElement||document.body).append(a);const n=a.getBoundingClientRect();a.style.left=Math.max(8,Math.min(t,innerWidth-n.width-8))+"px",a.style.top=Math.max(8,Math.min(o,innerHeight-n.height-8))+"px",a.onclick=i=>{i.stopPropagation(),s(),w(e)},a.focus({preventScroll:!0})}addEventListener("contextmenu",e=>{const t=p(e.target);t&&(e.preventDefault(),v(t,e.clientX,e.clientY))},!0),addEventListener("dragstart",e=>{p(e.target)&&e.preventDefault()},!0),addEventListener("pointerdown",e=>{a&&e.target!==a&&s()},!0),addEventListener("scroll",s,{passive:!0}),addEventListener("keydown",e=>{e.key==="Escape"&&s()});let f=0;addEventListener("touchstart",e=>{if(clearTimeout(f),e.touches.length!==1)return;const t=e.touches[0],o=p(e.target);o&&(f=setTimeout(()=>v(o,t.clientX,t.clientY),600))},{passive:!0});for(const e of["touchend","touchmove","touchcancel"])addEventListener(e,()=>clearTimeout(f),{passive:!0});window.VKMark={download:w,stamp:b}})();
+.vk-dl:focus-visible{outline:2px solid #c9f27a;outline-offset:2px}`;try{const e=new CSSStyleSheet;e.replaceSync(g),document.adoptedStyleSheets=[...document.adoptedStyleSheets,e]}catch{const e=document.createElement("style");e.textContent=g,document.head.append(e)}/* Watermarked public downloads are derived copies, never rewritten originals.
+   Ownership is explicit: authored portal posters/brochures and exact photographer credits
+   in the original post records. Published elsewhere/archival images retain their own attribution. */
+const vkOwnedImages=new Set(["materiale/kopertina/poster-shoqata-naum-veqilharxhi.webp","materiale/kopertina/poster-kishat-e-tjera.webp","assets/uploads/1bote2k6bev.webp","materiale/kopertina/poster-kryeengjejt.webp","materiale/kopertina/poster-shen-maria.webp","materiale/kopertina/poster-shen-minai.webp","materiale/kopertina/poster-shen-nikolla.webp","materiale/kopertina/poster-ungjillezimi.webp","materiale/kopertina/poster-shen-gjergji.webp","materiale/kopertina/poster-anargjendet.webp","materiale/kopertina/poster-naum-veqilharxhi.webp","assets/uploads/1anauua4k5r.webp","materiale/kopertina/broshure-kryeengjejt.webp","materiale/kopertina/broshure-shen-maria.webp","materiale/kopertina/broshure-shen-minai.webp","materiale/kopertina/broshure-shen-nikolla.webp","materiale/kopertina/broshure-ungjillezimi.webp","materiale/kopertina/broshure-shen-gjergji.webp","materiale/kopertina/broshure-anargjendet.webp","materiale/kopertina/broshure-shen-nikodhimi.webp","materiale/kopertina/broshure-shen-jakovi.webp","media/foto/C8kc3UTO4n2_slide_1.webp","media/mini/C8kc3UTO4n2.webp","media/foto/C8kc3UTO4n2_slide_2.webp","media/foto/C79sflysbh4.webp","media/mini/C79sflysbh4.webp","media/foto/CuL7rBrMmM9_slide_1.webp","media/mini/CuL7rBrMmM9.webp","media/foto/CuL7rBrMmM9_slide_2.webp","media/foto/CuL7rBrMmM9_slide_3.webp","media/foto/CuL7rBrMmM9_slide_4.webp","media/foto/CuL7rBrMmM9_slide_5.webp","media/foto/CuL7rBrMmM9_slide_6.webp","media/foto/Crq-RMyMMBZ.webp","media/mini/Crq-RMyMMBZ.webp","media/foto/CqUuJk0q4Rm_slide_1.webp","media/mini/CqUuJk0q4Rm.webp","media/foto/CqUuJk0q4Rm_slide_2.webp","media/foto/CqUuJk0q4Rm_slide_3.webp","media/foto/CqUuJk0q4Rm_slide_4.webp","media/foto/CqSIEUMjPbB.webp","media/mini/CqSIEUMjPbB.webp"]);
+const vkOwnedFull={"media/mini/C8kc3UTO4n2.webp":"media/foto/C8kc3UTO4n2_slide_1.webp","media/mini/C79sflysbh4.webp":"media/foto/C79sflysbh4.webp","media/mini/CuL7rBrMmM9.webp":"media/foto/CuL7rBrMmM9_slide_1.webp","media/mini/Crq-RMyMMBZ.webp":"media/foto/Crq-RMyMMBZ.webp","media/mini/CqUuJk0q4Rm.webp":"media/foto/CqUuJk0q4Rm_slide_1.webp","media/mini/CqSIEUMjPbB.webp":"media/foto/CqSIEUMjPbB.webp"};
+function vkImagePath(value){
+  try{
+    const url=new URL(value,document.baseURI),base=new URL(".",document.baseURI);
+    if(url.origin!==location.origin||!url.pathname.startsWith(base.pathname))return "";
+    const path=url.pathname.slice(base.pathname.length);
+    const original=window.VKFoto?.origin?.(path)||path;
+    return vkOwnedFull[original]||original;
+  }catch{return ""}
+}
+function vkDirectImage(value){
+  const path=vkImagePath(value);
+  return path?new URL(path,document.baseURI).href:value;
+}
+function vkOwnCredit(value){
+  return /(?:^|[\r\n#])\s*(?:foto(?:\s+nga)?|photo\s*by|photoby|fotografi)\s*[:–-]?\s*@?minuel[\s_.-]*[çc]ollaku\b/i.test(String(value||""));
+}
+function vkRecordImages(record){
+  return [record.cover,record.image,record.src,record.full,record.thumb,
+    ...(Array.isArray(record.gallery)?record.gallery:[]),
+    ...(Array.isArray(record.media)?record.media.filter(item=>item.t==="img").map(item=>item.s):[])
+  ].filter(Boolean);
+}
+function vkWatermarkAllowed(value){
+  const path=vkImagePath(value);
+  if(!path)return false;
+  if(vkOwnedImages.has(path))return true;
+  const records=[...(window.VK?.DB?.materials||[]),...(window.VK?.DB?.media||[]),...(window.vkChroniclesAPI?.live?.()||[])];
+  return records.some(record=>{
+    if(!record)return false;
+    // Future explicitly approved images may carry watermarkAllowed:true. Merely being
+    // published by the portal, or credited to an archive, is not proof of ownership.
+    const approved=record.watermarkAllowed===true||
+      vkOwnCredit(record.credit)||vkOwnCredit(record.citimi)||vkOwnCredit(record.caption);
+    if(!approved)return false;
+    return vkRecordImages(record).some(src=>vkImagePath(src)===path);
+  });
+}
+function b(ctx){
+  const width=ctx.canvas.width,height=ctx.canvas.height;
+  const short=Math.min(width,height),size=Math.max(7,short*.0205);
+  ctx.save();
+  ctx.translate(width/2,height/2);
+  ctx.rotate(-Math.PI/9);
+  ctx.font='600 '+size+'px "Segoe UI",system-ui,sans-serif';
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  const label="Vithkuqi.com · Do not copy";
+  const stepX=Math.max(short*.31,ctx.measureText(label).width*1.28);
+  const stepY=Math.max(short*.142,size*4.8);
+  const radius=Math.hypot(width,height)*.54+stepX;
+  ctx.fillStyle="rgba(255,255,255,.43)";
+  ctx.strokeStyle="rgba(6,18,28,.34)";
+  ctx.lineJoin="round";ctx.lineWidth=Math.max(.65,size*.064);
+  for(let y=-radius,row=0;y<=radius;y+=stepY,row++){
+    const offset=row%2?stepX*.5:0;
+    for(let x=-radius;x<=radius;x+=stepX){
+      const px=x+offset;
+      ctx.strokeText(label,px,y);
+      ctx.fillText(label,px,y);
+    }
+  }
+  ctx.restore();
+}
+async function R(value){
+  const source=vkDirectImage(value),img=new Image;
+  img.decoding="async";img.src=source;await img.decode();
+  const canvas=document.createElement("canvas");
+  canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+  const ctx=canvas.getContext("2d");
+  if(!ctx)throw Error("Fotoja nuk u përgatit.");
+  ctx.drawImage(img,0,0);b(ctx);
+  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("Fotoja nuk u përgatit.")),"image/jpeg",.94));
+}
+function U(e){return"vithkuqi-"+decodeURIComponent(e.split(/[?#]/)[0].split("/").pop()||"foto").replace(/\.[a-z0-9]+$/i,"").replace(/[^\w-]+/g,"-").slice(0,60)+".jpg"}
+const k=()=>document.body.classList.contains("is-admin"),m=e=>new URL(e,document.baseURI).pathname.match(/\/media\/video\/([\w.-]+\.mp4)$/i)?.[1];
+async function w(e){
+  const video=m(e);
+  if(video||k()||!vkWatermarkAllowed(e)){
+    const source=video?e:vkDirectImage(e),url=new URL(source,document.baseURI);
+    if(url.origin!==location.origin&&!String(source).startsWith("blob:")){
+      (window.VK?.toast||alert)("Kjo foto vjen nga një burim tjetër; ruaje nga burimi origjinal.");
+      return;
+    }
+    const a=document.createElement("a");
+    a.href=source;a.download=video||decodeURIComponent(url.pathname.split("/").pop()||"foto");
+    document.body.append(a);a.click();a.remove();return;
+  }
+  try{
+    const blob=await R(e),a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=U(vkDirectImage(e));
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),3e4);
+  }catch{(window.VK?.toast||alert)("Kjo foto nuk mund të shkarkohet këtu.")}
+}
+function p(e){if(!e||e.closest("#admin,.adm-login,[contenteditable],input,textarea"))return"";if(e.tagName==="VIDEO"){const t=e.currentSrc||e.src;return t&&window.VKCloud&&m(t)?t:""}if(e.tagName==="IMG"){const t=e.currentSrc||e.src||"";return h.test(t)&&!/^data:|^blob:/.test(t)?t:""}for(let t=e;t&&t!==document.body;t=t.parentElement){const o=/url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(t).backgroundImage||"");if(o&&h.test(o[1]))return new URL(o[1],document.baseURI).href;if(t.matches?.("a,button,section,article,main"))break}return""}let a;function s(){a?.remove(),a=null}function v(e,t,o){s(),a=document.createElement("button"),a.type="button",a.className="vk-dl",a.textContent=k()?"↓ Shkarko origjinalin":m(e)?"↓ Shkarko videon":vkWatermarkAllowed(e)?"↓ Shkarko foton me shenjë":"↓ Shkarko foton",(document.fullscreenElement||document.body).append(a);const n=a.getBoundingClientRect();a.style.left=Math.max(8,Math.min(t,innerWidth-n.width-8))+"px",a.style.top=Math.max(8,Math.min(o,innerHeight-n.height-8))+"px",a.onclick=i=>{i.stopPropagation(),s(),w(e)},a.focus({preventScroll:!0})}addEventListener("contextmenu",e=>{const t=p(e.target);t&&(e.preventDefault(),v(t,e.clientX,e.clientY))},!0),addEventListener("dragstart",e=>{p(e.target)&&e.preventDefault()},!0),addEventListener("pointerdown",e=>{a&&e.target!==a&&s()},!0),addEventListener("scroll",s,{passive:!0}),addEventListener("keydown",e=>{e.key==="Escape"&&s()});let f=0;addEventListener("touchstart",e=>{if(clearTimeout(f),e.touches.length!==1)return;const t=e.touches[0],o=p(e.target);o&&(f=setTimeout(()=>v(o,t.clientX,t.clientY),600))},{passive:!0});for(const e of["touchend","touchmove","touchcancel"])addEventListener(e,()=>clearTimeout(f),{passive:!0});window.VKMark={download:w,stamp:b,canMark:vkWatermarkAllowed}})();
 ;
 (()=>{"use strict";const F=(document.getElementById("cinema")?.dataset.skedare||"").split(/\s+/).filter(Boolean),b="[data-galeri]",C=b+",#cinemaView .cinema__img,#cinemaZoomBtn",I=matchMedia("(prefers-reduced-motion: reduce)"),y=()=>navigator.connection?.saveData===!0;let k,l=null,h=0;const L=e=>new Promise((n,i)=>{const t=/\.css(?:\?|$)/.test(e),r=document.createElement(t?"link":"script");t?(r.rel="stylesheet",r.href=e):r.src=e,r.onload=n,r.onerror=()=>{r.remove(),i(Error(e))},document.head.append(r)}),v=()=>k||=Promise.all(F.map(L)).catch(e=>{throw k=null,e}),A=e=>typeof e?.thumb=="function"?e.thumb():e?.thumb;function P(e,n,i){const t=e?.isConnected&&e.getBoundingClientRect();if(!t?.width||!t.height||t.bottom<=0||t.right<=0||t.top>=innerHeight||t.left>=innerWidth)return;const r=getComputedStyle(e),c=r.objectFit==="cover";if(!c&&r.objectFit!=="contain")return{x:t.left,y:t.top,w:t.width};const u=Math[c?"max":"min"](t.width/n,t.height/i),[p,f=p]=r.objectPosition.split(" ").map(d=>d.endsWith("%")?parseFloat(d)/100:.5),m=(t.width-n*u)*p,o=(t.height-i*u)*f;return{x:t.left+m,y:t.top+o,w:n*u,...c?{innerRect:{w:t.width,h:t.height,x:m,y:o}}:{}}}function D(e){const n=A(e),i=n?.getAttribute("src")===e.src,t=n?.complete&&n.naturalWidth,r=VKFoto.size(e.src)||(i&&t&&!n.srcset?[n.naturalWidth,n.naturalHeight]:null),[c,u]=r||[1080,1350];return{src:e.src,srcset:e.srcset??VKFoto.set(e.src),alt:e.alt||e.caption||"",w:c,h:u,guess:!r,msrc:t&&(i||typeof e.thumb!="function")?n.currentSrc||n.src:""}}function K(e){const{naturalWidth:n,naturalHeight:i}=e.element||{},t=e.slide;!n||!e.data.guess||(Object.assign(e.data,{w:n,h:i,guess:!1}),e.width=n,e.height=i,t&&(t.width=n,t.height=i,t.resize()))}const E=({content:e})=>{const n=e.placeholder?.element,i=n?.tagName==="DIV"&&VKFoto.blur(e.data.src);i?n.style.background=`url(${i}) 0 0/100% 100%`:e.data.guess&&n&&(n.style.background="none")};function O(e,n){const i=[];if(n.caption){const t=document.createElement("p");t.textContent=n.caption,i.push(t)}if(n.credit||/^https:\/\//.test(n.link||"")){const t=document.createElement("small");if(t.textContent=n.credit||"",/^https:\/\//.test(n.link||"")){const r=document.createElement("a");r.href=n.link,r.target="_blank",r.rel="noopener noreferrer",r.textContent="Burimi ↗",t.append(n.credit?" · ":"",r)}i.push(t)}e.replaceChildren(...i),e.hidden=!i.length}async function w(e,n=0,{trigger:i,zoom:t,onChange:r,onClose:c}={}){if(l||!e?.[n]?.src)return null;const u=++h,p=i?.closest("#modal,#cinema");i?.setAttribute("aria-busy","true");let f;try{await v(),f=e.map(D);const a=f[n],s=new Image;a.guess&&(s.src=a.src,await s.decode().then(()=>Object.assign(a,{w:s.naturalWidth,h:s.naturalHeight,guess:!1,msrc:s.src}),()=>{}))}catch{return window.VK?.toast("Galeria nuk u ngarkua. Kontrollo lidhjen dhe provo sërish."),null}finally{i?.removeAttribute("aria-busy")}if(u!==h||l||i&&!i.isConnected||p&&!p.classList.contains("open"))return null;const m=y(),o=new VKPhotoSwipe.PhotoSwipe({dataSource:f,index:n,mainClass:"vk-galeri vk-hapur",appendToEl:document.fullscreenElement||i?.closest("dialog[open]")||document.body,bgOpacity:1,loop:e.length>2,preload:m?[0,0]:[1,1],preloaderDelay:500,trapFocus:!1,returnFocus:!1,wheelToZoom:!0,imageClickAction:"zoom",bgClickAction:"close",tapAction:"toggle-controls",doubleTapAction:"zoom",secondaryZoomLevel:a=>Math.max(a.fit*2,Math.min(1,a.fit*3)),maxZoomLevel:a=>Math.max(1,a.fit*5),showAnimationDuration:t?200:320,hideAnimationDuration:260,zoomAnimationDuration:300,easing:"cubic-bezier(.22,.7,.2,1)",paddingFn:a=>a.y<560?{top:0,bottom:0,left:0,right:0}:{top:56,bottom:72,left:0,right:0},closeTitle:"Mbyll",zoomTitle:"Zmadho",arrowPrevTitle:"Fotoja e mëparshme",arrowNextTitle:"Fotoja tjetër",errorMsg:"Fotoja nuk u ngarkua."});let d=!1;const S=o.close.bind(o),T=()=>{d||(d=!0,l===o&&(l=null),o.element.classList.remove("vk-hapur"),o.element.inert=!0,i?.focus({preventScroll:!0}),c?.(o.currIndex))};if(o.close=()=>{T(),o.opener.isOpening||S()},!I.matches)for(const[a,s]of[["prev",-1],["next",1]])o[a]=()=>o.mainScroll.moveIndexBy(s,!0);o.addFilter("thumbBounds",(a,s,j)=>P(A(e[j]),s.w,s.h)),o.on("contentLoadImage",a=>{const{content:s}=a;if(m&&s.index!==o.currIndex)return a.preventDefault();s.data.guess&&s.element.addEventListener("load",()=>K(s),{once:!0})}),o.on("contentLoad",E),o.on("contentAppend",E),o.on("uiRegister",()=>o.ui.registerElement({name:"caption",order:9,appendTo:"root",onInit:a=>{a.setAttribute("aria-live","polite"),o.on("change",()=>O(a,e[o.currIndex]))}})),o.on("change",()=>{const{content:a}=o.currSlide||{};m&&a?.state==="idle"&&a.loadImage(!1),o.opener.isOpen&&(r?.(o.currIndex),document.activeElement?.disabled&&o.element.focus())});for(const a of["tapAction","imageClickAction","bgClickAction"])o.on(a,s=>{document.querySelector(".vk-dl")&&s.preventDefault()});o.on("keydown",a=>a.originalEvent.stopPropagation()),o.on("openingAnimationEnd",()=>{if(d)return S();t&&requestAnimationFrame(()=>{const a=o.currSlide;!d&&a&&a.zoomTo(a.zoomLevels.secondary,t.x?t:void 0,o.options.zoomAnimationDuration)})}),l=o,o.init();const g=o.element;g.dataset.lenisPrevent="",g.setAttribute("aria-modal","true"),g.setAttribute("aria-label","Galeria e fotove"),o.scrollWrap.setAttribute("aria-roledescription","galeri"),o.scrollWrap.setAttribute("aria-label","Fotot");for(const{el:a}of o.mainScroll.itemHolders)a.setAttribute("aria-roledescription","foto");return g.focus({preventScroll:!0}),o}addEventListener("popstate",()=>h++),addEventListener("keydown",e=>{if(e.key==="Escape"&&h++,!l||e.ctrlKey||e.metaKey||e.altKey)return;const n=document.querySelector(".vk-dl"),i=()=>{e.preventDefault(),e.stopImmediatePropagation()};if(e.key==="Escape"&&n)i(),n.remove(),l.element.focus();else if(e.key==="Escape")i(),l.close();else if(e.key==="Tab"){i(),l.element.classList.add("pswp--ui-visible");const t=[...l.element.querySelectorAll("button:not(:disabled),a[href]")].filter(c=>c.getClientRects().length),r=t.indexOf(document.activeElement);t[e.shiftKey?(r<1?t.length:r)-1:(r+1)%t.length]?.focus()}else/^(?: |Enter)$/.test(e.key)&&e.target.closest?.("button,a")?e.stopImmediatePropagation():(!l.opener.isOpen||!/^(?:Arrow|z$)/.test(e.key))&&(e.stopImmediatePropagation(),/^(?: |Page|Home|End|Arrow)/.test(e.key)&&e.preventDefault())},!0);const x=e=>{if(!(y()||!e.target.closest?.(C))){for(const n of["pointerover","focusin"])removeEventListener(n,x);v().catch(()=>{})}};for(const e of["pointerover","focusin"])addEventListener(e,x,{passive:!0});document.addEventListener("click",e=>{const n=e.target.closest?.(b);if(!n||e.defaultPrevented)return;const i=[...(n.closest("#modalBody,dialog,section")||document).querySelectorAll(b)];w(i.map(t=>({src:t.dataset.galeri,caption:t.dataset.mbishkrim,credit:t.dataset.kredi,link:t.dataset.burim,thumb:t.querySelector("img")})),i.indexOf(n),{trigger:n})}),window.VKGaleri={open:w,load:v,get active(){return l}}})();
 ;
