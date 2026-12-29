@@ -2082,18 +2082,6 @@ window.VK_DATA = {
  },
  "daily": [
   {
-   "id": "kujtime-vithkuqi-vjeshta-2025",
-   "title": "Vithkuqi i fëmijërisë, në ngjyrat e vjeshtës",
-   "kind": "Natyrë",
-   "date": "2026-12-29",
-   "body": "Në prag të Vitit të Ri, rikthehemi te një pamje e Vithkuqit nga vjeshta e vitit 2025. Për ata që e kanë kaluar fëmijërinë këtu, ngjyrat e stinëve sjellin ndër mend vende të njohura, njerëz të dashur dhe kujtime që i marrim me vete kudo që shkojmë.\n\nFotografi nga albumi i Minuel Çollakut, publikuar më 3 tetor 2025.",
-   "format": "Foto",
-   "image": "media/foto/DPWBbR8CEEb_slide_1.webp",
-   "photos": [],
-   "visibility": "Publikuar",
-   "publishedAt": "2026-12-29T07:44:39.583Z"
-  },
-  {
    "id": "alfabeti-vithkuqit-dorsa-1847",
    "title": "Alfabeti i Vithkuqit në një dëshmi të vitit 1847",
    "kind": "Histori",
