@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:43:06 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:43:31 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798706586110,
+ "_published": 1798706611763,
  "_withheld": {},
  "words": [
   {
@@ -2406,6 +2406,17 @@ window.VK_DATA = {
    "xy": [
     20.5883057,
     40.5182209
+   ]
+  },
+  {
+   "id": "new-1a46c75b-7735-412a-bb29-2dbcd1e8eda3",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Bregu i Ndonit",
+   "notes": "",
+   "xy": [
+    20.5883408,
+    40.518741
    ]
   }
  ],
