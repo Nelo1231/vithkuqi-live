@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:53:05 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:53:25 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798707185832,
+ "_published": 1798707205091,
  "_withheld": {},
  "words": [
   {
@@ -2553,6 +2553,17 @@ window.VK_DATA = {
    "xy": [
     20.5903996,
     40.5149704
+   ]
+  },
+  {
+   "id": "new-092c55b5-90ad-4ab9-a5b5-eb5a4d1bdd18",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Mëlleza",
+   "notes": "",
+   "xy": [
+    20.5932721,
+    40.5094475
    ]
   }
  ],
