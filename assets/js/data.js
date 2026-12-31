@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:52:47 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:53:05 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798707167260,
+ "_published": 1798707185832,
  "_withheld": {},
  "words": [
   {
@@ -2542,6 +2542,17 @@ window.VK_DATA = {
    "xy": [
     20.593025,
     40.5148791
+   ]
+  },
+  {
+   "id": "new-9ed7a8b2-db58-45b3-b762-f2c7ccae494c",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Gorrica e Ariut",
+   "notes": "",
+   "xy": [
+    20.5903996,
+    40.5149704
    ]
   }
  ],
