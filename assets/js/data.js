@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:45:15 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:45:58 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798706715998,
+ "_published": 1798706758699,
  "_withheld": {},
  "words": [
   {
@@ -2441,6 +2441,17 @@ window.VK_DATA = {
    "xy": [
     20.5802906,
     40.5206724
+   ]
+  },
+  {
+   "id": "p-18344-14889",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Makërza",
+   "notes": "",
+   "xy": [
+    20.6065378,
+    40.512516
    ]
   }
  ],
