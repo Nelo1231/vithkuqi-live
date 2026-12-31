@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:46:30 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:47:01 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798706790511,
+ "_published": 1798706821051,
  "_withheld": {},
  "words": [
   {
@@ -2463,6 +2463,17 @@ window.VK_DATA = {
    "xy": [
     20.6182562,
     40.5033368
+   ]
+  },
+  {
+   "id": "new-ebc52905-4010-40cb-a03f-d9c00802cf08",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Qafa e shën Mitrit",
+   "notes": "",
+   "xy": [
+    20.6125263,
+    40.5025704
    ]
   }
  ],
