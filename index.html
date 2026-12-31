@@ -50,7 +50,9 @@ body:not(.is-admin) #muzika{display:none!important}
 #vkNewYearGreeting h2{margin:4px 40px 9px 0;font:600 clamp(22px,5vw,28px)/1.14 var(--serif,Fraunces,Georgia,serif);color:#ffe2a8;letter-spacing:-.02em}
 #vkNewYearGreeting p{margin:0;font-size:14px;line-height:1.62;color:#fff8eb}
 #vkNewYearGreeting .vk-ny-sign{display:block;margin-top:10px;font-size:13px;color:#f3d69b;font-weight:650}
-#vkNewYearGreeting button{position:absolute;top:9px;inset-inline-end:9px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#fff2d5;font-size:24px;line-height:1;cursor:pointer}
+#vkNewYearGreeting .vk-ny-cover[hidden]{display:none!important}
+#vkNewYearGreeting .vk-ny-cover{display:block;width:auto;max-width:100%;height:auto;max-height:min(350px,44dvh);aspect-ratio:1122/1402;object-fit:contain;border-radius:13px;margin:0 auto 14px;background:#152a39}
+#vkNewYearGreeting button{position:absolute;z-index:1;top:9px;inset-inline-end:9px;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(255,226,168,.27);border-radius:50%;background:rgba(13,35,51,.88);color:#fff2d5;font-size:24px;line-height:1;cursor:pointer}
 #vkNewYearGreeting button:focus-visible{outline:2px solid #ffe2a8;outline-offset:-4px}
 #vkNewYearGreeting button:hover{background:rgba(255,234,180,.10)}
 @media(max-width:420px){#vkNewYearGreeting{width:calc(100% - 24px);inset-inline-end:12px;bottom:max(12px,env(safe-area-inset-bottom));padding:18px 20px 16px;border-radius:20px}#vkNewYearGreeting p{font-size:13px;line-height:1.55}}
@@ -528,6 +530,7 @@ body:not(.is-admin) #muzika{display:none!important}
 <!-- Vetëm 1 janar 2027, sipas orës së Vithkuqit. -->
 <aside id="vkNewYearGreeting" aria-labelledby="vkNewYearTitle" hidden>
   <button type="button" id="vkNewYearClose" aria-label="Mbyll urimin">×</button>
+  <img id="vkNewYearCover" class="vk-ny-cover" data-src="assets/uploads/urimi-viti-ri-2027.webp" width="1122" height="1402" alt="Vithkuqi ju uron gëzuar Vitin e Ri 2027!" decoding="async" hidden>
   <h2 id="vkNewYearTitle">Gëzuar Vitin e Ri 2027!</h2>
   <p>Kudo që ju gjen ky fillim viti, pranë familjes apo larg Vithkuqit, ju urojmë nga zemra shëndet, paqe, dashuri dhe mbarësi. Le të na bashkojë gjithmonë dashuria për vendlindjen. Për shumë vjet!</p>
   <p class="vk-ny-sign">Me dashuri, Vithkuqi Ynë.</p>
@@ -539,7 +542,7 @@ body:not(.is-admin) #muzika{display:none!important}
 <div id="gt" hidden></div>
 
 <script defer src="assets/js/faqja-hyrje.bundle.js?v=k-5b152d2eeaed"></script>
-<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/data.js?v=urimi-20270101"></script>
 <script defer src="data/muzika-arkiv.js"></script>
 <script defer src="data/redaksia/lagjet.js"></script>
 <script defer src="data/redaksia/figurat.js?v=20261228-0153"></script>
@@ -556,6 +559,6 @@ body:not(.is-admin) #muzika{display:none!important}
 <script defer src="assets/js/levizja.js?v=k-f51bef52eafb"></script>
 <script defer src="assets/js/arkivi-shtypit.js?v=k-1b23ee265a58"></script>
 <script defer src="assets/js/drejtshkrimi-naum.js?v=orthodhoks-20261227"></script>
-<script defer src="assets/js/urimi-2027.js"></script>
+<script defer src="assets/js/urimi-2027.js?v=vithkuqi-cover-20270101"></script>
 </body>
 </html>

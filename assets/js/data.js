@@ -2148,7 +2148,7 @@ window.VK_DATA = {
    "visibility": "Publikuar",
    "publishedAt": "2026-12-25T21:49:22.318Z",
    "pinned": true,
-   "pinUntil": "2027-01-01T23:00:00Z"
+   "pinUntil": "2026-12-31T23:00:00Z"
   }
  ],
  "music": [],
