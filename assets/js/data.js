@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:43:31 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:44:23 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798706611763,
+ "_published": 1798706663208,
  "_withheld": {},
  "words": [
   {
@@ -2418,6 +2418,19 @@ window.VK_DATA = {
     20.5883408,
     40.518741
    ]
+  },
+  {
+   "id": "p-12808-11640",
+   "cat": "Lagje",
+   "period": "old",
+   "name": "Melas",
+   "notes": "",
+   "xy": [
+    20.5875516,
+    40.520461
+   ],
+   "history": "A e mori lagjja emrin nga kroi apo kroi nga lagjja? Në historikun e vitit 1981 pyetja mbetet e hapur. Në krye të Melasit, uji i bollshëm i kroit shërbente për ujitje dhe për të furnizuar me ujë të pijshëm disa shtëpi të Saraqit, mes tyre ato të Bidallarëve dhe të Bendollarëve.\n\nNë shpatin që zbret drejt përroit, toka vende-vende sheshohet. Mes gërmadhave të lagjes rriteshin arra, mollë, kumbulla, thana, lajthi e gorrica.\n\nNë fund të Melasit, një urë guri me hark kalon mbi përrua dhe lidh këtë anë me lagjet e tjera të Vithkuqit. Historiku e daton urën në shekullin XVIII. Varrezat e Melasit ndodheshin pranë kishës së Shën Marisë.",
+   "photos": []
   }
  ],
  "waterEdits": [
