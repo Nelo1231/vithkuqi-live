@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:59:06 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:59:22 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798707546747,
+ "_published": 1798707562296,
  "_withheld": {},
  "words": [
   {
@@ -2619,6 +2619,17 @@ window.VK_DATA = {
    "xy": [
     20.5848291,
     40.4961923
+   ]
+  },
+  {
+   "id": "new-fc218b58-ee5c-4644-9d03-841c547369fa",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Fusha e Psarrit",
+   "notes": "",
+   "xy": [
+    20.5746685,
+    40.4918161
    ]
   }
  ],
