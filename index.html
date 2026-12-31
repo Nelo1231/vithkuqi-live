@@ -43,6 +43,17 @@ body:not(.is-admin) #muzika{display:none!important}
 /* Nënshkrimi i portalit në nënfaqet që hapen si pamje të plota. */
 .vk-detail-credit{display:none}
 #modal:not(:has(.modal__body .pdfv)):has(.modal__body :is(.prose,.figd,.bookd,.modal__hero,.read__body,.vkig-full,.curated,.sot-detail)) .vk-detail-credit{display:block;width:min(100%,880px);box-sizing:border-box;margin:0 auto;padding:16px 12px max(24px,env(safe-area-inset-bottom));text-align:center;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+
+/* Urimi i Vitit të Ri: kartelë e përkohshme, jo dritare bllokuese. */
+#vkNewYearGreeting[hidden]{display:none!important}
+#vkNewYearGreeting{position:fixed;z-index:90;inset-inline-end:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:min(420px,calc(100% - 36px));box-sizing:border-box;padding:24px 26px 21px;border:1px solid #b99554;border-radius:24px;background:radial-gradient(ellipse at 100% 0,rgba(210,164,84,.24),transparent 52%),linear-gradient(145deg,#19394a,#0d2333 66%);color:#fdf6e7;box-shadow:0 16px 50px rgba(0,0,0,.38);text-align:start;font-family:var(--sans,Manrope,system-ui,sans-serif);max-height:calc(100dvh - 92px);overflow:auto}
+#vkNewYearGreeting h2{margin:4px 40px 9px 0;font:600 clamp(22px,5vw,28px)/1.14 var(--serif,Fraunces,Georgia,serif);color:#ffe2a8;letter-spacing:-.02em}
+#vkNewYearGreeting p{margin:0;font-size:14px;line-height:1.62;color:#fff8eb}
+#vkNewYearGreeting .vk-ny-sign{display:block;margin-top:10px;font-size:13px;color:#f3d69b;font-weight:650}
+#vkNewYearGreeting button{position:absolute;top:9px;inset-inline-end:9px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#fff2d5;font-size:24px;line-height:1;cursor:pointer}
+#vkNewYearGreeting button:focus-visible{outline:2px solid #ffe2a8;outline-offset:-4px}
+#vkNewYearGreeting button:hover{background:rgba(255,234,180,.10)}
+@media(max-width:420px){#vkNewYearGreeting{width:calc(100% - 24px);inset-inline-end:12px;bottom:max(12px,env(safe-area-inset-bottom));padding:18px 20px 16px;border-radius:20px}#vkNewYearGreeting p{font-size:13px;line-height:1.55}}
 </style>
 </head>
 <body>
@@ -514,6 +525,14 @@ body:not(.is-admin) #muzika{display:none!important}
 </div>
 
 <div class="toasts" id="toasts"></div>
+<!-- Vetëm 1 janar 2027, sipas orës së Vithkuqit. -->
+<aside id="vkNewYearGreeting" aria-labelledby="vkNewYearTitle" hidden>
+  <button type="button" id="vkNewYearClose" aria-label="Mbyll urimin">×</button>
+  <h2 id="vkNewYearTitle">Gëzuar Vitin e Ri 2027!</h2>
+  <p>Kudo që ju gjen ky fillim viti, pranë familjes apo larg Vithkuqit, ju urojmë nga zemra shëndet, paqe, dashuri dhe mbarësi. Le të na bashkojë gjithmonë dashuria për vendlindjen. Për shumë vjet!</p>
+  <p class="vk-ny-sign">Me dashuri, Vithkuqi Ynë.</p>
+</aside>
+
 
 <!-- Admin -->
 <div class="admin notranslate" translate="no" id="admin" aria-hidden="true" data-skedare="data/koha.js assets/css/kujdes-admin.css?v=k-ca7848de190b assets/js/ndarja.js?v=k-9c5dbc501a26 assets/js/depo-admin.js?v=k-bdb72c156b85 assets/js/zgjedhja.js?v=k-e4751a5d4e60 assets/js/admin-vault.js?v=k-35a397c82de1 assets/js/admin.js?v=k-6e878068d2b5 assets/css/sot-admin.css?v=k-3a4bb6865e0a assets/js/sot-admin.js?v=k-e4f2f37718f4 assets/js/kujdes-admin.js?v=k-fad6bd4534b5 assets/js/emertimet-admin.js?v=k-a1eca64c6130 assets/js/agjent-admin.js?v=k-1a99ca37d709"></div>
@@ -537,5 +556,6 @@ body:not(.is-admin) #muzika{display:none!important}
 <script defer src="assets/js/levizja.js?v=k-f51bef52eafb"></script>
 <script defer src="assets/js/arkivi-shtypit.js?v=k-1b23ee265a58"></script>
 <script defer src="assets/js/drejtshkrimi-naum.js?v=orthodhoks-20261227"></script>
+<script defer src="assets/js/urimi-2027.js"></script>
 </body>
 </html>
