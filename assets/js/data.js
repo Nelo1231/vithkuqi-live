@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:48:04 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:48:53 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798706884592,
+ "_published": 1798706933182,
  "_withheld": {},
  "words": [
   {
