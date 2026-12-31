@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:42:07 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:43:06 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798706527444,
+ "_published": 1798706586110,
  "_withheld": {},
  "words": [
   {
@@ -2395,6 +2395,17 @@ window.VK_DATA = {
    "xy": [
     20.5914606,
     40.5076716
+   ]
+  },
+  {
+   "id": "new-3c0cb779-184e-4440-8a67-49d9c7534d95",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Ara e Gelit",
+   "notes": "",
+   "xy": [
+    20.5883057,
+    40.5182209
    ]
   }
  ],
