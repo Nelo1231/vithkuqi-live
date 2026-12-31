@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:59:38 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:59:56 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798707578147,
+ "_published": 1798707596891,
  "_withheld": {},
  "words": [
   {
@@ -2641,6 +2641,17 @@ window.VK_DATA = {
    "xy": [
     20.5700289,
     40.4888961
+   ]
+  },
+  {
+   "id": "new-b88bddf6-480f-4782-b210-aecbee35994f",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Kryqi",
+   "notes": "",
+   "xy": [
+    20.570246,
+    40.4905349
    ]
   }
  ],
