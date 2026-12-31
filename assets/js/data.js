@@ -2600,17 +2600,6 @@ window.VK_DATA = {
    ]
   },
   {
-   "id": "new-e73db0aa-5683-4bae-ac5d-e98ec56ec191",
-   "cat": "Toponime",
-   "period": "unknown",
-   "name": "Fusha e Pusit",
-   "notes": "",
-   "xy": [
-    20.5708962,
-    40.4561606
-   ]
-  },
-  {
    "id": "new-ce83cb00-00be-4675-a545-41d163a44ce0",
    "cat": "Toponime",
    "period": "unknown",
