@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:45:58 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:46:30 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798706758699,
+ "_published": 1798706790511,
  "_withheld": {},
  "words": [
   {
@@ -2452,6 +2452,17 @@ window.VK_DATA = {
    "xy": [
     20.6065378,
     40.512516
+   ]
+  },
+  {
+   "id": "new-bebb92fb-c705-46b6-a388-c072fd9b5a3c",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Luadhi i Kristos",
+   "notes": "",
+   "xy": [
+    20.6182562,
+    40.5033368
    ]
   }
  ],
