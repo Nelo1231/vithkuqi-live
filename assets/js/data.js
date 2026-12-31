@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:51:59 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:52:47 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798707119836,
+ "_published": 1798707167260,
  "_withheld": {},
  "words": [
   {
@@ -2531,6 +2531,17 @@ window.VK_DATA = {
    "xy": [
     20.5933456,
     40.5174796
+   ]
+  },
+  {
+   "id": "new-26d652f1-e62f-4cb7-97df-7d8aa6867dfa",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Skivan",
+   "notes": "",
+   "xy": [
+    20.593025,
+    40.5148791
    ]
   }
  ],
