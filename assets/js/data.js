@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:56:14 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:57:53 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798707374842,
+ "_published": 1798707473753,
  "_withheld": {},
  "words": [
   {
@@ -2597,6 +2597,17 @@ window.VK_DATA = {
    "xy": [
     20.5645877,
     40.4998344
+   ]
+  },
+  {
+   "id": "new-e73db0aa-5683-4bae-ac5d-e98ec56ec191",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Fusha e Pusit",
+   "notes": "",
+   "xy": [
+    20.5708962,
+    40.4561606
    ]
   }
  ],
