@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:47:01 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:47:23 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798706821051,
+ "_published": 1798706843405,
  "_withheld": {},
  "words": [
   {
@@ -2474,6 +2474,17 @@ window.VK_DATA = {
    "xy": [
     20.6125263,
     40.5025704
+   ]
+  },
+  {
+   "id": "new-a6d93021-9774-4c25-987e-72b1f55672f1",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Murmurec",
+   "notes": "",
+   "xy": [
+    20.6143329,
+    40.5104532
    ]
   }
  ],
