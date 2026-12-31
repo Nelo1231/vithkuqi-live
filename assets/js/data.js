@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:59:22 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:59:38 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798707562296,
+ "_published": 1798707578147,
  "_withheld": {},
  "words": [
   {
@@ -2630,6 +2630,17 @@ window.VK_DATA = {
    "xy": [
     20.5746685,
     40.4918161
+   ]
+  },
+  {
+   "id": "new-8523143e-7438-448c-ace3-bd5e632423c3",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Koritat",
+   "notes": "",
+   "xy": [
+    20.5700289,
+    40.4888961
    ]
   }
  ],
