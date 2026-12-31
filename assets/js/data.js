@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:51:20 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:51:59 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798707080446,
+ "_published": 1798707119836,
  "_withheld": {},
  "words": [
   {
@@ -2520,6 +2520,17 @@ window.VK_DATA = {
    "xy": [
     20.5938746,
     40.5177486
+   ]
+  },
+  {
+   "id": "new-a798a271-1b23-4e2d-998b-b33b9f651987",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Molla e Çaçes",
+   "notes": "",
+   "xy": [
+    20.5933456,
+    40.5174796
    ]
   }
  ],
