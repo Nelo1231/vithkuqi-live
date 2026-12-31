@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:50:46 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:51:20 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798707046965,
+ "_published": 1798707080446,
  "_withheld": {},
  "words": [
   {
@@ -2510,6 +2510,17 @@ window.VK_DATA = {
    ],
    "history": "Në jug të Saraqit, në të djathtë të rrugës për në Makërzë, Rehovë, Lubonjë, Qafëzez e Kolonjë, gjenden rrënojat e Xhajmasit. Në pjesët e sheshta të shpatit mbillej grurë, misër, jonxhë e perime. Në kopshte rriteshin arra, thana, kumbulla e qershi.\n\nMjeshtrit vendës ndërtuan një ujësjellës me tuba qeramike për ta sjellë ujin nga burimet e Skivanit. Gërryerja e tokës nxori në dritë pjesë të tij përgjatë rrugës për në Skivan dhe pranë kishës së Shën Ilias, të njohur edhe si Shëndëlliu.\n\nNdër gjetjet e Xhajmasit përmenden gurë të mëdhenj me fytyra njerëzish të gdhendura në ta. Vendoseshin në qemeret e portave. Një prej këtyre gurëve, i datuar në shekullin XVIII, ruhej në Muzeun e Vithkuqit kur u hartua historiku.\n\nNë gojëdhënat e fshatit, shtëpitë e mëdha dy e trikatëshe të Xhajmasit njiheshin si «Sarajet e Vithkuqit». Varrezat e lagjes ndodheshin te kisha e Shën Marisë.",
    "photos": []
+  },
+  {
+   "id": "new-934c6271-654b-455c-a3aa-fe95e342ccef",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Qershia e Llucit",
+   "notes": "",
+   "xy": [
+    20.5938746,
+    40.5177486
+   ]
   }
  ],
  "waterEdits": [
