@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 26.12.2026, 10:54:04 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:42:07 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1085,10 +1085,10 @@ window.VK_DATA = {
    "id": "fg-thanas-papanaum-vithkuqari",
    "name": "Thanas Papanaum Vithkuqari",
    "role": "Mësues",
-   "born": "",
-   "died": "",
+   "born": "1840",
+   "died": "1885",
    "short": "Thanas Papanaum Vithkuqari përmendet si mësues në Vithkuq në jetëshkrimin familjar të botuar nga Tatiana Kurtiqi.",
-   "bio": "Thanas Papanaum Vithkuqari përmendet si mësues në Vithkuq në jetëshkrimin familjar të botuar nga Tatiana Kurtiqi. Artikulli e lidh kontributin e tij me përpjekjet për mësimin e shqipes dhe përmend një këngë popullore kushtuar atij, të regjistruar në përmbledhjen e folklorit korçar të vitit 1982. Kjo dëshmi plotëson historikun vendor.\n\nBurime: Tatiana Kurtiqi, «Dhosi (Dhoskë) Papanaum Vithkuqari», Gazeta Dita, 25 shtator 2023 (kujtime familjare dhe referenca folklorike). Burim plotësues: fragmenti «Figura vithkuqare», f. 148–151; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "bio": "Thanas Papanaum Vithkuqari përmendet si mësues në Vithkuq në jetëshkrimin familjar të botuar nga Tatiana Kurtiqi. Artikulli e lidh kontributin e tij me përpjekjet për mësimin e shqipes dhe përmend një këngë popullore kushtuar atij, të regjistruar në përmbledhjen e folklorit korçar të vitit 1982. Kjo dëshmi plotëson historikun vendor.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 148–151; Gazeta Dita, 25.09.2023.",
    "category": "Rilindas",
    "portrait": "assets/uploads/figurat-kuqe/fg-thanas-papanaum-vithkuqari.webp",
    "photos": [],
@@ -1103,16 +1103,17 @@ window.VK_DATA = {
     }
    ],
    "portraitSource": "Arkivi historik i Vithkuqit",
-   "portraitCaption": "Thanas Papanaum Vithkuqari"
+   "portraitCaption": "Thanas Papanaum Vithkuqari",
+   "year": 1840
   },
   {
    "id": "fg-dhoske-papanaum-vithkuqari",
    "name": "Dhoskë Papanaum Vithkuqari",
    "role": "Figurë e kujtesës historike",
-   "born": "",
-   "died": "",
+   "born": "1862 (datim i diskutuar)",
+   "died": "1900 (datim i diskutuar)",
    "short": "Dhoskë Papanaum Vithkuqari përmendet në historikun vendor dhe në një jetëshkrim familjar të botuar më 2023.",
-   "bio": "Dhoskë Papanaum Vithkuqari përmendet në historikun vendor dhe në një jetëshkrim familjar të botuar më 2023. Krijimtaria popullore e lidhur me të përmendet edhe në atë artikull në referencat për Valët e detit të Spiro Dines. Datat e jetës nuk vendosen në kartë, sepse burimet japin kronologji të ndryshme.\n\nBurime: Tatiana Kurtiqi, «Dhosi (Dhoskë) Papanaum Vithkuqari», Gazeta Dita, 25 shtator 2023 (kujtime familjare dhe referenca folklorike). Burim plotësues: fragmenti «Figura vithkuqare», f. 155–156; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "bio": "Dhoskë Papanaum Vithkuqari përmendet në historikun vendor dhe në një jetëshkrim familjar të botuar më 2023. Krijimtaria popullore e lidhur me të përmendet edhe në atë artikull në referencat për Valët e detit të Spiro Dines. Burimet japin datime të ndryshme.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 155–156; Gazeta Dita, 25.09.2023.",
    "category": "Rilindas",
    "portrait": "assets/uploads/figurat-kuqe/fg-dhoske-papanaum-vithkuqari.webp",
    "photos": [],
@@ -1127,16 +1128,17 @@ window.VK_DATA = {
     }
    ],
    "portraitSource": "Arkivi historik i Vithkuqit",
-   "portraitCaption": "Dhoskë Papanaum Vithkuqari"
+   "portraitCaption": "Dhoskë Papanaum Vithkuqari",
+   "year": 1862
   },
   {
    "id": "fg-thimi-mice-cikozi",
    "name": "Thimi (Miçe) Çikozi",
    "role": "Veprimtar i jetës publike",
-   "born": "",
-   "died": "",
+   "born": "1864",
+   "died": "1930",
    "short": "Thimi Çikozi figuron në botimin dokumentar të Kuvendit të Shqipërisë ndër anëtarët e Këshillit Kombëtar të vitit 1920 që përfaqësuan Korçën.",
-   "bio": "Thimi Çikozi figuron në botimin dokumentar të Kuvendit të Shqipërisë ndër anëtarët e Këshillit Kombëtar të vitit 1920 që përfaqësuan Korçën. Një dokument postar i Korçës i 2 korrikut 1918 mban nënshkrimin e Thimi Tchikozit si nëndrejtor. Historiku i Vithkuqit e përmend edhe me emrin Miçe.\n\nBurime: Kuvendi i Shqipërisë, Ligjvënësit shqiptarë dhe firmëtarët e Aktit të Pavarësisë 1912–2021, f. 57. Korytsa (2ème période, timbres français), dokumenti i zyrës postare, 2 korrik 1918, PDF f. 43. Burim plotësues: fragmenti «Figura vithkuqare», f. 166–167; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "bio": "Thimi Çikozi figuron në botimin dokumentar të Kuvendit të Shqipërisë ndër anëtarët e Këshillit Kombëtar të vitit 1920 që përfaqësuan Korçën. Një dokument postar i Korçës i 2 korrikut 1918 mban nënshkrimin e Thimi Tchikozit si nëndrejtor. Historiku i Vithkuqit e përmend edhe me emrin Miçe.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 166–167; Kuvendi i Shqipërisë; dokumenti postar i Korçës, 1918.",
    "category": "Atdhetar",
    "portrait": "assets/uploads/figurat-kuqe/fg-thimi-mice-cikozi.webp",
    "photos": [],
@@ -1155,16 +1157,17 @@ window.VK_DATA = {
     }
    ],
    "portraitSource": "Arkivi historik i Vithkuqit",
-   "portraitCaption": "Thimi (Miçe) Çikozi"
+   "portraitCaption": "Thimi (Miçe) Çikozi",
+   "year": 1864
   },
   {
    "id": "fg-sotir-koste-grabocka-kurtiqi",
    "name": "Sotir Kostë Grabocka-Kurtiqi",
    "role": "Mjeshtër ndërtimi, veprimtar i diasporës",
-   "born": "",
-   "died": "",
+   "born": "1870 (datim i diskutuar)",
+   "died": "1964",
    "short": "Në kujtimet e botuara të Gjikë Kurtiqit, Sotir Grabocka-Kurtiqi paraqitet si mjeshtër ndërtimi dhe mërgimtar në Shtetet e Bashkuara.",
-   "bio": "Në kujtimet e botuara të Gjikë Kurtiqit, Sotir Grabocka-Kurtiqi paraqitet si mjeshtër ndërtimi dhe mërgimtar në Shtetet e Bashkuara. Kujtimet e lidhin me Vëllazërinë Vithkuqare dhe me punimet e rindërtimit të teqesë së Backës, pasi u kthye në Shqipëri. Datëlindja mbetet e pakonfirmuar për shkak të dallimit ndërmjet fragmentit dhe dëshmisë familjare.\n\nBurime: «Ja e vërteta historike e shqiponjës së gdhendur në teqenë e Backës?», Orakujt e Tomorrit (kujtime të Gjikë Kurtiqit). Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Burim plotësues: fragmenti «Figura vithkuqare», f. 168–171; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "bio": "Në kujtimet e botuara të Gjikë Kurtiqit, Sotir Grabocka-Kurtiqi paraqitet si mjeshtër ndërtimi dhe mërgimtar në Shtetet e Bashkuara. Kujtimet e lidhin me Vëllazërinë Vithkuqare dhe me punimet e rindërtimit të teqesë së Backës, pasi u kthye në Shqipëri. Datëlindja mbetet e pakonfirmuar për shkak të dallimit ndërmjet librit dhe dëshmisë familjare.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 168–171; Kujtime të autorit.",
    "category": "Atdhetar",
    "portrait": "assets/uploads/figurat-kuqe/fg-sotir-koste-grabocka-kurtiqi.webp",
    "photos": [],
@@ -1183,16 +1186,17 @@ window.VK_DATA = {
     }
    ],
    "portraitSource": "Arkivi historik i Vithkuqit",
-   "portraitCaption": "Sotir Kostë Grabocka-Kurtiqi"
+   "portraitCaption": "Sotir Kostë Grabocka-Kurtiqi",
+   "year": 1870
   },
   {
    "id": "fg-thimi-thanas-prifti",
    "name": "Thimi Thanas Prifti",
    "role": "Veprimtar i diasporës",
-   "born": "",
-   "died": "",
+   "born": "1875",
+   "died": "1960",
    "short": "Në kujtimet e botuara mbi mërgimtarët vithkuqarë, Thimi Thanas Prifti përmendet ndër shqiptarët e kthyer nga Shtetet e Bashkuara në Shqipëri në fillim të shekullit XX.",
-   "bio": "Në kujtimet e botuara mbi mërgimtarët vithkuqarë, Thimi Thanas Prifti përmendet ndër shqiptarët e kthyer nga Shtetet e Bashkuara në Shqipëri në fillim të shekullit XX. Historiku vendor e lidh me Vëllazërinë Vithkuqare në Southbridge. Emri i tij del gjithashtu në jetëshkrimin familjar të Dhoskë Papanaum Vithkuqarit.\n\nBurime: Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Tatiana Kurtiqi, «Dhosi (Dhoskë) Papanaum Vithkuqari», Gazeta Dita, 25 shtator 2023 (kujtime familjare dhe referenca folklorike). Burim plotësues: fragmenti «Figura vithkuqare», f. 174–176; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "bio": "Në kujtimet e botuara mbi mërgimtarët vithkuqarë, Thimi Thanas Prifti përmendet ndër shqiptarët e kthyer nga Shtetet e Bashkuara në Shqipëri në fillim të shekullit XX. Historiku vendor e lidh me Vëllazërinë Vithkuqare në Southbridge. Emri i tij del gjithashtu në jetëshkrimin familjar të Dhoskë Papanaum Vithkuqarit.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 174–176; Gazeta Dita, 11.11.2022 dhe 25.09.2023.",
    "category": "Atdhetar",
    "portrait": "assets/uploads/figurat-kuqe/fg-thimi-thanas-prifti.webp",
    "photos": [],
@@ -1211,16 +1215,17 @@ window.VK_DATA = {
     }
    ],
    "portraitSource": "Arkivi historik i Vithkuqit",
-   "portraitCaption": "Thimi Thanas Prifti"
+   "portraitCaption": "Thimi Thanas Prifti",
+   "year": 1875
   },
   {
    "id": "fg-koli-thanas-prifti",
    "name": "Koli Thanas Prifti",
    "role": "Bashkëthemelues i kishës së Shën Kollit",
-   "born": "",
-   "died": "",
+   "born": "1881",
+   "died": "pas qershorit 1924",
    "short": "Në historikun kishtar të përgatitur nga Fan Noli, Koli Thanas Prifti përmendet me trajtën Koli Thanas Vithkuki ndër themeluesit e kishës së Shën Kollit në Southbridge, Massachusetts, e ndërtuar më 1912.",
-   "bio": "Në historikun kishtar të përgatitur nga Fan Noli, Koli Thanas Prifti përmendet me trajtën Koli Thanas Vithkuki ndër themeluesit e kishës së Shën Kollit në Southbridge, Massachusetts, e ndërtuar më 1912. Dëshmia e botuar e Gjikë Kurtiqit e lidh gjithashtu me veprimtarinë e mërgatës vithkuqare.\n\nBurime: Fan S. Noli (përg.), Fiftieth Anniversary Book of the Albanian Orthodox Church in America 1908–1958 (Boston, 1960), ff. 171–172. Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Burim plotësues: fragmenti «Figura vithkuqare», f. 177–178; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "bio": "Në historikun kishtar të përgatitur nga Fan Noli, Koli Thanas Prifti përmendet me trajtën Koli Thanas Vithkuki ndër themeluesit e kishës së Shën Kollit në Southbridge, Massachusetts, e ndërtuar më 1912. Dëshmia e botuar e Gjikë Kurtiqit e lidh gjithashtu me veprimtarinë e mërgatës vithkuqare.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 177–178; Fan S. Noli, Fiftieth Anniversary Book, ff. 171–172.",
    "category": "Atdhetar",
    "portrait": "assets/uploads/figurat-kuqe/fg-koli-thanas-prifti.webp",
    "photos": [],
@@ -1239,16 +1244,17 @@ window.VK_DATA = {
     }
    ],
    "portraitSource": "Arkivi historik i Vithkuqit",
-   "portraitCaption": "Koli Thanas Prifti"
+   "portraitCaption": "Koli Thanas Prifti",
+   "year": 1881
   },
   {
    "id": "fg-peti-dhime-rrapo",
    "name": "Peti Dhimë Rrapo",
    "role": "Veprimtar i diasporës dhe arsimit",
-   "born": "",
+   "born": "1884 (datim i diskutuar)",
    "died": "5 shkurt 1959",
    "short": "Në një kujtim të botuar më 2022, Gjikë Kurtiqi e përshkruan Peti Dhimë Rrapon si vithkuqar që emigroi në Amerikë më 1903 dhe mori pjesë në nismat e Vëllazërisë Vithkuqare.",
-   "bio": "Në një kujtim të botuar më 2022, Gjikë Kurtiqi e përshkruan Peti Dhimë Rrapon si vithkuqar që emigroi në Amerikë më 1903 dhe mori pjesë në nismat e Vëllazërisë Vithkuqare. Ai e lidh edhe me hapjen e një shkolle shqipe në Vithkuq më 1919. Regjistri i varrezave Graceland në Albany e shënon Peter Rappo të ndarë nga jeta më 5 shkurt 1959. Datëlindja është e pasigurt, ndaj nuk jepet.\n\nBurime: Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Graceland Cemetery, Albany, New York, regjistrat e zyrës së varrezave, transkriptim 2016, zëri Peter Rappo. Burim plotësues: fragmenti «Figura vithkuqare», f. 179–181; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "bio": "Në një kujtim të botuar më 2022, Gjikë Kurtiqi e përshkruan Peti Dhimë Rrapon si vithkuqar që emigroi në Amerikë më 1903 dhe mori pjesë në nismat e Vëllazërisë Vithkuqare. Ai e lidh edhe me hapjen e një shkolle shqipe në Vithkuq më 1919. Regjistri i varrezave Graceland në Albany shënon se Peter Rappo ndërroi jetë më 5 shkurt 1959 dhe u varros më 9 shkurt. Kujtimet e botuara të nipit të tij, Gjikë Kurtiqit, konfirmojnë se Peti Rrapo vdiq në Albany më 1959 dhe prehet në këto varreza, ku në vitin 2022 familja përuroi memorialin e tij. Datëlindja mbetet e diskutueshme: historiku vendor jep 1884, ndërsa kujtimi familjar jep 1876.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 179–181; Regjistri i varrezave Graceland; Gazeta Dita, 11.11.2022.",
    "category": "Atdhetar",
    "portrait": "assets/uploads/figurat-kuqe/fg-peti-dhime-rrapo.webp",
    "photos": [],
@@ -1267,16 +1273,17 @@ window.VK_DATA = {
     }
    ],
    "portraitSource": "Arkivi historik i Vithkuqit",
-   "portraitCaption": "Peti Dhimë Rrapo"
+   "portraitCaption": "Peti Dhimë Rrapo",
+   "year": 1884
   },
   {
    "id": "fg-tasi-kita",
    "name": "Tasi Kita",
    "role": "Bashkëthemelues i kishës së Shën Kollit",
-   "born": "",
+   "born": "1882",
    "died": "",
    "short": "Fan Noli e përfshin Tasi Kitën, me trajtën Tasi Kita Vithkuki, në listën e themeluesve të kishës së Shën Kollit në Southbridge, Massachusetts, më 1912.",
-   "bio": "Fan Noli e përfshin Tasi Kitën, me trajtën Tasi Kita Vithkuki, në listën e themeluesve të kishës së Shën Kollit në Southbridge, Massachusetts, më 1912. Gjikë Kurtiqi e përmend po ashtu ndër veprimtarët e mërgatës vithkuqare.\n\nBurime: Fan S. Noli (përg.), Fiftieth Anniversary Book of the Albanian Orthodox Church in America 1908–1958 (Boston, 1960), ff. 171–172. Gjikë Kurtiqi, «Një memorial në nderim e kujtim të çdo patrioti mërgimtar», Gazeta Dita, 11 nëntor 2022 (kujtim familjar). Burim plotësues: fragmenti «Figura vithkuqare», f. 182–183; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "bio": "Fan Noli e përfshin Tasi Kitën, me trajtën Tasi Kita Vithkuki, në listën e themeluesve të kishës së Shën Kollit në Southbridge, Massachusetts, më 1912. Gjikë Kurtiqi e përmend po ashtu ndër veprimtarët e mërgatës vithkuqare.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 182–183; Fan S. Noli, Fiftieth Anniversary Book, ff. 171–172.",
    "category": "Atdhetar",
    "portrait": "assets/uploads/figurat-kuqe/fg-tasi-kita.webp",
    "photos": [],
@@ -1295,16 +1302,17 @@ window.VK_DATA = {
     }
    ],
    "portraitSource": "Arkivi historik i Vithkuqit",
-   "portraitCaption": "Tasi Kita"
+   "portraitCaption": "Tasi Kita",
+   "year": 1882
   },
   {
    "id": "fg-spiro-dhamo-treska",
    "name": "Spiro Dhamo Treska",
    "role": "Figurë e dokumentuar e Treskës",
-   "born": "",
+   "born": "rreth 1898–1899",
    "died": "",
    "short": "Në listën e botuar në revistën Tradita më 2012, me të dhëna të përcjella nga Arkivi Qendror i Forcave të Armatosura, përmendet Spiro Dhami Treska nga Treska.",
-   "bio": "Në listën e botuar në revistën Tradita më 2012, me të dhëna të përcjella nga Arkivi Qendror i Forcave të Armatosura, përmendet Spiro Dhami Treska nga Treska. Kjo dëshmi përputhet me emrin dhe prejardhjen në historikun vendor.\n\nBurime: Tradita, qershor 2012, f. 5, lista emërore e përcjellë nga Komuna Mollaj sipas të dhënave të Arkivit Qendror të Forcave të Armatosura. Burim plotësues: fragmenti «Figura vithkuqare», f. 186–187; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "bio": "Në listën e botuar në revistën Tradita më 2012, me të dhëna të përcjella nga Arkivi Qendror i Forcave të Armatosura, përmendet Spiro Dhami Treska nga Treska. Kjo dëshmi përputhet me emrin dhe prejardhjen në historikun vendor.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 186–187; Tradita, qershor 2012, f. 5.",
    "category": "Rilindas",
    "portrait": "assets/uploads/figurat-kuqe/fg-spiro-dhamo-treska.webp",
    "photos": [],
@@ -1319,16 +1327,17 @@ window.VK_DATA = {
     }
    ],
    "portraitSource": "Arkivi historik i Vithkuqit",
-   "portraitCaption": "Spiro Dhamo Treska"
+   "portraitCaption": "Spiro Dhamo Treska",
+   "year": 1898
   },
   {
    "id": "fg-tasi-moni-caci",
    "name": "Tasi Moni Caci",
    "role": "Bashkëthemelues i kishës së Shën Kollit",
-   "born": "",
-   "died": "",
+   "born": "1887",
+   "died": "1980",
    "short": "Në historikun e Kishës Orthodhokse Shqiptare në Amerikë, Fan Noli rendit Tasi Moni Vithkukin ndër themeluesit e kishës së Shën Kollit në Southbridge më 1912.",
-   "bio": "Në historikun e Kishës Orthodhokse Shqiptare në Amerikë, Fan Noli rendit Tasi Moni Vithkukin ndër themeluesit e kishës së Shën Kollit në Southbridge më 1912. I njëjti emër figuron te kryetarët e këshillit kishtar për vitin 1957. Fragmenti i historikut vendor e identifikon si Tasi Moni Caci.\n\nBurime: Fan S. Noli (përg.), Fiftieth Anniversary Book of the Albanian Orthodox Church in America 1908–1958 (Boston, 1960), ff. 171–172. Fan S. Noli (përg.), Fiftieth Anniversary Book (1960), f. 177. Burim plotësues: fragmenti «Figura vithkuqare», f. 190–191; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "bio": "Në historikun e Kishës Orthodhokse Shqiptare në Amerikë, Fan Noli rendit Tasi Moni Vithkukin ndër themeluesit e kishës së Shën Kollit në Southbridge më 1912. I njëjti emër figuron te kryetarët e këshillit kishtar për vitin 1957. Gjikë Kurtiqi e identifikon si Tasi Moni Caci.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 190–191; Fan S. Noli, Fiftieth Anniversary Book, ff. 171–172, 177.",
    "category": "Atdhetar",
    "portrait": "assets/uploads/figurat-kuqe/fg-tasi-moni-caci.webp",
    "photos": [],
@@ -1347,16 +1356,17 @@ window.VK_DATA = {
     }
    ],
    "portraitSource": "Arkivi historik i Vithkuqit",
-   "portraitCaption": "Tasi Moni Caci"
+   "portraitCaption": "Tasi Moni Caci",
+   "year": 1887
   },
   {
    "id": "fg-ilo-jorgji-prifti",
    "name": "Ilo Jorgji Prifti",
    "role": "Anëtar i këshillit manastirial",
-   "born": "",
-   "died": "",
+   "born": "1892",
+   "died": "1979",
    "short": "Ilo Jorgji Prifti dokumentohet në Kodikun e kishave të Vithkuqit si anëtar i këshillit të Manastirit të Apostujve Pjetër dhe Pavël në vitin 1924.",
-   "bio": "Ilo Jorgji Prifti dokumentohet në Kodikun e kishave të Vithkuqit si anëtar i këshillit të Manastirit të Apostujve Pjetër dhe Pavël në vitin 1924. Kodiku e lidh përmendjen e tij me regjistrimin e ndërtesave të manastirit. Historiku vendor e përmend gjithashtu në lidhje me diasporën vithkuqare.\n\nBurime: Andrea Llukani, Kodiku i kishave të Vithkuqit (Tiranë, 2018), f. 30 (kodiku i manastirit, f. 9). Burim plotësues: fragmenti «Figura vithkuqare», f. 193–194; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "bio": "Ilo Jorgji Prifti dokumentohet në Kodikun e kishave të Vithkuqit si anëtar i këshillit të Manastirit të Apostujve Pjetër dhe Pavël në vitin 1924. Kodiku e lidh përmendjen e tij me regjistrimin e ndërtesave të manastirit. Historiku vendor e përmend gjithashtu në lidhje me diasporën vithkuqare.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 193–194; Andrea Llukani, Kodiku i kishave të Vithkuqit, f. 30.",
    "category": "Atdhetar",
    "portrait": "assets/uploads/figurat-kuqe/fg-ilo-jorgji-prifti.webp",
    "photos": [],
@@ -1371,16 +1381,17 @@ window.VK_DATA = {
     }
    ],
    "portraitSource": "Arkivi historik i Vithkuqit",
-   "portraitCaption": "Ilo Jorgji Prifti"
+   "portraitCaption": "Ilo Jorgji Prifti",
+   "year": 1892
   },
   {
    "id": "fg-dhori-gaqi-koti",
    "name": "Dhori Gaqi Koti",
    "role": "Botues dhe shtypshkronjar",
-   "born": "",
+   "born": "1880",
    "died": "",
    "short": "Dhori Koti ishte i lidhur me veprimtarinë botuese në Korçë.",
-   "bio": "Dhori Koti ishte i lidhur me veprimtarinë botuese në Korçë. Bibliografia e Bibliotekës Kombëtare regjistron në emrin e shtypshkronjës dhe librarisë së tij botime të gjuhës shqipe, ndër to vepra të Naim Frashërit në vitet 1921 dhe 1923. Historiku i Bibliotekës «Thimi Mitko» e përmend ndër kontribuuesit në pasurimin e fondit të saj. Fragmenti vendor e lidh me familjen Koti të Vithkuqit.\n\nBurime: Biblioteka Kombëtare e Shqipërisë, Bibliografi e librit shqip 1913–1944, zërat 2230, 2232 dhe 2241. Qendra e Artit dhe Kulturës, Biblioteka «Thimi Mitko». Burim plotësues: fragmenti «Figura vithkuqare», f. 198–199; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "bio": "Dhori Koti ishte i lidhur me veprimtarinë botuese në Korçë. Bibliografia e Bibliotekës Kombëtare regjistron në emrin e shtypshkronjës dhe librarisë së tij botime të gjuhës shqipe, ndër to vepra të Naim Frashërit në vitet 1921 dhe 1923. Historiku i Bibliotekës «Thimi Mitko» e përmend ndër kontribuuesit në pasurimin e fondit të saj. Gjikë Kurtiqi e lidh me familjen Koti të Vithkuqit.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 198–199; Bibliografia e librit shqip 1913–1944; Biblioteka «Thimi Mitko».",
    "category": "Art & Kulturë",
    "portrait": "assets/uploads/figurat-kuqe/fg-dhori-gaqi-koti.webp",
    "photos": [],
@@ -1399,16 +1410,17 @@ window.VK_DATA = {
     }
    ],
    "portraitSource": "Arkivi historik i Vithkuqit",
-   "portraitCaption": "Dhori Gaqi Koti"
+   "portraitCaption": "Dhori Gaqi Koti",
+   "year": 1880
   },
   {
    "id": "fg-nuci-vasil-tona",
    "name": "Nuçi Vasil Tona",
    "role": "Anëtar i këshillit manastirial",
-   "born": "",
-   "died": "",
+   "born": "1885",
+   "died": "1948 (?)",
    "short": "Në Kodikun e kishave të Vithkuqit, botuar nga Andrea Llukani, përmendet Nuçi V.",
-   "bio": "Në Kodikun e kishave të Vithkuqit, botuar nga Andrea Llukani, përmendet Nuçi V. Tona ndër anëtarët e këshillit të Manastirit të Apostujve Pjetër dhe Pavël më 1924. Regjistrimi dokumenton përfshirjen e tij në jetën komunitare të manastirit. Historiku vendor e identifikon si Nuçi Vasil Tona.\n\nBurime: Andrea Llukani, Kodiku i kishave të Vithkuqit (Tiranë, 2018), f. 30 (kodiku i manastirit, f. 9). Burim plotësues: fragmenti «Figura vithkuqare», f. 204–205; të dhënat bibliografike të fragmentit ende të pakonfirmuara.",
+   "bio": "Në Kodikun e kishave të Vithkuqit, botuar nga Andrea Llukani, përmendet Nuçi V. Tona ndër anëtarët e këshillit të Manastirit të Apostujve Pjetër dhe Pavël më 1924. Regjistrimi dokumenton përfshirjen e tij në jetën komunitare të manastirit. Historiku vendor e identifikon si Nuçi Vasil Tona.\n\nBurime: Gjikë Kurtiqi, «Vithkuqi i 100 krojeve dhe 24 kishave», ff. 204–205; Andrea Llukani, Kodiku i kishave të Vithkuqit, f. 30.",
    "category": "Atdhetar",
    "portrait": "assets/uploads/figurat-kuqe/fg-nuci-vasil-tona.webp",
    "photos": [],
@@ -1423,7 +1435,8 @@ window.VK_DATA = {
     }
    ],
    "portraitSource": "Arkivi historik i Vithkuqit",
-   "portraitCaption": "Nuçi Vasil Tona"
+   "portraitCaption": "Nuçi Vasil Tona",
+   "year": 1885
   }
  ],
  "media": [
@@ -1643,7 +1656,7 @@ window.VK_DATA = {
    "photos": []
   },
   "Qyran": {
-   "history": "Qyrani shtrihej në perëndim të Urës së Zotos, rrëzë kodrës së Shën Pjetrit, në bregun e majtë të Osumit. Këtu dalloheshin gërmadhat e lagjes së vjetër. Banorët e Qyranit shfrytëzonin ujërat e lumit.\n\nGjatë hapjes së një rruge dhe ndërtimit të një furre gëlqereje në Qyran, dolën në dritë themelet e një kishe të vjetër. Emri i saj nuk u përcaktua. Përreth themeleve u zbuluan më pas disa varre.\n\n«Historiku i Vithkuqit» i daton objektet e gjetura në varre në shekujt III–II para erës sonë. Në kohën e hartimit të tij, ato ruheshin në Muzeun e Vithkuqit dhe në Muzeun Historik të Korçës.",
+   "history": "Qyrani shtrihej në perëndim të Urës së Zotos, rrëzë kodrës së Manastirit të Apostujve Pjetër dhe Pavël, në bregun e majtë të Osumit. Këtu dalloheshin gërmadhat e lagjes së vjetër. Banorët e Qyranit shfrytëzonin ujërat e lumit.\n\nGjatë hapjes së një rruge dhe ndërtimit të një furre gëlqereje në Qyran, dolën në dritë themelet e një kishe të vjetër. Emri i saj nuk u përcaktua. Përreth themeleve u zbuluan më pas disa varre.\n\n«Historiku i Vithkuqit» i daton objektet e gjetura në varre në shekujt III–II para erës sonë. Në kohën e hartimit të tij, ato ruheshin në Muzeun e Vithkuqit dhe në Muzeun Historik të Korçës.",
    "photos": []
   },
   "Palaja": {
@@ -1651,7 +1664,7 @@ window.VK_DATA = {
    "photos": []
   },
   "Bredhas": {
-   "history": "Në rrugën nga Vithkuqi për në Shtyllë, pak para Qafës së Bredhit, hapet një shesh i vogël. Këtu shtrihej Bredhasi. Nga veriu dhe verilindja, trualli bie thikë drejt Osumit, rreth 200 deri në 300 metra më poshtë, aty ku lumi formon pellgun e Dobërdolit.\n\nMes rrënojave, vendasit kanë përcaktuar vendin e shtëpisë së familjes Bredhi. Me këtë shtëpi lidhet familja e Naum Panajot Bredhit, i njohur si Veqilharxhi. Në oborr u gjet edhe pusi nga i cili familja merrte ujin e pijshëm.\n\nUji ishte i pakët në këtë lartësi. Kroi i Kanellave, sipër rrugës, nuk u mjaftonte banorëve. Nga burimet e qafës ata e sillnin ujin përmes një kanali të mbuluar me pllaka guri. Historiku përcjell dëshmitë e fshatarëve që kishin dalluar pjesë të kanalit mes rrënojave. Varrezat e Bredhasit ishin te kisha e Shën Mëhillit.\n\nNë vitin 2018, pranë rrugës, u ngrit një memorial për Naum Veqilharxhin. Prej andej mund të orientohesh drejt vendit ku ngrihej dikur shtëpia e tij.",
+   "history": "Në rrugën nga Vithkuqi për në Shtyllë, pak para Qafës së Bredhit, hapet një shesh i vogël. Këtu shtrihej Bredhasi. Nga veriu dhe verilindja, trualli bie thikë drejt Osumit, rreth 200 deri në 300 metra më poshtë, aty ku lumi formon pellgun e Dobërdolit.\n\nMes rrënojave, vendasit kanë përcaktuar vendin e shtëpisë së familjes Bredhi. Me këtë shtëpi lidhet familja e Naum Panajot Bredhit, i njohur si Veqilharxhi. Në oborr u gjet edhe pusi nga i cili familja merrte ujin e pijshëm.\n\nUji ishte i pakët në këtë lartësi. Kroi i Kanellave, sipër rrugës, nuk u mjaftonte banorëve. Nga burimet e qafës ata e sillnin ujin përmes një kanali të mbuluar me pllaka guri. Historiku përcjell dëshmitë e fshatarëve që kishin dalluar pjesë të kanalit mes rrënojave. Varrezat e Bredhasit ishin te kisha e Kryeengjëjve Mikael dhe Gabriel.\n\nNë vitin 2018, pranë rrugës, u ngrit një memorial për Naum Veqilharxhin. Prej andej mund të orientohesh drejt vendit ku ngrihej dikur shtëpia e tij.",
    "photos": []
   },
   "Kanellat": {
@@ -1663,11 +1676,11 @@ window.VK_DATA = {
    "photos": []
   },
   "Nano": {
-   "history": "Në veriperëndim të Manastirit të Shën Pjetrit, në bregun e majtë të Osumit, shtrihej lagjja Nano. Nga ana e Borishtit, pika më e lehtë për t’u dalluar mbi të është Shkëmbi i Dërrasës, i shënuar në hartën vendase edhe si Drrasa.\n\nPranë shkëmbit del burimi me të njëjtin emër. Prej tij banorët e Nanos merrnin ujin e pijshëm. Në perëndim të lagjes ndodhej kisha e Shën Kostandinit. Sipas historikut, pranë saj mund të kenë qenë edhe varrezat e Nanos.",
+   "history": "Në veriperëndim të Manastirit të Apostujve Pjetër dhe Pavël, në bregun e majtë të Osumit, shtrihej lagjja Nano. Nga ana e Borishtit, pika më e lehtë për t’u dalluar mbi të është Shkëmbi i Dërrasës, i shënuar në hartën vendase edhe si Drrasa.\n\nPranë shkëmbit del burimi me të njëjtin emër. Prej tij banorët e Nanos merrnin ujin e pijshëm. Në perëndim të lagjes ndodhej kisha e Shën Kostandinit. Sipas historikut, pranë saj mund të kenë qenë edhe varrezat e Nanos.",
    "photos": []
   },
   "Borisht": {
-   "history": "Nga bregu i Osumit, në hyrje të Leshnjës, deri në Qafën e Ujkut, lugina e Borishtit ishte e mbrojtur nga erërat. Uji i bollshëm, pemishtet dhe shtrirja e rrënojave u kanë lënë vendasve kujtimin e një prej lagjeve më të mëdha të Vithkuqit. Emri i lagjes ruhet edhe te Kroi i Borishtit.\n\nNë veriperëndim kalonte rruga e karvanëve për në Voskopojë. Historiku përmend pjesë të kalldrëmit pranë lagjes dhe përtej Qafës së Ujkut. Në këtë anë të Vithkuqit gjendej edhe kisha e vjetër e Shën Thanasit, pranë së cilës mendohet se ishin varrezat e banorëve.\n\nNë kodikun e kishave, Atë Gjergj Deti shënoi se Shën Thanasi u dogj më 28 gusht 1943. Pranë rrënojave, familja e Thanas Jorgji Hanxharës ngriti më vonë një kishëz me të njëjtin emër.\n\nMbi lagje ngrihet Manastiri i Apostujve Pjetër dhe Pavël. Nga Borishti ishte Haxhi Athanasi, që financoi punimet e para më 1709. Pranë manastirit gjendet kisha e shenjtorëve Kozma dhe Damian. Vendasit e quajnë edhe Qimitiri, sepse aty ruhen eshtra të vithkuqarëve.\n\nPanairi tradicional i Shën Pjetrit kremtohet më 29 qershor. Tradita e kremtimit dokumentohet në kodik edhe në vitin 1936, para Luftës së Dytë Botërore. Manastiri është monument kulture dhe ka qenë objekt punimesh restaurimi në vitet e fundit.",
+   "history": "Nga bregu i Osumit, në hyrje të Leshnjës, deri në Qafën e Ujkut, lugina e Borishtit ishte e mbrojtur nga erërat. Uji i bollshëm, pemishtet dhe shtrirja e rrënojave u kanë lënë vendasve kujtimin e një prej lagjeve më të mëdha të Vithkuqit. Emri i lagjes ruhet edhe te Kroi i Borishtit.\n\nNë veriperëndim kalonte rruga e karvanëve për në Voskopojë. Historiku përmend pjesë të kalldrëmit pranë lagjes dhe përtej Qafës së Ujkut. Në këtë anë të Vithkuqit gjendej edhe kisha e vjetër e Shën Thanasit, pranë së cilës mendohet se ishin varrezat e banorëve.\n\nNë kodikun e kishave, Atë Gjergj Deti shënoi se Shën Thanasi u dogj më 28 gusht 1943. Pranë rrënojave, familja e Thanas Jorgji Hanxharës ngriti më vonë një kishëz me të njëjtin emër.\n\nMbi lagje ngrihet Manastiri i Apostujve Pjetër dhe Pavël. Nga Borishti ishte Haxhi Athanasi, që financoi punimet e para më 1709. Pranë manastirit gjendet kisha e shenjtorëve Kozma dhe Damian. Vendasit e quajnë edhe Qimitiri, sepse aty ruhen eshtra të vithkuqarëve.\n\nPanairi tradicional i Apostujve Pjetër dhe Pavël kremtohet më 29 qershor. Tradita e kremtimit dokumentohet në kodik edhe në vitin 1936, para Luftës së Dytë Botërore. Manastiri është monument kulture dhe ka qenë objekt punimesh restaurimi në vitet e fundit.",
    "photos": []
   },
   "Lias": {
@@ -1689,11 +1702,11 @@ window.VK_DATA = {
    ]
   },
   "Matkas": {
-   "history": "Në «Historikun e Vithkuqit» kjo lagje del me emrin Shurbas. Vendasit e kanë quajtur edhe Matkas, sepse shtëpitë shtriheshin mes dy vendeve që mbanin këta emra. Në hartë Matkasi gjendet mes Mëllezës dhe Çërmëçit, në perëndim të Grekasit, poshtë burimeve të Fejasit.\n\nDy punime të shekullit XX ndryshuan pamjen e këtij vendi. Më 1934 këtu u punua për kanalin e hidrocentralit të Vithkuqit. Gjashtë vjet më pas u ndërtua depoja e ujit që furnizonte Korçën dhe një pjesë të Grekasit.\n\nBanorët e lagjes i kishin varrezat te kisha e Shën Mëhillit.",
+   "history": "Në «Historikun e Vithkuqit» kjo lagje del me emrin Shurbas. Vendasit e kanë quajtur edhe Matkas, sepse shtëpitë shtriheshin mes dy vendeve që mbanin këta emra. Në hartë Matkasi gjendet mes Mëllezës dhe Çërmëçit, në perëndim të Grekasit, poshtë burimeve të Fejasit.\n\nDy punime të shekullit XX ndryshuan pamjen e këtij vendi. Më 1934 këtu u punua për kanalin e hidrocentralit të Vithkuqit. Gjashtë vjet më pas u ndërtua depoja e ujit që furnizonte Korçën dhe një pjesë të Grekasit.\n\nBanorët e lagjes i kishin varrezat te kisha e Kryeengjëjve Mikael dhe Gabriel.",
    "photos": []
   },
   "Stratanj": {
-   "history": "Përgjatë rrjedhës së Fejasit, mbi Lias, shtrihej Stratanji. Në fund të lagjes dalin shkëmbinjtë e çërmëçit, prej të cilëve nxirrej gur për ndërtim. Emrin e gurit e mbajnë edhe përroi dhe ura aty pranë. Nëpër kopshte rriteshin arra, kumbulla e thana.\n\nUji vinte në lëvizje mullinjtë e blojës, dërstilat dhe batanet e Stratanjit e të Shores fqinje. Në mullinj bluhej drithi, ndërsa në batane rrihej pëlhura e leshit. Prej kësaj pune mbeti emri Vendi i Batanit.\n\nHistoriku i vitit 1981 përmend dy sëpata guri të gjetura mes rrënojave dhe të ruajtura atëherë në Muzeun e Vithkuqit. Banorët e Stratanjit i kishin varrezat te Shën Mëhilli.\n\nSipas traditës gojore, këtu lindi mësuesi dhe gjuhëtari Jan Evstrat Vithkuqari. Puna e çoi nga Vithkuqi e Voskopoja deri në Janinë, ku i mësoi shqipen William Martin Leake dhe bashkëpunoi me të për një fjalor në tri gjuhë.",
+   "history": "Përgjatë rrjedhës së Fejasit, mbi Lias, shtrihej Stratanji. Në fund të lagjes dalin shkëmbinjtë e çërmëçit, prej të cilëve nxirrej gur për ndërtim. Emrin e gurit e mbajnë edhe përroi dhe ura aty pranë. Nëpër kopshte rriteshin arra, kumbulla e thana.\n\nUji vinte në lëvizje mullinjtë e blojës, dërstilat dhe batanet e Stratanjit e të Shores fqinje. Në mullinj bluhej drithi, ndërsa në batane rrihej pëlhura e leshit. Prej kësaj pune mbeti emri Vendi i Batanit.\n\nHistoriku i vitit 1981 përmend dy sëpata guri të gjetura mes rrënojave dhe të ruajtura atëherë në Muzeun e Vithkuqit. Banorët e Stratanjit i kishin varrezat te kisha e Kryeengjëjve Mikael dhe Gabriel.\n\nSipas traditës gojore, këtu lindi mësuesi dhe gjuhëtari Jan Evstrat Vithkuqari. Puna e çoi nga Vithkuqi e Voskopoja deri në Janinë, ku i mësoi shqipen William Martin Leake dhe bashkëpunoi me të për një fjalor në tri gjuhë.",
    "photos": []
   },
   "Caushkat": {
@@ -1701,11 +1714,11 @@ window.VK_DATA = {
    "photos": []
   },
   "Turkat": {
-   "history": "Turkat gjenden pranë kishës së Kryeengjëjve Mikael dhe Gabriel, që vendasit e quajnë edhe Shën Mëhilli. Në hartën vendase, Caushkat mbeten në perëndim dhe vendi i njohur si Varri i Pagëzimit në lindje.\n\nNë historikun e Shores përmendet edhe Sheshi Turkas. Gojëdhëna për ndërtimin e një xhamie lidhet me atë shesh.",
+   "history": "Turkat gjenden pranë kishës së Kryeengjëjve Mikael dhe Gabriel. Në hartën vendase, Caushkat mbeten në perëndim dhe vendi i njohur si Varri i Pagëzimit në lindje.\n\nNë historikun e Shores përmendet edhe Sheshi Turkas. Gojëdhëna për ndërtimin e një xhamie lidhet me atë shesh.",
    "photos": []
   },
   "Grekas (Krekas)": {
-   "history": "Në Grekas, shtëpitë ngjiten grupe-grupe në shpatin shkëmbor poshtë Goricës së Fshatit. Edhe sot lagjja njihet me emrin Krekas. Në historikun e vitit 1981 haset edhe emërtimi Thanë. Bashkë me Dukasin dhe Saraqin, Grekasi është një nga tri lagjet e sotme të Vithkuqit.\n\nÇdo grup shtëpish mbante emrin e një fisi. Mes tyre kujtohen Shorellarët, Dunllarët, Detllarët, Stratanjtë, Kotranjtë, Xhekallarët e Kitallarët. Rrugicat me kalldrëm lidhnin oborret me dy kalimet kryesore, rrugën e Nasto Kroit dhe atë që i binte lagjes nga fundi në krye.\n\nBanorët merrnin ujë te Nasto Kroi, Kroi i Dhosit dhe Kroi i Pogonecit. Kur nuk mjaftonin këto burime, një kanal i mbuluar me pllaka guri sillte ujë nga Fejasi. Në copat e dheut mes shkëmbinjve rriteshin arra, mollë, dardha, thana dhe kumbulla.\n\nNë dalje të Grekasit ngrihet kisha e Shën Mëhillit, pranë së cilës ishin varrezat e lagjes. Për të parë si renditeshin shtëpitë në vitin 1930, në arkivin e Vithkuqit ruhen dy pamje të Vangjush Mios, njëra nga lëmi i Kolacit dhe tjetra nga spitali.",
+   "history": "Në Grekas, shtëpitë ngjiten grupe-grupe në shpatin shkëmbor poshtë Goricës së Fshatit. Edhe sot lagjja njihet me emrin Krekas. Në historikun e vitit 1981 haset edhe emërtimi Thanë. Bashkë me Dukasin dhe Saraqin, Grekasi është një nga tri lagjet e sotme të Vithkuqit.\n\nÇdo grup shtëpish mbante emrin e një fisi. Mes tyre kujtohen Shorellarët, Dunllarët, Detllarët, Stratanjtë, Kotranjtë, Xhekallarët e Kitallarët. Rrugicat me kalldrëm lidhnin oborret me dy kalimet kryesore, rrugën e Nasto Kroit dhe atë që i binte lagjes nga fundi në krye.\n\nBanorët merrnin ujë te Nasto Kroi, Kroi i Dhosit dhe Kroi i Pogonecit. Kur nuk mjaftonin këto burime, një kanal i mbuluar me pllaka guri sillte ujë nga Fejasi. Në copat e dheut mes shkëmbinjve rriteshin arra, mollë, dardha, thana dhe kumbulla.\n\nNë dalje të Grekasit ngrihet kisha e Kryeengjëjve Mikael dhe Gabriel, pranë së cilës ishin varrezat e lagjes. Për të parë si renditeshin shtëpitë në vitin 1930, në arkivin e Vithkuqit ruhen dy pamje të Vangjush Mios, njëra nga lëmi i Kolacit dhe tjetra nga spitali.",
    "photos": [
     {
      "src": "media/foto/DCM2kwSuLPT.webp",
@@ -1734,7 +1747,7 @@ window.VK_DATA = {
    ]
   },
   "Skënderas": {
-   "history": "Në të djathtë të Osumit, në perëndim të Urës së Zotos, dikur shtriheshin livadhet e Shën Pjetrit. Këtu ishte Skënderasi. Në fund të lagjes, një urë e gurtë lidhte banorët me Kovaçasin dhe me pjesën tjetër të Vithkuqit.\n\nKodra në veriperëndim të lagjes dhe burimi që del në shpatin e saj mbajnë të dy emrin Skënderas. Prej burimit familjet merrnin ujin e pijshëm.\n\nNë anën e Shën Pjetrit, pranë Osumit, gjendej lagjja Qyran. Atje i kishin varrezat edhe banorët e Skënderasit.",
+   "history": "Në të djathtë të Osumit, në perëndim të Urës së Zotos, dikur shtriheshin livadhet e Manastirit të Apostujve Pjetër dhe Pavël. Këtu ishte Skënderasi. Në fund të lagjes, një urë e gurtë lidhte banorët me Kovaçasin dhe me pjesën tjetër të Vithkuqit.\n\nKodra në veriperëndim të lagjes dhe burimi që del në shpatin e saj mbajnë të dy emrin Skënderas. Prej burimit familjet merrnin ujin e pijshëm.\n\nNë anën e Manastirit të Apostujve Pjetër dhe Pavël, pranë Osumit, gjendej lagjja Qyran. Atje i kishin varrezat edhe banorët e Skënderasit.",
    "photos": []
   },
   "Kushtanjkat": {
@@ -1747,7 +1760,7 @@ window.VK_DATA = {
    ]
   },
   "Shore": {
-   "history": "Përtej kishës së Shën Mëhillit, në perëndim të Grekasit, fillonin kopshtet me thana, arra e kumbulla të Shores. Emrin e lagjes e ruajnë Gorica e Shores dhe Burimi i Kol’ Shores. Më vonë në këtë truall kaloi kanali i hidrocentralit të Vithkuqit dhe u ndërtuan depot e ujit.\n\nMe Sheshin Turkas lidhet një gojëdhënë e fshatit. Të moshuarit rrëfenin se aty Mirahor Iliaz Beu deshi të ngrinte një xhami. Çfarë ndërtonin muratorët ditën, vithkuqarët e prishnin natën. Sipas rrëfimit, ndërtesa mbeti e papërfunduar.\n\nNga vitet e kooperativës ka mbetur një tjetër dëshmi. Duke punuar tokën në thellësi pranë vendit të quajtur Shoret, banorët ndeshën furra pjekjeje dhe objekte të vjetra poçarie. Historiku përshkruan gjetjet pa i datuar.\n\nVarrezat e Shores ndodheshin pranë kishës së Shën Mëhillit.",
+   "history": "Përtej kishës së Kryeengjëjve Mikael dhe Gabriel, në perëndim të Grekasit, fillonin kopshtet me thana, arra e kumbulla të Shores. Emrin e lagjes e ruajnë Gorica e Shores dhe Burimi i Kol’ Shores. Më vonë në këtë truall kaloi kanali i hidrocentralit të Vithkuqit dhe u ndërtuan depot e ujit.\n\nMe Sheshin Turkas lidhet një gojëdhënë e fshatit. Të moshuarit rrëfenin se aty Mirahor Iliaz Beu deshi të ngrinte një xhami. Çfarë ndërtonin muratorët ditën, vithkuqarët e prishnin natën. Sipas rrëfimit, ndërtesa mbeti e papërfunduar.\n\nNga vitet e kooperativës ka mbetur një tjetër dëshmi. Duke punuar tokën në thellësi pranë vendit të quajtur Shoret, banorët ndeshën furra pjekjeje dhe objekte të vjetra poçarie. Historiku përshkruan gjetjet pa i datuar.\n\nVarrezat e Shores ndodheshin pranë kishës së Kryeengjëjve Mikael dhe Gabriel.",
    "photos": []
   },
   "Gjik Zaode": {
@@ -1755,11 +1768,11 @@ window.VK_DATA = {
    "photos": []
   },
   "Kaplëkurë": {
-   "history": "Rreth kishës së Shën Mëhillit shtrihej Kaplëkura, e quajtur në historikun e vitit 1981 edhe Kaplëkuras. Ujin e pijshëm banorët e merrnin nga burimi i Kaplëkurës. Mund të ketë qenë pikërisht ky burim që i dha emrin lagjes.\n\nPranë kishës hapet Sheshi i Shën Mëhillit, që disa e quajnë edhe Luadhi i Shën Mëhillit. Pak më lart gjendet një vend me dy emra, Gurët e Pishës dhe Vendi i Pazarit.\n\nTë moshuarit kujtonin një ditë të javës kur këtu mblidheshin tregtarë nga Voskopoja, Korça, Kolonja dhe fshatrat përreth. Dita e tregut të Vithkuqit ishte zgjedhur që të mos përkonte me pazaret e Korçës dhe të Kolonjës. Kështu tregtarët mund të sillnin mallrat e tyre në të tria tregjet.\n\nMes arrave, thanave e kumbullave, kisha ishte edhe vendi ku banorët kishin varrezat. Në traditën gojore Shën Mëhilli kujtohet si selia e dikurshme e Mitropolisë së Vithkuqit.",
+   "history": "Rreth kishës së Kryeengjëjve Mikael dhe Gabriel shtrihej Kaplëkura, e quajtur në historikun e vitit 1981 edhe Kaplëkuras. Ujin e pijshëm banorët e merrnin nga burimi i Kaplëkurës. Mund të ketë qenë pikërisht ky burim që i dha emrin lagjes.\n\nPranë kishës hapet Sheshi i Shën Mëhillit, që disa e quajnë edhe Luadhi i Shën Mëhillit. Pak më lart gjendet një vend me dy emra, Gurët e Pishës dhe Vendi i Pazarit.\n\nTë moshuarit kujtonin një ditë të javës kur këtu mblidheshin tregtarë nga Voskopoja, Korça, Kolonja dhe fshatrat përreth. Dita e tregut të Vithkuqit ishte zgjedhur që të mos përkonte me pazaret e Korçës dhe të Kolonjës. Kështu tregtarët mund të sillnin mallrat e tyre në të tria tregjet.\n\nMes arrave, thanave e kumbullave, kisha ishte edhe vendi ku banorët kishin varrezat. Në traditën gojore kisha e Kryeengjëjve Mikael dhe Gabriel kujtohet si selia e dikurshme e Mitropolisë së Vithkuqit.",
    "photos": []
   },
   "Cicpemë": {
-   "history": "Midis Kaplëkurës dhe Grekasit, pranë Gurëve të Pishës, në hartë shënohet Cicpemë. Në veri të saj ndodhet kisha e Shën Mëhillit.\n\nGurët e Pishës ndihmojnë për ta gjetur këtë vend edhe në rrëfimet e vjetra. Në kujtimet e banorëve të Kaplëkurës ata përmenden me një emër të dytë, Vendi i Pazarit.",
+   "history": "Midis Kaplëkurës dhe Grekasit, pranë Gurëve të Pishës, në hartë shënohet Cicpemë. Në veri të saj ndodhet kisha e Kryeengjëjve Mikael dhe Gabriel.\n\nGurët e Pishës ndihmojnë për ta gjetur këtë vend edhe në rrëfimet e vjetra. Në kujtimet e banorëve të Kaplëkurës ata përmenden me një emër të dytë, Vendi i Pazarit.",
    "photos": []
   },
   "Kallogjerkas": {
@@ -1849,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798419146569,
+ "_published": 1798706527444,
  "_withheld": {},
  "words": [
   {
@@ -2005,23 +2018,23 @@ window.VK_DATA = {
   "figures/fg-dine/short": "132-4211fb0a",
   "figures/fg-dine/bio": "2401-ddefee6b",
   "figures/fg-mihal-turtulli/short": "150-f371f467",
-  "figures/fg-mihal-turtulli/bio": "887-a65d6726",
+  "figures/fg-mihal-turtulli/bio": "1222-bc1424bd",
   "figures/fg-thoma-turtulli/short": "146-1c86fa73",
   "figures/fg-thoma-turtulli/bio": "955-63205dd8",
   "figures/fg-baltadori/short": "132-66f1920",
   "figures/fg-baltadori/bio": "960-65f97269",
   "figures/fg-grigor-cilka/short": "138-45004e55",
-  "figures/fg-grigor-cilka/bio": "617-204217d1",
+  "figures/fg-grigor-cilka/bio": "918-a9c312a2",
   "figures/fg-anastas-mio/short": "115-578e28dd",
   "figures/fg-anastas-mio/bio": "720-f994dfa6",
   "figures/fg-vangjush-mio/short": "139-36959d1",
-  "figures/fg-vangjush-mio/bio": "920-2c9d4699",
+  "figures/fg-vangjush-mio/bio": "1213-86699007",
   "figures/fg-gjergj-deti/short": "108-6162987f",
-  "figures/fg-gjergj-deti/bio": "1085-ef4fb954",
+  "figures/fg-gjergj-deti/bio": "1441-775a8d05",
   "figures/fg-sokrat-mio/short": "114-80cd587b",
-  "figures/fg-sokrat-mio/bio": "787-1f62a6e4",
+  "figures/fg-sokrat-mio/bio": "1214-769d596f",
   "figures/fg-mihal-ciko/short": "105-9590ece3",
-  "figures/fg-mihal-ciko/bio": "786-574f6b08",
+  "figures/fg-mihal-ciko/bio": "1202-4fa1548",
   "figures/fg-jorgji-kroi/short": "129-3ec6ead",
   "figures/fg-jorgji-kroi/bio": "612-698955ae",
   "figures/fg-dune/short": "140-3f5e3fcf",
@@ -2036,24 +2049,24 @@ window.VK_DATA = {
   "figures/fg-koco-qirjo/bio": "645-9faea445",
   "figures/fg-tatjana-kurtiqi/short": "110-d20d992b",
   "figures/fg-tatjana-kurtiqi/bio": "637-25750aaf",
-  "quarters/p-5392-2813/history": "950-330dd5fa",
+  "quarters/p-5392-2813/history": "968-96fd6aca",
   "quarters/p-4722-3914/history": "327-710e8814",
   "quarters/p-8098-3962/history": "329-26a9f5c5",
-  "quarters/p-14902-3501/history": "448-82f6e754",
-  "quarters/p-18278-3279/history": "1241-53a7f27a",
+  "quarters/p-14902-3501/history": "462-527a3105",
+  "quarters/p-18278-3279/history": "1255-b90f49a3",
   "quarters/p-6506-4919/history": "855-89a92084",
   "quarters/p-9492-4638/history": "786-825c4707",
-  "quarters/p-5057-6415/history": "541-9e30b91f",
-  "quarters/p-5901-6996/history": "857-428532d0",
+  "quarters/p-5057-6415/history": "559-ac742f97",
+  "quarters/p-5901-6996/history": "884-a4b029b3",
   "quarters/p-6990-7229/history": "220-d81f2e90",
-  "quarters/p-7667-7522/history": "313-bbd6839a",
-  "quarters/p-9923-7780/history": "1033-8cd434d4",
-  "quarters/p-15645-6864/history": "474-55492109",
+  "quarters/p-7667-7522/history": "273-a8207765",
+  "quarters/p-9923-7780/history": "1051-4663eec4",
+  "quarters/p-15645-6864/history": "530-d1a10f09",
   "quarters/p-15944-7379/history": "546-7590ae39",
-  "quarters/p-4489-7780/history": "790-cf94ff96",
+  "quarters/p-4489-7780/history": "826-f66f06b4",
   "quarters/p-6200-7828/history": "273-e9e7e661",
-  "quarters/p-7218-8127/history": "853-361e72db",
-  "quarters/p-8223-8187/history": "293-36e9a6d3",
+  "quarters/p-7218-8127/history": "898-fbbdaa16",
+  "quarters/p-8223-8187/history": "311-38cc9841",
   "quarters/p-12012-7714/history": "660-973bf3a8",
   "quarters/p-17219-7840/history": "199-1dc680d1",
   "quarters/p-14645-9186/history": "714-8a29934f",
@@ -2071,8 +2084,21 @@ window.VK_DATA = {
   "figures/fg-vaske-kolaci/short": "119-2b4c18f8",
   "figures/fg-vaske-kolaci/bio": "584-f736ad76",
   "quarters/p-10468-11161/history": "509-90d41264",
-  "quarters/lagje-qyran/history": "586-6e38ea1a",
-  "quarters/lagje-palaja/history": "618-ba83d35c"
+  "quarters/lagje-qyran/history": "614-c708d97",
+  "quarters/lagje-palaja/history": "618-ba83d35c",
+  "figures/fg-thanas-papanaum-vithkuqari/bio": "438-82fc3328",
+  "figures/fg-dhoske-papanaum-vithkuqari/bio": "360-c943218b",
+  "figures/fg-thimi-mice-cikozi/bio": "422-a9195215",
+  "figures/fg-sotir-koste-grabocka-kurtiqi/bio": "445-39e6271d",
+  "figures/fg-thimi-thanas-prifti/bio": "434-19f96faa",
+  "figures/fg-koli-thanas-prifti/bio": "424-c320796d",
+  "figures/fg-peti-dhime-rrapo/bio": "768-9c3aa473",
+  "figures/fg-tasi-kita/bio": "355-d441ae03",
+  "figures/fg-spiro-dhamo-treska/bio": "332-82c4ff36",
+  "figures/fg-tasi-moni-caci/bio": "411-408e8c4f",
+  "figures/fg-ilo-jorgji-prifti/bio": "425-33c59d82",
+  "figures/fg-dhori-gaqi-koti/bio": "527-e76778fc",
+  "figures/fg-nuci-vasil-tona/bio": "422-b1e88e02"
  },
  "ig": {
   "ov": {},
@@ -2358,6 +2384,17 @@ window.VK_DATA = {
    "xy": [
     20.5996992,
     40.5311707
+   ]
+  },
+  {
+   "id": "new-3ce92422-796a-4c53-9879-e5a385ce70be",
+   "cat": "Kisha",
+   "period": "unknown",
+   "name": "Kisha e Profetit Ilia",
+   "notes": "",
+   "xy": [
+    20.5914606,
+    40.5076716
    ]
   }
  ],
