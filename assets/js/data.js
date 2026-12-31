@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:55:22 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:55:46 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798707322428,
+ "_published": 1798707346277,
  "_withheld": {},
  "words": [
   {
@@ -2299,17 +2299,6 @@ window.VK_DATA = {
    ]
   },
   {
-   "id": "new-798d5caa-df86-4f3b-8113-eba200b2d8c8",
-   "cat": "Toponime",
-   "period": "unknown",
-   "name": "Sheke",
-   "notes": "",
-   "xy": [
-    20.5657095,
-    40.503191
-   ]
-  },
-  {
    "id": "p-4363-14195",
    "cat": "Kroje",
    "period": "unknown",
@@ -2586,6 +2575,17 @@ window.VK_DATA = {
    "xy": [
     20.5999842,
     40.5021412
+   ]
+  },
+  {
+   "id": "new-798d5caa-df86-4f3b-8113-eba200b2d8c8",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Shekje",
+   "notes": "",
+   "xy": [
+    20.5657095,
+    40.503191
    ]
   }
  ],
