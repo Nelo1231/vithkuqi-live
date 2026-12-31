@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:54:01 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:55:22 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798707241889,
+ "_published": 1798707322428,
  "_withheld": {},
  "words": [
   {
@@ -2575,6 +2575,17 @@ window.VK_DATA = {
    "xy": [
     20.6012871,
     40.5095613
+   ]
+  },
+  {
+   "id": "new-cb9a1be5-b163-4cbf-8d69-3aebc2a86c8e",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Gropa e Qarrishtit",
+   "notes": "",
+   "xy": [
+    20.5999842,
+    40.5021412
    ]
   }
  ],
