@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:53:25 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:54:01 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798707205091,
+ "_published": 1798707241889,
  "_withheld": {},
  "words": [
   {
@@ -2564,6 +2564,17 @@ window.VK_DATA = {
    "xy": [
     20.5932721,
     40.5094475
+   ]
+  },
+  {
+   "id": "new-c4f717da-f248-430a-9e22-2f2188029756",
+   "cat": "Kroje",
+   "period": "unknown",
+   "name": "Kroi i Kuq",
+   "notes": "",
+   "xy": [
+    20.6012871,
+    40.5095613
    ]
   }
  ],
