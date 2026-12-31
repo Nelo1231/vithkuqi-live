@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:47:23 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:48:04 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798706843405,
+ "_published": 1798706884592,
  "_withheld": {},
  "words": [
   {
@@ -2485,6 +2485,17 @@ window.VK_DATA = {
    "xy": [
     20.6143329,
     40.5104532
+   ]
+  },
+  {
+   "id": "new-7b399994-a27a-4014-97a8-a084bf62b6b1",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Shkëmbi i Bakos",
+   "notes": "",
+   "xy": [
+    20.6147538,
+    40.5085935
    ]
   }
  ],
