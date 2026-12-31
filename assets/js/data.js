@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:55:46 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:56:14 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798707346277,
+ "_published": 1798707374842,
  "_withheld": {},
  "words": [
   {
@@ -2586,6 +2586,17 @@ window.VK_DATA = {
    "xy": [
     20.5657095,
     40.503191
+   ]
+  },
+  {
+   "id": "new-24c934f5-bcde-46f8-9241-7485b4f60feb",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Deko Bendo",
+   "notes": "",
+   "xy": [
+    20.5645877,
+    40.4998344
    ]
   }
  ],
