@@ -1,4 +1,4 @@
-/* Vithkuqi___ — publikuar 31.12.2026, 9:44:23 p.d. */
+/* Vithkuqi___ — publikuar 31.12.2026, 9:45:15 p.d. */
 window.VK_DATA = {
  "settings": {
   "siteName": "Vithkuqi___",
@@ -1862,7 +1862,7 @@ window.VK_DATA = {
    "photos": []
   }
  },
- "_published": 1798706663208,
+ "_published": 1798706715998,
  "_withheld": {},
  "words": [
   {
@@ -2431,6 +2431,17 @@ window.VK_DATA = {
    ],
    "history": "A e mori lagjja emrin nga kroi apo kroi nga lagjja? Në historikun e vitit 1981 pyetja mbetet e hapur. Në krye të Melasit, uji i bollshëm i kroit shërbente për ujitje dhe për të furnizuar me ujë të pijshëm disa shtëpi të Saraqit, mes tyre ato të Bidallarëve dhe të Bendollarëve.\n\nNë shpatin që zbret drejt përroit, toka vende-vende sheshohet. Mes gërmadhave të lagjes rriteshin arra, mollë, kumbulla, thana, lajthi e gorrica.\n\nNë fund të Melasit, një urë guri me hark kalon mbi përrua dhe lidh këtë anë me lagjet e tjera të Vithkuqit. Historiku e daton urën në shekullin XVIII. Varrezat e Melasit ndodheshin pranë kishës së Shën Marisë.",
    "photos": []
+  },
+  {
+   "id": "new-129eda44-042e-4647-b6f3-e28ae09bf30a",
+   "cat": "Toponime",
+   "period": "unknown",
+   "name": "Bregu i Xhoxhit",
+   "notes": "",
+   "xy": [
+    20.5802906,
+    40.5206724
+   ]
   }
  ],
  "waterEdits": [
