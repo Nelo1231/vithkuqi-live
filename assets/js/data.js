@@ -2108,6 +2108,23 @@ window.VK_DATA = {
  },
  "daily": [
   {
+   "id": "qetesia-e-nje-dite-dimerore-janar-2027",
+   "title": "Qetësia e një dite dimërore",
+   "kind": "Natyrë",
+   "date": "2027-01-01",
+   "body": "Një kujtim nga janari i kaluar në Vithkuq. Bora mbulon rrugicat, ndërsa drita e diellit dhe qielli i kthjellët i japin dimrit një bukuri të veçantë.",
+   "format": "Foto",
+   "image": "media/foto/DTakjGOiNWQ_slide_3.webp",
+   "photos": [
+    {
+     "image": "media/foto/DTakjGOiNWQ_slide_2.webp",
+     "caption": ""
+    }
+   ],
+   "visibility": "Publikuar",
+   "publishedAt": "2027-01-01T08:27:00.433Z"
+  },
+  {
    "id": "alfabeti-vithkuqit-dorsa-1847",
    "title": "Alfabeti i Vithkuqit në një dëshmi të vitit 1847",
    "kind": "Histori",
