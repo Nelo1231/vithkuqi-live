@@ -2108,6 +2108,27 @@ window.VK_DATA = {
  },
  "daily": [
   {
+   "id": "vithkuqi-fotografuar-nga-micuci-2027-01-02",
+   "title": "Vithkuqi fotografuar nga Miçuçi",
+   "kind": "Natyrë",
+   "date": "2027-01-02",
+   "body": "Vithkuqi në dritën e janarit, parë nga Miçuçi.",
+   "format": "Foto",
+   "image": "media/foto/vithkuqi-2027-01-02-1.webp",
+   "photos": [
+    {
+     "image": "media/foto/vithkuqi-2027-01-02-2.webp",
+     "caption": ""
+    },
+    {
+     "image": "media/foto/vithkuqi-2027-01-02-3.webp",
+     "caption": ""
+    }
+   ],
+   "visibility": "Publikuar",
+   "publishedAt": "2027-01-02T07:48:30Z"
+  },
+  {
    "id": "qetesia-e-nje-dite-dimerore-janar-2027",
    "title": "Qetësia e një dite dimërore",
    "kind": "Natyrë",
